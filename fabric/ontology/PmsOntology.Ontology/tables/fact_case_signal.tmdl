@@ -1,0 +1,28 @@
+table fact_case_signal
+	lineageTag: cfc40390-6f1e-e6e2-0d03-d47b29910f53
+	sourceLineageTag: [pms_ontology].[fact_case_signal]
+
+	column case_id
+		dataType: string
+		lineageTag: 5bf152b3-ae84-8979-73a6-a40cabe1ca11
+		sourceColumn: case_id
+		sourceLineageTag: case_id
+
+	column signal_id
+		dataType: string
+		lineageTag: 24756d1c-135f-2ed7-b40d-02469b52a8a7
+		sourceColumn: signal_id
+		sourceLineageTag: signal_id
+
+	column link_type
+		dataType: string
+		lineageTag: da282eaa-1603-470e-ad31-52ab8998c1f8
+		sourceColumn: link_type
+		sourceLineageTag: link_type
+
+	partition fact_case_signal = entity
+		mode: directLake
+		source
+			entityName: fact_case_signal
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

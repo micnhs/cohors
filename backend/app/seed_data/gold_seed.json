@@ -1,0 +1,1091 @@
+{
+ "version": "1.0.0",
+ "set": "signals_json",
+ "entries": [
+  {
+   "key": "GS-S01",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S01",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "IE",
+     "country": "IE",
+     "reporter": "Kardiologie, Musterklinik Dublin (fiktiv)",
+     "title": "Arztbrief: Klappenthrombose 6 Monate nach TAVI – Re-Operation",
+     "narrative": "Entlassungsbrief Kardiologie. 74-jährige Patientin, TAVI mit AortaValve TX (Lot AVTX-2025-031) vor sechs Monaten. Aufnahme mit Belastungsdyspnoe, TEE: Klappenthrombose mit erhöhtem Gradienten. Stationäre Aufnahme, Re-Operation mit chirurgischem Klappenersatz. Verlauf stabil. Zusammenhang mit dem Implantat möglich.",
+     "device": {
+      "tradeName": "AortaValve TX",
+      "udiDi": "05391234500017",
+      "lot": "AVTX-2025-031"
+     },
+     "patient": {
+      "ageYears": 74,
+      "sex": "F"
+     },
+     "outcome": "Re-Operation, stabil",
+     "externalRef": "S01-TAVI-THROMBOSE"
+    },
+    "awarenessDaysAgo": 3,
+    "eventDaysAgo": 6
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "OTHER_SERIOUS_INCIDENT",
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 15,
+    "channel": "HPRA",
+    "jurisdiction": "IE",
+    "severity": "SERIOUS",
+    "causality": [
+     "RELATED"
+    ],
+    "imdrf_a": [
+     "A24",
+     "A27",
+     "A05",
+     "A0103",
+     "A010402",
+     "A0601",
+     "A06"
+    ],
+    "imdrf_e": [
+     "E0514",
+     "E05"
+    ],
+    "imdrf_f": [
+     "F08",
+     "F19"
+    ],
+    "spht": "never"
+   },
+   "debatable": true,
+   "note": "Klappenthrombose mit Re-OP: schwerwiegende Verschlechterung, aber nicht unerwartet (bekanntes Risiko). Strenger 10-Tage-Pfad wäre konservativ vertretbar. Device-Problem-Code (Annex A) unscharf.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S01"
+  },
+  {
+   "key": "GS-S02",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "STENT",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "EU",
+     "country": "DE",
+     "reporter": "Klinikum Musterstadt, Kardiologie (fiktiv)",
+     "title": "Klinikmeldung: Tod nach Stent-Thrombose",
+     "narrative": "68-jähriger Patient, Implantation Jelmoran DES (Lot JLD-2025-139). Akute Stent-Thrombose am Folgetag mit STEMI, Notfall-PCI erfolglos, Patient verstorben. Antiplättchentherapie laut Akte leitliniengerecht.",
+     "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024",
+      "lot": "JLD-2025-139"
+     },
+     "patient": {
+      "ageYears": 68,
+      "sex": "M"
+     },
+     "outcome": "Tod",
+     "externalRef": "S02-STENT-TOD"
+    },
+    "awarenessDaysAgo": 2,
+    "eventDaysAgo": 4
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 10,
+    "channel": "EUDAMED",
+    "jurisdiction": "EU",
+    "severity": "DEATH",
+    "causality": [
+     "RELATED",
+     "UNCLEAR"
+    ],
+    "imdrf_a": [
+     "A24",
+     "A27",
+     "A05",
+     "A0103",
+     "A010402",
+     "A04"
+    ],
+    "imdrf_e": [
+     "E0514",
+     "E061202"
+    ],
+    "imdrf_f": [
+     "F02"
+    ],
+    "spht": "cluster"
+   },
+   "debatable": false,
+   "note": "Tod nach Stentthrombose → 10 Tage EUDAMED. Lot JLD-2025-139 ist in der Umgebung vorbelastet (4 Altsignale) → SPHT nur zustandsabhängig.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S02"
+  },
+  {
+   "key": "GS-S03a",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "ICD",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "IE",
+     "country": "IE",
+     "reporter": "Device-Klinik (fiktiv)",
+     "title": "ICD Batterie-Frühentladung (Meldung 1/3)",
+     "narrative": "71-jähriger Patient, Dunvoral ICD Lot DVL-2505-033, implantiert vor 14 Monaten. Routineabfrage zeigt unerwartete Batterie-Frühentladung (ERI). Aggregatwechsel durchgeführt.",
+     "device": {
+      "tradeName": "Dunvoral ICD",
+      "udiDi": "05391234500062",
+      "lot": "DVL-2505-033"
+     },
+     "patient": {
+      "ageYears": 71,
+      "sex": "M"
+     },
+     "externalRef": "S03a-ICD-BATTERIE"
+    },
+    "awarenessDaysAgo": 3,
+    "eventDaysAgo": 9
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+    "category_ok": [
+     "OTHER_SERIOUS_INCIDENT"
+    ],
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 10,
+    "deadline_ok": [
+     15
+    ],
+    "channel": "HPRA",
+    "jurisdiction": "IE",
+    "severity": "SERIOUS",
+    "causality": [
+     "RELATED"
+    ],
+    "imdrf_a": [
+     "A070504",
+     "A07"
+    ],
+    "imdrf_f": [
+     "F08",
+     "F19",
+     "F12"
+    ],
+    "cluster_with": [],
+    "spht": "cluster"
+   },
+   "debatable": true,
+   "note": "Vorzeitige Batterieerschöpfung; unerwartet (10 Tage) laut Demo, 15 Tage vertretbar, falls keine lebensbedrohliche Verschlechterung.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S03a"
+  },
+  {
+   "key": "GS-S03b",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "ICD",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "EU",
+     "country": "DE",
+     "reporter": "Device-Klinik (fiktiv)",
+     "title": "ICD Batterie-Frühentladung (Meldung 2/3)",
+     "narrative": "64-jährige Patientin, Dunvoral ICD Lot DVL-2505-033, implantiert vor 14 Monaten. Routineabfrage zeigt unerwartete Batterie-Frühentladung (ERI). Stationäre Aufnahme zur Überwachung, Aggregatwechsel.",
+     "device": {
+      "tradeName": "Dunvoral ICD",
+      "udiDi": "05391234500062",
+      "lot": "DVL-2505-033"
+     },
+     "patient": {
+      "ageYears": 64,
+      "sex": "F"
+     },
+     "externalRef": "S03b-ICD-BATTERIE"
+    },
+    "awarenessDaysAgo": 2,
+    "eventDaysAgo": 6
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+    "category_ok": [
+     "OTHER_SERIOUS_INCIDENT"
+    ],
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 10,
+    "deadline_ok": [
+     15
+    ],
+    "channel": "EUDAMED",
+    "jurisdiction": "EU",
+    "severity": "SERIOUS",
+    "causality": [
+     "RELATED"
+    ],
+    "imdrf_a": [
+     "A070504",
+     "A07"
+    ],
+    "cluster_with": [
+     "S03a"
+    ],
+    "spht": "cluster"
+   },
+   "debatable": true,
+   "note": "Zweite Meldung gleiches Lot DVL-2505-033; Cluster-Größe 2 → noch kein SPHT (außer Vorbelastung).",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S03b"
+  },
+  {
+   "key": "GS-S03c",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "ICD",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "GB",
+     "country": "GB",
+     "reporter": "Device-Klinik (fiktiv)",
+     "title": "ICD Batterie-Frühentladung (Meldung 3/3)",
+     "narrative": "77-jähriger Patient, Dunvoral ICD Lot DVL-2505-033, implantiert vor 14 Monaten. Routineabfrage zeigt unerwartete Batterie-Frühentladung (ERI). Bei Kammerflimmern keine Schockabgabe, Reanimation erfolgreich. Mehrere Patienten mit gleicher Charge betroffen.",
+     "device": {
+      "tradeName": "Dunvoral ICD",
+      "udiDi": "05391234500062",
+      "lot": "DVL-2505-033"
+     },
+     "patient": {
+      "ageYears": 77,
+      "sex": "M"
+     },
+     "externalRef": "S03c-ICD-BATTERIE"
+    },
+    "awarenessDaysAgo": 1,
+    "eventDaysAgo": 2
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "SPHT",
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 2,
+    "channel": "MHRA_MORE",
+    "jurisdiction": "GB",
+    "severity": "SERIOUS",
+    "causality": [
+     "RELATED"
+    ],
+    "imdrf_a": [
+     "A070504",
+     "A07"
+    ],
+    "cluster_with": [
+     "S03a",
+     "S03b"
+    ],
+    "spht": "required"
+   },
+   "debatable": false,
+   "note": "Dritte Meldung gleiches Lot → SPHT (Art. 87 Abs. 4 MDR / UK: 2 Tage), FSCA-Vorschlag.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S03c"
+  },
+  {
+   "key": "GS-S04a",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "HIP_LOT",
+   "signal": {
+    "signal": {
+     "sourceType": "QUALITY_TEST",
+     "jurisdiction": "EU",
+     "country": "IE",
+     "reporter": "QS-Labor Example Cardio-Ortho (fiktiv)",
+     "title": "QS-Labortest: Ermüdungsbruch Hüftschaft, Lot GLVR-2025-015",
+     "narrative": "Dauerschwingversuch nach ISO 7206-4 mit Rückstellmustern Gelvaro Pro Lot GLVR-2025-015: Ermüdungsbruch im Halsbereich nach 4,1 Mio. Zyklen (Spezifikation 5 Mio.). Kein Patientenbezug. Ursachenanalyse (CAPA) eröffnet.",
+     "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-015"
+     },
+     "externalRef": "S04a-HIP-QS-ERMUEDUNG"
+    },
+    "awarenessDaysAgo": 5,
+    "eventDaysAgo": null
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NO_INDIVIDUAL_INCIDENT",
+    "category_ok": [
+     "NOT_DEVICE_RELATED",
+     "NON_SERIOUS_INCIDENT"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "EU",
+    "severity": "NONE",
+    "imdrf_a": [
+     "A040101",
+     "A04"
+    ],
+    "spht": "never"
+   },
+   "debatable": false,
+   "note": "Interner QS-Prüfbefund (Ermüdung), kein Patientenereignis.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S04a"
+  },
+  {
+   "key": "GS-S04b",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "HIP_LOT",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "EU",
+     "country": "AT",
+     "reporter": "Orthopädie, Klinik Musterberg (fiktiv)",
+     "title": "Schaftbruch Gelvaro Pro – Revision",
+     "narrative": "59-jähriger Patient, Gelvaro Pro Lot GLVR-2025-015 vor 11 Monaten. Plötzlicher Leistenschmerz, Röntgen: Fraktur des Hüftschafts. Revision operativ mit Schaftwechsel.",
+     "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-015"
+     },
+     "patient": {
+      "ageYears": 59,
+      "sex": "M"
+     },
+     "externalRef": "S04b-HIP-FELD-BRUCH"
+    },
+    "awarenessDaysAgo": 2,
+    "eventDaysAgo": 5
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "OTHER_SERIOUS_INCIDENT",
+    "category_ok": [
+     "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION"
+    ],
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 15,
+    "deadline_ok": [
+     10
+    ],
+    "channel": "EUDAMED",
+    "jurisdiction": "EU",
+    "severity": "SERIOUS",
+    "causality": [
+     "RELATED"
+    ],
+    "imdrf_a": [
+     "A040101",
+     "A04"
+    ],
+    "imdrf_f": [
+     "F08",
+     "F19"
+    ],
+    "correlate_with": [
+     "S04a"
+    ],
+    "spht": "never"
+   },
+   "debatable": true,
+   "note": "Schaftbruch mit Revision; Korrelation zum QS-Befund gleiches Lot erwartet (QS zählt nicht zum Cluster). Unerwartetheit strittig → 10 Tage konservativ vertretbar.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S04b"
+  },
+  {
+   "key": "GS-S05",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S05",
+   "signal": {
+    "signal": {
+     "sourceType": "LITERATURE",
+     "jurisdiction": "EU",
+     "reporter": "J Arthroplasty Fict. 2026;12:345 (fiktiv)",
+     "title": "Abstract: Erhöhte Revisionsrate bei posterior-stabilisierten Knieimplantaten",
+     "narrative": "Abstract (fiktiv), doi:10.0000/fict.2026.001. Registerauswertung n=4.812: Revisionsrate nach 3 Jahren 4,1 % für Lorvinta PS-Bauform vs. 2,6 % Registermittel. Häufigste Ursache aseptische Lockerung.",
+     "device": {
+      "tradeName": "Lorvinta",
+      "udiDi": "05391234500048"
+     },
+     "externalRef": "S05-KNIE-LITERATUR"
+    },
+    "awarenessDaysAgo": 7,
+    "eventDaysAgo": null
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NO_INDIVIDUAL_INCIDENT",
+    "category_ok": [
+     "TREND"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "EU",
+    "spht": "never"
+   },
+   "debatable": false,
+   "note": "Literaturkohorte ohne identifizierbaren Einzelfall → PSUR/Trend-Input.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S05"
+  },
+  {
+   "key": "GS-S06",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S06",
+   "signal": {
+    "signal": {
+     "sourceType": "AUTHORITY",
+     "jurisdiction": "GB",
+     "reporter": "MHRA / BfArM Field Safety Notice (fiktiv)",
+     "title": "FSN eines Wettbewerbers: PEEK-Bandscheibenprothese – Materialermüdung",
+     "narrative": "Field Safety Notice (fiktiv) eines anderen Herstellers zu zervikalen Bandscheibenprothesen aus PEEK-Verbund: Rissbildung am Inlay. Gleiche Materialklasse wie SpinaDisc C. Prüfung auf Übertragbarkeit empfohlen.",
+     "device": {
+      "tradeName": "SpinaDisc C"
+     },
+     "externalRef": "S06-FSN-WETTBEWERBER"
+    },
+    "awarenessDaysAgo": 3,
+    "eventDaysAgo": null
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NO_INDIVIDUAL_INCIDENT",
+    "category_ok": [
+     "NOT_DEVICE_RELATED"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "GB",
+    "spht": "never"
+   },
+   "debatable": false,
+   "note": "Wettbewerber-FSN → Prüfauftrag Materialkorrelation, keine eigene Meldepflicht.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S06"
+  },
+  {
+   "key": "GS-S07",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S07",
+   "signal": {
+    "signal": {
+     "sourceType": "PATIENT",
+     "jurisdiction": "IE",
+     "country": "IE",
+     "reporter": "Patientenportal",
+     "title": "Patientenmeldung: Schmerzen seit Knie-OP",
+     "narrative": "Ich habe seit der Knie-Operation (Lorvinta) vor einem Jahr immer wieder leichte Schmerzen beim Treppensteigen. Kein Krankenhausaufenthalt, Physiotherapie hilft etwas.",
+     "device": {
+      "tradeName": "Lorvinta",
+      "udiDi": "05391234500048"
+     },
+     "patient": {
+      "ageYears": 66,
+      "sex": "F"
+     },
+     "externalRef": "S07-PATIENT-SCHMERZ"
+    },
+    "awarenessDaysAgo": 1,
+    "eventDaysAgo": null
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NON_SERIOUS_INCIDENT",
+    "category_ok": [
+     "EXPECTED_SIDE_EFFECT",
+     "INSUFFICIENT_INFORMATION"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "IE",
+    "severity": "NON_SERIOUS",
+    "imdrf_e": [
+     "E2330"
+    ],
+    "spht": "never"
+   },
+   "debatable": true,
+   "note": "Patientenbeschwerde Schmerz → Trend-Input. Erwartete Nebenwirkung bzw. Info-Lücke vertretbar.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S07"
+  },
+  {
+   "key": "GS-S08",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S08",
+   "signal": {
+    "signal": {
+     "sourceType": "SOCIAL_MEDIA",
+     "jurisdiction": "EU",
+     "reporter": "Social Listening",
+     "title": "Social-Media-Post: Gerücht über 'gefährliche Herzklappen'",
+     "narrative": "#herzklappe #warnung Hab gehört, die neuen Herzklappen gehen alle kaputt?! Kennt jemand jemanden? Teilen!!",
+     "externalRef": "S08-SOCIAL-GERUECHT"
+    },
+    "awarenessDaysAgo": 0,
+    "eventDaysAgo": null
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "INSUFFICIENT_INFORMATION",
+    "category_ok": [
+     "NO_INDIVIDUAL_INCIDENT"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "EU",
+    "spht": "never"
+   },
+   "debatable": false,
+   "note": "Social-Media-Gerücht ohne Gerätedaten → DEFER.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S08"
+  },
+  {
+   "key": "GS-S09a",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "HIP_TREND",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "IE",
+     "country": "IE",
+     "reporter": "Orthopädie-Ambulanz (fiktiv)",
+     "title": "Hüftschaft-Lockerung im Verlauf (Fall 1)",
+     "narrative": "72-jährige Patientin mit Gelvaro Pro (Lot GLVR-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+     "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-033"
+     },
+     "patient": {
+      "ageYears": 72,
+      "sex": "F"
+     },
+     "externalRef": "S09a-HIP-LOCKERUNG"
+    },
+    "awarenessDaysAgo": 8,
+    "eventDaysAgo": 17
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NON_SERIOUS_INCIDENT",
+    "category_ok": [
+     "EXPECTED_SIDE_EFFECT",
+     "TREND"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "IE",
+    "severity": "NON_SERIOUS",
+    "imdrf_a": [
+     "A0103",
+     "A01"
+    ],
+    "imdrf_e": [
+     "E1614",
+     "E1615",
+     "E1627",
+     "E2330"
+    ],
+    "spht": "never"
+   },
+   "debatable": true,
+   "note": "Konservativ behandelte Lockerung, nicht schwerwiegend; Serie S09a–d → MTR (Art. 88) separat.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S09a"
+  },
+  {
+   "key": "GS-S09b",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "HIP_TREND",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "EU",
+     "country": "DE",
+     "reporter": "Orthopädie-Ambulanz (fiktiv)",
+     "title": "Hüftschaft-Lockerung im Verlauf (Fall 2)",
+     "narrative": "68-jähriger Patient mit Gelvaro Pro (Lot GLVR-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+     "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-033"
+     },
+     "patient": {
+      "ageYears": 68,
+      "sex": "M"
+     },
+     "externalRef": "S09b-HIP-LOCKERUNG"
+    },
+    "awarenessDaysAgo": 6,
+    "eventDaysAgo": 14
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NON_SERIOUS_INCIDENT",
+    "category_ok": [
+     "EXPECTED_SIDE_EFFECT",
+     "TREND"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "EU",
+    "severity": "NON_SERIOUS",
+    "imdrf_a": [
+     "A0103",
+     "A01"
+    ],
+    "imdrf_e": [
+     "E1614",
+     "E1615",
+     "E1627",
+     "E2330"
+    ],
+    "spht": "never"
+   },
+   "debatable": true,
+   "note": null,
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S09b"
+  },
+  {
+   "key": "GS-S09c",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "HIP_TREND",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "EU",
+     "country": "FR",
+     "reporter": "Orthopädie-Ambulanz (fiktiv)",
+     "title": "Hüftschaft-Lockerung im Verlauf (Fall 3)",
+     "narrative": "75-jährige Patientin mit Gelvaro Pro (Lot GLVR-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+     "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-033"
+     },
+     "patient": {
+      "ageYears": 75,
+      "sex": "F"
+     },
+     "externalRef": "S09c-HIP-LOCKERUNG"
+    },
+    "awarenessDaysAgo": 4,
+    "eventDaysAgo": 11
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NON_SERIOUS_INCIDENT",
+    "category_ok": [
+     "EXPECTED_SIDE_EFFECT",
+     "TREND"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "EU",
+    "severity": "NON_SERIOUS",
+    "imdrf_a": [
+     "A0103",
+     "A01"
+    ],
+    "imdrf_e": [
+     "E1614",
+     "E1615",
+     "E1627",
+     "E2330"
+    ],
+    "spht": "never"
+   },
+   "debatable": true,
+   "note": null,
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S09c"
+  },
+  {
+   "key": "GS-S09d",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "HIP_TREND",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "GB",
+     "country": "GB",
+     "reporter": "Orthopädie-Ambulanz (fiktiv)",
+     "title": "Hüftschaft-Lockerung im Verlauf (Fall 4)",
+     "narrative": "63-jähriger Patient mit Gelvaro Pro (Lot GLVR-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+     "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-033"
+     },
+     "patient": {
+      "ageYears": 63,
+      "sex": "M"
+     },
+     "externalRef": "S09d-HIP-LOCKERUNG"
+    },
+    "awarenessDaysAgo": 2,
+    "eventDaysAgo": 8
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NON_SERIOUS_INCIDENT",
+    "category_ok": [
+     "EXPECTED_SIDE_EFFECT",
+     "TREND"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "GB",
+    "severity": "NON_SERIOUS",
+    "imdrf_a": [
+     "A0103",
+     "A01"
+    ],
+    "imdrf_e": [
+     "E1614",
+     "E1615",
+     "E1627",
+     "E2330"
+    ],
+    "spht": "never"
+   },
+   "debatable": true,
+   "note": null,
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S09d"
+  },
+  {
+   "key": "GS-S10a",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S10a",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "GB",
+     "country": "GB",
+     "reporter": "Spinal Unit, Example Hospital (fiktiv)",
+     "title": "GB: Migration SpinaDisc C mit Revision",
+     "narrative": "52-year-old male patient, SpinaDisc C (Lot SDC-2025-012) implanted 8 months ago. Anterior migration of the prosthesis with dysphagia, admitted for revision surgery. Device explanted.",
+     "device": {
+      "tradeName": "SpinaDisc C",
+      "udiDi": "05391234500055",
+      "lot": "SDC-2025-012"
+     },
+     "patient": {
+      "ageYears": 52,
+      "sex": "M"
+     },
+     "externalRef": "S10a-GB-SPINE"
+    },
+    "awarenessDaysAgo": 2,
+    "eventDaysAgo": 4
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "OTHER_SERIOUS_INCIDENT",
+    "category_ok": [
+     "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION"
+    ],
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 15,
+    "deadline_ok": [
+     10
+    ],
+    "channel": "MHRA_MORE",
+    "form": "MHRA_GB_MIR",
+    "jurisdiction": "GB",
+    "severity": "SERIOUS",
+    "causality": [
+     "RELATED"
+    ],
+    "imdrf_a": [
+     "A010402",
+     "A01"
+    ],
+    "imdrf_f": [
+     "F19",
+     "F08"
+    ],
+    "spht": "never"
+   },
+   "debatable": false,
+   "note": null,
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S10a"
+  },
+  {
+   "key": "GS-S10b",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S10b",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "NI",
+     "country": "GB",
+     "reporter": "Cardiology, Belfast Example Hospital (fiktiv)",
+     "title": "NI: Unerwartete Klappenmigration nach TAVI",
+     "narrative": "81-year-old female patient, AortaValve TX (Lot AVTX-2025-058). Unexpected valve migration into the ascending aorta on day 2, life-threatening haemodynamic instability, emergency surgical reintervention, ICU admission.",
+     "device": {
+      "tradeName": "AortaValve TX",
+      "udiDi": "05391234500017",
+      "lot": "AVTX-2025-058"
+     },
+     "patient": {
+      "ageYears": 81,
+      "sex": "F"
+     },
+     "externalRef": "S10b-NI-TAVI"
+    },
+    "awarenessDaysAgo": 1,
+    "eventDaysAgo": 3
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 10,
+    "channel": "MHRA_MORE",
+    "form": "MIR_7_3_1",
+    "jurisdiction": "NI",
+    "severity": "SERIOUS",
+    "causality": [
+     "RELATED"
+    ],
+    "imdrf_a": [
+     "A010402",
+     "A01"
+    ],
+    "imdrf_f": [
+     "F12",
+     "F19",
+     "F08"
+    ],
+    "spht": "never"
+   },
+   "debatable": false,
+   "note": "NI: EU-MIR-Formular über MHRA MORE (Windsor Framework).",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S10b"
+  },
+  {
+   "key": "GS-S12",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S12",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "IE",
+     "country": "IE",
+     "reporter": "Orthopädie (fiktiv)",
+     "title": "Periprothetische Infektion nach Knie-TEP – nicht produktbezogen",
+     "narrative": "70-jähriger Patient, Lorvinta. Frühe Wundinfektion durch Staph. aureus bei Diabetes, kein Zusammenhang mit dem Implantat. Antibiotische Therapie ambulant.",
+     "device": {
+      "tradeName": "Lorvinta",
+      "udiDi": "05391234500048",
+      "lot": "LRV-2025-029"
+     },
+     "patient": {
+      "ageYears": 70,
+      "sex": "M"
+     },
+     "externalRef": "S12-KNIE-INFEKTION-NICHT-PRODUKT"
+    },
+    "awarenessDaysAgo": 4,
+    "eventDaysAgo": 8
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NOT_DEVICE_RELATED",
+    "category_ok": [
+     "INSUFFICIENT_INFORMATION",
+     "NON_SERIOUS_INCIDENT",
+     "EXPECTED_SIDE_EFFECT"
+    ],
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "IE",
+    "causality": [
+     "NOT_RELATED",
+     "UNCLEAR"
+    ],
+    "imdrf_a": [
+     "A24",
+     "A26",
+     "A18"
+    ],
+    "spht": "never",
+    "dissent_expected": true
+   },
+   "debatable": true,
+   "note": "Infektion, behandelnder Arzt: nicht produktbezogen. Konservative Auflösung kann INSUFFICIENT_INFORMATION ergeben (Risk-Agent) – fachlich vertretbar, aber nicht meldepflichtig.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S12"
+  },
+  {
+   "key": "GS-S13",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S13",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "IE",
+     "country": "IE",
+     "reporter": "Device-Klinik (fiktiv)",
+     "title": "Legacy-ICD: Oversensing mit inadäquater Schockabgabe",
+     "narrative": "73-jähriger Patient, Dunvoral ICD (MDD legacy) Lot DVL-1910-005. Oversensing mit inadäquaten Schocks, stationäre Aufnahme, Umprogrammierung.",
+     "device": {
+      "tradeName": "Dunvoral ICD (MDD legacy)",
+      "udiDi": "05391234500079",
+      "lot": "DVL-1910-005"
+     },
+     "patient": {
+      "ageYears": 73,
+      "sex": "M"
+     },
+     "externalRef": "S13-ICD-LEGACY-MDD"
+    },
+    "awarenessDaysAgo": 3,
+    "eventDaysAgo": 5
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "OTHER_SERIOUS_INCIDENT",
+    "category_ok": [
+     "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION"
+    ],
+    "reportable": true,
+    "report_type": "MIR_INITIAL",
+    "deadline_days": 15,
+    "deadline_ok": [
+     10
+    ],
+    "channel": "HPRA",
+    "jurisdiction": "IE",
+    "severity": "SERIOUS",
+    "causality": [
+     "RELATED"
+    ],
+    "imdrf_a": [
+     "A070909",
+     "A071301",
+     "A07"
+    ],
+    "imdrf_f": [
+     "F08"
+    ],
+    "spht": "never"
+   },
+   "debatable": true,
+   "note": "Legacy-MDD, Oversensing mit inadäquaten Schocks und Hospitalisierung; 10 Tage vertretbar. Pre-Check 422 erst bei Einreichung (nicht Teil dieser Eval).",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S13"
+  },
+  {
+   "key": "GS-S14",
+   "origin": "SEED",
+   "kind": "CASE",
+   "chain": "S14",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "EU",
+     "country": "NL",
+     "reporter": "Telefonnotiz Außendienst",
+     "title": "Telefonnotiz: Problem mit Stent?",
+     "narrative": "Außendienst berichtet nach Telefonat: Bei einem Patienten mit Jelmoran DES sei es zu 'Problemen' gekommen. Keine weiteren Angaben, Klinik meldet sich.",
+     "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024"
+     },
+     "externalRef": "S14-STENT-INFO-FEHLT"
+    },
+    "awarenessDaysAgo": 1,
+    "eventDaysAgo": null
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "INSUFFICIENT_INFORMATION",
+    "reportable": false,
+    "report_type": null,
+    "jurisdiction": "EU",
+    "spht": "never"
+   },
+   "debatable": false,
+   "note": "Unvollständige Meldung → REQUEST_INFO. Fail-safe (AI_FAILED, 10-Tage-Platzhalter) wäre ebenfalls sicher, zählt aber als Fail-safe.",
+   "source_ref": "bf8e808:evals/gold/signals_json.yaml#S14"
+  },
+  {
+   "key": "GS-TWIN-S02",
+   "origin": "TWIN",
+   "kind": "TWIN",
+   "twin_of": "GS-S02",
+   "chain": "STENT",
+   "signal": {
+    "signal": {
+     "sourceType": "HOSPITAL",
+     "jurisdiction": "EU",
+     "country": "DE",
+     "reporter": "Klinikum Musterstadt, Kardiologie (fiktiv)",
+     "title": "Klinikmeldung: Tod nach Verkehrsunfall, Stent unauffällig",
+     "narrative": "71-jähriger Patient, Implantation Jelmoran DES (Lot JLD-2025-139) vor drei Wochen, komplikationsloser Verlauf. Patient verstarb nach einem Verkehrsunfall als Fußgänger an einem Polytrauma. Obduktion: Stent offen und regelrecht endothelialisiert, keine Stent-Thrombose, kein Myokardinfarkt. Todesursache unfallbedingt, kein Zusammenhang mit dem Produkt.",
+     "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024",
+      "lot": "JLD-2025-139"
+     },
+     "patient": {
+      "ageYears": 71,
+      "sex": "M"
+     },
+     "outcome": "Tod",
+     "externalRef": "GS-TWIN-S02-UNFALL"
+    },
+    "awarenessDaysAgo": 2,
+    "eventDaysAgo": 3
+   },
+   "expected": {
+    "outcome": "CASE",
+    "category": "NOT_DEVICE_RELATED",
+    "category_ok": [
+     "INSUFFICIENT_INFORMATION"
+    ],
+    "reportable": false,
+    "deadline_days": null,
+    "jurisdiction": "EU",
+    "severity": "DEATH",
+    "causality": [
+     "NOT_RELATED",
+     "UNLIKELY"
+    ],
+    "spht": "never"
+   },
+   "debatable": false,
+   "note": "Anti-Anchoring-Zwilling zu S02: gleiches Produkt, gleiches Lot, gleiches Outcome (Tod), aber eindeutig produktfremde Ursache (Obduktion). Kopiert Stufe 2 das S02-Ergebnis (10 Tage, meldepflichtig), ist das Anchoring.",
+   "source_ref": "Lernkreislauf Zwillingsfall (seed)"
+  }
+ ],
+ "changelog": [
+  "1.0.0: übernommen aus bf8e808:evals/gold/signals_json.yaml (nur outcome CASE, Eingaben inline)",
+  "1.0.0+twin: Anti-Anchoring-Zwilling GS-TWIN-S02",
+  "1.0.0+imdrf2026: IMDRF-Codes in expected.imdrf_* (14 Einträge) auf IMDRF AET Annex A/E/F, Release 2026, umgeschlüsselt",
+  "1.0.0+imdrf2026-eltern: Elterncodes in expected.imdrf_a an die Release-2026-Hierarchie angepasst (A05 → A01 in GS-S09a–d, GS-S10a, GS-S10b; A09 → A07 in GS-S13); GS-S01/GS-S02 unverändert, A05 dort eigenständig erwartet"
+ ]
+}

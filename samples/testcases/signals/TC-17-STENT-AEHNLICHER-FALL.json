@@ -1,0 +1,41 @@
+{
+  "sampleId": "TC-17-STENT-AEHNLICHER-FALL",
+  "scenario": "testcase",
+  "testCase": "TC-17",
+  "flow": "observe",
+  "expected": {
+    "criticality": "DEATH_OR_SERIOUS_DETERIORATION",
+    "deadlineDays": 10,
+    "channel": "EUDAMED",
+    "similarTo": "S02-STENT-TOD",
+    "similarityMin": 0.8,
+    "alreadyReported": "POSSIBLE_MATCH if S02 has a submitted MIR",
+    "duplicate": false,
+    "imdrf": [
+      "E0514",
+      "E061202"
+    ]
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 12,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "AT",
+    "reporter": "Herzzentrum Beispielau, Kardiologie (fiktiv)",
+    "title": "Klinikmeldung: Tod nach akuter Stent-Thrombose",
+    "narrative": "74-jährige Patientin, Implantation Jelmoran DES (Lot JLD-2025-139). Akute Stent-Thrombose am zweiten Tag mit STEMI, Notfall-PCI erfolglos, Patientin verstorben. Antiplättchentherapie laut Akte leitliniengerecht, keine Therapieunterbrechung.",
+    "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024",
+      "lot": "JLD-2025-139"
+    },
+    "patient": {
+      "ageYears": 74,
+      "sex": "F"
+    },
+    "outcome": "Tod",
+    "externalRef": "TC-17-STENT-AEHNLICHER-FALL"
+  }
+}

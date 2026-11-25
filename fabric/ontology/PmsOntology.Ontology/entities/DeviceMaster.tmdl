@@ -1,0 +1,69 @@
+/// Produktstamm (Basic UDI-DI/UDI-DI, Familie, Klasse III, EMDN) – RefArch E-01.
+entity DeviceMaster
+	lineageTag: ed5aecbf-9b52-f884-34f5-f56e6c486977
+	backingTable: dim_device
+	keyProperty: device_id
+	synonym Produkt
+	synonym Device
+	synonym Implantat
+
+	property device_id
+		dataType: string
+		lineageTag: 1f6bd093-2827-1480-9aac-c4e8fc005aa0
+		backingConfiguration
+			valueColumn: dim_device.device_id
+
+	property basic_udi_di
+		dataType: string
+		lineageTag: 46e6c06f-e8c1-d8b1-cf18-f6a6bcf42290
+		backingConfiguration
+			valueColumn: dim_device.basic_udi_di
+
+	property udi_di
+		dataType: string
+		lineageTag: 0b013347-2f76-c3d1-f0d4-cbc5a4cadcd1
+		backingConfiguration
+			valueColumn: dim_device.udi_di
+
+	property trade_name
+		dataType: string
+		lineageTag: 9b1a9d42-56ba-ebaf-fbd9-9e771f238141
+		backingConfiguration
+			valueColumn: dim_device.trade_name
+
+	property device_family
+		dataType: string
+		lineageTag: cfb64cdd-2a26-fa93-e0fe-ab4fa3eb455e
+		backingConfiguration
+			valueColumn: dim_device.device_family
+
+	property risk_class
+		dataType: string
+		lineageTag: 41547fd1-5251-30d3-42cb-10188ff0317e
+		backingConfiguration
+			valueColumn: dim_device.risk_class
+
+	property emdn_code
+		dataType: string
+		lineageTag: 531ba1d6-fe0a-1e9f-899c-a0fbc1745210
+		backingConfiguration
+			valueColumn: dim_device.emdn_code
+
+	property legacy_flag
+		dataType: boolean
+		lineageTag: 62831d10-20d9-dc12-85ef-be2613a46563
+		backingConfiguration
+			valueColumn: dim_device.legacy_flag
+
+	property actor_id
+		dataType: string
+		lineageTag: d5bae0d9-12d7-a56f-d52e-7824b2079d7d
+		backingConfiguration
+			valueColumn: dim_device.actor_id
+
+	property certificate_id
+		dataType: string
+		lineageTag: 9670bfbf-bd72-af0f-dd7d-9722c64fc4b6
+		backingConfiguration
+			valueColumn: dim_device.certificate_id
+

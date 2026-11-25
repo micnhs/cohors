@@ -1,0 +1,66 @@
+table fact_report
+	lineageTag: 00362d82-2b4d-0639-627a-af853647ac23
+	sourceLineageTag: [pms_ontology].[fact_report]
+
+	column report_id
+		dataType: string
+		lineageTag: 1293d058-f880-3799-deb7-42ed025c4811
+		sourceColumn: report_id
+		sourceLineageTag: report_id
+
+	column case_id
+		dataType: string
+		lineageTag: c0137384-8ff1-0d20-6dfc-2dc4b290dee7
+		sourceColumn: case_id
+		sourceLineageTag: case_id
+
+	column report_type
+		dataType: string
+		lineageTag: 2b2c9e15-84e4-b026-6668-98ae1d93a428
+		sourceColumn: report_type
+		sourceLineageTag: report_type
+
+	column version
+		dataType: string
+		lineageTag: a2f83c53-55e6-7d2c-cea8-7fe9073edc79
+		sourceColumn: version
+		sourceLineageTag: version
+
+	column channel
+		dataType: string
+		lineageTag: ee3468f3-9279-fa49-60ca-6853c53b360b
+		sourceColumn: channel
+		sourceLineageTag: channel
+
+	column status
+		dataType: string
+		lineageTag: 588e01d8-e8d7-795a-d1d3-fc8049bc258a
+		sourceColumn: status
+		sourceLineageTag: status
+
+	column device_family
+		dataType: string
+		lineageTag: 9b38ad7f-7481-3b24-0168-791966447717
+		sourceColumn: device_family
+		sourceLineageTag: device_family
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4f9271cf-d5ed-065c-203b-034f15fcd658
+		sourceColumn: created_at
+		sourceLineageTag: created_at
+
+	column approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c7fce1a8-e0d6-81d7-aa72-97710ab2ba20
+		sourceColumn: approved_at
+		sourceLineageTag: approved_at
+
+	partition fact_report = entity
+		mode: directLake
+		source
+			entityName: fact_report
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

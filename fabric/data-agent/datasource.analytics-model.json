@@ -1,0 +1,7 @@
+{
+  "$schema": "1.0.0",
+  "artifactId": "{{SEMANTIC_MODEL_ID}}",
+  "workspaceId": "{{WORKSPACE_ID}}",
+  "displayName": "{{SEMANTIC_MODEL_NAME}}",
+  "type": "semantic_model"
+}

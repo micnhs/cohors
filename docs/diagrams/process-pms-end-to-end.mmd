@@ -1,0 +1,41 @@
+%% Cohors – PMS process from field signal to acknowledged report (English).
+%% Shapes: stadium = agent proposes, rectangle = deterministic core decides,
+%% hexagon = person decides, parallelogram = outside Cohors, cylinder = ledger.
+flowchart TD
+  SRC[/"Field signals<br/>email, PDF, upload, connectors"/]
+  INT(["Intake agent<br/>extracts fields, flags duplicates"])
+  CASE["Case<br/>awareness date, status"]
+  MED(["Medical agents<br/>assessment + blinded verifier"])
+  RISK(["Correlation and risk agents<br/>statistics, SPHT indicators"])
+  CLK["Deadline clock<br/>2 / 10 / 15 days"]
+  MR{{"Medical review"}}
+  RA{{"RA review<br/>reportable?"}}
+  CL["Closed<br/>not reportable"]
+  REP(["Reporting agent<br/>drafts narrative"])
+  PRRC{{"PRRC approval<br/>four eyes"}}
+  GW["EUDAMED gateway<br/>pre-check"]
+  CA[/"Authority<br/>simulator in the pilot"/]
+  TR["Trend statistics<br/>PMS plan indicators"]
+  LED[("Hash-chained ledger")]
+
+  SRC --> INT --> CASE --> MED --> RISK --> MR --> RA
+  RISK --> CLK
+  MR -. "request information,<br/>clock keeps running" .-> SRC
+  RA -- "no" --> CL
+  RA -- "yes" --> REP --> PRRC --> GW --> CA
+  CA -- "acknowledgement:<br/>follow-up or close" --> CASE
+  CLK -. "escalates from 75 %" .-> PRRC
+  CASE --> TR
+  TR -- "breach: trend case" --> CASE
+  CASE & MR & RA & PRRC & GW -.-> LED
+
+  classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#0b1f4d
+  classDef core fill:#e5e7eb,stroke:#374151,color:#111827
+  classDef human fill:#fde68a,stroke:#b45309,color:#422006
+  classDef ext fill:#ffffff,stroke:#6b7280,color:#111827,stroke-dasharray:4 3
+  classDef ledger fill:#dcfce7,stroke:#15803d,color:#052e16
+  class INT,MED,RISK,REP agent
+  class CASE,CLK,CL,GW,TR core
+  class MR,RA,PRRC human
+  class SRC,CA ext
+  class LED ledger

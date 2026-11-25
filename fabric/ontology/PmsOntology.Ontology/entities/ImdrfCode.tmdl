@@ -1,0 +1,38 @@
+/// IMDRF-Code (Annex A/E/F) zur Kodierung von Vorkommnissen.
+entity ImdrfCode
+	lineageTag: 6f6d57b3-8a5f-03dd-3c1c-f917f35132a0
+	backingTable: dim_imdrf_code
+	keyProperty: imdrf_code
+	synonym IMDRF
+	synonym Ereigniscode
+
+	property imdrf_code
+		dataType: string
+		lineageTag: 3cf92b19-c4b7-acfc-a5da-041ef17b2656
+		backingConfiguration
+			valueColumn: dim_imdrf_code.imdrf_code
+
+	property annex
+		dataType: string
+		lineageTag: 9ba780bd-5794-ed90-fa5f-ed249e068655
+		backingConfiguration
+			valueColumn: dim_imdrf_code.annex
+
+	property term
+		dataType: string
+		lineageTag: b47b50f1-14dc-5ad4-1866-d970800a23d9
+		backingConfiguration
+			valueColumn: dim_imdrf_code.term
+
+	property definition
+		dataType: string
+		lineageTag: 4b7988c9-8902-47db-2652-6b677a4a2266
+		backingConfiguration
+			valueColumn: dim_imdrf_code.definition
+
+	property parent_code
+		dataType: string
+		lineageTag: f277a610-7c60-2c77-2bd4-1a3a5516f88e
+		backingConfiguration
+			valueColumn: dim_imdrf_code.parent_code
+

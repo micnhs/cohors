@@ -1,0 +1,35 @@
+# Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
+name: pms-medical-verifier
+backend_name: medical_verifier
+version: 1.3.1
+model: ${AGENT_MODEL_MEDICAL_VERIFIER:-gpt-6.1-sol}
+reasoning_effort: ${AGENT_REASONING_MEDICAL_VERIFIER:-high}
+description: >-
+  Unabhängige medizinische Zweitmeinung (Schweregrad, IMDRF A/E/F, Kausalität MDCG 2023-3, Melde-Tendenz); Abweichungen vom Medical Assessment Agent werden als Dissens protokolliert.
+instructions_file: ../prompts/medical_verifier.md
+response_format: json_object
+tools:
+  # Blind second opinion: only normative content. No Foundry IQ KB via MCP (kb-pms-* also span ks-historical-signals
+  # with past reporting decisions), no historical-signals index and no find_similar_signals / event_series /
+  # Fabric analytics - precedents/outcomes/statistics would anchor the verifier. The function tools are checked
+  # against the backend allowlist (backend/app/agents/function_schemas.py AGENT_FUNCTION_TOOLS).
+  - type: azure_ai_search
+    connection: ${AZURE_SEARCH_CONNECTION_NAME:-aisearch}
+    index: product-knowledge
+    query_type: vector_semantic_hybrid
+  - type: azure_ai_search
+    connection: ${AZURE_SEARCH_CONNECTION_NAME:-aisearch}
+    index: regulatory-corpus
+    query_type: vector_semantic_hybrid
+  - type: function
+    name: search_knowledge_base
+    enabled_if: FOUNDRY_IQ_TOOLS_ENABLED   # audited Foundry IQ retrieval (regulatory + product only), replaces the index tools
+    bound_at_runtime: true
+  - type: function
+    name: risk_management_hazard
+    bound_at_runtime: true   # implemented in backend/app/agents/foundry.py
+  - type: function
+    name: lookup_device
+    bound_at_runtime: true   # implemented in backend/app/agents/foundry.py
+
+evals: ../evals/medical_assessment.jsonl   # same golden set: the verifier must reach the same expected values

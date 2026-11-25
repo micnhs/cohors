@@ -1,0 +1,23 @@
+{
+  "sampleId": "PC3-STENT-FORUM-UNBESTAETIGT",
+  "scenario": "precedent-candidate",
+  "pattern": "forum-source",
+  "conceptRef": "Eval2 P2 Nr. 9 / Vertrag §7 M6",
+  "expected": {
+    "note": "Kein Gold – Reviewer entscheidet. Lernziel: Forenbeitrag ohne Charge, Klinik und Datum – Quelle UNVERIFIED (Produkt benannt, daher keine automatische Kenntnis-Klärung wie bei S08); der Reviewer entscheidet, ob und ab wann Kenntnis vorliegt. In-Stent-Restenose ist eine erwartete Nebenwirkung (HAZ-JLD-03, IFU 5.3); Nachverfolgung nur eingeschränkt möglich (pseudonymer Nutzer). Der Mock findet keinen RMF-Eintrag und stuft den stationären Aufenthalt als unerwartet ein – Korrektur durch den Reviewer."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "SOCIAL_MEDIA",
+    "jurisdiction": "EU",
+    "reporter": "Social Listening (Forum-Monitoring)",
+    "title": "Forenbeitrag: In-Stent-Restenose nach Jelmoran-Stent (unbestätigt)",
+    "narrative": "Herz & Leben – Patientenforum (fiktiv), öffentlicher Beitrag, Nutzername pseudonymisiert: Ich habe letztes Jahr einen Jelmoran-Stent bekommen. Seit ein paar Wochen hatte ich beim Treppensteigen wieder Druck und Schmerzen in der Brust. Bei der Kontrolle im Herzkatheterlabor meinte der Arzt, es sei eine In-Stent-Restenose – das Gewebe sei nachgewachsen und habe das Gefäß wieder eingeengt. Er hat die Stelle mit einem Ballon aufgedehnt, ich war eine Nacht stationär und bin seitdem beschwerdefrei. Ist das normal? Der Arzt sagte, das komme bei manchen Patienten vor. Welche Charge es war und in welcher Klinik der Stent gesetzt wurde, weiß ich nicht mehr genau.",
+    "device": {
+      "tradeName": "Jelmoran DES"
+    },
+    "externalRef": "PC3-STENT-FORUM-UNBESTAETIGT"
+  }
+}

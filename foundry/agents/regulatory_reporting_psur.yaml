@@ -1,0 +1,27 @@
+# Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
+name: pms-regulatory-reporting-psur
+backend_name: regulatory_reporting_psur
+version: 1.1.0
+model: ${AGENT_MODEL_REPORTING_PSUR:-gpt-6.1-sol}
+reasoning_effort: ${AGENT_REASONING_REPORTING_PSUR:-high}
+description: >-
+  PSUR-Schlussfolgerung (Art. 86 MDR: Nutzen-Risiko, Ergebnisse/Schlussfolgerungen der PMS-Daten) - gleiche Instruktionen wie pms-regulatory-reporting, eigenes Reasoning-Modell.
+instructions_file: ../prompts/regulatory_reporting.md
+response_format: json_object
+tools:
+  - type: function
+    name: search_knowledge_base
+    enabled_if: FOUNDRY_IQ_TOOLS_ENABLED   # audited Foundry IQ retrieval executed by the backend; replaces the KB/index tools below
+    bound_at_runtime: true
+  - type: foundry_iq_knowledge_base
+    knowledge_base: ${AZURE_SEARCH_KB_REGULATORY:-kb-pms-regulatory}
+    connection: kb-pms-regulatory-mcp            # RemoteTool project connection (ProjectManagedIdentity) to the KB MCP endpoint
+    fallback_index: regulatory-corpus           # used via AzureAISearchTool if the MCP connection does not exist
+    fallback_connection: ${AZURE_SEARCH_CONNECTION_NAME:-aisearch}
+  - type: foundry_iq_knowledge_base
+    knowledge_base: ${AZURE_SEARCH_KB_PRODUCT:-kb-pms-product}
+    connection: kb-pms-product-mcp            # RemoteTool project connection (ProjectManagedIdentity) to the KB MCP endpoint
+    fallback_index: product-knowledge           # used via AzureAISearchTool if the MCP connection does not exist
+    fallback_connection: ${AZURE_SEARCH_CONNECTION_NAME:-aisearch}
+
+evals: ../evals/regulatory_reporting.jsonl

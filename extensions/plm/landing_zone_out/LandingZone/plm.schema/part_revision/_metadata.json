@@ -1,0 +1,65 @@
+{
+  "keyColumns": [
+    "revision_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "revision_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "part_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "revision",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "lifecycle_state",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "released_on",
+        "DataType": "IDate",
+        "IsNullable": true
+      },
+      {
+        "Name": "superseded_on",
+        "DataType": "IDate",
+        "IsNullable": true
+      },
+      {
+        "Name": "released_by_change_id",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

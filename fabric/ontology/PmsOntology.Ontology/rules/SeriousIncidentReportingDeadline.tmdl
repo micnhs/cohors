@@ -1,0 +1,9 @@
+rule SeriousIncidentReportingDeadline
+	lineageTag: 873ba08f-5c2e-6c0e-d2ed-e38467b338d5
+	statement: Ein schwerwiegendes Vorkommnis (Case.is_serious) muss spätestens 15 Tage nach awareness_date gemeldet werden; bei ernster Gefahr für die öffentliche Gesundheit 2 Tage, bei Tod oder unerwarteter schwerer Verschlechterung des Gesundheitszustands 10 Tage (MDR Art. 87).
+	ruleReferencedEntity Case
+		propertyScope: specific
+		ruleReferencedProperty is_serious
+		ruleReferencedProperty awareness_date
+		ruleReferencedProperty final_category
+	ruleReferencedRelationship 'Report For Case'

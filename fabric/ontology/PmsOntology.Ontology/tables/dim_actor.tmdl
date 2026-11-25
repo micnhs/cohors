@@ -1,0 +1,46 @@
+table dim_actor
+	lineageTag: dd9dbc5e-b080-38f0-5179-60ac9b2c4df4
+	sourceLineageTag: [pms_ontology].[dim_actor]
+
+	column actor_id
+		dataType: string
+		lineageTag: 218aa55a-d869-4c16-5694-656e43b0728a
+		sourceColumn: actor_id
+		sourceLineageTag: actor_id
+
+	column srn
+		dataType: string
+		lineageTag: ab1b6e70-2bb5-019d-334d-fc87be506442
+		sourceColumn: srn
+		sourceLineageTag: srn
+
+	column role
+		dataType: string
+		lineageTag: d04a602c-999c-5a62-f156-2e5c358e19a3
+		sourceColumn: role
+		sourceLineageTag: role
+
+	column name
+		dataType: string
+		lineageTag: dc7abaae-0d86-b5bb-5ede-db935183f0f5
+		sourceColumn: name
+		sourceLineageTag: name
+
+	column country
+		dataType: string
+		lineageTag: ddac1679-7500-3bbc-816e-a62ea7c63d06
+		sourceColumn: country
+		sourceLineageTag: country
+
+	column status
+		dataType: string
+		lineageTag: 592a6cf5-dba1-0d45-e221-3ca2efe31381
+		sourceColumn: status
+		sourceLineageTag: status
+
+	partition dim_actor = entity
+		mode: directLake
+		source
+			entityName: dim_actor
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

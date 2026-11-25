@@ -1,0 +1,62 @@
+/// Übermittlung über das EUDAMED-/MHRA-Gateway inkl. ackCode.
+entity Submission
+	lineageTag: da036797-1cb3-94be-80b7-19f997e3d0de
+	backingTable: fact_submission
+	keyProperty: submission_id
+	synonym Übermittlung
+	synonym Einreichung
+
+	property submission_id
+		dataType: string
+		lineageTag: dfbedb14-0470-b610-2915-939c971fab5e
+		backingConfiguration
+			valueColumn: fact_submission.submission_id
+
+	property report_id
+		dataType: string
+		lineageTag: ad24659c-be86-c211-8047-7ec1e13d9e86
+		backingConfiguration
+			valueColumn: fact_submission.report_id
+
+	property message_id
+		dataType: string
+		lineageTag: 96bd942f-4fba-3e23-3e8b-b7db32cbc1c0
+		backingConfiguration
+			valueColumn: fact_submission.message_id
+
+	property correlation_id
+		dataType: string
+		lineageTag: f8469ac9-b73f-15ff-cec4-d22bb483ce89
+		backingConfiguration
+			valueColumn: fact_submission.correlation_id
+
+	property channel
+		dataType: string
+		lineageTag: 909ba026-dd93-a6f5-3384-8420e5cab7e9
+		backingConfiguration
+			valueColumn: fact_submission.channel
+
+	property ack_code
+		dataType: string
+		lineageTag: 585f3339-8fed-e2fc-6747-496b9bebbb30
+		backingConfiguration
+			valueColumn: fact_submission.ack_code
+
+	property eudamed_reference
+		dataType: string
+		lineageTag: ea4a548b-cf9a-cfe4-97cf-f915dfb1582a
+		backingConfiguration
+			valueColumn: fact_submission.eudamed_reference
+
+	property submitted_at
+		dataType: dateTime
+		lineageTag: e96e849d-409b-c1d4-5a75-a596c7b499d7
+		backingConfiguration
+			valueColumn: fact_submission.submitted_at
+
+	property acknowledged_at
+		dataType: dateTime
+		lineageTag: 897fd2f6-f40a-2960-bcfb-4a22cb76de93
+		backingConfiguration
+			valueColumn: fact_submission.acknowledged_at
+

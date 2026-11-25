@@ -1,0 +1,29 @@
+%% Cohors – fachlicher End-to-End-Prozess (Fallstatus aus backend/app/services/workflow.py). Quelle für prozess-end-to-end.svg/.png
+flowchart TB
+    KD[/Kenntnisdatum = Tag 0<br/>kann vor dem Eingang liegen<br/>z. B. Anruf beim Außendienst/] -.->|Fristbeginn| DL
+    IN[1 Eingang<br/>Brief · Formular · Scan<br/>Eingangszeitpunkt erfasst] --> EX[2 Intake-Agent + Extraktion<br/>LLM oder Content Understanding<br/>Produkt/Charge per Tool]
+    EX --> MED[3 Medical Assessment<br/>+ Abgleich Präzedenzfälle<br/>+ Verifier unabhängig]
+    MED --> COR[4 Korrelation / Trend<br/>Statistik deterministisch]
+    COR --> RISK[5 Risk-Agent + Rule Pack<br/>Kategorie · Frist-Schlüssel]
+    RISK --> DL[6 Frist ab Kenntnisdatum<br/>2 / 10 / 15 Tage<br/>Pilot bei Unklarheit: pauschal<br/>provisorisch 15 bzw. 10 Tage<br/>= Compliance-Prüfstelle]
+    DL --> MR{7 Medical Review}
+
+    MR -->|REQUEST_INFO| RI[Informations-<br/>nachforderung]
+    DL ==>|läuft weiter| WATCH[[Deadline Watch<br/>alle 15 min · 50/75/90/100 %<br/>Eskalation an PRRC]]
+    RI -.->|Frist wird nicht angehalten| WATCH
+    RI -->|Antwort oder<br/>Reaktivierung| MR
+
+    MR -->|bestätigt| RA{8 RA / PRRC:<br/>meldepflichtig?}
+    RA -->|nein + Begründung| NR[nicht meldepflichtig<br/>abgeschlossen]
+    RA -->|ja| DR[9 Berichtsentwurf<br/>MIR 7.3.1 · FSCA · Trend]
+    DR --> AP[10 Freigabe Vier-Augen<br/>Freigeber ≠ Autor]
+    AP --> SUB[11 Übermittlung<br/>EUDAMED-Simulator]
+    SUB --> ACK[12 ACK]
+    ACK -->|nach Erstmeldung| FU[13 Folgefrist<br/>Follow-up / Final Report]
+
+    classDef human fill:#fff4ce,stroke:#c19c00;
+    classDef det fill:#e8f1fb,stroke:#0078d4;
+    classDef ai fill:#f3eafc,stroke:#8661c5;
+    class MR,RA,AP,RI human;
+    class DL,WATCH,SUB,ACK,FU,KD det;
+    class EX,MED,COR,RISK,DR ai;

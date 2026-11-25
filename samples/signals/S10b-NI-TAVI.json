@@ -1,0 +1,32 @@
+{
+  "sampleId": "S10b-NI-TAVI",
+  "scenario": "gb-ni",
+  "conceptRef": "Konzept Kap. 12 Nr. 10",
+  "expected": {
+    "criticality": "DEATH_OR_SERIOUS_DETERIORATION",
+    "deadlineDays": 10,
+    "channel": "MHRA_MORE",
+    "note": "NI: EU-MIR-Formular über MHRA MORE (Windsor Framework)"
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 3,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "NI",
+    "country": "GB",
+    "reporter": "Cardiology, Belfast Example Hospital (fiktiv)",
+    "title": "NI: Unerwartete Klappenmigration nach TAVI",
+    "narrative": "81-year-old female patient, AortaValve TX (Lot AVTX-2025-058). Unexpected valve migration into the ascending aorta on day 2, life-threatening haemodynamic instability, emergency surgical reintervention, ICU admission.",
+    "device": {
+      "tradeName": "AortaValve TX",
+      "udiDi": "05391234500017",
+      "lot": "AVTX-2025-058"
+    },
+    "patient": {
+      "ageYears": 81,
+      "sex": "F"
+    },
+    "externalRef": "S10b-NI-TAVI"
+  }
+}

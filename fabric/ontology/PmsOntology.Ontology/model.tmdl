@@ -1,0 +1,34 @@
+model Model
+	directLakeBehavior: automatic
+
+ref table dim_actor
+ref table dim_certificate
+ref table dim_device
+ref table dim_lot
+ref table dim_imdrf_code
+ref table dim_pms_plan_indicator
+ref table fact_signal
+ref table fact_case
+ref table fact_case_signal
+ref table fact_case_imdrf
+ref table fact_report
+ref table fact_submission
+ref table fact_trend_signal
+
+ref entity Actor
+ref entity Certificate
+ref entity DeviceMaster
+ref entity Lot
+ref entity Signal
+ref entity Case
+ref entity ImdrfCode
+ref entity RegulatoryReport
+ref entity Submission
+ref entity TrendSignal
+ref entity PmsPlanIndicator
+
+ref namespace default
+
+ref rule SeriousIncidentReportingDeadline
+ref rule TrendBreachRequiresCase
+ref rule IncidentRateDenominator

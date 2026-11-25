@@ -1,0 +1,54 @@
+{
+  "testCase": "TC-16",
+  "fictional": true,
+  "manufacturer": {
+    "name": "Example Cardio-Ortho Ltd",
+    "srn": "IE-MF-000012345"
+  },
+  "product": {
+    "tradeName": "AortaValve TX",
+    "model": "AVTX-26",
+    "deviceFamily": "Heart Valve",
+    "basicUdiDi": "B-UDI-IEMF-AVTX",
+    "udiDi": "05391234500017",
+    "emdnCode": "P070201",
+    "legacyMddDevice": false,
+    "quarterlyImplants": 600
+  },
+  "lot": {
+    "lotNumber": "AVTX-2025-099",
+    "inSeed": false,
+    "testPurpose": "Deliberately unknown lot: not in samples/seed/devices.json."
+  },
+  "certificate": {
+    "certificateNumber": "NB9901-TD-2024-0101",
+    "type": "EU technical documentation assessment certificate (Annex IX Ch. II)",
+    "notifiedBody": "Fictional Notified Body Europe (NB 9901)",
+    "validFrom": "2024-03-01",
+    "validUntil": "2029-02-28",
+    "status": "VALID"
+  },
+  "exposure": {
+    "implantsPerQuarterTotal": 600,
+    "marketShare": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "AVTX-2025-031",
+      "AVTX-2025-047",
+      "AVTX-2025-058"
+    ]
+  },
+  "psrAgreements": [],
+  "technicalDocumentation": [
+    "samples/documents/technical-docs/aortavalve-tx/TD-AVTX-01_Technische_Spezifikation.pdf",
+    "samples/documents/technical-docs/aortavalve-tx/TD-AVTX-02_Design-Verifizierungsbericht.pdf",
+    "samples/documents/technical-docs/aortavalve-tx/TD-AVTX-03_Risikomanagement-Auszug.pdf",
+    "samples/documents/technical-docs/aortavalve-tx/TD-AVTX-04_PMS-PMCF-Plan-Auszug.pdf",
+    "samples/documents/technical-docs/aortavalve-tx/TD-AVTX-05_IFU-Auszug.pdf",
+    "samples/documents/technical-docs/aortavalve-tx/TD-AVTX-06_Konstruktion-Stueckliste.pdf"
+  ]
+}

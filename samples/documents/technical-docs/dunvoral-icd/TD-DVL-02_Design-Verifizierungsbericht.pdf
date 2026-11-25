@@ -1,0 +1,768 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 11305 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 478.3 812 Td (TD-DVL-02 Rev. B) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 3) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Design-Verifizierungsbericht – Dunvoral ICD \(DVL-ICD-VR\)) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (Zusammenfassung der Verifizierungstests \(MDR Anhang II Abschn. 6.1 b, GSPR Anhang I\)) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 731.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 736.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 704.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 709.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 704.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 709.4 Td (TD-DVL-02 / Rev. B) Tj ET
+0.5 w 0.55 G 50.0 687.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 692.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 687.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 692.4 Td (Freigegeben / 2024-11-15) Tj ET
+0.5 w 0.55 G 50.0 670.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 675.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 670.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 675.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 653.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 658.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 653.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 658.4 Td (Dunvoral ICD / DVL-ICD-VR) Tj ET
+0.5 w 0.55 G 50.0 636.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 641.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 636.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 641.4 Td (B-UDI-IEMF-DVLICD / 05391234500062) Tj ET
+0.5 w 0.55 G 50.0 619.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 624.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 619.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 624.4 Td (J0105010101 / ICD) Tj ET
+0.5 w 0.55 G 50.0 591.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 607.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 596.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 591.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 607.4 Td (NB9901-TD-2024-0101 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 596.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 563.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 579.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 563.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 579.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 568.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 529.0 Td (1 Zweck und Umfang) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 513.0 Td (Dieser Bericht fasst die Design-Verifizierung der Serienkonfiguration zusammen. Prüfmuster stammen aus) Tj ET
+BT /F1 9.5 Tf 50.0 500.0 Td (Validierungslosen, die nach dem freigegebenen Serienprozess gefertigt wurden. Alle Prüfungen erfolgten in einem) Tj ET
+BT /F1 9.5 Tf 50.0 487.0 Td (nach ISO/IEC 17025 akkreditierten Labor \(fiktiv\). Akzeptanzkriterien sind aus der zitierten Norm bzw. aus den) Tj ET
+BT /F1 9.5 Tf 50.0 474.0 Td (Design-Inputs abgeleitet.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 444.0 Td (2 Übersicht) Tj ET 0 0 0 rg
+0.86 g 50 422.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 422.4 79.2 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 427.8 Td (Prüfung) Tj ET
+0.5 w 0.55 G 129.2 422.4 178.2 16.6 re S 0 G
+BT /F2 8.2 Tf 132.2 427.8 Td (Titel) Tj ET
+0.5 w 0.55 G 307.4 422.4 168.3 16.6 re S 0 G
+BT /F2 8.2 Tf 310.4 427.8 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 475.7 422.4 69.3 16.6 re S 0 G
+BT /F2 8.2 Tf 478.7 427.8 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 50.0 395.2 79.2 27.2 re S 0 G
+BT /F1 8.2 Tf 53.0 411.2 Td (DV-DVL-01) Tj ET
+0.5 w 0.55 G 129.2 395.2 178.2 27.2 re S 0 G
+BT /F1 8.2 Tf 132.2 411.2 Td (Batteriequalifikation \(Lieferant Example Battery) Tj ET
+BT /F1 8.2 Tf 132.2 400.6 Td (Industries, fiktiv\)) Tj ET
+0.5 w 0.55 G 307.4 395.2 168.3 27.2 re S 0 G
+BT /F1 8.2 Tf 310.4 411.2 Td (ISO 14708-1:2014 \(Energieversorgung\);) Tj ET
+BT /F1 8.2 Tf 310.4 400.6 Td (SP-DVL-BAT-03) Tj ET
+0.5 w 0.55 G 475.7 395.2 69.3 27.2 re S 0 G
+BT /F1 8.2 Tf 478.7 411.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 378.6 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 384.0 Td (DV-DVL-02) Tj ET
+0.5 w 0.55 G 129.2 378.6 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 384.0 Td (Laufzeit und ERI-EOS-Intervall) Tj ET
+0.5 w 0.55 G 307.4 378.6 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 384.0 Td (ISO 14708-1:2014; ISO 14708-6:2019) Tj ET
+0.5 w 0.55 G 475.7 378.6 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 384.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 362.0 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 367.4 Td (DV-DVL-03) Tj ET
+0.5 w 0.55 G 129.2 362.0 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 367.4 Td (Therapieabgabe) Tj ET
+0.5 w 0.55 G 307.4 362.0 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 367.4 Td (ISO 14708-6:2019) Tj ET
+0.5 w 0.55 G 475.7 362.0 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 367.4 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 345.4 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 350.8 Td (DV-DVL-04) Tj ET
+0.5 w 0.55 G 129.2 345.4 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 350.8 Td (Hermetizität, Isolation und EMV) Tj ET
+0.5 w 0.55 G 307.4 345.4 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 350.8 Td (ISO 14708-1; ISO 14117:2019) Tj ET
+0.5 w 0.55 G 475.7 345.4 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 350.8 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 328.8 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 334.2 Td (DV-DVL-05) Tj ET
+0.5 w 0.55 G 129.2 328.8 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 334.2 Td (Software) Tj ET
+0.5 w 0.55 G 307.4 328.8 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 334.2 Td (IEC 62304 \(Klasse C\); IEC 62366-1) Tj ET
+0.5 w 0.55 G 475.7 328.8 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 334.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 312.2 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 317.6 Td (DV-DVL-BIO) Tj ET
+0.5 w 0.55 G 129.2 312.2 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 317.6 Td (Biologische Beurteilung) Tj ET
+0.5 w 0.55 G 307.4 312.2 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 317.6 Td (ISO 10993-1:2018) Tj ET
+0.5 w 0.55 G 475.7 312.2 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 317.6 Td (bestanden) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 278.2 Td (3 DV-DVL-01: Batteriequalifikation \(Lieferant Example Battery Industries, fiktiv\)) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 256.2 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 261.6 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 256.2 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 261.6 Td (ISO 14708-1:2014 \(Energieversorgung\); SP-DVL-BAT-03) Tj ET
+0.5 w 0.55 G 50.0 239.2 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 244.6 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 239.2 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 244.6 Td (30 Zellen aus 3 Zellenlosen) Tj ET
+0.5 w 0.55 G 50.0 211.2 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 227.6 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 211.2 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 227.6 Td (Beschleunigte Entladung unter Nennlastprofil bei 37 °C bis 2,0 V; Missbrauchsprüfungen) Tj ET
+BT /F1 8.6 Tf 201.5 216.6 Td (\(externer Kurzschluss, 60 °C\).) Tj ET
+0.86 g 50 185.6 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 185.6 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 191.0 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 185.6 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 191.0 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 185.6 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 191.0 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 185.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 191.0 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 185.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 191.0 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 185.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 191.0 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 185.6 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 191.0 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 185.6 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 191.0 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 160.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 175.4 Td (Entnehmbare Kapazität) Tj ET
+0.5 w 0.55 G 149.0 160.4 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 175.4 Td (>= 1,800 Ah) Tj ET
+0.5 w 0.55 G 228.2 160.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 175.4 Td (1,862 ± 0,014 Ah \(min.) Tj ET
+BT /F1 7.2 Tf 231.2 165.8 Td (1,824\)) Tj ET
+0.5 w 0.55 G 327.2 160.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 175.4 Td (1,824) Tj ET
+0.5 w 0.55 G 366.8 160.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 175.4 Td (1,862) Tj ET
+0.5 w 0.55 G 406.4 160.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 175.4 Td (1,892) Tj ET
+0.5 w 0.55 G 446.0 160.4 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 175.4 Td (0,014) Tj ET
+0.5 w 0.55 G 480.7 160.4 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 175.4 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 135.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 150.2 Td (Innenwiderstand \(BOL, 1) Tj ET
+BT /F1 7.2 Tf 53.0 140.6 Td (kHz\)) Tj ET
+0.5 w 0.55 G 149.0 135.2 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 150.2 Td (<= 0,80 Ohm) Tj ET
+0.5 w 0.55 G 228.2 135.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 150.2 Td (0,55 ± 0,04 Ohm) Tj ET
+0.5 w 0.55 G 327.2 135.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 150.2 Td (0,47) Tj ET
+0.5 w 0.55 G 366.8 135.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 150.2 Td (0,55) Tj ET
+0.5 w 0.55 G 406.4 135.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 150.2 Td (0,63) Tj ET
+0.5 w 0.55 G 446.0 135.2 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 150.2 Td (0,04) Tj ET
+0.5 w 0.55 G 480.7 135.2 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 150.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 119.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 125.0 Td (Selbstentladung) Tj ET
+0.5 w 0.55 G 149.0 119.6 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 125.0 Td (<= 1 % / Jahr) Tj ET
+0.5 w 0.55 G 228.2 119.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 125.0 Td (0,6 % / Jahr) Tj ET
+0.5 w 0.55 G 327.2 119.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 125.0 Td (-) Tj ET
+0.5 w 0.55 G 366.8 119.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 125.0 Td (-) Tj ET
+0.5 w 0.55 G 406.4 119.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 125.0 Td (-) Tj ET
+0.5 w 0.55 G 446.0 119.6 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 125.0 Td (-) Tj ET
+0.5 w 0.55 G 480.7 119.6 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 125.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 104.0 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 109.4 Td (Missbrauch: Austritt/Bersten) Tj ET
+0.5 w 0.55 G 149.0 104.0 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 109.4 Td (keiner) Tj ET
+0.5 w 0.55 G 228.2 104.0 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 109.4 Td (keiner) Tj ET
+0.5 w 0.55 G 327.2 104.0 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 109.4 Td (-) Tj ET
+0.5 w 0.55 G 366.8 104.0 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 109.4 Td (-) Tj ET
+0.5 w 0.55 G 406.4 104.0 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 109.4 Td (-) Tj ET
+0.5 w 0.55 G 446.0 104.0 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 109.4 Td (-) Tj ET
+0.5 w 0.55 G 480.7 104.0 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 109.4 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 83.0 Td (Schlussfolgerung: Zellqualifikation bestanden. Hinweis: Ein interner Kurzschluss \(z. B. durch Lithium-Cluster oder) Tj ET
+BT /F1 9.5 Tf 50.0 70.0 Td (Separatordefekt\) wird durch die Eingangsprüfung nicht erkannt. Prozessänderungen beim Zellenlieferanten erfordern) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 13380 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 478.3 812 Td (TD-DVL-02 Rev. B) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 3) Tj ET
+BT /F1 9.5 Tf 50.0 777.0 Td (eine Requalifikation \(HAZ-DVL-01\).) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 747.0 Td (4 DV-DVL-02: Laufzeit und ERI-EOS-Intervall) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 725.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 730.4 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 725.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 730.4 Td (ISO 14708-1:2014; ISO 14708-6:2019) Tj ET
+0.5 w 0.55 G 50.0 708.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 713.4 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 708.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 713.4 Td (Modell + 6 Aggregate) Tj ET
+0.5 w 0.55 G 50.0 680.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 696.4 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 680.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 696.4 Td (Energiebudget mit Standardparametern \(VVI 40/min, 15 % Stimulation, 2) Tj ET
+BT /F1 8.6 Tf 201.5 685.4 Td (Vollaufladungen/Jahr, tägliche Fernnachsorge\); Simulation ERI-EOS unter Nennlast.) Tj ET
+0.86 g 50 654.4 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 654.4 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 659.8 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 654.4 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 659.8 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 654.4 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 659.8 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 654.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 659.8 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 654.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 659.8 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 654.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 659.8 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 654.4 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 659.8 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 654.4 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 659.8 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 638.8 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 644.2 Td (Erwartete Laufzeit) Tj ET
+0.5 w 0.55 G 149.0 638.8 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 644.2 Td (>= 9 Jahre) Tj ET
+0.5 w 0.55 G 228.2 638.8 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 644.2 Td (9,8 Jahre) Tj ET
+0.5 w 0.55 G 327.2 638.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 644.2 Td (-) Tj ET
+0.5 w 0.55 G 366.8 638.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 644.2 Td (9,8) Tj ET
+0.5 w 0.55 G 406.4 638.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 644.2 Td (-) Tj ET
+0.5 w 0.55 G 446.0 638.8 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 644.2 Td (-) Tj ET
+0.5 w 0.55 G 480.7 638.8 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 644.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 623.2 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 628.6 Td (Intervall ERI -> EOS) Tj ET
+0.5 w 0.55 G 149.0 623.2 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 628.6 Td (>= 90 Tage) Tj ET
+0.5 w 0.55 G 228.2 623.2 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 628.6 Td (112 Tage) Tj ET
+0.5 w 0.55 G 327.2 623.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 628.6 Td (-) Tj ET
+0.5 w 0.55 G 366.8 623.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 628.6 Td (112) Tj ET
+0.5 w 0.55 G 406.4 623.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 628.6 Td (-) Tj ET
+0.5 w 0.55 G 446.0 623.2 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 628.6 Td (-) Tj ET
+0.5 w 0.55 G 480.7 623.2 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 628.6 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 607.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 613.0 Td (Ladezeit 40 J bei ERI) Tj ET
+0.5 w 0.55 G 149.0 607.6 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 613.0 Td (<= 14 s) Tj ET
+0.5 w 0.55 G 228.2 607.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 613.0 Td (11,8 s) Tj ET
+0.5 w 0.55 G 327.2 607.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 613.0 Td (-) Tj ET
+0.5 w 0.55 G 366.8 607.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 613.0 Td (11,8) Tj ET
+0.5 w 0.55 G 406.4 607.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 613.0 Td (-) Tj ET
+0.5 w 0.55 G 446.0 607.6 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 613.0 Td (-) Tj ET
+0.5 w 0.55 G 480.7 607.6 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 613.0 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 586.6 Td (Schlussfolgerung: Anforderung erfüllt für regulären Batterieverbrauch. Eine rasche Entladung durch einen internen) Tj ET
+BT /F1 9.5 Tf 50.0 573.6 Td (Kurzschluss kann das ERI-EOS-Intervall auf weniger als 24 h verkürzen; dieses Szenario wird über) Tj ET
+BT /F1 9.5 Tf 50.0 560.6 Td (Fernnachsorge-Alarm und Ruhestromgrenze adressiert.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 530.6 Td (5 DV-DVL-03: Therapieabgabe) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 508.6 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 514.0 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 508.6 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 514.0 Td (ISO 14708-6:2019) Tj ET
+0.5 w 0.55 G 50.0 491.6 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 497.0 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 491.6 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 497.0 Td (10 Aggregate) Tj ET
+0.5 w 0.55 G 50.0 474.6 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 480.0 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 474.6 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 480.0 Td (Schockabgabe an 50 Ohm, Ladezeit BOL, Detektion VF/VT mit simulierten Signalen.) Tj ET
+0.86 g 50 449.0 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 449.0 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 454.4 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 449.0 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 454.4 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 449.0 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 454.4 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 449.0 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 454.4 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 449.0 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 454.4 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 449.0 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 454.4 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 449.0 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 454.4 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 449.0 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 454.4 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 423.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 438.8 Td (Abgegebene Energie bei 40) Tj ET
+BT /F1 7.2 Tf 53.0 429.2 Td (J) Tj ET
+0.5 w 0.55 G 149.0 423.8 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 438.8 Td (36-44 J) Tj ET
+0.5 w 0.55 G 228.2 423.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 438.8 Td (39,6 ± 0,4 J) Tj ET
+0.5 w 0.55 G 327.2 423.8 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 438.8 Td (38,8) Tj ET
+0.5 w 0.55 G 366.8 423.8 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 438.8 Td (39,6) Tj ET
+0.5 w 0.55 G 406.4 423.8 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 438.8 Td (40,5) Tj ET
+0.5 w 0.55 G 446.0 423.8 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 438.8 Td (0,4) Tj ET
+0.5 w 0.55 G 480.7 423.8 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 438.8 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 408.2 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 413.6 Td (Ladezeit 40 J \(BOL\)) Tj ET
+0.5 w 0.55 G 149.0 408.2 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 413.6 Td (<= 10,0 s) Tj ET
+0.5 w 0.55 G 228.2 408.2 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 413.6 Td (7,4 ± 0,3 s) Tj ET
+0.5 w 0.55 G 327.2 408.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 413.6 Td (6,8) Tj ET
+0.5 w 0.55 G 366.8 408.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 413.6 Td (7,4) Tj ET
+0.5 w 0.55 G 406.4 408.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 413.6 Td (8,1) Tj ET
+0.5 w 0.55 G 446.0 408.2 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 413.6 Td (0,3) Tj ET
+0.5 w 0.55 G 480.7 408.2 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 413.6 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 392.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 398.0 Td (VF-Detektion \(Sensitivität\)) Tj ET
+0.5 w 0.55 G 149.0 392.6 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 398.0 Td (>= 99 %) Tj ET
+0.5 w 0.55 G 228.2 392.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 398.0 Td (100 %) Tj ET
+0.5 w 0.55 G 327.2 392.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 398.0 Td (-) Tj ET
+0.5 w 0.55 G 366.8 392.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 398.0 Td (100) Tj ET
+0.5 w 0.55 G 406.4 392.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 398.0 Td (-) Tj ET
+0.5 w 0.55 G 446.0 392.6 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 398.0 Td (-) Tj ET
+0.5 w 0.55 G 480.7 392.6 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 398.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 367.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 382.4 Td (T-Wellen-Oversensing) Tj ET
+BT /F1 7.2 Tf 53.0 372.8 Td (\(Prüfmuster\)) Tj ET
+0.5 w 0.55 G 149.0 367.4 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 382.4 Td (<= 1 %) Tj ET
+0.5 w 0.55 G 228.2 367.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 382.4 Td (0,4 %) Tj ET
+0.5 w 0.55 G 327.2 367.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 382.4 Td (-) Tj ET
+0.5 w 0.55 G 366.8 367.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 382.4 Td (0,4) Tj ET
+0.5 w 0.55 G 406.4 367.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 382.4 Td (-) Tj ET
+0.5 w 0.55 G 446.0 367.4 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 382.4 Td (-) Tj ET
+0.5 w 0.55 G 480.7 367.4 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 382.4 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 346.4 Td (Schlussfolgerung: Anforderung erfüllt.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 316.4 Td (6 DV-DVL-04: Hermetizität, Isolation und EMV) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 294.4 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 299.8 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 294.4 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 299.8 Td (ISO 14708-1; ISO 14117:2019) Tj ET
+0.5 w 0.55 G 50.0 277.4 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 282.8 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 277.4 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 282.8 Td (10 / 6) Tj ET
+0.5 w 0.55 G 50.0 249.4 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 265.8 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 249.4 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 265.8 Td (Helium-Leckrate; Isolationswiderstand der Hybridschaltung bei 500 V; EMV nach ISO) Tj ET
+BT /F1 8.6 Tf 201.5 254.8 Td (14117.) Tj ET
+0.86 g 50 223.8 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 223.8 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 229.2 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 223.8 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 229.2 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 223.8 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 229.2 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 223.8 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 229.2 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 223.8 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 229.2 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 223.8 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 229.2 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 223.8 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 229.2 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 223.8 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 229.2 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 208.2 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 213.6 Td (Helium-Leckrate) Tj ET
+0.5 w 0.55 G 149.0 208.2 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 213.6 Td (<= 1 x 10^-8 mbar·l/s) Tj ET
+0.5 w 0.55 G 228.2 208.2 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 213.6 Td (2 x 10^-10 mbar·l/s) Tj ET
+0.5 w 0.55 G 327.2 208.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 213.6 Td (-) Tj ET
+0.5 w 0.55 G 366.8 208.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 213.6 Td (-) Tj ET
+0.5 w 0.55 G 406.4 208.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 213.6 Td (-) Tj ET
+0.5 w 0.55 G 446.0 208.2 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 213.6 Td (-) Tj ET
+0.5 w 0.55 G 480.7 208.2 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 213.6 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 183.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 198.0 Td (Isolationswiderstand) Tj ET
+BT /F1 7.2 Tf 53.0 188.4 Td (Hybridschaltung) Tj ET
+0.5 w 0.55 G 149.0 183.0 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 198.0 Td (>= 150 MOhm) Tj ET
+0.5 w 0.55 G 228.2 183.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 198.0 Td (260 ± 18 MOhm) Tj ET
+0.5 w 0.55 G 327.2 183.0 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 198.0 Td (221) Tj ET
+0.5 w 0.55 G 366.8 183.0 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 198.0 Td (260) Tj ET
+0.5 w 0.55 G 406.4 183.0 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 198.0 Td (299) Tj ET
+0.5 w 0.55 G 446.0 183.0 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 198.0 Td (18) Tj ET
+0.5 w 0.55 G 480.7 183.0 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 198.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 167.4 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 172.8 Td (EMV ISO 14117) Tj ET
+0.5 w 0.55 G 149.0 167.4 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 172.8 Td (keine Fehlfunktion) Tj ET
+0.5 w 0.55 G 228.2 167.4 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 172.8 Td (keine) Tj ET
+0.5 w 0.55 G 327.2 167.4 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 172.8 Td (-) Tj ET
+0.5 w 0.55 G 366.8 167.4 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 172.8 Td (-) Tj ET
+0.5 w 0.55 G 406.4 167.4 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 172.8 Td (-) Tj ET
+0.5 w 0.55 G 446.0 167.4 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 172.8 Td (-) Tj ET
+0.5 w 0.55 G 480.7 167.4 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 172.8 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 146.4 Td (Schlussfolgerung: Anforderung erfüllt.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 116.4 Td (7 DV-DVL-05: Software) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 94.4 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 99.8 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 94.4 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 99.8 Td (IEC 62304 \(Klasse C\); IEC 62366-1) Tj ET
+0.5 w 0.55 G 50.0 77.4 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 82.8 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 77.4 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 82.8 Td (-) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 11184 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 478.3 812 Td (TD-DVL-02 Rev. B) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 3 von 3) Tj ET
+0.5 w 0.55 G 50.0 762.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 778.4 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 762.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 778.4 Td (Verifikation Firmware 3.4.0 inkl. Batteriealgorithmus \(ERI-Erkennung, Warnalarm) Tj ET
+BT /F1 8.6 Tf 201.5 767.4 Td (Fernnachsorge\).) Tj ET
+0.86 g 50 736.4 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 736.4 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 741.8 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 736.4 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 741.8 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 736.4 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 741.8 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 736.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 741.8 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 736.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 741.8 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 736.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 741.8 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 736.4 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 741.8 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 736.4 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 741.8 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 711.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 726.2 Td (Anforderungsabdeckung) Tj ET
+0.5 w 0.55 G 149.0 711.2 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 726.2 Td (100 %) Tj ET
+0.5 w 0.55 G 228.2 711.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 726.2 Td (100 % \(1.284) Tj ET
+BT /F1 7.2 Tf 231.2 716.6 Td (Anforderungen\)) Tj ET
+0.5 w 0.55 G 327.2 711.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 726.2 Td (-) Tj ET
+0.5 w 0.55 G 366.8 711.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 726.2 Td (100) Tj ET
+0.5 w 0.55 G 406.4 711.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 726.2 Td (-) Tj ET
+0.5 w 0.55 G 446.0 711.2 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 726.2 Td (-) Tj ET
+0.5 w 0.55 G 480.7 711.2 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 726.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 695.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 701.0 Td (Offene Anomalien Klasse 1) Tj ET
+0.5 w 0.55 G 149.0 695.6 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 701.0 Td (0) Tj ET
+0.5 w 0.55 G 228.2 695.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 701.0 Td (0) Tj ET
+0.5 w 0.55 G 327.2 695.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 701.0 Td (-) Tj ET
+0.5 w 0.55 G 366.8 695.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 701.0 Td (0) Tj ET
+0.5 w 0.55 G 406.4 695.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 701.0 Td (-) Tj ET
+0.5 w 0.55 G 446.0 695.6 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 701.0 Td (-) Tj ET
+0.5 w 0.55 G 480.7 695.6 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 701.0 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 674.6 Td (Schlussfolgerung: Freigegeben.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 644.6 Td (8 Biologische Beurteilung \(ISO 10993-1:2018\)) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 628.6 Td (Kategorisierung: Implantat, Kontakt mit Gewebe \(Tasche\), dauerhaft \(> 30 Tage\). Prüfungen am sterilen Endprodukt) Tj ET
+BT /F1 9.5 Tf 50.0 615.6 Td (bzw. an repräsentativen Extrakten.) Tj ET
+0.86 g 50 593.6 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 593.6 99.0 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 599.0 Td (Endpunkt) Tj ET
+0.5 w 0.55 G 149.0 593.6 69.3 16.0 re S 0 G
+BT /F2 7.6 Tf 152.0 599.0 Td (Norm) Tj ET
+0.5 w 0.55 G 218.3 593.6 108.9 16.0 re S 0 G
+BT /F2 7.6 Tf 221.3 599.0 Td (Methode) Tj ET
+0.5 w 0.55 G 327.2 593.6 89.1 16.0 re S 0 G
+BT /F2 7.6 Tf 330.2 599.0 Td (Akzeptanz) Tj ET
+0.5 w 0.55 G 416.3 593.6 64.4 16.0 re S 0 G
+BT /F2 7.6 Tf 419.3 599.0 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 480.7 593.6 64.4 16.0 re S 0 G
+BT /F2 7.6 Tf 483.7 599.0 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 567.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 583.0 Td (Zytotoxizität) Tj ET
+0.5 w 0.55 G 149.0 567.6 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 583.0 Td (ISO 10993-5) Tj ET
+0.5 w 0.55 G 218.3 567.6 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 583.0 Td (Elutionstest L929,) Tj ET
+BT /F1 7.6 Tf 221.3 573.0 Td (MEM-Extrakt) Tj ET
+0.5 w 0.55 G 327.2 567.6 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 583.0 Td (Reaktivität Grad <= 2) Tj ET
+0.5 w 0.55 G 416.3 567.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 583.0 Td (Grad 0) Tj ET
+0.5 w 0.55 G 480.7 567.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 583.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 541.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 557.0 Td (Sensibilisierung) Tj ET
+0.5 w 0.55 G 149.0 541.6 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 557.0 Td (ISO 10993-10) Tj ET
+0.5 w 0.55 G 218.3 541.6 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 557.0 Td (GPMT, polare/unpolare) Tj ET
+BT /F1 7.6 Tf 221.3 547.0 Td (Extrakte) Tj ET
+0.5 w 0.55 G 327.2 541.6 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 557.0 Td (keine Sensibilisierung) Tj ET
+0.5 w 0.55 G 416.3 541.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 557.0 Td (0/10 Tiere) Tj ET
+0.5 w 0.55 G 480.7 541.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 557.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 515.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 531.0 Td (Irritation / intrakutane) Tj ET
+BT /F1 7.6 Tf 53.0 521.0 Td (Reaktivität) Tj ET
+0.5 w 0.55 G 149.0 515.6 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 531.0 Td (ISO 10993-23) Tj ET
+0.5 w 0.55 G 218.3 515.6 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 531.0 Td (Kaninchen, intrakutan) Tj ET
+0.5 w 0.55 G 327.2 515.6 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 531.0 Td (Differenzscore <= 1,0) Tj ET
+0.5 w 0.55 G 416.3 515.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 531.0 Td (0,2) Tj ET
+0.5 w 0.55 G 480.7 515.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 531.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 489.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 505.0 Td (Akute systemische) Tj ET
+BT /F1 7.6 Tf 53.0 495.0 Td (Toxizität) Tj ET
+0.5 w 0.55 G 149.0 489.6 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 505.0 Td (ISO 10993-11) Tj ET
+0.5 w 0.55 G 218.3 489.6 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 505.0 Td (Maus, i.v./i.p.) Tj ET
+0.5 w 0.55 G 327.2 489.6 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 505.0 Td (keine Toxizitätszeichen) Tj ET
+0.5 w 0.55 G 416.3 489.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 505.0 Td (keine) Tj ET
+0.5 w 0.55 G 480.7 489.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 505.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 463.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 479.0 Td (Materialvermittelte) Tj ET
+BT /F1 7.6 Tf 53.0 469.0 Td (Pyrogenität) Tj ET
+0.5 w 0.55 G 149.0 463.6 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 479.0 Td (ISO 10993-11 /) Tj ET
+BT /F1 7.6 Tf 152.0 469.0 Td (USP <151>) Tj ET
+0.5 w 0.55 G 218.3 463.6 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 479.0 Td (Kaninchen-Pyrogentest) Tj ET
+0.5 w 0.55 G 327.2 463.6 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 479.0 Td (Temperaturanstieg < 0,5) Tj ET
+BT /F1 7.6 Tf 330.2 469.0 Td (°C) Tj ET
+0.5 w 0.55 G 416.3 463.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 479.0 Td (max. 0,15 °C) Tj ET
+0.5 w 0.55 G 480.7 463.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 479.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 437.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 453.0 Td (Subchronische/chronische) Tj ET
+BT /F1 7.6 Tf 53.0 443.0 Td (Toxizität) Tj ET
+0.5 w 0.55 G 149.0 437.6 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 453.0 Td (ISO 10993-11) Tj ET
+0.5 w 0.55 G 218.3 437.6 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 453.0 Td (Ratte, 13/26 Wochen,) Tj ET
+BT /F1 7.6 Tf 221.3 443.0 Td (Implantation) Tj ET
+0.5 w 0.55 G 327.2 437.6 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 453.0 Td (keine systemischen) Tj ET
+BT /F1 7.6 Tf 330.2 443.0 Td (Befunde) Tj ET
+0.5 w 0.55 G 416.3 437.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 453.0 Td (keine) Tj ET
+0.5 w 0.55 G 480.7 437.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 453.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 411.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 427.0 Td (Genotoxizität) Tj ET
+0.5 w 0.55 G 149.0 411.6 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 427.0 Td (ISO 10993-3) Tj ET
+0.5 w 0.55 G 218.3 411.6 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 427.0 Td (Ames, Maus-Lymphom,) Tj ET
+BT /F1 7.6 Tf 221.3 417.0 Td (Mikronukleus) Tj ET
+0.5 w 0.55 G 327.2 411.6 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 427.0 Td (negativ) Tj ET
+0.5 w 0.55 G 416.3 411.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 427.0 Td (negativ) Tj ET
+0.5 w 0.55 G 480.7 411.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 427.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 385.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 401.0 Td (Implantation \(lokale) Tj ET
+BT /F1 7.6 Tf 53.0 391.0 Td (Effekte\)) Tj ET
+0.5 w 0.55 G 149.0 385.6 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 401.0 Td (ISO 10993-6) Tj ET
+0.5 w 0.55 G 218.3 385.6 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 401.0 Td (Kaninchen, 4/13/26 Wochen) Tj ET
+0.5 w 0.55 G 327.2 385.6 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 401.0 Td (vergleichbar Referenz) Tj ET
+0.5 w 0.55 G 416.3 385.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 401.0 Td (nicht reizend) Tj ET
+0.5 w 0.55 G 480.7 385.6 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 401.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 339.6 99.0 46.0 re S 0 G
+BT /F1 7.6 Tf 53.0 375.0 Td (Chemische) Tj ET
+BT /F1 7.6 Tf 53.0 365.0 Td (Charakterisierung /) Tj ET
+BT /F1 7.6 Tf 53.0 355.0 Td (toxikologische) Tj ET
+BT /F1 7.6 Tf 53.0 345.0 Td (Risikobewertung) Tj ET
+0.5 w 0.55 G 149.0 339.6 69.3 46.0 re S 0 G
+BT /F1 7.6 Tf 152.0 375.0 Td (ISO 10993-18 /) Tj ET
+BT /F1 7.6 Tf 152.0 365.0 Td (-17) Tj ET
+0.5 w 0.55 G 218.3 339.6 108.9 46.0 re S 0 G
+BT /F1 7.6 Tf 221.3 375.0 Td (E&L, Bewertung gegen) Tj ET
+BT /F1 7.6 Tf 221.3 365.0 Td (TTC/TI) Tj ET
+0.5 w 0.55 G 327.2 339.6 89.1 46.0 re S 0 G
+BT /F1 7.6 Tf 330.2 375.0 Td (Margin of Safety >= 1) Tj ET
+0.5 w 0.55 G 416.3 339.6 64.4 46.0 re S 0 G
+BT /F1 7.6 Tf 419.3 375.0 Td (MoS >= 4,2) Tj ET
+0.5 w 0.55 G 480.7 339.6 64.4 46.0 re S 0 G
+BT /F1 7.6 Tf 483.7 375.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 303.6 99.0 36.0 re S 0 G
+BT /F1 7.6 Tf 53.0 329.0 Td (Hämokompatibilität) Tj ET
+0.5 w 0.55 G 149.0 303.6 69.3 36.0 re S 0 G
+BT /F1 7.6 Tf 152.0 329.0 Td (ISO 10993-4) Tj ET
+0.5 w 0.55 G 218.3 303.6 108.9 36.0 re S 0 G
+BT /F1 7.6 Tf 221.3 329.0 Td (Hämolyse, Komplement,) Tj ET
+BT /F1 7.6 Tf 221.3 319.0 Td (Thrombogenität \(in vitro/in) Tj ET
+BT /F1 7.6 Tf 221.3 309.0 Td (vivo\)) Tj ET
+0.5 w 0.55 G 327.2 303.6 89.1 36.0 re S 0 G
+BT /F1 7.6 Tf 330.2 329.0 Td (Hämolyse-Index < 2 %;) Tj ET
+BT /F1 7.6 Tf 330.2 319.0 Td (Thrombogenität) Tj ET
+BT /F1 7.6 Tf 330.2 309.0 Td (vergleichbar Referenz) Tj ET
+0.5 w 0.55 G 416.3 303.6 64.4 36.0 re S 0 G
+BT /F1 7.6 Tf 419.3 329.0 Td (0,4 %;) Tj ET
+BT /F1 7.6 Tf 419.3 319.0 Td (vergleichbar) Tj ET
+0.5 w 0.55 G 480.7 303.6 64.4 36.0 re S 0 G
+BT /F1 7.6 Tf 483.7 329.0 Td (bestanden) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 269.6 Td (9 Gesamtbewertung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 253.6 Td (Alle Verifizierungsprüfungen haben die Akzeptanzkriterien erfüllt. Die in den Schlussfolgerungen genannten kritischen) Tj ET
+BT /F1 9.5 Tf 50.0 240.6 Td (Parameter sind als Prüfmerkmale in die Chargenfreigabe \(LR-Dokumente\) übernommen und im Risikomanagement) Tj ET
+BT /F1 9.5 Tf 50.0 227.6 Td (\(TD-DVL-03\) verknüpft.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Title (TD-DVL-02 Design-Verifizierungsbericht) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000011820 00000 n 
+0000011956 00000 n 
+0000025389 00000 n 
+0000025526 00000 n 
+0000036764 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+36925
+%%EOF

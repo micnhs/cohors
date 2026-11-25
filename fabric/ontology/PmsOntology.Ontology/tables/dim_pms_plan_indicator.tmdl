@@ -1,0 +1,88 @@
+table dim_pms_plan_indicator
+	lineageTag: 38349e3a-805f-334a-8a37-2f29f153afc2
+	sourceLineageTag: [pms_ontology].[dim_pms_plan_indicator]
+
+	column indicator_id
+		dataType: string
+		lineageTag: cd104c12-31d3-84c9-e694-19e4bad3223d
+		sourceColumn: indicator_id
+		sourceLineageTag: indicator_id
+
+	column name
+		dataType: string
+		lineageTag: 0bc66948-96e3-699f-76e6-d71819d7218e
+		sourceColumn: name
+		sourceLineageTag: name
+
+	column method
+		dataType: string
+		lineageTag: b17a7034-c0de-b6fd-b3d2-17b043131cf7
+		sourceColumn: method
+		sourceLineageTag: method
+
+	column threshold
+		dataType: double
+		lineageTag: 672ed8fd-49ad-141e-0b6b-ad074c49e8fb
+		sourceColumn: threshold
+		sourceLineageTag: threshold
+
+	column observation_window
+		dataType: string
+		lineageTag: b4d2b12d-2f7e-600c-be44-09b4df56b43d
+		sourceColumn: observation_window
+		sourceLineageTag: observation_window
+
+	column device_family
+		dataType: string
+		lineageTag: 1d10a599-20bd-e601-b497-0d1c0fdb3f81
+		sourceColumn: device_family
+		sourceLineageTag: device_family
+
+	column plan_version
+		dataType: string
+		lineageTag: 4a64c484-60e6-2052-54e4-83b064e30ccf
+		sourceColumn: plan_version
+		sourceLineageTag: plan_version
+
+	column code
+		dataType: string
+		lineageTag: a6541675-9841-431d-8888-d90eadbe0e92
+		sourceColumn: code
+		sourceLineageTag: code
+
+	column alpha
+		dataType: double
+		lineageTag: d7274589-a0b4-41f6-9250-cd771c01a7f5
+		sourceColumn: alpha
+		sourceLineageTag: alpha
+
+	column baseline_quarters
+		dataType: int64
+		lineageTag: e0ef5329-7161-445f-8859-c3e4d512e9d1
+		sourceColumn: baseline_quarters
+		sourceLineageTag: baseline_quarters
+
+	column imdrf_code
+		dataType: string
+		lineageTag: 1ca9beec-57b7-42ab-950b-42ea031c608b
+		sourceColumn: imdrf_code
+		sourceLineageTag: imdrf_code
+
+	column market
+		dataType: string
+		lineageTag: 9d0da486-d8ee-4578-8ebb-89589b4388c8
+		sourceColumn: market
+		sourceLineageTag: market
+
+	column serious_only
+		dataType: boolean
+		lineageTag: dc6774eb-70b6-45d3-9032-a45ce81ff0ac
+		sourceColumn: serious_only
+		sourceLineageTag: serious_only
+
+	partition dim_pms_plan_indicator = entity
+		mode: directLake
+		source
+			entityName: dim_pms_plan_indicator
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

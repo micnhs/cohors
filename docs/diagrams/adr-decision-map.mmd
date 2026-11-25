@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph proposes["The model proposes"]
+    A1["ADR-001<br/>Agents per PMS step"]
+    A8["ADR-008<br/>Blinded verifier"]
+    A10["ADR-010<br/>Model routing, eval gate"]
+  end
+  subgraph decides["A deterministic core decides"]
+    A2["ADR-002<br/>Deterministic orchestration"]
+    A3["ADR-003<br/>Human gates, four-eyes"]
+    A7["ADR-007<br/>Deadline clock"]
+  end
+  subgraph proves["The ledger proves"]
+    A4["ADR-004<br/>Ledger"]
+    A6["ADR-006<br/>EUDAMED gateway"]
+  end
+  A5["ADR-005<br/>Fabric analytics extension"]
+  proposes -->|proposals| decides
+  decides -->|decisions and evidence| proves
+  proves -->|read-only mirror| A5

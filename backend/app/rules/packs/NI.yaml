@@ -1,0 +1,18 @@
+# Rule pack NI – Northern Ireland: EU MDR applies (Windsor Framework); competent authority MHRA.
+# Reporting via MHRA MORE using the EU form (MIR 7.3.1).
+extends: EU
+jurisdiction: NI
+version: NI-EUMDR-MHRA-2026.11.2
+effective_from: 2026-05-01
+regulation: "Regulation (EU) 2017/745 (MDR) – Northern Ireland (Windsor Framework)"
+competent_authority: "Medicines and Healthcare products Regulatory Agency (MHRA)"
+reporting:
+  channel: MHRA_MORE
+  form: MIR_7_3_1
+  form_label: "MHRA MORE – EU MIR 7.3.1 form (Northern Ireland)"
+  eudamed_vigilance_live: false
+  interim_note: "NI follows EU MDR, MHRA is the competent authority; submission via MORE with EU form (pilot: simulated)."
+periodic:
+  PSUR: {required: true, frequency_months: 12, recipient: NOTIFIED_BODY, channel: EUDAMED}
+  PSR: {requires_agreement: true, frequency_months: 3, channel: MHRA_MORE}
+  TREND: {channel: MHRA_MORE}

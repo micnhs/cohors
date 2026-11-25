@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "source": {
+      "type": "AzureSqlDatabase",
+      "typeProperties": {
+        "connection": "{{connectionId}}",
+        "database": "{{database}}"
+      }
+    },
+    "target": {
+      "type": "MountedRelationalDatabase",
+      "typeProperties": {
+        "defaultSchema": "{{schema}}",
+        "format": "Delta"
+      }
+    },
+    "mountedTables": "{{mountedTables}}"
+  }
+}

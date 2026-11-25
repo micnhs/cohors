@@ -1,0 +1,33 @@
+{
+  "sampleId": "S01-TAVI-THROMBOSE",
+  "scenario": "tavi",
+  "conceptRef": "Konzept Kap. 12 Nr. 1",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "channel": "HPRA",
+    "note": "Arztbrief als PDF (documents/S01_arztbrief_tavi.pdf)"
+  },
+  "awarenessDaysAgo": 3,
+  "eventDaysAgo": 6,
+  "document": "S01_arztbrief_tavi.pdf",
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "IE",
+    "country": "IE",
+    "reporter": "Kardiologie, Musterklinik Dublin (fiktiv)",
+    "title": "Arztbrief: Klappenthrombose 6 Monate nach TAVI – Re-Operation",
+    "narrative": "Entlassungsbrief Kardiologie. 74-jährige Patientin, TAVI mit AortaValve TX (Lot AVTX-2025-031) vor sechs Monaten. Aufnahme mit Belastungsdyspnoe, TEE: Klappenthrombose mit erhöhtem Gradienten. Stationäre Aufnahme, Re-Operation mit chirurgischem Klappenersatz. Verlauf stabil. Zusammenhang mit dem Implantat möglich.",
+    "device": {
+      "tradeName": "AortaValve TX",
+      "udiDi": "05391234500017",
+      "lot": "AVTX-2025-031"
+    },
+    "patient": {
+      "ageYears": 74,
+      "sex": "F"
+    },
+    "outcome": "Re-Operation, stabil",
+    "externalRef": "S01-TAVI-THROMBOSE"
+  }
+}

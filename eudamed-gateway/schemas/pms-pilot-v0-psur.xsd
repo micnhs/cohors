@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PMS pilot schema "pms-pilot-v0" - Periodic Safety Update Report (PSUR, Art. 86 MDR) to the Notified Body.
+  For Class III / implantable devices: each Basic UDI-DI leads in exactly one PSUR per period; the PSUR
+  reference stays constant while the version increments (MDCG 2022-21).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pms="urn:eu:pms-pilot:v0"
+           targetNamespace="urn:eu:pms-pilot:v0"
+           elementFormDefault="qualified"
+           version="pms-pilot-v0">
+
+  <xs:include schemaLocation="pms-pilot-v0-common.xsd"/>
+
+  <xs:complexType name="SalesVolumeType">
+    <xs:sequence>
+      <xs:element name="market" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="country" type="pms:CountryCode" use="required"/>
+          <xs:attribute name="units" type="xs:nonNegativeInteger" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="IncidentSummaryType">
+    <xs:sequence>
+      <xs:element name="row" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="imdrfCode" type="xs:string" use="required"/>
+          <xs:attribute name="term" type="xs:string" use="optional"/>
+          <xs:attribute name="serious" type="xs:nonNegativeInteger" use="optional"/>
+          <xs:attribute name="nonSerious" type="xs:nonNegativeInteger" use="optional"/>
+          <xs:attribute name="ratePer1000" type="xs:decimal" use="optional"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="PeriodicSafetyUpdateReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="administrativeInformation" type="pms:AdministrativeInformationType"/>
+        <xs:element name="manufacturer" type="pms:ActorRefType"/>
+        <xs:element name="notifiedBody" type="pms:ActorRefType"/>
+        <xs:element name="certificateNumber" type="xs:string" minOccurs="0"/>
+        <xs:element name="psurReference" type="xs:string" minOccurs="0"/>
+        <xs:element name="leadingBasicUdiDi" type="xs:string"/>
+        <xs:element name="devices" type="pms:DeviceListType"/>
+        <xs:element name="reportingPeriod" type="pms:PeriodType"/>
+        <xs:element name="salesVolume" type="pms:SalesVolumeType" minOccurs="0"/>
+        <xs:element name="populationEstimate" type="xs:string" minOccurs="0"/>
+        <xs:element name="incidentSummary" type="pms:IncidentSummaryType" minOccurs="0"/>
+        <xs:element name="trendSummary" type="xs:string" minOccurs="0"/>
+        <xs:element name="fscaSummary" type="xs:string" minOccurs="0"/>
+        <xs:element name="capaSummary" type="xs:string" minOccurs="0"/>
+        <xs:element name="literatureSummary" type="xs:string" minOccurs="0"/>
+        <xs:element name="pmcfSummary" type="xs:string" minOccurs="0"/>
+        <xs:element name="benefitRiskConclusion" type="pms:LongText"/>
+        <xs:element name="approvedBy" type="pms:ContactType" minOccurs="0"/>
+        <xs:element name="lineageTag" type="xs:string" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute ref="pms:schemaVersion" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

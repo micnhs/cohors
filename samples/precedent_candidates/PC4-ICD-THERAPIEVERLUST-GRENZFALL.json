@@ -1,0 +1,30 @@
+{
+  "sampleId": "PC4-ICD-THERAPIEVERLUST-GRENZFALL",
+  "scenario": "precedent-candidate",
+  "pattern": "therapy-loss-boundary",
+  "conceptRef": "Eval2 P2 Nr. 9 / Vertrag §7 M6",
+  "expected": {
+    "note": "Kein Gold – Reviewer entscheidet. Lernziel: Grenzfall Therapieverlust ohne eingetretenen Schaden – hätte die verlängerte Ladezeit zu Tod oder schwerwiegender Verschlechterung führen können (Art. 2 Nr. 65 MDR; dann 15 Tage nach Art. 87 Abs. 3 statt 10 Tage nach Abs. 5)? Die Lot-Freigabe LR-DVL-2504-012 (Ladezeit 7,3 s, PASS) spricht für einen Einzelgerätebefund. Der Mock codiert 'Batteriespannung' als A070504 (Batterieerschöpfung), obwohl die Spannung normal ist – der Reviewer prüft die Codierung (z. B. A07). Als Präzedenzfall erst nach der Expertenentscheidung zur Therapieverlust-Schwelle freigeben (Eval2 P2 Nr. 5)."
+  },
+  "awarenessDaysAgo": 2,
+  "eventDaysAgo": 8,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Rhythmologie-Ambulanz Klinikum Beispielberg (fiktiv)",
+    "title": "ICD: verlängerte Ladezeit bei normaler Batteriespannung – elektiver Aggregatwechsel",
+    "narrative": "64-jähriger Patient, Dunvoral ICD (UDI-DI 05391234500062, Lot DVL-2504-012), Primärprävention bei ischämischer Kardiomyopathie, implantiert vor 16 Monaten. Bei der Routine-Nachsorge lag die Batteriespannung im Normbereich, kein ERI. Die Ladezeit für 40 J betrug 24 s und blieb nach manueller Kondensatorformierung unverändert (Spezifikation laut Hersteller ≤ 10 s). Der Episodenspeicher war leer, seit der Implantation gab es keine Therapieabgaben, der Patient ist beschwerdefrei. Bei einer behandlungsbedürftigen Rhythmusstörung hätte sich die erste Schockabgabe um etwa 14 s verzögert. Bis zum elektiven Aggregatwechsel nach 5 Tagen erfolgte eine tägliche Fernabfrage; der Eingriff verlief komplikationslos, die Sonde wurde belassen. Das Aggregat wurde an den Hersteller zurückgesandt.",
+    "device": {
+      "tradeName": "Dunvoral ICD",
+      "udiDi": "05391234500062",
+      "lot": "DVL-2504-012"
+    },
+    "patient": {
+      "ageYears": 64,
+      "sex": "M"
+    },
+    "externalRef": "PC4-ICD-THERAPIEVERLUST-GRENZFALL"
+  }
+}

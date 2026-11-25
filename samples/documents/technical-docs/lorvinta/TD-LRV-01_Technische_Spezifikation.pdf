@@ -1,0 +1,475 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 9311 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.9 812 Td (TD-LRV-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 3) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Technische Spezifikation / Produktdatenblatt – Lorvinta \(LRV-CR-4\)) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (Teil der Technischen Dokumentation nach MDR \(EU\) 2017/745 Anhang II Abschn. 1 und 3) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 731.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 736.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 704.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 709.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 704.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 709.4 Td (TD-LRV-01 / Rev. C) Tj ET
+0.5 w 0.55 G 50.0 687.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 692.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 687.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 692.4 Td (Freigegeben / 2025-01-20) Tj ET
+0.5 w 0.55 G 50.0 670.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 675.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 670.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 675.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 653.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 658.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 653.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 658.4 Td (Lorvinta / LRV-CR-4) Tj ET
+0.5 w 0.55 G 50.0 636.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 641.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 636.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 641.4 Td (B-UDI-IEMF-LRV / 05391234500048) Tj ET
+0.5 w 0.55 G 50.0 619.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 624.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 619.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 624.4 Td (P0909010101 / Knee) Tj ET
+0.5 w 0.55 G 50.0 591.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 607.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 596.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 591.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 607.4 Td (NB9901-TD-2024-0102 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 596.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 574.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 579.4 Td (Haltbarkeit \(Shelf Life\)) Tj ET
+0.5 w 0.55 G 198.5 574.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 579.4 Td (5 Jahre) Tj ET
+0.5 w 0.55 G 50.0 557.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 562.4 Td (Risikoklasse) Tj ET
+0.5 w 0.55 G 198.5 557.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 562.4 Td (III \(MDR Anhang VIII\)) Tj ET
+0.5 w 0.55 G 50.0 529.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 545.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 529.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 545.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 534.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 495.0 Td (1 Produktbeschreibung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 479.0 Td (Zementiertes, kreuzbanderhaltendes \(CR\) Knietotalendoprothesen-System mit anatomischer Femurkomponente aus) Tj ET
+BT /F1 9.5 Tf 50.0 466.0 Td (CoCrMo-Guss, Tibiaplateau aus CoCrMo mit gestrahlter Unterseite für die Zementverankerung und fixiertem Inlay) Tj ET
+BT /F1 9.5 Tf 50.0 453.0 Td (aus Vitamin-E-stabilisiertem, hochvernetztem UHMWPE. Modell LRV-CR-4 = Größe 4.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 423.0 Td (2 Werkstoffe und Komponenten) Tj ET 0 0 0 rg
+0.86 g 50 401.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 401.4 123.8 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 406.8 Td (Komponente) Tj ET
+0.5 w 0.55 G 173.8 401.4 207.9 16.6 re S 0 G
+BT /F2 8.2 Tf 176.8 406.8 Td (Werkstoff / Ausführung) Tj ET
+0.5 w 0.55 G 381.6 401.4 163.3 16.6 re S 0 G
+BT /F2 8.2 Tf 384.6 406.8 Td (Norm / Spezifikation) Tj ET
+0.5 w 0.55 G 50.0 384.8 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 390.2 Td (Femurkomponente) Tj ET
+0.5 w 0.55 G 173.8 384.8 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 390.2 Td (CoCrMo-Gusslegierung) Tj ET
+0.5 w 0.55 G 381.6 384.8 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 390.2 Td (ISO 5832-4; ASTM F75) Tj ET
+0.5 w 0.55 G 50.0 368.2 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 373.6 Td (Tibiaplateau) Tj ET
+0.5 w 0.55 G 173.8 368.2 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 373.6 Td (CoCrMo-Gusslegierung, Unterseite korundgestrahlt) Tj ET
+0.5 w 0.55 G 381.6 368.2 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 373.6 Td (ISO 5832-4; Ra 3,0-6,0 µm) Tj ET
+0.5 w 0.55 G 50.0 351.6 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 357.0 Td (Inlay \(fixiert\)) Tj ET
+0.5 w 0.55 G 173.8 351.6 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 357.0 Td (UHMWPE, hochvernetzt, Vitamin E 0,1-0,3 %) Tj ET
+0.5 w 0.55 G 381.6 351.6 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 357.0 Td (ISO 5834-2; ASTM F2695; ASTM F2565) Tj ET
+0.5 w 0.55 G 50.0 324.4 123.8 27.2 re S 0 G
+BT /F1 8.2 Tf 53.0 340.4 Td (Knochenzement \(nicht im) Tj ET
+BT /F1 8.2 Tf 53.0 329.8 Td (Lieferumfang\)) Tj ET
+0.5 w 0.55 G 173.8 324.4 207.9 27.2 re S 0 G
+BT /F1 8.2 Tf 176.8 340.4 Td (PMMA, mittelviskos empfohlen) Tj ET
+0.5 w 0.55 G 381.6 324.4 163.3 27.2 re S 0 G
+BT /F1 8.2 Tf 384.6 340.4 Td (ISO 5833) Tj ET
+BT /F1 9 Tf 50.0 303.9 Td (Aufbau-Übersicht \(vollständige Stückliste, Fügefolge und Schnittstellen siehe TD-LRV-06\):) Tj ET
+0.86 g 50 281.9 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 281.9 39.6 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 287.3 Td (Pos.) Tj ET
+0.5 w 0.55 G 89.6 281.9 148.5 16.0 re S 0 G
+BT /F2 7.6 Tf 92.6 287.3 Td (Komponente) Tj ET
+0.5 w 0.55 G 238.1 281.9 183.2 16.0 re S 0 G
+BT /F2 7.6 Tf 241.1 287.3 Td (Werkstoff) Tj ET
+0.5 w 0.55 G 421.2 281.9 123.8 16.0 re S 0 G
+BT /F2 7.6 Tf 424.2 287.3 Td (Lieferant \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 255.9 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 271.3 Td (1) Tj ET
+0.5 w 0.55 G 89.6 255.9 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 271.3 Td (Knieendoprothese Lorvinta CR Gr. 4) Tj ET
+BT /F1 7.6 Tf 92.6 261.3 Td (\(zementiert\)) Tj ET
+0.5 w 0.55 G 238.1 255.9 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 271.3 Td (Baugruppe \(3 sterile Einzelkomponenten\)) Tj ET
+0.5 w 0.55 G 421.2 255.9 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 271.3 Td (Example Cardio-Ortho Ltd, Werk) Tj ET
+BT /F1 7.6 Tf 424.2 261.3 Td (Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 229.9 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 245.3 Td (1.1) Tj ET
+0.5 w 0.55 G 89.6 229.9 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 245.3 Td (Femurkomponente CR) Tj ET
+0.5 w 0.55 G 238.1 229.9 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 245.3 Td (CoCrMo-Gusslegierung) Tj ET
+0.5 w 0.55 G 421.2 229.9 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 245.3 Td (Example Cobalt Castings Ltd, UK) Tj ET
+BT /F1 7.6 Tf 424.2 235.3 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 203.9 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 219.3 Td (1.2) Tj ET
+0.5 w 0.55 G 89.6 203.9 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 219.3 Td (Tibiaplateau) Tj ET
+0.5 w 0.55 G 238.1 203.9 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 219.3 Td (CoCrMo-Gusslegierung) Tj ET
+0.5 w 0.55 G 421.2 203.9 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 219.3 Td (Example Cobalt Castings Ltd, UK) Tj ET
+BT /F1 7.6 Tf 424.2 209.3 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 187.9 39.6 16.0 re S 0 G
+BT /F1 7.6 Tf 53.0 193.3 Td (1.2.1) Tj ET
+0.5 w 0.55 G 89.6 187.9 148.5 16.0 re S 0 G
+BT /F1 7.6 Tf 92.6 193.3 Td (Zementseite \(Unterseite\) korundgestrahlt) Tj ET
+0.5 w 0.55 G 238.1 187.9 183.2 16.0 re S 0 G
+BT /F1 7.6 Tf 241.1 193.3 Td (CoCrMo, Strahlmittel Korund \(Al2O3\)) Tj ET
+0.5 w 0.55 G 421.2 187.9 123.8 16.0 re S 0 G
+BT /F1 7.6 Tf 424.2 193.3 Td (Example Grit Blasting, IE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 161.9 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 177.3 Td (1.2.2) Tj ET
+0.5 w 0.55 G 89.6 161.9 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 177.3 Td (Kiel / Stem) Tj ET
+0.5 w 0.55 G 238.1 161.9 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 177.3 Td (CoCrMo \(Teil von 1.2\)) Tj ET
+0.5 w 0.55 G 421.2 161.9 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 177.3 Td (Example Cobalt Castings Ltd, UK) Tj ET
+BT /F1 7.6 Tf 424.2 167.3 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 135.9 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 151.3 Td (1.3) Tj ET
+0.5 w 0.55 G 89.6 135.9 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 151.3 Td (Tibia-Inlay CR) Tj ET
+0.5 w 0.55 G 238.1 135.9 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 151.3 Td (UHMWPE GUR 1020, hochvernetzt 75 kGy, Vitamin) Tj ET
+BT /F1 7.6 Tf 241.1 141.3 Td (E 0,1-0,3 %) Tj ET
+0.5 w 0.55 G 421.2 135.9 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 151.3 Td (Example Polyethylene Materials) Tj ET
+BT /F1 7.6 Tf 424.2 141.3 Td (GmbH, DE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 109.9 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 125.3 Td (1.3.1) Tj ET
+0.5 w 0.55 G 89.6 109.9 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 125.3 Td (Verriegelungsmechanismus \(Snap-fit\)) Tj ET
+0.5 w 0.55 G 238.1 109.9 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 125.3 Td (UHMWPE / CoCrMo-Rand) Tj ET
+0.5 w 0.55 G 421.2 109.9 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 125.3 Td (Example Cardio-Ortho Ltd, Werk) Tj ET
+BT /F1 7.6 Tf 424.2 115.3 Td (Galway \(fiktiv\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 7317 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.9 812 Td (TD-LRV-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 3) Tj ET
+0.6 0.6 0.6 RG 0.6 w 50 596.0 495 194.0 re S
+0 0 0 RG 0.9 w 108.0 734.0 m 108.0 758.0 l 148.0 774.0 l 196.0 770.0 l 224.0 750.0 l 228.0 726.0 l 212.0 714.0 l 200.0 726.0 l 196.0 746.0 l 156.0 754.0 l 128.0 746.0 l 124.0 734.0 l 108.0 734.0 l S
+0 0 0 RG 0.9 w 0.85 g 116.0 694.0 112.0 20.8 re B 0 g
+0 0 0 RG 0.9 w 0.6 g 109.6 681.2 124.8 12.8 re B 0 g
+0 0 0 RG 0.9 w 0.93 g 111.2 676.4 121.6 4.8 re B 0 g
+0 0 0 RG 0.9 w 160.0 681.2 m 162.4 646.0 l 181.6 646.0 l 184.0 681.2 l S
+0.75 0.1 0.1 RG 0.6 w 109.6 666.8 m 234.4 666.8 l S
+109.6 666.8 m 114.1 668.9 l S
+109.6 666.8 m 114.1 664.7 l S
+234.4 666.8 m 229.9 664.7 l S
+234.4 666.8 m 229.9 668.9 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 174.0 668.8 Td (ML 71) Tj ET 0 0 0 rg
+0.75 0.1 0.1 RG 0.6 w 248.8 694.0 m 248.8 714.8 l S
+248.8 694.0 m 246.7 698.5 l S
+248.8 694.0 m 250.9 698.5 l S
+248.8 714.8 m 250.9 710.3 l S
+248.8 714.8 m 246.7 710.3 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 250.8 706.4 Td (Inlay 9-15) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 300.0 766.0 m 224.0 751.6 l S
+224.0 751.6 m 228.1 754.5 l S
+224.0 751.6 m 228.8 750.4 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 302.0 767.0 Td (1.1 Femurkomponente CoCrMo \(ASTM F75\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 300.0 710.0 m 229.6 704.4 l S
+229.6 704.4 m 234.0 706.9 l S
+229.6 704.4 m 234.3 702.7 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 302.0 711.0 Td (1.3 Inlay UHMWPE-XL + Vit. E) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 300.0 690.8 m 234.4 687.6 l S
+234.4 687.6 m 238.8 689.9 l S
+234.4 687.6 m 239.0 685.7 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 302.0 691.8 Td (1.2 Tibiaplateau CoCrMo) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 300.0 671.6 m 232.8 678.0 l S
+232.8 678.0 m 237.5 679.7 l S
+232.8 678.0 m 237.1 675.5 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 302.0 672.6 Td (1.2.1 Unterseite korundgestrahlt Ra 3,0-6,0 µm + Zementmantel) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 300.0 646.0 m 181.6 655.6 l S
+181.6 655.6 m 186.3 657.3 l S
+181.6 655.6 m 186.0 653.1 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 302.0 647.0 Td (1.2.2 Kiel / Stem) Tj ET 0 0 0 rg
+BT /F1 7.2 Tf 116.0 716.4 Td (1.3.1 Verriegelung \(Snap-fit\)) Tj ET
+0.3 0.3 0.3 rg BT /F2 7.6 Tf 56.0 601.0 Td (Abb. 1 Lorvinta CR Gr. 4 – Sagittalansicht \(schematisch, Maße in mm\)) Tj ET 0 0 0 rg
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 562.0 Td (3 Abmessungen und Leistungsmerkmale \(Modell LRV-CR-4\)) Tj ET 0 0 0 rg
+0.86 g 50 540.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 540.4 222.8 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 545.8 Td (Merkmal) Tj ET
+0.5 w 0.55 G 272.8 540.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 275.8 545.8 Td (Nennwert) Tj ET
+0.5 w 0.55 G 421.2 540.4 123.8 16.6 re S 0 G
+BT /F2 8.2 Tf 424.2 545.8 Td (Toleranz / Akzeptanz) Tj ET
+0.5 w 0.55 G 50.0 523.8 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 529.2 Td (Größe Femur/Tibia) Tj ET
+0.5 w 0.55 G 272.8 523.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 529.2 Td (4/4) Tj ET
+0.5 w 0.55 G 421.2 523.8 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 529.2 Td (-) Tj ET
+0.5 w 0.55 G 50.0 507.2 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 512.6 Td (Tibiaplateau ML x AP) Tj ET
+0.5 w 0.55 G 272.8 507.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 512.6 Td (71 x 48 mm) Tj ET
+0.5 w 0.55 G 421.2 507.2 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 512.6 Td (± 0,3 mm) Tj ET
+0.5 w 0.55 G 50.0 490.6 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 496.0 Td (Rauheit Unterseite Tibiaplateau Ra) Tj ET
+0.5 w 0.55 G 272.8 490.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 496.0 Td (4,3 µm) Tj ET
+0.5 w 0.55 G 421.2 490.6 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 496.0 Td (3,0-6,0 µm) Tj ET
+0.5 w 0.55 G 50.0 474.0 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 479.4 Td (Inlay-Höhen) Tj ET
+0.5 w 0.55 G 272.8 474.0 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 479.4 Td (9/11/13/15 mm) Tj ET
+0.5 w 0.55 G 421.2 474.0 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 479.4 Td (-) Tj ET
+0.5 w 0.55 G 50.0 457.4 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 462.8 Td (Planarität Tibiaplateau) Tj ET
+0.5 w 0.55 G 272.8 457.4 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 462.8 Td (<= 0,10 mm) Tj ET
+0.5 w 0.55 G 421.2 457.4 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 462.8 Td (-) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 423.4 Td (4 Varianten / Bestellnummern \(REF\)) Tj ET 0 0 0 rg
+0.86 g 50 401.8 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 401.8 198.0 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 407.2 Td (REF) Tj ET
+0.5 w 0.55 G 248.0 401.8 297.0 16.6 re S 0 G
+BT /F2 8.2 Tf 251.0 407.2 Td (Beschreibung) Tj ET
+0.5 w 0.55 G 50.0 385.2 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 390.6 Td (LRV-CR-1 ... LRV-CR-8) Tj ET
+0.5 w 0.55 G 248.0 385.2 297.0 16.6 re S 0 G
+BT /F1 8.2 Tf 251.0 390.6 Td (Größen 1-8, CR) Tj ET
+0.5 w 0.55 G 50.0 368.6 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 374.0 Td (LRV-PS-1 ... LRV-PS-8) Tj ET
+0.5 w 0.55 G 248.0 368.6 297.0 16.6 re S 0 G
+BT /F1 8.2 Tf 251.0 374.0 Td (posterior stabilisiert \(separates Basic UDI-DI\)) Tj ET
+0.5 w 0.55 G 50.0 352.0 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 357.4 Td (LRV-CR-4) Tj ET
+0.5 w 0.55 G 248.0 352.0 297.0 16.6 re S 0 G
+BT /F1 8.2 Tf 251.0 357.4 Td (Größe 4, CR \(Pilot-Stammdaten\)) Tj ET
+BT /F1 8.5 Tf 50.0 332.0 Td (Hinweis: Im Pilot-Stammdatensatz ist nur LRV-CR-4 mit UDI-DI 05391234500048 angelegt.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 302.0 Td (5 Zweckbestimmung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 286.0 Td (Primäre zementierte Knietotalendoprothetik bei Gonarthrose, rheumatoider Arthritis und posttraumatischer Arthrose) Tj ET
+BT /F1 9.5 Tf 50.0 273.0 Td (bei funktionsfähigem hinterem Kreuzband.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 243.0 Td (6 Kontraindikationen) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 52.0 227.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 227.0 Td (Infektion) Tj ET
+BT /F1 9.5 Tf 52.0 214.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 214.0 Td (Insuffizientes hinteres Kreuzband \(CR-Version\)) Tj ET
+BT /F1 9.5 Tf 52.0 201.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 201.0 Td (Schwere Instabilität / Kollateralbandinsuffizienz) Tj ET
+BT /F1 9.5 Tf 52.0 188.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 188.0 Td (Überempfindlichkeit gegen CoCrMo oder PMMA) Tj ET
+BT /F1 9.5 Tf 52.0 175.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 175.0 Td (Unzureichende Knochensubstanz) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 145.0 Td (7 Sterilisation, Lagerung, Haltbarkeit, Lebensdauer) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 112.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 128.4 Td (Sterilisation) Tj ET
+0.5 w 0.55 G 198.5 112.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 128.4 Td (Metallkomponenten: Gammastrahlung 25 kGy \(ISO 11137-2\). Inlay: Ethylenoxid \(ISO) Tj ET
+BT /F1 8.6 Tf 201.5 117.4 Td (11135\).) Tj ET
+0.5 w 0.55 G 50.0 95.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 100.4 Td (Lagerung) Tj ET
+0.5 w 0.55 G 198.5 95.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 100.4 Td (Trocken, Raumtemperatur) Tj ET
+0.5 w 0.55 G 50.0 78.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 83.4 Td (Haltbarkeit) Tj ET
+0.5 w 0.55 G 198.5 78.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 83.4 Td (5 Jahre) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 5900 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.9 812 Td (TD-LRV-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 3 von 3) Tj ET
+0.5 w 0.55 G 50.0 773.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 778.4 Td (Lebensdauer / Auslegung) Tj ET
+0.5 w 0.55 G 198.5 773.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 778.4 Td (Auslegung >= 20 Jahre) Tj ET
+0.5 w 0.55 G 50.0 756.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 761.4 Td (MRT-Sicherheit) Tj ET
+0.5 w 0.55 G 198.5 756.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 761.4 Td (MR Conditional \(1,5 T und 3 T\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 722.0 Td (8 Angewandte Normen und Leitfäden) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 52.0 706.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 706.0 Td (ISO 14243-1/-3 Verschleiß) Tj ET
+BT /F1 9.5 Tf 52.0 693.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 693.0 Td (ASTM F1800 Tibiaplateau-Ermüdung) Tj ET
+BT /F1 9.5 Tf 52.0 680.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 680.0 Td (ASTM F2083, F1223, F2723) Tj ET
+BT /F1 9.5 Tf 52.0 667.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 667.0 Td (ISO 21536 Gelenkersatz Knie) Tj ET
+BT /F1 9.5 Tf 52.0 654.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 654.0 Td (ISO 5832-4, ISO 5834-2, ASTM F2695, F2102) Tj ET
+BT /F1 9.5 Tf 52.0 641.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 641.0 Td (ISO 10993-1 ff.) Tj ET
+BT /F1 9.5 Tf 52.0 628.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 628.0 Td (ISO 14971:2019) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 598.0 Td (9 Chargen im Pilot-Datensatz) Tj ET 0 0 0 rg
+0.86 g 50 576.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 576.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 581.8 Td (Los) Tj ET
+0.5 w 0.55 G 198.5 576.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 201.5 581.8 Td (Herstelldatum) Tj ET
+0.5 w 0.55 G 347.0 576.4 198.0 16.6 re S 0 G
+BT /F2 8.2 Tf 350.0 581.8 Td (Chargenfreigabe) Tj ET
+0.5 w 0.55 G 50.0 559.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 565.2 Td (LRV-2025-014) Tj ET
+0.5 w 0.55 G 198.5 559.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 565.2 Td (2025-01-28) Tj ET
+0.5 w 0.55 G 347.0 559.8 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 565.2 Td (LR-LRV-2025-014) Tj ET
+0.5 w 0.55 G 50.0 543.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 548.6 Td (LRV-2025-029) Tj ET
+0.5 w 0.55 G 198.5 543.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 548.6 Td (2025-06-17) Tj ET
+0.5 w 0.55 G 347.0 543.2 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 548.6 Td (LR-LRV-2025-029) Tj ET
+0.5 w 0.55 G 50.0 526.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 532.0 Td (LRV-2025-044) Tj ET
+0.5 w 0.55 G 198.5 526.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 532.0 Td (2025-10-30) Tj ET
+0.5 w 0.55 G 347.0 526.6 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 532.0 Td (LR-LRV-2025-044) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 492.6 Td (11 Zusammenfassung klinischer Daten \(fiktiv, SSED/SSCP-Struktur\)) Tj ET 0 0 0 rg
+0.86 g 50 461.6 495 26.0 re f 0 g
+0.5 w 0.55 G 50.0 461.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 53.0 477.0 Td (Studie / Quelle) Tj ET
+0.5 w 0.55 G 149.0 461.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 152.0 477.0 Td (Design) Tj ET
+0.5 w 0.55 G 248.0 461.6 39.6 26.0 re S 0 G
+BT /F2 7.6 Tf 251.0 477.0 Td (n) Tj ET
+0.5 w 0.55 G 287.6 461.6 59.4 26.0 re S 0 G
+BT /F2 7.6 Tf 290.6 477.0 Td (Nachbeobacht) Tj ET
+BT /F2 7.6 Tf 290.6 467.0 Td (ung) Tj ET
+0.5 w 0.55 G 347.0 461.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 350.0 477.0 Td (Endpunkt) Tj ET
+0.5 w 0.55 G 446.0 461.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 449.0 477.0 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 50.0 435.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 451.0 Td (EXCO-LRV-COHORT) Tj ET
+BT /F1 7.6 Tf 53.0 441.0 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 435.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 451.0 Td (prospektive Kohorte) Tj ET
+0.5 w 0.55 G 248.0 435.6 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 251.0 451.0 Td (402) Tj ET
+0.5 w 0.55 G 287.6 435.6 59.4 26.0 re S 0 G
+BT /F1 7.6 Tf 290.6 451.0 Td (5 Jahre) Tj ET
+0.5 w 0.55 G 347.0 435.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 350.0 451.0 Td (Revision jeglicher Ursache) Tj ET
+0.5 w 0.55 G 446.0 435.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 449.0 451.0 Td (2,7 %) Tj ET
+0.5 w 0.55 G 50.0 409.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 425.0 Td (EXCO-LRV-COHORT) Tj ET
+BT /F1 7.6 Tf 53.0 415.0 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 409.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 425.0 Td (dto.) Tj ET
+0.5 w 0.55 G 248.0 409.6 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 251.0 425.0 Td (402) Tj ET
+0.5 w 0.55 G 287.6 409.6 59.4 26.0 re S 0 G
+BT /F1 7.6 Tf 290.6 425.0 Td (2 Jahre) Tj ET
+0.5 w 0.55 G 347.0 409.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 350.0 425.0 Td (Radiolucent lines Tibia > 2) Tj ET
+BT /F1 7.6 Tf 350.0 415.0 Td (mm) Tj ET
+0.5 w 0.55 G 446.0 409.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 449.0 425.0 Td (1,5 %) Tj ET
+0.5 w 0.55 G 50.0 383.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 399.0 Td (EXCO-LRV-PMCF \(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 383.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 399.0 Td (Register) Tj ET
+BT /F1 7.6 Tf 152.0 389.0 Td (\(NJR/EPRD-Beteiligung\)) Tj ET
+0.5 w 0.55 G 248.0 383.6 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 251.0 399.0 Td (laufend) Tj ET
+0.5 w 0.55 G 287.6 383.6 59.4 26.0 re S 0 G
+BT /F1 7.6 Tf 290.6 399.0 Td (10 Jahre) Tj ET
+0.5 w 0.55 G 347.0 383.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 350.0 399.0 Td (Aseptische Lockerung) Tj ET
+BT /F1 7.6 Tf 350.0 389.0 Td (Tibia) Tj ET
+0.5 w 0.55 G 446.0 383.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 449.0 399.0 Td (jährliche Auswertung) Tj ET
+BT /F1 7.6 Tf 449.0 389.0 Td (PSUR) Tj ET
+BT /F1 8 Tf 50.0 364.1 Td (Die klinischen Daten sind frei erfunden und dienen ausschließlich dem Test der Signal- und Korrelationsagenten. Struktur angelehnt an) Tj ET
+BT /F1 8 Tf 50.0 352.6 Td (FDA SSED \(Abschnitt X Summary of Clinical Studies\) und MDCG 2019-9 \(SSCP Abschnitt 5\).) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Title (TD-LRV-01 Technische Spezifikation) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000009825 00000 n 
+0000009961 00000 n 
+0000017330 00000 n 
+0000017467 00000 n 
+0000023420 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+23577
+%%EOF

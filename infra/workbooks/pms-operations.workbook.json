@@ -1,0 +1,285 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "# PMS Operations\nBetriebs- und KI-Governance-Sicht des PMS-Piloten (Klasse-III-Implantate). Datenquelle: Log Analytics (workspace-based Application Insights, App Gateway/WAF, Container Apps, Azure SQL).\n\n**Telemetrie-Vertrag** (OpenTelemetry, `azure-monitor-opentelemetry`): Agenten-Runs als Spans `invoke_agent <name>` (Attribut `gen_ai.agent.name`), Custom Metrics `signal_to_decision_seconds`, `ai_override_total`, `deadline_escalations_total` (Dimension `level` = 50/75/90), `gateway_ack_total` (Dimension `ack_code`, `channel`), `agent_failures_total` (Dimension `agent`)."
+      },
+      "name": "header"
+    },
+    {
+      "type": 9,
+      "content": {
+        "version": "KqlParameterItem/1.0",
+        "parameters": [
+          {
+            "id": "a1f0c1d2-0000-4000-8000-000000000001",
+            "version": "KqlParameterItem/1.0",
+            "name": "TimeRange",
+            "label": "Zeitraum",
+            "type": 4,
+            "isRequired": true,
+            "value": {
+              "durationMs": 86400000
+            },
+            "typeSettings": {
+              "selectableValues": [
+                { "durationMs": 3600000 },
+                { "durationMs": 14400000 },
+                { "durationMs": 86400000 },
+                { "durationMs": 604800000 },
+                { "durationMs": 2592000000 }
+              ],
+              "allowCustom": true
+            }
+          }
+        ],
+        "style": "pills",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "parameters"
+    },
+    {
+      "type": 1,
+      "content": { "json": "## Fachliche KPIs" },
+      "name": "kpi-title"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where TimeGenerated {TimeRange}\n| where Name in ('signal_to_decision_seconds','ai_override_total','deadline_escalations_total','agent_failures_total')\n| summarize Value = case(Name == 'signal_to_decision_seconds', round(sum(Sum) / sum(ItemCount) / 3600.0, 2), sum(Sum)) by Name\n| extend KPI = case(Name == 'signal_to_decision_seconds', 'Ø Signal-to-Decision (h)', Name == 'ai_override_total', 'KI-Overrides (Reviewer)', Name == 'deadline_escalations_total', 'Fristeskalationen', 'Agenten-Fehler')\n| project KPI, Value",
+        "size": 4,
+        "title": "KPI-Kacheln",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "tiles",
+        "tileSettings": {
+          "titleContent": { "columnMatch": "KPI" },
+          "leftContent": { "columnMatch": "Value", "formatter": 12 },
+          "showBorder": true
+        }
+      },
+      "name": "kpi-tiles"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where TimeGenerated {TimeRange}\n| where Name == 'signal_to_decision_seconds'\n| summarize AvgHours = sum(Sum) / sum(ItemCount) / 3600.0, MaxHours = max(Max) / 3600.0 by bin(TimeGenerated, 1h)\n| render timechart",
+        "size": 0,
+        "title": "Signal-to-Decision-Zeit (Stunden)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "customWidth": "50",
+      "name": "s2d"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where TimeGenerated {TimeRange}\n| where Name == 'ai_override_total'\n| extend Agent = tostring(Properties['agent']), Field = tostring(Properties['field'])\n| summarize Overrides = sum(Sum) by Agent, Field\n| order by Overrides desc",
+        "size": 0,
+        "title": "KI-Override-Rate (False-Negative-Monitoring) je Agent/Feld",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "barchart"
+      },
+      "customWidth": "50",
+      "name": "overrides"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where TimeGenerated {TimeRange}\n| where Name == 'deadline_escalations_total'\n| extend Level = strcat(tostring(Properties['level']), ' %'), DeadlineType = tostring(Properties['deadline_type'])\n| summarize Escalations = sum(Sum) by bin(TimeGenerated, 1h), Level\n| render columnchart",
+        "size": 0,
+        "title": "Fristeskalationen (50 % Hinweis / 75 % PRRC / 90 % kritisch)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "customWidth": "50",
+      "name": "deadlines"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where TimeGenerated {TimeRange}\n| where Name == 'gateway_ack_total'\n| extend AckCode = tostring(Properties['ack_code']), Channel = tostring(Properties['channel'])\n| summarize Count = sum(Sum) by AckCode, Channel\n| order by Count desc",
+        "size": 0,
+        "title": "EUDAMED-Gateway ackCodes (SUCCESS / WARNING / ERROR) je Kanal",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "piechart"
+      },
+      "customWidth": "50",
+      "name": "ackcodes"
+    },
+    {
+      "type": 1,
+      "content": { "json": "## Agenten (Foundry Agent Service)" },
+      "name": "agents-title"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppDependencies\n| where TimeGenerated {TimeRange}\n| where Name startswith 'invoke_agent' or isnotempty(Properties['gen_ai.agent.name'])\n| extend Agent = coalesce(tostring(Properties['gen_ai.agent.name']), trim_start('invoke_agent ', Name))\n| summarize Runs = count(), Failed = countif(Success == false), P50_ms = percentile(DurationMs, 50), P95_ms = percentile(DurationMs, 95) by Agent\n| extend ErrorRatePct = round(100.0 * Failed / Runs, 1)\n| order by Runs desc",
+        "size": 0,
+        "title": "Agenten-Runs, Latenz und Fehlerrate",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "agent-runs"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppDependencies\n| where TimeGenerated {TimeRange}\n| where Name startswith 'invoke_agent' or isnotempty(Properties['gen_ai.agent.name'])\n| extend Agent = coalesce(tostring(Properties['gen_ai.agent.name']), trim_start('invoke_agent ', Name))\n| summarize P95_ms = percentile(DurationMs, 95) by bin(TimeGenerated, 15m), Agent\n| render timechart",
+        "size": 0,
+        "title": "Agenten-Latenz P95 (ms)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "customWidth": "50",
+      "name": "agent-latency"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppDependencies\n| where TimeGenerated {TimeRange}\n| where isnotempty(Properties['gen_ai.usage.input_tokens'])\n| extend Model = tostring(Properties['gen_ai.request.model']), InTok = toint(Properties['gen_ai.usage.input_tokens']), OutTok = toint(Properties['gen_ai.usage.output_tokens'])\n| summarize InputTokens = sum(InTok), OutputTokens = sum(OutTok) by bin(TimeGenerated, 1h), Model\n| render columnchart",
+        "size": 0,
+        "title": "Token-Verbrauch je Modell",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "customWidth": "50",
+      "name": "tokens"
+    },
+    {
+      "type": 1,
+      "content": { "json": "## Services & Fehler" },
+      "name": "svc-title"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppRequests\n| where TimeGenerated {TimeRange}\n| summarize Requests = count(), Failed = countif(Success == false), P95_ms = percentile(DurationMs, 95) by AppRoleName\n| extend ErrorRatePct = round(100.0 * Failed / Requests, 2)",
+        "size": 0,
+        "title": "Requests je Service (backend, eudamed-gateway)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "customWidth": "50",
+      "name": "requests"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppExceptions\n| where TimeGenerated {TimeRange}\n| summarize Count = count() by AppRoleName, ProblemId\n| top 20 by Count",
+        "size": 0,
+        "title": "Top-Exceptions",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "customWidth": "50",
+      "name": "exceptions"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "ContainerAppSystemLogs\n| where TimeGenerated {TimeRange}\n| where Reason in ('BackOff','Error','ContainerTerminated','ProbeFailed') or Log has_any ('failed','error')\n| summarize Events = count() by ContainerAppName, Reason\n| order by Events desc",
+        "size": 0,
+        "title": "Container Apps – Systemereignisse (Restarts, Probe-Fehler, Job-Läufe)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "aca"
+    },
+    {
+      "type": 1,
+      "content": { "json": "## App Gateway / WAF" },
+      "name": "waf-title"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AGWFirewallLogs\n| where TimeGenerated {TimeRange}\n| where Action in ('Blocked','Block')\n| summarize Blocks = count() by bin(TimeGenerated, 1h), RuleId\n| render columnchart",
+        "size": 0,
+        "title": "WAF-Blocks je Regel",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "customWidth": "50",
+      "name": "waf-blocks"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AGWFirewallLogs\n| where TimeGenerated {TimeRange}\n| where Action in ('Blocked','Block')\n| summarize Blocks = count() by ClientIp, RequestUri, RuleId, Message\n| top 25 by Blocks",
+        "size": 0,
+        "title": "Top geblockte Requests (Tuning-Kandidaten / False Positives)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "customWidth": "50",
+      "name": "waf-top"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AGWAccessLogs\n| where TimeGenerated {TimeRange}\n| extend Route = case(RequestUri startswith '/api', '/api', RequestUri startswith '/gateway', '/gateway', RequestUri startswith '/sim', '/sim', '/ (frontend)')\n| summarize Requests = count(), Http5xx = countif(HttpStatus >= 500), Http4xx = countif(HttpStatus between (400 .. 499)), P95_ms = percentile(TimeTaken * 1000, 95) by Route",
+        "size": 0,
+        "title": "App Gateway Routing (Status je Pfad)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "agw-routes"
+    },
+    {
+      "type": 1,
+      "content": { "json": "## Audit (Azure SQL Ledger)" },
+      "name": "audit-title"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AzureDiagnostics\n| where TimeGenerated {TimeRange}\n| where Category == 'SQLSecurityAuditEvents'\n| summarize Events = count() by action_name_s, server_principal_name_s\n| order by Events desc",
+        "size": 0,
+        "title": "SQL-Audit-Ereignisse (inkl. LEDGER_OPERATION_GROUP)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "sql-audit"
+    }
+  ],
+  "fallbackResourceIds": [],
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}

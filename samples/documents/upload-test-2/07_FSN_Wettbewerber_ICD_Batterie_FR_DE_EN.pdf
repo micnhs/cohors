@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 2807 >>
+stream
+BT /F2 13 Tf 50 782 Td (AVIS DE SECURITE URGENT / DRINGENDE SICHERHEITSINFORMATION / URGENT FIELD SAFETY NOTICE) Tj ET
+BT /F1 10 Tf 50 767 Td (Publication ANSM / Swissmedic / BfArM 17/11/2026 - Réf. FSCA-FR-2026-00219 \(fictif / fiktiv /) Tj ET
+BT /F1 10 Tf 50 752 Td (fictional\)) Tj ET
+BT /F1 10 Tf 50 737 Td () Tj ET
+BT /F2 11 Tf 50 721 Td (Fabricant / Hersteller / Manufacturer \(not Example Cardio-Ortho\)) Tj ET
+BT /F1 10 Tf 50 706 Td (Lumen Rythmologie SAS \(fictif\), Lyon, France - SRN FR-MF-000044411 \(fictif\)) Tj ET
+BT /F1 10 Tf 50 691 Td () Tj ET
+BT /F2 11 Tf 50 675 Td (Dispositifs concernés / Betroffene Produkte) Tj ET
+BT /F1 10 Tf 50 660 Td (Défibrillateurs automatiques implantables LUMEN-D VR/DR \(fictif\), classe III, EMDN J0105010101.) Tj ET
+BT /F1 10 Tf 50 645 Td (Numéros de série fabriqués avant mars 2025 avec cellules lithium/SVO du fournisseur 'Example Battery) Tj ET
+BT /F1 10 Tf 50 630 Td (Industries' \(fictif\).) Tj ET
+BT /F1 10 Tf 50 615 Td () Tj ET
+BT /F2 11 Tf 50 599 Td (FR - Description du problème) Tj ET
+BT /F1 10 Tf 50 584 Td (Une formation de dépôts de lithium \('lithium clusters'\) dans la cellule peut provoquer un) Tj ET
+BT /F1 10 Tf 50 569 Td (court-circuit interne et un épuisement prématuré et rapide de la batterie, parfois en moins de 24) Tj ET
+BT /F1 10 Tf 50 554 Td (heures après l'indicateur de remplacement électif \(ERI\). 47 dispositifs retournés, 2 décès signalés) Tj ET
+BT /F1 10 Tf 50 539 Td (dans le monde.) Tj ET
+BT /F1 10 Tf 50 524 Td () Tj ET
+BT /F2 11 Tf 50 508 Td (DE - Beschreibung des Problems) Tj ET
+BT /F1 10 Tf 50 493 Td (Lithium-Ablagerungen in der Batteriezelle können zu einem internen Kurzschluss und zu einer raschen) Tj ET
+BT /F1 10 Tf 50 478 Td (vorzeitigen Batterieerschöpfung führen, teils innerhalb von 24 Stunden nach dem ERI-Hinweis. Bei) Tj ET
+BT /F1 10 Tf 50 463 Td (schrittmacherabhängigen Patienten oder Patienten mit hohem Schockbedarf besteht Lebensgefahr.) Tj ET
+BT /F1 10 Tf 50 448 Td () Tj ET
+BT /F2 11 Tf 50 432 Td (EN - Actions to be taken by the user) Tj ET
+BT /F1 10 Tf 50 417 Td (- Respond to any ERI alert within 24 hours; schedule generator replacement immediately.) Tj ET
+BT /F1 10 Tf 50 402 Td (- Enable remote monitoring alerts; no prophylactic replacement unless pacemaker-dependent.) Tj ET
+BT /F1 10 Tf 50 387 Td () Tj ET
+BT /F2 11 Tf 50 371 Td (Note / Hinweis) Tj ET
+BT /F1 10 Tf 50 356 Td (Le fournisseur Example Battery Industries livre également d'autres fabricants de DAI. / Der) Tj ET
+BT /F1 10 Tf 50 341 Td (Zulieferer beliefert auch andere ICD-Hersteller. This notice contains no incident involving an) Tj ET
+BT /F1 10 Tf 50 326 Td (Example Cardio-Ortho device.) Tj ET
+BT /F1 8 Tf 50 30 Td (FIKTIVES TESTDOKUMENT / FICTIONAL TEST DOCUMENT - 07_FSN_Wettbewerber_ICD_Batterie_FR_DE_EN - 1/1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (07_FSN_Wettbewerber_ICD_Batterie_FR_DE_EN) /Producer (PMS-Pilot upload-test-2 generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+0000003309 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+3427
+%%EOF

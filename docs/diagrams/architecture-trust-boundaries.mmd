@@ -1,0 +1,55 @@
+%% Cohors – Trust boundaries and authentication (English).
+%% Shapes: stadium = agent proposes, rectangle = deterministic core decides,
+%% hexagon = person decides, parallelogram = outside Cohors, cylinder = ledger.
+flowchart LR
+  subgraph INET["Internet"]
+    PPL{{"Reviewers, RA, PRRC,<br/>QA and auditors in the browser"}}
+  end
+  subgraph EDGE["Only public entry point"]
+    AGW["Application Gateway with WAF<br/>TLS ends here, path map<br/>/ · /api · /gateway · /sim"]
+  end
+  subgraph ACA["Internal Container Apps environment"]
+    FE["Frontend<br/>single-page app"]
+    API["Backend API<br/>checks Entra token or trusts demo header,<br/>role gates and four-eyes checks;<br/>ACK callback HMAC-checked"]
+    GW["EUDAMED gateway and simulator<br/>API key, except /health and /sim/admin"]
+  end
+  subgraph PEZ["Private endpoints, public access off"]
+    KV["Key Vault<br/>TLS certificate, M2M tokens"]
+    BLOB[("Blob storage<br/>raw uploads unredacted,<br/>evidence, ledger digests")]
+    SQL[("Azure SQL<br/>ledger tables, hash chain")]
+  end
+  subgraph PUB["Azure services with public endpoints"]
+    FDY(["Foundry models and agents<br/>Entra only, local auth off"])
+    SRCH["AI Search<br/>knowledge index, API keys on"]
+    OPS["Container registry,<br/>Application Insights, Log Analytics"]
+  end
+  subgraph EXT["External systems"]
+    SRC[/"Signal sources: literature APIs,<br/>authorities' FSN sites"/]
+    EUD[/"EUDAMED via AS4 access point<br/>not part of the pilot"/]
+  end
+
+  PPL -->|"HTTPS; uploads are untrusted"| AGW
+  AGW -->|"/"| FE
+  AGW -->|"/api"| API
+  AGW -->|"/gateway, /sim/as4: API key"| GW
+  AGW ==>|"/sim/admin, only if switched on<br/>for a demo: no authentication"| GW
+  GW -->|"ACK callback: HMAC signature"| API
+  API -->|"managed identity"| SQL
+  API -->|"managed identity"| BLOB
+  GW -->|"managed identity"| KV
+  API -->|"redacted narrative;<br/>scans unredacted"| FDY
+  API -->|"managed identity"| SRCH
+  API -->|"connectors, outbound not restricted"| SRC
+  GW -.->|"production only"| EUD
+  API -.->|"telemetry; all apps pull images<br/>with managed identity"| OPS
+
+  classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#0b1f4d
+  classDef core fill:#e5e7eb,stroke:#374151,color:#111827
+  classDef human fill:#fde68a,stroke:#b45309,color:#422006
+  classDef ext fill:#ffffff,stroke:#6b7280,color:#111827,stroke-dasharray:4 3
+  classDef ledger fill:#dcfce7,stroke:#15803d,color:#052e16
+  class FDY agent
+  class AGW,FE,API,GW,KV,SRCH,OPS core
+  class PPL human
+  class SRC,EUD ext
+  class BLOB,SQL ledger

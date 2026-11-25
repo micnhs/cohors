@@ -1,0 +1,34 @@
+# Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
+name: pms-literature-screening
+backend_name: literature_screening
+version: 1.0.0
+model: ${AGENT_MODEL_LITERATURE:-gpt-6.1-terra}
+reasoning_effort: ${AGENT_REASONING_LITERATURE:-low}
+description: >-
+  Literatur-Monitoring (MDR Art. 83/84, Anhang III): sucht live in PubMed, Europe PMC, Crossref, ClinicalTrials.gov und
+  openFDA, sichtet Titel/Abstract/Open-Access-Volltext und klassifiziert Treffer (eigener Fallbericht, Gerätetyp-Signal,
+  Stand der Technik, irrelevant) mit Begründung, Zitaten und Konfidenz. Benötigt Function Calling (kein gpt-6.2-astra).
+instructions_file: ../prompts/literature_screening.md
+response_format: json_object
+tools:
+  - type: function
+    name: search_pubmed
+    bound_at_runtime: true   # implemented in backend/app/connectors/literature_screening.py
+  - type: function
+    name: search_europepmc
+    bound_at_runtime: true
+  - type: function
+    name: search_crossref
+    bound_at_runtime: true
+  - type: function
+    name: search_clinicaltrials
+    bound_at_runtime: true
+  - type: function
+    name: search_openfda
+    bound_at_runtime: true
+  - type: function
+    name: fetch_fulltext
+    bound_at_runtime: true
+  - type: function
+    name: lookup_device
+    bound_at_runtime: true   # implemented in backend/app/agents/foundry.py

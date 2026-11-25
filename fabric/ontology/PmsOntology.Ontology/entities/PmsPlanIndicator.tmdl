@@ -1,0 +1,92 @@
+/// Indikator aus dem PMS-Plan (Methode, Schwelle, Beobachtungsfenster, Version) – RefArch E-22.
+entity PmsPlanIndicator
+	lineageTag: d5250e99-c412-87d7-77cb-8647fc806127
+	backingTable: dim_pms_plan_indicator
+	keyProperty: indicator_id
+	synonym PMS-Plan-Indikator
+	synonym Indikator
+
+	property indicator_id
+		dataType: string
+		lineageTag: ec3f70a0-adfb-290d-9012-162bbb78fa96
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.indicator_id
+
+	property name
+		dataType: string
+		lineageTag: 754cc454-a7fe-6df5-6707-96c1436f3ef8
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.name
+
+	property method
+		dataType: string
+		lineageTag: eec8e6ff-3f36-9064-1744-6e6876f3930d
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.method
+
+	property threshold
+		dataType: double
+		lineageTag: e2ee7b16-a26c-52c2-70e8-191aa6d26f9d
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.threshold
+
+	property observation_window
+		dataType: string
+		lineageTag: 93a78d52-2265-c3b5-2026-72cf17d13807
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.observation_window
+
+	property device_family
+		dataType: string
+		lineageTag: 55442672-bc98-57b0-9ecb-d2ef6429650d
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.device_family
+
+	property plan_version
+		dataType: string
+		lineageTag: 0b0cda75-5153-99e4-9226-3ed4c8c37c03
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.plan_version
+
+	/// Indikator-Code aus dem PMS-Plan.
+	property code
+		dataType: string
+		lineageTag: a91ebbc4-ca66-446e-9ee4-77c049c94097
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.code
+
+	/// Signifikanzniveau des Poisson-Tests (Standard 0,05).
+	property alpha
+		dataType: double
+		lineageTag: a2ec5c78-a519-4496-8a95-3235c5491102
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.alpha
+
+	/// Anzahl Quartale der Baseline (Standard 8).
+	property baseline_quarters
+		dataType: int64
+		lineageTag: bad859ec-cfde-46ab-b29d-99102cecef5a
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.baseline_quarters
+
+	/// Optionaler IMDRF-Filter, bereinigt; leer = alle Codes.
+	property imdrf_code
+		dataType: string
+		lineageTag: 83f6ada3-bc4e-4406-8151-aa545e0edbcf
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.imdrf_code
+
+	/// Optionaler Marktfilter, bereinigt; leer = alle Märkte.
+	property market
+		dataType: string
+		lineageTag: 28a61418-7db8-4d24-825c-52bf52d05305
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.market
+
+	/// true = nur schwerwiegende, false = nur nicht schwerwiegende Vorkommnisse (Art. 88), leer = alle.
+	property serious_only
+		dataType: boolean
+		lineageTag: 3b1666a7-4967-4217-9ea2-6885a5930001
+		backingConfiguration
+			valueColumn: dim_pms_plan_indicator.serious_only
+

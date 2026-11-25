@@ -1,0 +1,368 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 10627 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.4 812 Td (TD-SDC-03 Rev. F) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 2) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Auszug Risikomanagementakte \(ISO 14971:2019\) – SpinaDisc C) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (Gefährdungsanalyse, Risikobewertung, Risikobeherrschung, Restrisiko \(MDR Anhang I Abschn. 3, Anhang II) Tj ET 0 0 0 rg
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 743.0 Td (Abschn. 5\)) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 717.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 722.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 690.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 695.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 690.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 695.4 Td (TD-SDC-03 / Rev. F) Tj ET
+0.5 w 0.55 G 50.0 673.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 678.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 673.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 678.4 Td (Freigegeben / 2025-10-30) Tj ET
+0.5 w 0.55 G 50.0 656.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 661.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 656.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 661.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 639.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 644.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 639.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 644.4 Td (SpinaDisc C / SDC-6) Tj ET
+0.5 w 0.55 G 50.0 622.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 627.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 622.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 627.4 Td (B-UDI-IEMF-SDC / 05391234500055) Tj ET
+0.5 w 0.55 G 50.0 605.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 610.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 605.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 610.4 Td (P0912010201 / Spine) Tj ET
+0.5 w 0.55 G 50.0 577.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 593.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 582.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 577.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 593.4 Td (NB9901-TE-2021-0077 – EU type-examination certificate \(Annex X\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 549.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 565.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 549.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 565.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 554.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 515.0 Td (A Geltungsbereich und Bewertungsschema) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 499.0 Td (Schweregrad S: 1 vernachlässigbar, 2 gering, 3 ernst, 4 kritisch, 5 katastrophal. Wahrscheinlichkeit P: 1) Tj ET
+BT /F1 9.5 Tf 50.0 486.0 Td (unwahrscheinlich \(< 10^-6\) bis 5 häufig \(> 10^-2\) je Implantat und Jahr. Risikoindex R = S x P; R <= 4 akzeptabel,) Tj ET
+BT /F1 9.5 Tf 50.0 473.0 Td (5-12 ALARP \(Nutzen-Risiko-Bewertung erforderlich\), >= 15 nicht akzeptabel. Die dokumentierte Rate je 1000) Tj ET
+BT /F1 9.5 Tf 50.0 460.0 Td (Implantate und Quartal ist die Referenz für die Trendbewertung im PMS \(Art. 88 MDR\) und für die Bewertung neuer) Tj ET
+BT /F1 9.5 Tf 50.0 447.0 Td (Vigilanzfälle.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 417.0 Td (B Gefährdungsübersicht) Tj ET 0 0 0 rg
+0.86 g 50 386.4 495 25.6 re f 0 g
+0.5 w 0.55 G 50.0 386.4 61.9 25.6 re S 0 G
+BT /F2 7.4 Tf 53.0 401.6 Td (ID) Tj ET
+0.5 w 0.55 G 111.9 386.4 128.9 25.6 re S 0 G
+BT /F2 7.4 Tf 114.9 401.6 Td (Gefährdung) Tj ET
+0.5 w 0.55 G 240.8 386.4 46.4 25.6 re S 0 G
+BT /F2 7.4 Tf 243.8 401.6 Td (IMDRF) Tj ET
+0.5 w 0.55 G 287.2 386.4 20.6 25.6 re S 0 G
+BT /F2 7.4 Tf 290.2 401.6 Td (S) Tj ET
+0.5 w 0.55 G 307.8 386.4 25.8 25.6 re S 0 G
+BT /F2 7.4 Tf 310.8 401.6 Td (P vor) Tj ET
+0.5 w 0.55 G 333.6 386.4 30.9 25.6 re S 0 G
+BT /F2 7.4 Tf 336.6 401.6 Td (P nach) Tj ET
+0.5 w 0.55 G 364.5 386.4 30.9 25.6 re S 0 G
+BT /F2 7.4 Tf 367.5 401.6 Td (R) Tj ET
+BT /F2 7.4 Tf 367.5 391.8 Td (nach) Tj ET
+0.5 w 0.55 G 395.5 386.4 51.6 25.6 re S 0 G
+BT /F2 7.4 Tf 398.5 401.6 Td (Erwartete) Tj ET
+BT /F2 7.4 Tf 398.5 391.8 Td (NW \(IFU\)) Tj ET
+0.5 w 0.55 G 447.0 386.4 61.9 25.6 re S 0 G
+BT /F2 7.4 Tf 450.0 401.6 Td (Rate /1000) Tj ET
+BT /F2 7.4 Tf 450.0 391.8 Td (/Quartal) Tj ET
+0.5 w 0.55 G 508.9 386.4 36.1 25.6 re S 0 G
+BT /F2 7.4 Tf 511.9 401.6 Td (Abschn.) Tj ET
+0.5 w 0.55 G 50.0 370.6 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 376.0 Td (HAZ-SDC-02) Tj ET
+0.5 w 0.55 G 111.9 370.6 128.9 15.8 re S 0 G
+BT /F1 7.4 Tf 114.9 376.0 Td (Migration der Prothese) Tj ET
+0.5 w 0.55 G 240.8 370.6 46.4 15.8 re S 0 G
+BT /F1 7.4 Tf 243.8 376.0 Td (A010402) Tj ET
+0.5 w 0.55 G 287.2 370.6 20.6 15.8 re S 0 G
+BT /F1 7.4 Tf 290.2 376.0 Td (3) Tj ET
+0.5 w 0.55 G 307.8 370.6 25.8 15.8 re S 0 G
+BT /F1 7.4 Tf 310.8 376.0 Td (3) Tj ET
+0.5 w 0.55 G 333.6 370.6 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 336.6 376.0 Td (2) Tj ET
+0.5 w 0.55 G 364.5 370.6 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 367.5 376.0 Td (6) Tj ET
+0.5 w 0.55 G 395.5 370.6 51.6 15.8 re S 0 G
+BT /F1 7.4 Tf 398.5 376.0 Td (ja) Tj ET
+0.5 w 0.55 G 447.0 370.6 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 450.0 376.0 Td (0,60) Tj ET
+0.5 w 0.55 G 508.9 370.6 36.1 15.8 re S 0 G
+BT /F1 7.4 Tf 511.9 376.0 Td (6.3) Tj ET
+0.5 w 0.55 G 50.0 345.0 61.9 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 360.2 Td (HAZ-SDC-08) Tj ET
+0.5 w 0.55 G 111.9 345.0 128.9 25.6 re S 0 G
+BT /F1 7.4 Tf 114.9 360.2 Td (Ösophagusverletzung / schwere) Tj ET
+BT /F1 7.4 Tf 114.9 350.4 Td (Dysphagie durch anteriore Migration) Tj ET
+0.5 w 0.55 G 240.8 345.0 46.4 25.6 re S 0 G
+BT /F1 7.4 Tf 243.8 360.2 Td (A010402) Tj ET
+0.5 w 0.55 G 287.2 345.0 20.6 25.6 re S 0 G
+BT /F1 7.4 Tf 290.2 360.2 Td (5) Tj ET
+0.5 w 0.55 G 307.8 345.0 25.8 25.6 re S 0 G
+BT /F1 7.4 Tf 310.8 360.2 Td (2) Tj ET
+0.5 w 0.55 G 333.6 345.0 30.9 25.6 re S 0 G
+BT /F1 7.4 Tf 336.6 360.2 Td (1) Tj ET
+0.5 w 0.55 G 364.5 345.0 30.9 25.6 re S 0 G
+BT /F1 7.4 Tf 367.5 360.2 Td (5) Tj ET
+0.5 w 0.55 G 395.5 345.0 51.6 25.6 re S 0 G
+BT /F1 7.4 Tf 398.5 360.2 Td (nein) Tj ET
+0.5 w 0.55 G 447.0 345.0 61.9 25.6 re S 0 G
+BT /F1 7.4 Tf 450.0 360.2 Td (0,10) Tj ET
+0.5 w 0.55 G 508.9 345.0 36.1 25.6 re S 0 G
+BT /F1 7.4 Tf 511.9 360.2 Td (6.4) Tj ET
+0.5 w 0.55 G 50.0 329.2 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 334.6 Td (HAZ-SDC-04) Tj ET
+0.5 w 0.55 G 111.9 329.2 128.9 15.8 re S 0 G
+BT /F1 7.4 Tf 114.9 334.6 Td (Subsidence \(Einsinken\)) Tj ET
+0.5 w 0.55 G 240.8 329.2 46.4 15.8 re S 0 G
+BT /F1 7.4 Tf 243.8 334.6 Td (E1627) Tj ET
+0.5 w 0.55 G 287.2 329.2 20.6 15.8 re S 0 G
+BT /F1 7.4 Tf 290.2 334.6 Td (2) Tj ET
+0.5 w 0.55 G 307.8 329.2 25.8 15.8 re S 0 G
+BT /F1 7.4 Tf 310.8 334.6 Td (3) Tj ET
+0.5 w 0.55 G 333.6 329.2 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 336.6 334.6 Td (3) Tj ET
+0.5 w 0.55 G 364.5 329.2 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 367.5 334.6 Td (6) Tj ET
+0.5 w 0.55 G 395.5 329.2 51.6 15.8 re S 0 G
+BT /F1 7.4 Tf 398.5 334.6 Td (ja) Tj ET
+0.5 w 0.55 G 447.0 329.2 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 450.0 334.6 Td (0,80) Tj ET
+0.5 w 0.55 G 508.9 329.2 36.1 15.8 re S 0 G
+BT /F1 7.4 Tf 511.9 334.6 Td (6.5) Tj ET
+0.5 w 0.55 G 50.0 313.4 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 318.8 Td (HAZ-SDC-06) Tj ET
+0.5 w 0.55 G 111.9 313.4 128.9 15.8 re S 0 G
+BT /F1 7.4 Tf 114.9 318.8 Td (Heterotope Ossifikation) Tj ET
+0.5 w 0.55 G 240.8 313.4 46.4 15.8 re S 0 G
+BT /F1 7.4 Tf 243.8 318.8 Td (E2402) Tj ET
+0.5 w 0.55 G 287.2 313.4 20.6 15.8 re S 0 G
+BT /F1 7.4 Tf 290.2 318.8 Td (2) Tj ET
+0.5 w 0.55 G 307.8 313.4 25.8 15.8 re S 0 G
+BT /F1 7.4 Tf 310.8 318.8 Td (4) Tj ET
+0.5 w 0.55 G 333.6 313.4 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 336.6 318.8 Td (4) Tj ET
+0.5 w 0.55 G 364.5 313.4 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 367.5 318.8 Td (8) Tj ET
+0.5 w 0.55 G 395.5 313.4 51.6 15.8 re S 0 G
+BT /F1 7.4 Tf 398.5 318.8 Td (ja) Tj ET
+0.5 w 0.55 G 447.0 313.4 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 450.0 318.8 Td (3,00) Tj ET
+0.5 w 0.55 G 508.9 313.4 36.1 15.8 re S 0 G
+BT /F1 7.4 Tf 511.9 318.8 Td (6.6) Tj ET
+BT /F2 10.5 Tf 50.0 284.9 Td (6.3 HAZ-SDC-02 – Migration der Prothese) Tj ET
+0.5 w 0.55 G 50.0 251.9 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 268.3 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 251.9 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 268.3 Td (Unzureichende Primärstabilität \(Kiel, Rauheit, Endplattenpräparation\) ->) Tj ET
+BT /F1 8.6 Tf 201.5 257.3 Td (anteriore/posteriore Verlagerung) Tj ET
+0.5 w 0.55 G 50.0 234.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 240.3 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 234.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 240.3 Td (Dysphagie, Revision) Tj ET
+0.5 w 0.55 G 50.0 217.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 223.3 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 217.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 223.3 Td (A010402) Tj ET
+0.5 w 0.55 G 50.0 189.9 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 206.3 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 189.9 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 206.3 Td (1 Bandscheibenprothese SpinaDisc-C SDC-6; 1.1 Endplatte kranial; 1.1.1 Kiel kranial;) Tj ET
+BT /F1 8.6 Tf 201.5 195.3 Td (1.2 Endplatte kaudal mit Kiel; 1.4 Knochenkontaktbeschichtung VPS-Ti) Tj ET
+0.5 w 0.55 G 50.0 161.9 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 178.3 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 161.9 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 178.3 Td (Design: Push-out >= 150 N \(DV-SDC-03\). Produktion: Kielhöhe 2,90-3,10 mm, Rz) Tj ET
+BT /F1 8.6 Tf 201.5 167.3 Td (60-120 µm, Push-out-Stichprobe je Los. Information: IFU 6.3) Tj ET
+0.5 w 0.55 G 50.0 144.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 150.3 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 144.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 150.3 Td (DV-SDC-03; Chargenprüfung) Tj ET
+0.5 w 0.55 G 50.0 127.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 133.3 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 127.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 133.3 Td (ja) Tj ET
+0.5 w 0.55 G 50.0 110.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 116.3 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 110.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 116.3 Td (0,60 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 93.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 99.3 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 93.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 99.3 Td (akzeptabel) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 6916 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.4 812 Td (TD-SDC-03 Rev. F) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 2) Tj ET
+BT /F2 10.5 Tf 50.0 769.5 Td (6.4 HAZ-SDC-08 – Ösophagusverletzung / schwere Dysphagie durch anteriore Migration) Tj ET
+0.5 w 0.55 G 50.0 747.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 752.9 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 747.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 752.9 Td (Anteriore Migration > 3 mm -> Kontakt mit Ösophagus) Tj ET
+0.5 w 0.55 G 50.0 730.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 735.9 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 730.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 735.9 Td (Perforation, Notfall-OP) Tj ET
+0.5 w 0.55 G 50.0 713.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 718.9 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 713.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 718.9 Td (A010402) Tj ET
+0.5 w 0.55 G 50.0 696.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 701.9 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 696.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 701.9 Td (1.1.1 Kiel kranial) Tj ET
+0.5 w 0.55 G 50.0 679.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 684.9 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 679.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 684.9 Td (wie HAZ-SDC-02; radiologische Kontrolle nach 6 Wochen und 12 Monaten \(IFU 6.3\)) Tj ET
+0.5 w 0.55 G 50.0 662.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 667.9 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 662.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 667.9 Td (DV-SDC-03) Tj ET
+0.5 w 0.55 G 50.0 645.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 650.9 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 645.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 650.9 Td (nein – Häufung ist als Signal zu bewerten) Tj ET
+0.5 w 0.55 G 50.0 628.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 633.9 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 628.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 633.9 Td (0,10 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 611.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 616.9 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 611.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 616.9 Td (akzeptabel) Tj ET
+BT /F2 10.5 Tf 50.0 583.0 Td (6.5 HAZ-SDC-04 – Subsidence \(Einsinken\)) Tj ET
+0.5 w 0.55 G 50.0 561.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 566.4 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 561.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 566.4 Td (Endplattenschwäche, Osteopenie) Tj ET
+0.5 w 0.55 G 50.0 544.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 549.4 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 544.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 549.4 Td (Höhenverlust, Schmerz) Tj ET
+0.5 w 0.55 G 50.0 527.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 532.4 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 527.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 532.4 Td (E1627) Tj ET
+0.5 w 0.55 G 50.0 499.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 515.4 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 499.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 515.4 Td (1 Bandscheibenprothese SpinaDisc-C SDC-6; 1.2 Endplatte kaudal mit Kiel; 1.3) Tj ET
+BT /F1 8.6 Tf 201.5 504.4 Td (Gleitkern) Tj ET
+0.5 w 0.55 G 50.0 482.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 487.4 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 482.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 487.4 Td (Footprint-Auswahl, Kontraindikation Osteoporose) Tj ET
+0.5 w 0.55 G 50.0 465.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 470.4 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 465.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 470.4 Td (ASTM F2267) Tj ET
+0.5 w 0.55 G 50.0 448.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 453.4 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 448.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 453.4 Td (ja) Tj ET
+0.5 w 0.55 G 50.0 431.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 436.4 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 431.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 436.4 Td (0,80 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 414.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 419.4 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 414.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 419.4 Td (akzeptabel) Tj ET
+BT /F2 10.5 Tf 50.0 385.5 Td (6.6 HAZ-SDC-06 – Heterotope Ossifikation) Tj ET
+0.5 w 0.55 G 50.0 363.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 368.9 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 363.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 368.9 Td (Knochenbildung um Implantat) Tj ET
+0.5 w 0.55 G 50.0 346.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 351.9 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 346.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 351.9 Td (Bewegungsverlust) Tj ET
+0.5 w 0.55 G 50.0 329.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 334.9 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 329.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 334.9 Td (E2402) Tj ET
+0.5 w 0.55 G 50.0 312.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 317.9 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 312.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 317.9 Td (1.4 Knochenkontaktbeschichtung VPS-Ti) Tj ET
+0.5 w 0.55 G 50.0 295.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 300.9 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 295.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 300.9 Td (IFU 6.3 \(erwartete Nebenwirkung\), NSAR-Prophylaxe optional) Tj ET
+0.5 w 0.55 G 50.0 278.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 283.9 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 278.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 283.9 Td (klinische Daten) Tj ET
+0.5 w 0.55 G 50.0 261.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 266.9 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 261.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 266.9 Td (ja) Tj ET
+0.5 w 0.55 G 50.0 244.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 249.9 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 244.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 249.9 Td (3,00 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 227.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 232.9 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 227.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 232.9 Td (akzeptabel) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 193.5 Td (C Gesamtrestrisiko) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 177.5 Td (Das Gesamtrestrisiko ist unter Berücksichtigung des klinischen Nutzens akzeptabel. Die Risikomanagementakte wird) Tj ET
+BT /F1 9.5 Tf 50.0 164.5 Td (bei neuen PMS-Daten, Vigilanzfällen, Trendmeldungen und relevanten Änderungen von Lieferanten/Prozessen \(siehe) Tj ET
+BT /F1 9.5 Tf 50.0 151.5 Td (Chargenfreigaben\) aktualisiert.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Title (TD-SDC-03 Risikomanagement-Auszug) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000011136 00000 n 
+0000011272 00000 n 
+0000018240 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+18395
+%%EOF

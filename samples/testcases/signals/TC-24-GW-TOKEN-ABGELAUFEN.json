@@ -1,0 +1,36 @@
+{
+  "sampleId": "TC-24-GW-TOKEN-ABGELAUFEN",
+  "scenario": "testcase",
+  "testCase": "TC-24",
+  "flow": "gateway:expired_token",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 2,
+    "channel": "EUDAMED",
+    "gatewayFault": "expired_token",
+    "gateway": "Expired EUDAMED token: submission FAILED (ackCode ERROR), case SUBMISSION_FAILED; after edit, re-approve and resend ACKNOWLEDGED.",
+    "sphtCheck": "REVIEW_REQUIRED (RISK_AGENT rate signal) -> CONFIRM",
+    "deadlineNote": "Order-dependent: after the baseline and TC-15...TC-19 the quarterly rate of the device family exceeds its baseline (p < 0.05); the risk agent proposes SPHT, the 2-day deadline is protected until the medical reviewer decides; the driver confirms. Injected alone: 15 days."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "IE",
+    "reporter": "Cork Example Heart Centre (fictional)",
+    "title": "Hospital report: Leaflet thrombosis",
+    "narrative": "54-year-old male patient, AortaValve TX (Lot AVTX-2025-047). Leaflet thrombosis with valve-in-valve reintervention.",
+    "device": {
+      "tradeName": "AortaValve TX",
+      "udiDi": "05391234500017",
+      "lot": "AVTX-2025-047"
+    },
+    "patient": {
+      "ageYears": 54,
+      "sex": "M"
+    },
+    "externalRef": "TC-24-GW-TOKEN-ABGELAUFEN"
+  }
+}

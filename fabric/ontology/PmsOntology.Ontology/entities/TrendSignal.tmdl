@@ -1,0 +1,80 @@
+/// Statistisches Trendsignal (Indikator, Fenster, Wert, Schwelle, Verletzung) – RefArch E-10.
+entity TrendSignal
+	lineageTag: 96be29f4-580b-b87b-2305-dab40410587e
+	backingTable: fact_trend_signal
+	keyProperty: trend_signal_id
+	synonym Trend
+	synonym Trendsignal
+
+	property trend_signal_id
+		dataType: string
+		lineageTag: c3c18055-7740-c238-394e-7feefec781cf
+		backingConfiguration
+			valueColumn: fact_trend_signal.trend_signal_id
+
+	property indicator_id
+		dataType: string
+		lineageTag: 579f8da2-8397-d887-5485-7c6da8a089dc
+		backingConfiguration
+			valueColumn: fact_trend_signal.indicator_id
+
+	property device_family
+		dataType: string
+		lineageTag: 2f2fa0d7-3a87-1ba6-36a1-2299096c7a97
+		backingConfiguration
+			valueColumn: fact_trend_signal.device_family
+
+	property imdrf_code
+		dataType: string
+		lineageTag: 43e9891c-925f-a289-0974-fe22aaad4dd2
+		backingConfiguration
+			valueColumn: fact_trend_signal.imdrf_code
+
+	property market
+		dataType: string
+		lineageTag: 08c33cc5-e4d9-3100-07ee-9755df660def
+		backingConfiguration
+			valueColumn: fact_trend_signal.market
+
+	property window_start
+		dataType: dateTime
+		lineageTag: 9069c942-d6d5-ca4a-f79b-033530934132
+		backingConfiguration
+			valueColumn: fact_trend_signal.window_start
+
+	property window_end
+		dataType: dateTime
+		lineageTag: bb0ab07d-90d3-96fe-3b60-9e0bd1cd3fe3
+		backingConfiguration
+			valueColumn: fact_trend_signal.window_end
+
+	property value
+		dataType: double
+		lineageTag: 88f42f2b-44aa-c18a-1ddd-ac3a8d6084b9
+		backingConfiguration
+			valueColumn: fact_trend_signal.value
+
+	property threshold
+		dataType: double
+		lineageTag: fc649854-79b2-18c6-4986-9090b22810ce
+		backingConfiguration
+			valueColumn: fact_trend_signal.threshold
+
+	property is_breach
+		dataType: boolean
+		lineageTag: 2cc0a691-996f-c5b1-b26f-4cf11e445452
+		backingConfiguration
+			valueColumn: fact_trend_signal.is_breach
+
+	property method
+		dataType: string
+		lineageTag: 3ebac1b5-df2c-8547-bbe4-ce3a7a22c8db
+		backingConfiguration
+			valueColumn: fact_trend_signal.method
+
+	property case_id
+		dataType: string
+		lineageTag: 3c4302db-8d1a-9368-2020-ca613de8ccb3
+		backingConfiguration
+			valueColumn: fact_trend_signal.case_id
+

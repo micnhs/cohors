@@ -1,0 +1,30 @@
+/// Human decisions on AI proposals and overrides
+table kpi_ai_override
+	lineageTag: 8a4c942a-19d6-44c4-ba8d-2b4536032cac
+
+	/// Share of human decisions that changed the AI proposal (AI governance)
+	measure 'AI Override Rate %' = ROUND ( DIVIDE ( SUM ( kpi_ai_override[overridden] ) * 100, SUM ( kpi_ai_override[decisions] ), 0 ), 1 )
+		formatString: 0.0
+		displayFolder: 3 Operations
+		lineageTag: dab9fb6b-8008-4241-a4e2-dd33960704fb
+
+	column decisions
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: decisions
+		lineageTag: e9d2f1ed-6446-4a1f-a325-ed443a697d87
+
+	column overridden
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: overridden
+		lineageTag: 8b60e48b-4ab0-4d92-b2b9-205795c341d8
+
+	partition kpi_ai_override = entity
+		mode: directLake
+		source
+			entityName: v_kpi_ai_override
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

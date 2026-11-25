@@ -1,0 +1,371 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 10484 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 478.8 812 Td (TD-LRV-03 Rev. F) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 2) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Auszug Risikomanagementakte \(ISO 14971:2019\) – Lorvinta) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (Gefährdungsanalyse, Risikobewertung, Risikobeherrschung, Restrisiko \(MDR Anhang I Abschn. 3, Anhang II) Tj ET 0 0 0 rg
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 743.0 Td (Abschn. 5\)) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 717.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 722.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 690.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 695.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 690.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 695.4 Td (TD-LRV-03 / Rev. F) Tj ET
+0.5 w 0.55 G 50.0 673.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 678.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 673.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 678.4 Td (Freigegeben / 2025-10-30) Tj ET
+0.5 w 0.55 G 50.0 656.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 661.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 656.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 661.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 639.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 644.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 639.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 644.4 Td (Lorvinta / LRV-CR-4) Tj ET
+0.5 w 0.55 G 50.0 622.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 627.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 622.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 627.4 Td (B-UDI-IEMF-LRV / 05391234500048) Tj ET
+0.5 w 0.55 G 50.0 605.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 610.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 605.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 610.4 Td (P0909010101 / Knee) Tj ET
+0.5 w 0.55 G 50.0 577.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 593.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 582.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 577.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 593.4 Td (NB9901-TD-2024-0102 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 582.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 549.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 565.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 549.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 565.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 554.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 515.0 Td (A Geltungsbereich und Bewertungsschema) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 499.0 Td (Schweregrad S: 1 vernachlässigbar, 2 gering, 3 ernst, 4 kritisch, 5 katastrophal. Wahrscheinlichkeit P: 1) Tj ET
+BT /F1 9.5 Tf 50.0 486.0 Td (unwahrscheinlich \(< 10^-6\) bis 5 häufig \(> 10^-2\) je Implantat und Jahr. Risikoindex R = S x P; R <= 4 akzeptabel,) Tj ET
+BT /F1 9.5 Tf 50.0 473.0 Td (5-12 ALARP \(Nutzen-Risiko-Bewertung erforderlich\), >= 15 nicht akzeptabel. Die dokumentierte Rate je 1000) Tj ET
+BT /F1 9.5 Tf 50.0 460.0 Td (Implantate und Quartal ist die Referenz für die Trendbewertung im PMS \(Art. 88 MDR\) und für die Bewertung neuer) Tj ET
+BT /F1 9.5 Tf 50.0 447.0 Td (Vigilanzfälle.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 417.0 Td (B Gefährdungsübersicht) Tj ET 0 0 0 rg
+0.86 g 50 386.4 495 25.6 re f 0 g
+0.5 w 0.55 G 50.0 386.4 61.9 25.6 re S 0 G
+BT /F2 7.4 Tf 53.0 401.6 Td (ID) Tj ET
+0.5 w 0.55 G 111.9 386.4 128.9 25.6 re S 0 G
+BT /F2 7.4 Tf 114.9 401.6 Td (Gefährdung) Tj ET
+0.5 w 0.55 G 240.8 386.4 46.4 25.6 re S 0 G
+BT /F2 7.4 Tf 243.8 401.6 Td (IMDRF) Tj ET
+0.5 w 0.55 G 287.2 386.4 20.6 25.6 re S 0 G
+BT /F2 7.4 Tf 290.2 401.6 Td (S) Tj ET
+0.5 w 0.55 G 307.8 386.4 25.8 25.6 re S 0 G
+BT /F2 7.4 Tf 310.8 401.6 Td (P vor) Tj ET
+0.5 w 0.55 G 333.6 386.4 30.9 25.6 re S 0 G
+BT /F2 7.4 Tf 336.6 401.6 Td (P nach) Tj ET
+0.5 w 0.55 G 364.5 386.4 30.9 25.6 re S 0 G
+BT /F2 7.4 Tf 367.5 401.6 Td (R) Tj ET
+BT /F2 7.4 Tf 367.5 391.8 Td (nach) Tj ET
+0.5 w 0.55 G 395.5 386.4 51.6 25.6 re S 0 G
+BT /F2 7.4 Tf 398.5 401.6 Td (Erwartete) Tj ET
+BT /F2 7.4 Tf 398.5 391.8 Td (NW \(IFU\)) Tj ET
+0.5 w 0.55 G 447.0 386.4 61.9 25.6 re S 0 G
+BT /F2 7.4 Tf 450.0 401.6 Td (Rate /1000) Tj ET
+BT /F2 7.4 Tf 450.0 391.8 Td (/Quartal) Tj ET
+0.5 w 0.55 G 508.9 386.4 36.1 25.6 re S 0 G
+BT /F2 7.4 Tf 511.9 401.6 Td (Abschn.) Tj ET
+0.5 w 0.55 G 50.0 370.6 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 376.0 Td (HAZ-LRV-04) Tj ET
+0.5 w 0.55 G 111.9 370.6 128.9 15.8 re S 0 G
+BT /F1 7.4 Tf 114.9 376.0 Td (Instabilität / Revision) Tj ET
+0.5 w 0.55 G 240.8 370.6 46.4 15.8 re S 0 G
+BT /F1 7.4 Tf 243.8 376.0 Td (E1615) Tj ET
+0.5 w 0.55 G 287.2 370.6 20.6 15.8 re S 0 G
+BT /F1 7.4 Tf 290.2 376.0 Td (3) Tj ET
+0.5 w 0.55 G 307.8 370.6 25.8 15.8 re S 0 G
+BT /F1 7.4 Tf 310.8 376.0 Td (3) Tj ET
+0.5 w 0.55 G 333.6 370.6 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 336.6 376.0 Td (2) Tj ET
+0.5 w 0.55 G 364.5 370.6 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 367.5 376.0 Td (6) Tj ET
+0.5 w 0.55 G 395.5 370.6 51.6 15.8 re S 0 G
+BT /F1 7.4 Tf 398.5 376.0 Td (nein) Tj ET
+0.5 w 0.55 G 447.0 370.6 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 450.0 376.0 Td (0,30) Tj ET
+0.5 w 0.55 G 508.9 370.6 36.1 15.8 re S 0 G
+BT /F1 7.4 Tf 511.9 376.0 Td (4.1) Tj ET
+0.5 w 0.55 G 50.0 345.0 61.9 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 360.2 Td (HAZ-LRV-06) Tj ET
+0.5 w 0.55 G 111.9 345.0 128.9 25.6 re S 0 G
+BT /F1 7.4 Tf 114.9 360.2 Td (Aseptische Lockerung der Tibia) Tj ET
+BT /F1 7.4 Tf 114.9 350.4 Td (durch Zement-Implantat-Debonding) Tj ET
+0.5 w 0.55 G 240.8 345.0 46.4 25.6 re S 0 G
+BT /F1 7.4 Tf 243.8 360.2 Td (A0103) Tj ET
+0.5 w 0.55 G 287.2 345.0 20.6 25.6 re S 0 G
+BT /F1 7.4 Tf 290.2 360.2 Td (3) Tj ET
+0.5 w 0.55 G 307.8 345.0 25.8 25.6 re S 0 G
+BT /F1 7.4 Tf 310.8 360.2 Td (3) Tj ET
+0.5 w 0.55 G 333.6 345.0 30.9 25.6 re S 0 G
+BT /F1 7.4 Tf 336.6 360.2 Td (2) Tj ET
+0.5 w 0.55 G 364.5 345.0 30.9 25.6 re S 0 G
+BT /F1 7.4 Tf 367.5 360.2 Td (6) Tj ET
+0.5 w 0.55 G 395.5 345.0 51.6 25.6 re S 0 G
+BT /F1 7.4 Tf 398.5 360.2 Td (nein) Tj ET
+0.5 w 0.55 G 447.0 345.0 61.9 25.6 re S 0 G
+BT /F1 7.4 Tf 450.0 360.2 Td (0,40) Tj ET
+0.5 w 0.55 G 508.9 345.0 36.1 25.6 re S 0 G
+BT /F1 7.4 Tf 511.9 360.2 Td (4.2) Tj ET
+0.5 w 0.55 G 50.0 329.2 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 334.6 Td (HAZ-LRV-11) Tj ET
+0.5 w 0.55 G 111.9 329.2 128.9 15.8 re S 0 G
+BT /F1 7.4 Tf 114.9 334.6 Td (Postoperativer Schmerz) Tj ET
+0.5 w 0.55 G 240.8 329.2 46.4 15.8 re S 0 G
+BT /F1 7.4 Tf 243.8 334.6 Td (E2330) Tj ET
+0.5 w 0.55 G 287.2 329.2 20.6 15.8 re S 0 G
+BT /F1 7.4 Tf 290.2 334.6 Td (2) Tj ET
+0.5 w 0.55 G 307.8 329.2 25.8 15.8 re S 0 G
+BT /F1 7.4 Tf 310.8 334.6 Td (4) Tj ET
+0.5 w 0.55 G 333.6 329.2 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 336.6 334.6 Td (4) Tj ET
+0.5 w 0.55 G 364.5 329.2 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 367.5 334.6 Td (8) Tj ET
+0.5 w 0.55 G 395.5 329.2 51.6 15.8 re S 0 G
+BT /F1 7.4 Tf 398.5 334.6 Td (ja) Tj ET
+0.5 w 0.55 G 447.0 329.2 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 450.0 334.6 Td (1,20) Tj ET
+0.5 w 0.55 G 508.9 329.2 36.1 15.8 re S 0 G
+BT /F1 7.4 Tf 511.9 334.6 Td (8.1) Tj ET
+0.5 w 0.55 G 50.0 313.4 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 318.8 Td (HAZ-LRV-08) Tj ET
+0.5 w 0.55 G 111.9 313.4 128.9 15.8 re S 0 G
+BT /F1 7.4 Tf 114.9 318.8 Td (Periprothetische Infektion) Tj ET
+0.5 w 0.55 G 240.8 313.4 46.4 15.8 re S 0 G
+BT /F1 7.4 Tf 243.8 318.8 Td (A18) Tj ET
+0.5 w 0.55 G 287.2 313.4 20.6 15.8 re S 0 G
+BT /F1 7.4 Tf 290.2 318.8 Td (4) Tj ET
+0.5 w 0.55 G 307.8 313.4 25.8 15.8 re S 0 G
+BT /F1 7.4 Tf 310.8 318.8 Td (3) Tj ET
+0.5 w 0.55 G 333.6 313.4 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 336.6 318.8 Td (3) Tj ET
+0.5 w 0.55 G 364.5 313.4 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 367.5 318.8 Td (12) Tj ET
+0.5 w 0.55 G 395.5 313.4 51.6 15.8 re S 0 G
+BT /F1 7.4 Tf 398.5 318.8 Td (ja) Tj ET
+0.5 w 0.55 G 447.0 313.4 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 450.0 318.8 Td (2,00) Tj ET
+0.5 w 0.55 G 508.9 313.4 36.1 15.8 re S 0 G
+BT /F1 7.4 Tf 511.9 318.8 Td (8.2) Tj ET
+BT /F2 10.5 Tf 50.0 284.9 Td (4.1 HAZ-LRV-04 – Instabilität / Revision) Tj ET
+0.5 w 0.55 G 50.0 262.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 268.3 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 262.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 268.3 Td (Bandinsuffizienz, Fehlpositionierung) Tj ET
+0.5 w 0.55 G 50.0 245.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 251.3 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 245.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 251.3 Td (Instabilitätsgefühl, Revision) Tj ET
+0.5 w 0.55 G 50.0 228.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 234.3 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 228.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 234.3 Td (E1615) Tj ET
+0.5 w 0.55 G 50.0 200.9 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 217.3 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 200.9 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 217.3 Td (1 Knieendoprothese Lorvinta CR Gr. 4 \(zementiert\); 1.1 Femurkomponente CR; 1.3) Tj ET
+BT /F1 8.6 Tf 201.5 206.3 Td (Tibia-Inlay CR; 1.3.1 Verriegelungsmechanismus \(Snap-fit\)) Tj ET
+0.5 w 0.55 G 50.0 183.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 189.3 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 183.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 189.3 Td (Constraint-Prüfung \(DV-LRV-03\), Instrumentarium, OP-Technik) Tj ET
+0.5 w 0.55 G 50.0 166.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 172.3 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 166.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 172.3 Td (DV-LRV-03) Tj ET
+0.5 w 0.55 G 50.0 149.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 155.3 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 149.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 155.3 Td (nein – Häufung ist als Signal zu bewerten) Tj ET
+0.5 w 0.55 G 50.0 132.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 138.3 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 132.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 138.3 Td (0,30 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 115.9 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 121.3 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 115.9 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 121.3 Td (akzeptabel) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 7388 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 478.8 812 Td (TD-LRV-03 Rev. F) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 2) Tj ET
+BT /F2 10.5 Tf 50.0 769.5 Td (4.2 HAZ-LRV-06 – Aseptische Lockerung der Tibia durch Zement-Implantat-Debonding) Tj ET
+0.5 w 0.55 G 50.0 736.5 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 752.9 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 736.5 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 752.9 Td (Unzureichende Rauheit der Unterseite und/oder hochviskoser Zement -> Ablösung an) Tj ET
+BT /F1 8.6 Tf 201.5 741.9 Td (der Grenzfläche -> Mikrobewegung) Tj ET
+0.5 w 0.55 G 50.0 719.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 724.9 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 719.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 724.9 Td (Schmerz, Lockerung, Revision) Tj ET
+0.5 w 0.55 G 50.0 702.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 707.9 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 702.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 707.9 Td (A0103) Tj ET
+0.5 w 0.55 G 50.0 674.5 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 690.9 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 674.5 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 690.9 Td (1 Knieendoprothese Lorvinta CR Gr. 4 \(zementiert\); 1.2 Tibiaplateau; 1.2.1 Zementseite) Tj ET
+BT /F1 8.6 Tf 201.5 679.9 Td (\(Unterseite\) korundgestrahlt; 1.2.2 Kiel / Stem) Tj ET
+0.5 w 0.55 G 50.0 646.5 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 662.9 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 646.5 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 662.9 Td (Design: Ra 3,0-6,0 µm, Grenzflächenfestigkeit >= 4,0 MPa \(DV-LRV-04\). Produktion: Ra) Tj ET
+BT /F1 8.6 Tf 201.5 651.9 Td (je Los. Information: IFU 7.3 Zementiertechnik, mittelviskoser Zement) Tj ET
+0.5 w 0.55 G 50.0 629.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 634.9 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 629.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 634.9 Td (DV-LRV-04; Chargenprüfung Ra) Tj ET
+0.5 w 0.55 G 50.0 612.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 617.9 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 612.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 617.9 Td (nein – Häufung ist als Signal zu bewerten) Tj ET
+0.5 w 0.55 G 50.0 595.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 600.9 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 595.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 600.9 Td (0,40 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 567.5 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 583.9 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 567.5 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 583.9 Td (akzeptabel unter Auflage: Ergänzungstest DV-LRV-07 \(Ra 3,0 µm + HV-Zement\),) Tj ET
+BT /F1 8.6 Tf 201.5 572.9 Td (PMCF-LRV-02 \(RSA\)) Tj ET
+BT /F2 10.5 Tf 50.0 539.0 Td (8.1 HAZ-LRV-11 – Postoperativer Schmerz) Tj ET
+0.5 w 0.55 G 50.0 517.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 522.4 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 517.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 522.4 Td (Weichteilreizung, Patellofemoralschmerz) Tj ET
+0.5 w 0.55 G 50.0 500.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 505.4 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 500.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 505.4 Td (Schmerz ohne Revision) Tj ET
+0.5 w 0.55 G 50.0 483.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 488.4 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 483.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 488.4 Td (E2330) Tj ET
+0.5 w 0.55 G 50.0 466.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 471.4 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 466.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 471.4 Td (1.1 Femurkomponente CR) Tj ET
+0.5 w 0.55 G 50.0 449.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 454.4 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 449.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 454.4 Td (IFU 8.1 \(erwartete Nebenwirkung\)) Tj ET
+0.5 w 0.55 G 50.0 432.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 437.4 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 432.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 437.4 Td (klinische Daten) Tj ET
+0.5 w 0.55 G 50.0 415.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 420.4 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 415.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 420.4 Td (ja) Tj ET
+0.5 w 0.55 G 50.0 398.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 403.4 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 398.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 403.4 Td (1,20 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 381.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 386.4 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 381.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 386.4 Td (akzeptabel) Tj ET
+BT /F2 10.5 Tf 50.0 352.5 Td (8.2 HAZ-LRV-08 – Periprothetische Infektion) Tj ET
+0.5 w 0.55 G 50.0 330.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 335.9 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 330.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 335.9 Td (Kontamination perioperativ / hämatogen) Tj ET
+0.5 w 0.55 G 50.0 313.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 318.9 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 313.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 318.9 Td (Revision, Antibiose) Tj ET
+0.5 w 0.55 G 50.0 296.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 301.9 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 296.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 301.9 Td (A18) Tj ET
+0.5 w 0.55 G 50.0 279.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 284.9 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 279.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 284.9 Td (-) Tj ET
+0.5 w 0.55 G 50.0 251.5 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 267.9 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 251.5 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 267.9 Td (Sterilisation validiert, Sterilbarriere ISO 11607; IFU 8.1 \(in der Regel nicht) Tj ET
+BT /F1 8.6 Tf 201.5 256.9 Td (produktbezogen\)) Tj ET
+0.5 w 0.55 G 50.0 234.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 239.9 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 234.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 239.9 Td (Sterilisationsvalidierung) Tj ET
+0.5 w 0.55 G 50.0 217.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 222.9 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 217.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 222.9 Td (ja) Tj ET
+0.5 w 0.55 G 50.0 200.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 205.9 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 200.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 205.9 Td (2,00 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 183.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 188.9 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 183.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 188.9 Td (akzeptabel) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 149.5 Td (C Gesamtrestrisiko) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 133.5 Td (Das Gesamtrestrisiko ist unter Berücksichtigung des klinischen Nutzens akzeptabel. Die Risikomanagementakte wird) Tj ET
+BT /F1 9.5 Tf 50.0 120.5 Td (bei neuen PMS-Daten, Vigilanzfällen, Trendmeldungen und relevanten Änderungen von Lieferanten/Prozessen \(siehe) Tj ET
+BT /F1 9.5 Tf 50.0 107.5 Td (Chargenfreigaben\) aktualisiert.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Title (TD-LRV-03 Risikomanagement-Auszug) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000010993 00000 n 
+0000011129 00000 n 
+0000018569 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+18724
+%%EOF

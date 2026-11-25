@@ -1,0 +1,36 @@
+%% Cohors – Gesamtarchitektur (Ist-Stand Pilot, Infra aus infra/main.bicep). Quelle für architektur-uebersicht.svg/.png
+flowchart LR
+    U([Fachanwender<br/>Medical · RA · PRRC · Auditor]) -->|HTTPS + Entra-Token| AGW[Application Gateway<br/>WAF_v2 · einzige öffentliche IP]
+    ENTRA[Entra ID<br/>App-Rollen] -.->|OIDC / JWT| U
+
+    subgraph VNET[VNet · Container Apps Environment intern]
+        FE[Frontend<br/>React/nginx]
+        BE[Backend API<br/>FastAPI · Orchestrator<br/>Rules · Statistik · Reporting]
+        JOBS[Container Apps Jobs<br/>Deadline Watch · FSN · Stammdaten<br/>Literatur · Index-Sync]
+        GW[EUDAMED-Gateway<br/>Simulator]
+    end
+    AGW --> FE
+    AGW -->|/api| BE
+    AGW -->|/gateway, /sim| GW
+
+    BE -->|Private Endpoint · MI| SQL[(Azure SQL<br/>Ledger-Tabellen<br/>operative Fallakte)]
+    JOBS -->|Private Endpoint · MI| SQL
+    BE -->|Private Endpoint · MI| BLOB[(Blob Storage<br/>Dokumente · Berichte<br/>Ledger-Digests)]
+    BE -->|HTTPS · MI| FOUNDRY[Microsoft Foundry<br/>Prompt-Agenten<br/>+ Content Understanding]
+    BE -->|HTTPS · MI| SEARCH[AI Search<br/>4 Indizes · Foundry IQ KBs]
+    FOUNDRY -.->|Tool-Calls<br/>an Backend| BE
+    BE -->|Submit / ACK| GW
+    JOBS -->|HTTPS Egress| EXT[Externe Quellen<br/>BfArM · HPRA · MHRA · ANSM<br/>EUDAMED public · PubMed u. a.]
+
+    SQL -.->|Mirroring, optional| FABRIC[Fabric · optional<br/>Mirror · Views · Modell<br/>Ontologie · Data Agent]
+    FABRIC -.->|read-only Kennzahlen<br/>SQL-Fallback| BE
+
+    BE -.->|Secrets · MI| KV[Key Vault]
+    BE -.->|Telemetrie| MON[App Insights<br/>Log Analytics]
+
+    classDef opt stroke-dasharray: 5 5,fill:#f5f5f5,stroke:#888;
+    classDef data fill:#e8f1fb,stroke:#0078d4;
+    classDef ai fill:#f3eafc,stroke:#8661c5;
+    class FABRIC opt;
+    class SQL,BLOB data;
+    class FOUNDRY,SEARCH ai;

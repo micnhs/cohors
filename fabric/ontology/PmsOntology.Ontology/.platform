@@ -1,0 +1,5 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": { "type": "Ontology", "displayName": "PmsOntology", "description": "PMS-Ontology (Fabric IQ) – Entitäten aus Konzept Abschnitt 5, live gebunden an mdb_pms_sql (Views pms_ontology.*)" },
+  "config": { "version": "2.0", "logicalId": "8a3f1c62-4d7b-4e29-b0c5-6e1f2a9d7b33" }
+}

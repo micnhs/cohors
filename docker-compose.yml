@@ -1,0 +1,85 @@
+# PMS Pilot – lokale Gesamtumgebung (Workstreams A–C). Start: .env aus .env.example anlegen und die Pflichtwerte
+# MSSQL_SA_PASSWORD, GATEWAY_API_KEY, GATEWAY_ACK_SECRET setzen, dann docker compose up --build
+# Frontend: http://localhost:5173  ·  Backend: http://localhost:8000/api/docs  ·  EUDAMED-Simulator: http://localhost:8100
+# Alle Ports sind nur an 127.0.0.1 gebunden (nicht aus dem Netz erreichbar).
+# Demo mit Seite EUDAMED-Postfach (Simulator-Admin /sim/admin, ohne Schlüssel): zusätzlich SIM_ADMIN_ENABLED=true in .env.
+name: pms-pilot
+
+x-sa-password: &sa_password ${MSSQL_SA_PASSWORD:?in .env setzen (Vorlage .env.example)}   # nur lokal / Demo
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest   # SQL Server 2022 supports ledger tables
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: *sa_password
+    ports: ["127.0.0.1:1433:1433"]
+    volumes: [sqldata:/var/opt/mssql]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./backend
+      args: {PIP_INDEX_URL: "${PIP_INDEX_URL:-https://pypi.org/simple}"}
+    depends_on:
+      sqlserver: {condition: service_healthy}
+    environment:
+      APP_ENV: local
+      OTEL_SERVICE_NAME: pms-backend
+      AUTH_MODE: demo
+      AGENT_PROVIDER: ${AGENT_PROVIDER:-mock}
+      EXTRACTION_MODE: ${EXTRACTION_MODE:-auto}
+      DATABASE_URL: mssql+pyodbc://sa:${MSSQL_SA_PASSWORD:?in .env setzen (Vorlage .env.example)}@sqlserver:1433/pmsdb?driver=ODBC+Driver+18+for+SQL+Server&Encrypt=yes&TrustServerCertificate=yes
+      EUDAMED_GATEWAY_URL: http://eudamed-gateway:8100
+      # Maschine-zu-Maschine mit dem Gateway (fail closed): X-API-Key auf Gateway-Aufrufe, HMAC-Prüfung der Callbacks
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY:?in .env setzen (Vorlage .env.example)}
+      GATEWAY_ACK_SECRET: ${GATEWAY_ACK_SECRET:?in .env setzen (Vorlage .env.example)}
+      PUBLIC_BASE_URL: http://localhost:8000
+      CORS_ORIGINS: http://localhost:5173
+      DEADLINE_SCHEDULER_INTERVAL: "60"     # In-Process-Deadline-Watch (dev)
+      APPLICATIONINSIGHTS_CONNECTION_STRING: ${APPLICATIONINSIGHTS_CONNECTION_STRING:-}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [backenddata:/app/data]
+
+  eudamed-gateway:
+    build:
+      context: ./eudamed-gateway
+      args: {PIP_INDEX_URL: "${PIP_INDEX_URL:-https://pypi.org/simple}"}
+    depends_on: [backend]
+    environment:
+      APP_ENV: local
+      OTEL_SERVICE_NAME: pms-eudamed-gateway
+      EUDAMED_MODE: SIMULATOR
+      BACKEND_URL: http://backend:8000
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY:?in .env setzen (Vorlage .env.example)}
+      GATEWAY_ACK_SECRET: ${GATEWAY_ACK_SECRET:?in .env setzen (Vorlage .env.example)}
+      PUBLIC_BASE_URL: http://localhost:8100
+      CORS_ORIGINS: http://localhost:5173
+      SIM_ADMIN_ENABLED: ${SIM_ADMIN_ENABLED:-false}   # Standard aus (404); für Demos true in .env
+    ports: ["127.0.0.1:8100:8100"]
+    volumes: [gatewaydata:/data]
+
+  frontend:
+    build:
+      context: ./frontend
+      args: {NPM_CONFIG_REGISTRY: "${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org/}"}
+    depends_on: [backend, eudamed-gateway]
+    environment:
+      # Local run without Application Gateway: the browser calls backend and gateway directly
+      API_BASE_URL: http://localhost:8000/api
+      GATEWAY_BASE_URL: http://localhost:8100/gateway
+      VITE_SIM_BASE_URL: http://localhost:8100/sim
+      VITE_AUTH_MODE: demo
+      VITE_USE_MOCK: "false"
+    ports: ["127.0.0.1:5173:80"]
+
+volumes:
+  sqldata:
+  backenddata:
+  gatewaydata:

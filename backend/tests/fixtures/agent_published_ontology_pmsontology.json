@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/ontology/1.0.0/schema.json",
+  "artifactId": "00000000-0000-4000-8000-000000000101",
+  "workspaceId": "00000000-0000-4000-8000-000000000102",
+  "displayName": "PmsOntology",
+  "elements": [
+    {
+      "id": "Actor",
+      "is_selected": true,
+      "display_name": "Actor",
+      "type": "ontology.entity",
+      "description": "Wirtschaftsakteur (Hersteller, Bevollmächtigter, Importeur) mit SRN (RefArch E-17).",
+      "children": []
+    },
+    {
+      "id": "Case",
+      "is_selected": true,
+      "display_name": "Case",
+      "type": "ontology.entity",
+      "description": "Vigilanzfall/Vorkommnis mit Status, Schweregrad und Meldeentscheidung – RefArch E-04/E-05.",
+      "children": []
+    },
+    {
+      "id": "Certificate",
+      "is_selected": true,
+      "display_name": "Certificate",
+      "type": "ontology.entity",
+      "description": "Zertifikat der Benannten Stelle inkl. Gültigkeit.",
+      "children": []
+    },
+    {
+      "id": "DeviceMaster",
+      "is_selected": true,
+      "display_name": "DeviceMaster",
+      "type": "ontology.entity",
+      "description": "Produktstamm (Basic UDI-DI/UDI-DI, Familie, Klasse III, EMDN) – RefArch E-01.",
+      "children": []
+    },
+    {
+      "id": "ImdrfCode",
+      "is_selected": true,
+      "display_name": "ImdrfCode",
+      "type": "ontology.entity",
+      "description": "IMDRF-Code (Annex A/E/F) zur Kodierung von Vorkommnissen.",
+      "children": []
+    },
+    {
+      "id": "Lot",
+      "is_selected": true,
+      "display_name": "Lot",
+      "type": "ontology.entity",
+      "description": "Charge/Serie eines Produkts (UDI-PI) – RefArch E-02.",
+      "children": []
+    },
+    {
+      "id": "PmsPlanIndicator",
+      "is_selected": true,
+      "display_name": "PmsPlanIndicator",
+      "type": "ontology.entity",
+      "description": "Indikator aus dem PMS-Plan (Methode, Schwelle, Beobachtungsfenster, Version) – RefArch E-22.",
+      "children": []
+    },
+    {
+      "id": "RegulatoryReport",
+      "is_selected": true,
+      "display_name": "RegulatoryReport",
+      "type": "ontology.entity",
+      "description": "Regulatorischer Bericht (MIR, FSCA, Trend/MTR, PSR, PSUR) – RefArch E-08.",
+      "children": []
+    },
+    {
+      "id": "Signal",
+      "is_selected": true,
+      "display_name": "Signal",
+      "type": "ontology.entity",
+      "description": "Eingangssignal (Klinik, Literatur, Behörde, EUDAMED, Qualitätsprüfung, Patient, Social Media) – RefArch E-03.",
+      "children": []
+    },
+    {
+      "id": "Submission",
+      "is_selected": true,
+      "display_name": "Submission",
+      "type": "ontology.entity",
+      "description": "Übermittlung über das EUDAMED-/MHRA-Gateway inkl. ackCode.",
+      "children": []
+    },
+    {
+      "id": "TrendSignal",
+      "is_selected": true,
+      "display_name": "TrendSignal",
+      "type": "ontology.entity",
+      "description": "Statistisches Trendsignal (Indikator, Fenster, Wert, Schwelle, Verletzung) – RefArch E-10.",
+      "children": []
+    }
+  ],
+  "entitiesWithUserAuthoredDescriptions": []
+}

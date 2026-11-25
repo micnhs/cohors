@@ -1,0 +1,27 @@
+# Rule pack GB – Great Britain: UK MDR 2002 (as amended), Part 4A Post-market surveillance (in force 16.06.2025).
+extends: EU
+jurisdiction: GB
+version: GB-UKMDR-2026.11.2
+effective_from: 2025-06-16
+regulation: "UK Medical Devices Regulations 2002, Part 4A (PMS)"
+competent_authority: "Medicines and Healthcare products Regulatory Agency (MHRA)"
+reporting:
+  channel: MHRA_MORE
+  form: MHRA_GB_MIR
+  form_label: "MHRA MORE – GB manufacturer incident report form"
+  eudamed_vigilance_live: null
+  interim_note: "GB is not connected to EUDAMED. Reporting via MHRA MORE portal (pilot: simulated)."
+deadlines:
+  SPHT: {days: 2, legal_basis: "UK MDR 2002 Part 4A (PMS Regulations 2024) – serious public health threat"}
+  DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION: {days: 10, legal_basis: "UK MDR 2002 Part 4A (PMS Regulations 2024) – death or unanticipated serious deterioration"}
+  OTHER_SERIOUS_INCIDENT: {days: 15, legal_basis: "UK MDR 2002 Part 4A (PMS Regulations 2024) – serious incident"}
+  FSCA: {days: 0, legal_basis: "UK MDR 2002 Part 4A (PMS Regulations 2024) – FSCA before undertaking"}
+  TREND: {days: 15, legal_basis: "UK MDR 2002 Part 4A (PMS Regulations 2024) – trend reporting"}
+  FOLLOW_UP: {days: 30, legal_basis: "UK MDR 2002 Part 4A – follow-up/final report (pilot SLA)"}
+  FSN_COMMENT: {hours: 48, legal_basis: "MHRA FSN review (pilot: 48 h)"}
+  PSUR_CYCLE: {days: 365, legal_basis: "UK MDR 2002 Part 4A (PMS Regulations 2024) – PSUR class III annually"}
+  MASTERDATA_UPDATE: {days: 30, legal_basis: "MHRA device registration (DORS) update"}
+periodic:
+  PSUR: {required: true, frequency_months: 12, recipient: UK_APPROVED_BODY, channel: MHRA_MORE}
+  PSR: {requires_agreement: true, frequency_months: 3, channel: MHRA_MORE}
+  TREND: {channel: MHRA_MORE}

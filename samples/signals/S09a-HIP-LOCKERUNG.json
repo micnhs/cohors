@@ -1,0 +1,30 @@
+{
+  "sampleId": "S09a-HIP-LOCKERUNG",
+  "scenario": "hip-trend",
+  "conceptRef": "Konzept Kap. 12 Nr. 9",
+  "expected": {
+    "criticality": "NON_SERIOUS",
+    "note": "Serie nicht schwerwiegender Lockerungen → MTR (Art. 88) über POST /api/reports/trend"
+  },
+  "awarenessDaysAgo": 8,
+  "eventDaysAgo": 17,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "IE",
+    "country": "IE",
+    "reporter": "Orthopädie-Ambulanz (fiktiv)",
+    "title": "Hüftschaft-Lockerung im Verlauf (Fall 1)",
+    "narrative": "72-jährige Patientin mit Gelvaro Pro (Lot GLVR-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+    "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-033"
+    },
+    "patient": {
+      "ageYears": 72,
+      "sex": "F"
+    },
+    "externalRef": "S09a-HIP-LOCKERUNG"
+  }
+}

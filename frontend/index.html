@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/brand/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon-180.png" />
+    <meta name="theme-color" content="#13224A" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cohors – PMS-Pilot</title>
+    <!-- Laufzeitkonfiguration (wird im Container vom nginx-Entrypoint aus Umgebungsvariablen erzeugt) -->
+    <script src="/config.js"></script>
+    <style>
+      /* Fluent v9 tables default to table-layout:fixed with equal column widths, so long text overlaps neighbouring columns. */
+      table.fui-Table { table-layout: auto; }
+      table.fui-Table td, table.fui-Table th { overflow-wrap: anywhere; word-break: normal; vertical-align: top; }
+      table.fui-Table td .fui-TableCellLayout__content, table.fui-Table td .fui-TableCellLayout__main { white-space: normal; overflow: visible; text-overflow: clip; }
+      /* badges, dates and codes must never be squashed into several lines */
+      table.fui-Table .fui-Badge { white-space: nowrap; flex-shrink: 0; max-width: none; }
+      table.fui-Table td.nowrap, table.fui-Table th.nowrap { white-space: nowrap; overflow-wrap: normal; }
+      table.fui-Table .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

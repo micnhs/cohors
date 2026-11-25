@@ -1,0 +1,408 @@
+{
+  "statusLabel": {
+    "RECEIVED": "Eingegangen",
+    "TRIAGED": "KI-Analyse läuft",
+    "AI_ASSESSED": "KI-Analyse läuft",
+    "AI_FAILED": "KI-Analyse fehlgeschlagen",
+    "MEDICAL_REVIEW": "Medical Review",
+    "DEFERRED": "Zurückgestellt",
+    "INFO_REQUESTED": "Info nachgefordert",
+    "RA_REVIEW": "RA Review",
+    "CLOSED_NOT_REPORTABLE": "Abgeschlossen – nicht meldepflichtig",
+    "REPORT_DRAFTED": "Meldung im Entwurf",
+    "SUBMISSION_APPROVED": "Freigegeben",
+    "SUBMITTED": "Übermittelt",
+    "ACKNOWLEDGED": "Bestätigt (ackCode)",
+    "SUBMISSION_FAILED": "Übermittlung fehlgeschlagen",
+    "CLOSED": "Abgeschlossen"
+  },
+  "sourceLabel": {
+    "HOSPITAL": "Klinik / Arztbrief",
+    "LITERATURE": "Literatur",
+    "AUTHORITY": "Behörde / FSN",
+    "EUDAMED": "EUDAMED",
+    "QUALITY_TEST": "Interner QS-Test",
+    "PATIENT": "Patientenmeldung",
+    "SOCIAL_MEDIA": "Social Media"
+  },
+  "jurisdictionLabel": {
+    "EU": "EU (MDR)",
+    "IE": "Irland (HPRA)",
+    "GB": "Großbritannien (UK MDR)",
+    "NI": "Nordirland (EU MDR / MHRA)"
+  },
+  "familyLabel": {
+    "HEART_VALVE": "Herzklappe",
+    "STENT": "Stent",
+    "HIP": "Hüfte",
+    "KNEE": "Knie",
+    "SPINE": "Wirbelsäule",
+    "ICD": "ICD"
+  },
+  "criticalityLabel": {
+    "SPHT": "Schwerwiegende Gefahr öff. Gesundheit (2 Tage)",
+    "DEATH_OR_SERIOUS_DETERIORATION": "Tod / unerw. schwerw. Verschlechterung (10 Tage)",
+    "SERIOUS_INCIDENT": "Schwerwiegendes Vorkommnis (15 Tage)",
+    "NON_SERIOUS": "Nicht schwerwiegend (Trend-Input)",
+    "NOT_AN_INCIDENT": "Kein Vorkommnis"
+  },
+  "criticalityShort": {
+    "SPHT": "SPHT · 2 T",
+    "DEATH_OR_SERIOUS_DETERIORATION": "Tod/Verschl. · 10 T",
+    "SERIOUS_INCIDENT": "Schwerw. · 15 T",
+    "NON_SERIOUS": "Nicht schwerw.",
+    "NOT_AN_INCIDENT": "Kein Vorkommnis"
+  },
+  "harmLabel": {
+    "DEATH": "Tod",
+    "SERIOUS_DETERIORATION": "Schwerwiegende Verschlechterung",
+    "INTERVENTION_REQUIRED": "Intervention erforderlich",
+    "NON_SERIOUS": "Nicht schwerwiegend",
+    "NONE": "Kein Schaden",
+    "UNKNOWN": "Unbekannt"
+  },
+  "causalityLabel": {
+    "NOT_RELATED": "Nicht zusammenhängend",
+    "POSSIBLE": "Möglich",
+    "PROBABLE": "Wahrscheinlich",
+    "CAUSAL_RELATIONSHIP": "Kausaler Zusammenhang"
+  },
+  "reportTypeLabel": {
+    "MIR_INITIAL": "MIR Erstmeldung",
+    "MIR_FOLLOWUP": "MIR Folgemeldung",
+    "MIR_FINAL": "MIR Abschlussmeldung",
+    "FSCA": "FSCA / FSN",
+    "TREND": "Trendmeldung (MTR)",
+    "PSR": "PSR",
+    "PSUR": "PSUR"
+  },
+  "channelLabel": {
+    "EUDAMED": "EUDAMED (M2M/AS4)",
+    "HPRA": "HPRA (IE)",
+    "MHRA_MORE": "MHRA MORE (GB/NI)"
+  },
+  "roleLabel": {
+    "MedicalReviewer": "Medical Reviewer",
+    "RAReviewer": "RA Reviewer",
+    "PRRC": "PRRC",
+    "Auditor": "Auditor",
+    "QA": "QA",
+    "Admin": "Admin"
+  },
+  "medicalActionLabel": {
+    "ACCEPT": "Annehmen",
+    "ACCEPT_WITH_CHANGES": "Ändern + Annehmen",
+    "DEFER": "Zurückstellen (nicht direkt relevant)",
+    "REQUEST_INFO": "Info nachfordern",
+    "REACTIVATE": "Wieder aufgenommen"
+  },
+  "deadlineTypeLabel": {
+    "VIGILANCE_REPORT": "Vigilanzmeldung",
+    "FOLLOW_UP": "Folgemeldung",
+    "FSN_COMMENT": "FSN-Kommentar (48 h)",
+    "PSUR_CYCLE": "PSUR-Zyklus",
+    "MASTERDATA_UPDATE": "Stammdaten-Update (30 T)",
+    "TREND_REPORT": "Trendmeldung"
+  },
+  "correlationKindLabel": {
+    "SIMILAR_CASE": "Ähnlicher historischer Fall",
+    "SAME_LOT": "Gleiches Lot",
+    "SAME_IMDRF_CODE": "Gleicher IMDRF-Code",
+    "LITERATURE": "Literatur",
+    "AUTHORITY_NOTICE": "Behörden-Notice / FSN"
+  },
+  "pipelineStepLabel": {
+    "EXTRACTION": "Extraktion",
+    "INTAKE": "Signal-Intake",
+    "MEDICAL": "Medizinische Bewertung",
+    "VERIFIER": "Verifier (Zweitmeinung)",
+    "CORRELATION": "Korrelation",
+    "RISK": "Risiko & Frist"
+  },
+  "pipelineStatusLabel": {
+    "OK": "OK",
+    "FAILED": "Fehlgeschlagen",
+    "SKIPPED": "Übersprungen",
+    "NOT_RUN": "Nicht ausgeführt",
+    "RUNNING": "Läuft",
+    "MANUAL": "Manuell"
+  },
+  "pipelineErrorTypeLabel": {
+    "SCHEMA_VALIDATION": "Schema-Validierung",
+    "TIMEOUT": "Zeitüberschreitung",
+    "CONTENT_FILTER": "Inhaltsfilter",
+    "RATE_LIMIT": "Ratenlimit",
+    "AUTH": "Authentifizierung",
+    "NO_TEXT_LAYER": "Kein Textlayer",
+    "NO_SIGNAL": "Kein Signal",
+    "JOB_LOST": "Job verloren",
+    "SERVICE_ERROR": "Dienstfehler",
+    "UPSTREAM_FAILED": "Vorheriger Schritt fehlgeschlagen",
+    "UNKNOWN": "Unbekannter Fehler"
+  },
+  "extractionMethodLabel": {
+    "llm": "LLM",
+    "cu": "Content Understanding",
+    "text": "Textlayer",
+    "manual": "Manuell"
+  },
+  "aiRunKindLabel": {
+    "INITIAL": "Erstlauf",
+    "AI_RERUN": "KI-Neubewertung",
+    "PARTIAL_RERUN": "Teil-Neubewertung",
+    "EXTRACTION_RERUN": "Neu-Extraktion"
+  },
+  "aiRunStatusLabel": {
+    "COMPLETED": "abgeschlossen",
+    "FAILED": "fehlgeschlagen",
+    "RUNNING": "läuft"
+  },
+  "rerunFromStepLabel": {
+    "INTAKE": "ab Signal-Intake",
+    "MEDICAL": "ab Medizinischer Bewertung",
+    "CORRELATION": "ab Korrelation",
+    "RISK": "ab Risiko & Frist"
+  },
+  "signalLinkTypeLabel": {
+    "PRIMARY": "Erstmeldung",
+    "FOLLOW_UP": "Folgeinformation",
+    "DUPLICATE": "Duplikat"
+  },
+  "reportSection": {
+    "general": "Allgemeine Angaben",
+    "manufacturer": "Hersteller",
+    "authorisedRepresentative": "Bevollmächtigter",
+    "device": "Medizinprodukt",
+    "devices": "Medizinprodukte",
+    "incident": "Vorkommnis",
+    "investigation": "Untersuchung des Herstellers",
+    "fsca": "Sicherheitskorrekturmaßnahme im Feld (FSCA / FSN)",
+    "trend": "Trendanalyse",
+    "psr": "Periodische Sammelmeldung",
+    "psur": "Regelmäßig aktualisierter Bericht über die Sicherheit"
+  },
+  "reportField": {
+    "schemaVersion": "Schemaversion",
+    "reportType": "Meldungsart",
+    "reportVersion": "Berichtsversion",
+    "previousReference": "EUDAMED-Referenz der Erstmeldung",
+    "reportId": "Bericht-ID",
+    "caseNumber": "Referenznummer des Herstellers",
+    "jurisdiction": "Jurisdiktion",
+    "form": "Meldeformular",
+    "generalComments": "Allgemeine Anmerkungen",
+    "name": "Name",
+    "country": "Land",
+    "srn": "Einmalige Registrierungsnummer (SRN)",
+    "basicUdiDi": "Basis-UDI-DI",
+    "udiDi": "UDI-DI",
+    "tradeName": "Handelsname",
+    "model": "Modell / Katalognummer",
+    "deviceFamily": "Produktfamilie",
+    "riskClass": "Risikoklasse",
+    "emdnCode": "EMDN-Code",
+    "legacyDevice": "Altprodukt (MDD/AIMDD)",
+    "lotNumber": "Los- / Chargennummer",
+    "notifiedBodyNumber": "Kennnummer der Benannten Stelle",
+    "certificateNumber": "Zertifikatsnummer",
+    "awarenessDate": "Datum der Kenntnisnahme durch den Hersteller",
+    "incidentDate": "Datum des Vorkommnisses",
+    "countryOfIncident": "Land des Vorkommnisses",
+    "seriousness": "Art des meldepflichtigen Vorkommnisses",
+    "reportingTimelineDays": "Meldefrist (Tage)",
+    "eventDescription": "Beschreibung des Vorkommnisses",
+    "patientOutcome": "Auswirkung auf die Gesundheit (Patientenfolgen)",
+    "numberOfPatientsAffected": "Anzahl betroffener Patienten",
+    "patient": "Angaben zum Patienten",
+    "pseudonym": "Patienten-Pseudonym",
+    "ageYears": "Alter (Jahre)",
+    "sex": "Geschlecht",
+    "imdrfCodes": "IMDRF-Codes (Anhang A/E/F)",
+    "A": "Anhang A – Problem mit dem Medizinprodukt",
+    "E": "Anhang E – Gesundheitliche Auswirkung (klinische Zeichen)",
+    "F": "Anhang F – Gesundheitliche Auswirkung (Folgen)",
+    "preliminaryResults": "Vorläufige Ergebnisse des Herstellers",
+    "causality": "Kausalzusammenhang (MDCG 2023-3)",
+    "similarIncidentsCount": "Anzahl ähnlicher Vorkommnisse",
+    "correctiveAction": "Erste Korrektur- / Vorbeugemaßnahmen",
+    "medicalTechnicalRationale": "Medizinisch-technische Begründung",
+    "actionType": "Art der Maßnahme",
+    "reasonForFsca": "Grund für die FSCA",
+    "actionDescription": "Beschreibung der Maßnahme",
+    "countriesAffected": "Betroffene Länder",
+    "lots": "Betroffene Lose",
+    "fsn": "Sicherheitsanweisung im Feld (FSN)",
+    "summary": "Zusammenfassung",
+    "language": "Sprache",
+    "indicators": "Trendindikatoren (PMS-Plan)",
+    "indicatorId": "Indikator",
+    "imdrfCode": "IMDRF-Code",
+    "method": "Statistische Methode",
+    "threshold": "Schwellenwert",
+    "observationWindow": "Beobachtungszeitraum",
+    "start": "Von",
+    "end": "Bis",
+    "baselineRate": "Basisrate (je 1.000)",
+    "observedRate": "Beobachtete Rate (je 1.000)",
+    "eventCount": "Anzahl Ereignisse",
+    "exposure": "Exposition (Produkte)",
+    "pValue": "p-Wert",
+    "confidenceIntervalLower": "95%-Konfidenzintervall – unten",
+    "confidenceIntervalUpper": "95%-Konfidenzintervall – oben",
+    "breach": "Statistisch signifikanter Anstieg",
+    "pmsPlanVersion": "PMS-Plan-Version",
+    "series": "Zeitreihe",
+    "period": "Zeitraum",
+    "trendDescription": "Beschreibung des Trends",
+    "riskAssessment": "Risikobewertung",
+    "actionsTaken": "Ergriffene Maßnahmen",
+    "countriesConcerned": "Betroffene Länder",
+    "lineageTag": "Datenherkunft",
+    "dataAsOf": "Datenstand",
+    "statsVersion": "Statistikversion",
+    "rulesetVersion": "Regelwerksversion",
+    "kbSnapshot": "Wissensbasis-Stand",
+    "agreementReference": "Referenz der PSR-Vereinbarung",
+    "coordinatingAuthority": "Koordinierende zuständige Behörde",
+    "participatingCountries": "Beteiligte Länder",
+    "reportingPeriod": "Berichtszeitraum",
+    "numberOfEvents": "Anzahl Ereignisse",
+    "cases": "Einzelfälle",
+    "caseReference": "Fallreferenz",
+    "eventDate": "Ereignisdatum",
+    "analysis": "Analyse",
+    "notifiedBody": "Benannte Stelle",
+    "number": "Kennnummer",
+    "leadingBasicUdiDi": "Führende Basis-UDI-DI",
+    "salesVolume": "Verkaufsvolumen je Markt (Abschn. 4)",
+    "populationEstimate": "Geschätzte Patientenpopulation",
+    "incidentSummary": "Vorkommnisse nach IMDRF-Code (Abschn. 5)",
+    "term": "Begriff",
+    "serious": "Schwerwiegend",
+    "count": "Anzahl",
+    "seriousIncidents": "Schwerwiegende Vorkommnisse (Abschn. 5)",
+    "nonSeriousIncidents": "Nicht schwerwiegende Vorkommnisse",
+    "trendSummary": "Trendberichte (Abschn. 6)",
+    "fscaSummary": "Sicherheitskorrekturmaßnahmen im Feld (Abschn. 7)",
+    "capaSummary": "Korrektur- und Vorbeugemaßnahmen (Abschn. 8)",
+    "literatureSummary": "Literaturrecherche (Abschn. 9)",
+    "pmcfSummary": "Klinische Nachbeobachtung nach dem Inverkehrbringen (Abschn. 10)",
+    "benefitRiskConclusion": "Schlussfolgerung zum Nutzen-Risiko-Verhältnis (Abschn. 11)",
+    "approvedBy": "Freigegeben von",
+    "role": "Rolle",
+    "at": "Datum",
+    "userId": "Benutzer"
+  },
+  "reportEnum": {
+    "seriousness": {
+      "SERIOUS_PUBLIC_HEALTH_THREAT": "Schwerwiegende Gefahr für die öffentliche Gesundheit",
+      "DEATH": "Tod",
+      "SERIOUS_DETERIORATION": "Unerwartete schwerwiegende Verschlechterung des Gesundheitszustands",
+      "OTHER_SERIOUS": "Sonstiges schwerwiegendes Vorkommnis",
+      "NON_SERIOUS": "Nicht schwerwiegendes Vorkommnis"
+    },
+    "causality": {
+      "NOT_RELATED": "Kein Zusammenhang",
+      "POSSIBLE": "Möglich",
+      "PROBABLE": "Wahrscheinlich",
+      "CAUSAL_RELATIONSHIP": "Kausalzusammenhang",
+      "UNDER_INVESTIGATION": "In Untersuchung"
+    },
+    "patientOutcome": {
+      "DEATH": "Tod",
+      "LIFE_THREATENING": "Lebensbedrohliche Erkrankung oder Verletzung",
+      "PERMANENT_IMPAIRMENT": "Dauerhafte Beeinträchtigung einer Körperstruktur oder -funktion",
+      "SURGICAL_INTERVENTION": "Medizinischer oder chirurgischer Eingriff",
+      "HOSPITALISATION": "Krankenhausaufnahme oder Verlängerung des Krankenhausaufenthalts",
+      "MEDICAL_INTERVENTION_TO_PREVENT": "Eingriff zur Verhinderung einer schwerwiegenden Verschlechterung",
+      "SERIOUS": "Schwerwiegende Verschlechterung des Gesundheitszustands",
+      "NON_SERIOUS": "Nicht schwerwiegend",
+      "NONE": "Keine gesundheitliche Auswirkung"
+    },
+    "sex": {
+      "M": "Männlich",
+      "F": "Weiblich",
+      "MALE": "Männlich",
+      "FEMALE": "Weiblich",
+      "D": "Divers",
+      "U": "Unbekannt",
+      "UNKNOWN": "Unbekannt"
+    },
+    "jurisdiction": {
+      "EU": "EU (EUDAMED)",
+      "IE": "Irland (HPRA)",
+      "GB": "Großbritannien (MHRA)",
+      "NI": "Nordirland (MHRA)"
+    },
+    "reportStatus": {
+      "DRAFT": "Entwurf",
+      "APPROVED": "Freigegeben (PRRC)",
+      "SUBMITTED": "Übermittelt – warte auf Quittung",
+      "ACKNOWLEDGED": "Quittiert",
+      "FAILED": "Fehlgeschlagen"
+    },
+    "reportType": {
+      "MIR_INITIAL": "MIR – Erstmeldung",
+      "MIR_FOLLOWUP": "MIR – Folgemeldung",
+      "MIR_FINAL": "MIR – Abschlussmeldung",
+      "FSCA": "FSCA-Meldung",
+      "TREND": "Trendmeldung (MTR)",
+      "PSR": "Periodische Sammelmeldung (PSR)",
+      "PSUR": "PSUR"
+    },
+    "form": {
+      "MIR_7_3_1": "EU-MIR-Formular 7.3.1",
+      "MHRA_GB_MIR": "MHRA-MIR-Formular (GB)"
+    },
+    "actionType": {
+      "RECALL": "Rückruf",
+      "MODIFICATION": "Produktänderung",
+      "ADVICE": "Hinweise zur Anwendung",
+      "EXCHANGE": "Austausch",
+      "DESTRUCTION": "Vernichtung",
+      "RETROFIT": "Nachrüstung"
+    },
+    "method": {
+      "POISSON_EXACT": "Exakter Poisson-Test",
+      "POISSON": "Exakter Poisson-Test",
+      "CUSUM": "CUSUM",
+      "THRESHOLD": "Fester Schwellenwert",
+      "PRR": "Proportional Reporting Ratio (PRR)"
+    },
+    "riskClass": {
+      "III": "Klasse III",
+      "IIb": "Klasse IIb",
+      "IIa": "Klasse IIa",
+      "I": "Klasse I"
+    }
+  },
+  "ruleDeadlineLabel": {
+    "SPHT": "SPHT (2 Tage)",
+    "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION": "Tod / unerw. schwerw. Verschlechterung (10 Tage)",
+    "OTHER_SERIOUS_INCIDENT": "Sonstiges schwerwiegendes Vorkommnis (15 Tage)",
+    "TREND": "Trendmeldung",
+    "FSCA": "FSCA",
+    "FOLLOW_UP": "Folgemeldung",
+    "FSN_COMMENT": "FSN-Kommentar (48 h)",
+    "PSUR_CYCLE": "PSUR-Zyklus",
+    "MASTERDATA_UPDATE": "Stammdaten-Update (30 T)"
+  },
+  "ruleCategoryLabel": {
+    "SPHT": "Schwerwiegende Gefahr öff. Gesundheit",
+    "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION": "Tod / unerw. schwerw. Verschlechterung",
+    "OTHER_SERIOUS_INCIDENT": "Sonstiges schwerwiegendes Vorkommnis",
+    "NON_SERIOUS_INCIDENT": "Nicht schwerwiegendes Vorkommnis",
+    "EXPECTED_SIDE_EFFECT": "Erwartete Nebenwirkung",
+    "TREND": "Trend",
+    "INSUFFICIENT_INFORMATION": "Unzureichende Information",
+    "NOT_DEVICE_RELATED": "Nicht produktbezogen",
+    "NO_INDIVIDUAL_INCIDENT": "Kein Einzelvorkommnis"
+  },
+  "reportabilityTendencyLabel": {
+    "REPORTABLE": "Meldepflichtig",
+    "TREND_ONLY": "Nur Trend",
+    "NOT_REPORTABLE": "Nicht meldepflichtig",
+    "UNCLEAR": "Unklar",
+    "NO_INDIVIDUAL_INCIDENT": "Kein Einzelvorkommnis"
+  }
+}

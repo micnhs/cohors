@@ -1,0 +1,27 @@
+%% One EUDAMED submission from backend handover to the signed callback (SIMULATOR shown; a real access point replaces the MSH).
+%% Embedded in docs/implementation/eudamed-gateway.md
+sequenceDiagram
+  autonumber
+  participant BE as Backend
+  participant API as Gateway API
+  participant PC as Pre-check
+  participant MX as Mapper + XSD
+  participant EV as Evidence store
+  participant C as AS4 client
+  participant MSH as MSH (simulator or AP)
+  participant IN as AS4 inbound
+  BE->>API: POST /gateway/submissions
+  API->>MX: map and validate
+  API->>PC: PullRequest actor, device, cert
+  PC-->>API: passed or 422 PRECHECK_FAILED
+  API->>EV: report.xml + SHA-256
+  API-->>BE: 202 submissionId, QUEUED
+  API->>EV: as4-push.xml
+  C->>MSH: Push (base64 payload)
+  MSH-->>C: AS4 Receipt
+  Note over API: status SENT
+  MSH->>IN: Acknowledge (async, ackCode)
+  IN->>EV: as4-acknowledge.xml
+  IN-->>MSH: AS4 Receipt
+  Note over API: ACKNOWLEDGED or FAILED
+  API->>BE: signed callback with evidence hashes

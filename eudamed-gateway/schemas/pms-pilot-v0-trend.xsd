@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PMS pilot schema "pms-pilot-v0" - Manufacturer Trend Report (MTR, Art. 88 MDR / reg. 44ZN UK MDR). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pms="urn:eu:pms-pilot:v0"
+           targetNamespace="urn:eu:pms-pilot:v0"
+           elementFormDefault="qualified"
+           version="pms-pilot-v0">
+
+  <xs:include schemaLocation="pms-pilot-v0-common.xsd"/>
+
+  <xs:complexType name="TrendIndicatorType">
+    <xs:sequence>
+      <xs:element name="indicatorId" type="xs:string" minOccurs="0"/>
+      <xs:element name="name" type="pms:NonEmptyString"/>
+      <xs:element name="imdrfCode" type="pms:ImdrfCodeType" minOccurs="0"/>
+      <xs:element name="method">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="POISSON_EXACT"/>
+            <xs:enumeration value="CUSUM"/>
+            <xs:enumeration value="THRESHOLD"/>
+            <xs:enumeration value="OTHER"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="threshold" type="xs:decimal"/>
+      <xs:element name="observationWindow" type="pms:PeriodType"/>
+      <xs:element name="baselineRate" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="observedRate" type="xs:decimal"/>
+      <xs:element name="rateUnit" type="xs:string" minOccurs="0"/>
+      <xs:element name="eventCount" type="xs:nonNegativeInteger"/>
+      <xs:element name="exposure" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="pValue" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="confidenceIntervalLower" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="confidenceIntervalUpper" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="pmsPlanVersion" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="TrendReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="administrativeInformation" type="pms:AdministrativeInformationType"/>
+        <xs:element name="manufacturer" type="pms:ActorRefType"/>
+        <xs:element name="authorisedRepresentative" type="pms:ActorRefType" minOccurs="0"/>
+        <xs:element name="devices" type="pms:DeviceListType"/>
+        <xs:element name="indicator" type="pms:TrendIndicatorType" maxOccurs="unbounded"/>
+        <xs:element name="trendScope" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="EU_ART88"/>
+              <xs:enumeration value="GB_44ZN"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="trendDescription" type="pms:LongText"/>
+        <xs:element name="riskAssessment" type="xs:string" minOccurs="0"/>
+        <xs:element name="actionsTaken" type="xs:string" minOccurs="0"/>
+        <xs:element name="countriesConcerned" type="pms:CountryListType" minOccurs="0"/>
+        <xs:element name="lineageTag" type="xs:string" minOccurs="0"/>
+        <xs:element name="generalComments" type="xs:string" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute ref="pms:schemaVersion" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

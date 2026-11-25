@@ -1,0 +1,66 @@
+table fact_submission
+	lineageTag: b986fc69-3d20-a7e0-195a-35c4c0814689
+	sourceLineageTag: [pms_ontology].[fact_submission]
+
+	column submission_id
+		dataType: string
+		lineageTag: cdf63605-62ac-cba3-4486-ee8a0ad52464
+		sourceColumn: submission_id
+		sourceLineageTag: submission_id
+
+	column report_id
+		dataType: string
+		lineageTag: 5e69a4a2-1a06-82f8-8a49-d190a00f304b
+		sourceColumn: report_id
+		sourceLineageTag: report_id
+
+	column message_id
+		dataType: string
+		lineageTag: d6cf621b-ff2a-edc5-7ace-9b204cd9f80a
+		sourceColumn: message_id
+		sourceLineageTag: message_id
+
+	column correlation_id
+		dataType: string
+		lineageTag: f15f05aa-6f7d-381b-1119-526e0aec9296
+		sourceColumn: correlation_id
+		sourceLineageTag: correlation_id
+
+	column channel
+		dataType: string
+		lineageTag: c43e853d-b32c-ed8d-796b-8f6676253a0b
+		sourceColumn: channel
+		sourceLineageTag: channel
+
+	column ack_code
+		dataType: string
+		lineageTag: 9b54460c-f2d7-5133-9aa5-2667ab6cd16b
+		sourceColumn: ack_code
+		sourceLineageTag: ack_code
+
+	column eudamed_reference
+		dataType: string
+		lineageTag: 4c2ed4bb-3148-baaa-7e65-7aaff4107094
+		sourceColumn: eudamed_reference
+		sourceLineageTag: eudamed_reference
+
+	column submitted_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: eba08c16-57e7-4314-cfd1-90f3964026ca
+		sourceColumn: submitted_at
+		sourceLineageTag: submitted_at
+
+	column acknowledged_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 902ee4d4-ba9e-e3b3-e3fd-da6dc62c1225
+		sourceColumn: acknowledged_at
+		sourceLineageTag: acknowledged_at
+
+	partition fact_submission = entity
+		mode: directLake
+		source
+			entityName: fact_submission
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

@@ -1,0 +1,16 @@
+# Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
+name: pms-signal-intake
+backend_name: signal_intake
+version: 1.2.0
+model: ${AGENT_MODEL_INTAKE:-gpt-6.1-terra}
+reasoning_effort: ${AGENT_REASONING_INTAKE:-low}
+description: >-
+  Klassifiziert Eingangssignale, extrahiert Felder per LLM (Wert, Konfidenz, Zitat; Content Understanding nur für Scans/Bilder), pseudonymisiert und ordnet Produkte den Stammdaten zu.
+instructions_file: ../prompts/signal_intake.md
+response_format: json_object
+tools:
+  - type: function
+    name: lookup_device
+    bound_at_runtime: true   # implemented in backend/app/agents/foundry.py
+
+evals: ../evals/signal_intake.jsonl

@@ -1,0 +1,35 @@
+# Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
+name: pms-risk-criticality
+backend_name: risk_criticality
+version: 1.4.0
+model: ${AGENT_MODEL_RISK:-gpt-6.1-sol}
+reasoning_effort: ${AGENT_REASONING_RISK:-high}
+description: >-
+  Erläutert die deterministisch berechnete Statistik (Poisson, CUSUM, KI) und MDR-Kritikalität (Kategorie, SPHT, Frist, Kanal).
+instructions_file: ../prompts/risk_criticality.md
+response_format: json_object
+tools:
+  - type: function
+    name: search_knowledge_base
+    enabled_if: FOUNDRY_IQ_TOOLS_ENABLED   # audited Foundry IQ retrieval executed by the backend; replaces the KB/index tools below
+    bound_at_runtime: true
+  - type: foundry_iq_knowledge_base
+    knowledge_base: ${AZURE_SEARCH_KB_REGULATORY:-kb-pms-regulatory}
+    connection: kb-pms-regulatory-mcp            # RemoteTool project connection (ProjectManagedIdentity) to the KB MCP endpoint
+    fallback_index: regulatory-corpus           # used via AzureAISearchTool if the MCP connection does not exist
+    fallback_connection: ${AZURE_SEARCH_CONNECTION_NAME:-aisearch}
+  - type: function
+    name: query_pms_analytics
+    enabled_if: FABRIC_DATA_AGENT_ENABLED   # audited Fabric analytics (Data Agent + pms_analytics views) executed by the backend
+    bound_at_runtime: true
+  - type: fabric_dataagent
+    enabled_if: FABRIC_DATA_AGENT_OBO_ENABLED   # hosted tool, identity passthrough (OBO) - interactive/playground only
+    connection: ${FABRIC_DATA_AGENT_CONNECTION_NAME:-}
+  - type: function
+    name: event_series
+    bound_at_runtime: true   # implemented in backend/app/agents/foundry.py
+  - type: function
+    name: get_product_technical_data
+    bound_at_runtime: true   # product database (backend/app/technical), implemented in backend/app/agents/foundry.py
+
+evals: ../evals/risk_criticality.jsonl

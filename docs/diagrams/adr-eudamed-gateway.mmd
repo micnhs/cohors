@@ -1,0 +1,15 @@
+flowchart LR
+  PRRC["Report approved<br/>RA and PRRC, four eyes"] --> SUB["Backend submission step<br/>role, status, pre-check"]
+  SUB -- "HTTP, correlation ID<br/>shared key" --> API["EUDAMED gateway<br/>separate service"]
+  API --> PRE["Pre-check Art. 123(3)(ec)<br/>actor, device, certificate"]
+  API --> MAP["Mapping and XSD check<br/>pilot schemas, not official"]
+  MAP --> ROUTE{"Channel by<br/>jurisdiction"}
+  ROUTE -- "EU, PSUR" --> AS4["AS4 client<br/>idempotent, retries"]
+  ROUTE -- "IE" --> HPRA["HPRA package<br/>simulated"]
+  ROUTE -- "GB, NI" --> MORE["MHRA MORE form<br/>simulated"]
+  AS4 -- "EUDAMED_MODE = SIMULATOR" --> SIM["Access point simulator<br/>fault injection"]
+  AS4 -. "PLAYGROUND, PRODUCTION<br/>not built" .-> AP["Own eDelivery access point<br/>to EUDAMED"]
+  SIM --> ACK["Acknowledgement<br/>ackCode, reference"]
+  AP -.-> ACK
+  ACK --> EV[("Evidence store<br/>SHA-256, WORM")]
+  ACK -- "signed callback<br/>HMAC-SHA256" --> LED[("Audit chain in the backend<br/>ADR-004")]

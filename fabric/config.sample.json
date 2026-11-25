@@ -1,0 +1,43 @@
+{
+  "$comment": "Kopieren nach fabric/config.json und anpassen; Werte aus 'azd env get-values' übernehmen. Ablauf von scripts/setup_fabric.py: Workspace und Kapazität -> Mirroring (einziger Datenweg nach Fabric) -> Berechtigung der SQL-Server-Identität (Gate) -> Start und Tabellenstatus -> SQL-Analytics-Endpoint -> Views pms_analytics und pms_ontology -> PmsAnalytics -> PmsOntology -> Data Agent -> Ontologie-Kontext (Gate). Exit-Code 0 = vollständig, 1 = Fehler (failedStep), 3 = Gate: die in 'gate' genannte Aktion ausführen und das Skript erneut starten. capacityId leer lassen, um die bestehende Kapazitätszuweisung des Workspace beizubehalten.",
+  "$commentSqlServerPrincipalId": "Objekt-ID der systemzugewiesenen Identität des Azure-SQL-Servers (azd-Output AZURE_SQL_SERVER_PRINCIPAL_ID). Sie braucht Read und Write auf der gespiegelten Datenbank, bevor das Mirroring startet.",
+  "capacityId": "<FABRIC_CAPACITY_ID aus 'azd env get-values' (F2)>",
+  "workspaceName": "ws-pms-pilot",
+  "workspaceId": "",
+  "mirroring": {
+    "displayName": "mdb_pms_sql",
+    "connectionId": "<Fabric-Connection-ID der Azure-SQL-Verbindung (Workspace Identity oder SPN)>",
+    "database": "pmsdb",
+    "schema": "pms",
+    "sqlServerPrincipalId": "<AZURE_SQL_SERVER_PRINCIPAL_ID aus 'azd env get-values'>"
+  },
+  "sourceTables": [
+    "actor",
+    "certificate",
+    "device_master",
+    "lot",
+    "lot_exposure",
+    "signal",
+    "case",
+    "case_signal",
+    "case_imdrf",
+    "imdrf_code",
+    "agent_assessment",
+    "reportability_decision",
+    "review_decision",
+    "regulatory_report",
+    "submission",
+    "deadline",
+    "trend_signal",
+    "pms_plan_indicator",
+    "audit_event",
+    "ai_correction",
+    "precedent",
+    "change_proposal",
+    "gold_case",
+    "mirror_heartbeat"
+  ],
+  "analyticsModelName": "PmsAnalytics",
+  "ontologyName": "PmsOntology",
+  "dataAgentName": "pms-data-agent"
+}

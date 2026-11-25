@@ -1,0 +1,129 @@
+/// Vigilanzfall/Vorkommnis mit Status, Schweregrad und Meldeentscheidung – RefArch E-04/E-05.
+entity Case
+	lineageTag: af1eb9a9-63e2-d104-9b45-de2d9b0c8c40
+	backingTable: fact_case
+	keyProperty: case_id
+	synonym Fall
+	synonym Vorkommnis
+	synonym Incident
+
+	property case_id
+		dataType: string
+		lineageTag: c18fc1f8-4772-6516-b102-59d852b729d3
+		backingConfiguration
+			valueColumn: fact_case.case_id
+
+	/// Fallnummer (z. B. PMS-2026-00040), fachlicher Schlüssel für Rückfragen der Reviewer. Pseudonym, keine Personendaten.
+	property case_number
+		dataType: string
+		lineageTag: 0ed9abc5-90cb-4f07-a9c0-1dab7bdc3dce
+		backingConfiguration
+			valueColumn: fact_case.case_number
+
+	property status
+		dataType: string
+		lineageTag: 5dc7f374-6460-c565-6430-aaa32a1c37d2
+		backingConfiguration
+			valueColumn: fact_case.status
+
+	property device_id
+		dataType: string
+		lineageTag: 512238e6-28d7-1e56-0a7b-c166ac86c133
+		backingConfiguration
+			valueColumn: fact_case.device_id
+
+	property lot_id
+		dataType: string
+		lineageTag: 4b6b7e5e-9c45-6210-5eb0-be0e3ec9eb43
+		backingConfiguration
+			valueColumn: fact_case.lot_id
+
+	property device_family
+		dataType: string
+		lineageTag: b7ec41df-afc6-03ba-9a84-d172c18563bb
+		backingConfiguration
+			valueColumn: fact_case.device_family
+
+	property market
+		dataType: string
+		lineageTag: 314e4dcf-971e-c7af-8be9-81f41efd203f
+		backingConfiguration
+			valueColumn: fact_case.market
+
+	property is_serious
+		dataType: boolean
+		lineageTag: 9a9bcbb6-ae3c-65df-a6f9-956c1e6fda96
+		backingConfiguration
+			valueColumn: fact_case.is_serious
+
+	property event_date
+		dataType: dateTime
+		lineageTag: 8ebf0991-f672-8f10-784a-71e4a0f44b33
+		backingConfiguration
+			valueColumn: fact_case.event_date
+
+	property awareness_date
+		dataType: dateTime
+		lineageTag: 53056829-ffdb-c147-ad61-62904d6cfd47
+		backingConfiguration
+			valueColumn: fact_case.awareness_date
+
+	property closed_at
+		dataType: dateTime
+		lineageTag: 96850444-9c90-cbe6-7c8e-ecfb44097b15
+		backingConfiguration
+			valueColumn: fact_case.closed_at
+
+	property final_category
+		dataType: string
+		lineageTag: ddf1ee95-e241-3126-64ca-6ae76fe6a34b
+		backingConfiguration
+			valueColumn: fact_case.final_category
+
+	/// Aktuelle Meldeentscheidung: neueste RA-Entscheidung (decided_at absteigend, deterministisch), 1 = meldepflichtig, leer = noch keine Entscheidung.
+	property is_reportable
+		dataType: int64
+		lineageTag: 3739a95d-9612-2903-9463-60d02ea47ebd
+		backingConfiguration
+			valueColumn: fact_case.is_reportable
+
+	/// Aktuelle Meldeentscheidung weicht vom KI-Vorschlag ab (1).
+	property ai_overridden
+		dataType: int64
+		lineageTag: 58e7e46d-78d2-3f0f-773a-efccfe8dc9c4
+		backingConfiguration
+			valueColumn: fact_case.ai_overridden
+
+	property signal_to_decision_hours
+		dataType: double
+		lineageTag: 8f3d1b4a-07c8-9421-b14b-c64b58fc9cd1
+		backingConfiguration
+			valueColumn: fact_case.signal_to_decision_hours
+
+	property fiscal_quarter
+		dataType: string
+		lineageTag: 6f49c691-2b00-7d91-ba46-d2b6249e64bf
+		backingConfiguration
+			valueColumn: fact_case.fiscal_quarter
+
+	/// Zeitpunkt der aktuellen (neuesten) Meldeentscheidung.
+	property current_decision_at
+		dataType: dateTime
+		lineageTag: 2abd522a-4f96-4b21-aad7-487297b2beef
+		backingConfiguration
+			valueColumn: fact_case.current_decision_at
+
+	/// Historie: mindestens eine Meldeentscheidung lautete meldepflichtig (1). Nicht der aktuelle Stand.
+	property ever_reportable
+		dataType: int64
+		lineageTag: 1602f615-1199-4c90-bf74-b838b148fe7e
+		backingConfiguration
+			valueColumn: fact_case.ever_reportable
+
+	/// Historie: mindestens eine Meldeentscheidung wich vom KI-Vorschlag ab (1).
+	property ever_ai_overridden
+		dataType: int64
+		lineageTag: 2018caad-d01e-4cbc-a3d2-d1443e9ddf1a
+		backingConfiguration
+			valueColumn: fact_case.ever_ai_overridden
+

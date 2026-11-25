@@ -1,0 +1,11 @@
+{
+  "partnerName": "Cohors-PLM-Simulator",
+  "sourceInfo": {
+    "sourceType": "PLM (synthetic, vendor-neutral)",
+    "sourceVersion": "0.1.0",
+    "additionalInformation": {
+      "dataOrigin": "SYNTHETIC",
+      "seed": "20251114"
+    }
+  }
+}

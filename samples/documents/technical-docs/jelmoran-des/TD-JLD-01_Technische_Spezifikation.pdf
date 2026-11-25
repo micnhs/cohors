@@ -1,0 +1,559 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 9218 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 479.2 812 Td (TD-JLD-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 3) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Technische Spezifikation / Produktdatenblatt – Jelmoran DES) Tj ET
+BT /F2 15 Tf 50.0 752.0 Td (\(JL-DES-3.0x18\)) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 738.0 Td (Teil der Technischen Dokumentation nach MDR \(EU\) 2017/745 Anhang II Abschn. 1 und 3) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 712.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 717.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 685.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 690.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 685.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 690.4 Td (TD-JLD-01 / Rev. C) Tj ET
+0.5 w 0.55 G 50.0 668.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 673.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 668.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 673.4 Td (Freigegeben / 2025-01-20) Tj ET
+0.5 w 0.55 G 50.0 651.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 656.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 651.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 656.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 634.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 639.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 634.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 639.4 Td (Jelmoran DES / JL-DES-3.0x18) Tj ET
+0.5 w 0.55 G 50.0 617.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 622.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 617.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 622.4 Td (B-UDI-IEMF-JLDES / 05391234500024) Tj ET
+0.5 w 0.55 G 50.0 600.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 605.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 600.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 605.4 Td (P0704030102 / Stent) Tj ET
+0.5 w 0.55 G 50.0 572.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 588.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 577.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 572.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 588.4 Td (NB9901-TD-2024-0101 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 577.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 555.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 560.4 Td (Haltbarkeit \(Shelf Life\)) Tj ET
+0.5 w 0.55 G 198.5 555.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 560.4 Td (24 Monate) Tj ET
+0.5 w 0.55 G 50.0 538.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 543.4 Td (Risikoklasse) Tj ET
+0.5 w 0.55 G 198.5 538.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 543.4 Td (III \(MDR Anhang VIII\)) Tj ET
+0.5 w 0.55 G 50.0 510.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 526.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 510.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 526.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 515.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 476.0 Td (1 Produktbeschreibung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 460.0 Td (Ballonexpandierbarer, medikamentenfreisetzender Koronarstent \(DES\) aus Kobalt-Chrom \(L-605\) mit abluminaler,) Tj ET
+BT /F1 9.5 Tf 50.0 447.0 Td (biologisch abbaubarer PLGA-Beschichtung und Sirolimus \(1,4 µg/mm² Stentoberfläche\), vormontiert auf einem) Tj ET
+BT /F1 9.5 Tf 50.0 434.0 Td (semi-compliant Rapid-Exchange-Ballonkatheter. Kombinationsprodukt nach Art. 1 Abs. 8 MDR \(arzneilich wirksamer) Tj ET
+BT /F1 9.5 Tf 50.0 421.0 Td (Bestandteil mit unterstützender Funktion; Konsultationsverfahren Anhang IX Abschn. 5.2\).) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 391.0 Td (2 Werkstoffe und Komponenten) Tj ET 0 0 0 rg
+0.86 g 50 369.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 369.4 123.8 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 374.8 Td (Komponente) Tj ET
+0.5 w 0.55 G 173.8 369.4 207.9 16.6 re S 0 G
+BT /F2 8.2 Tf 176.8 374.8 Td (Werkstoff / Ausführung) Tj ET
+0.5 w 0.55 G 381.6 369.4 163.3 16.6 re S 0 G
+BT /F2 8.2 Tf 384.6 374.8 Td (Norm / Spezifikation) Tj ET
+0.5 w 0.55 G 50.0 352.8 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 358.2 Td (Stentplattform) Tj ET
+0.5 w 0.55 G 173.8 352.8 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 358.2 Td (Kobalt-Chrom-Legierung L-605) Tj ET
+0.5 w 0.55 G 381.6 352.8 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 358.2 Td (ASTM F90 / ISO 5832-5) Tj ET
+0.5 w 0.55 G 50.0 336.2 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 341.6 Td (Beschichtung \(abluminal\)) Tj ET
+0.5 w 0.55 G 173.8 336.2 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 341.6 Td (PLGA 85:15, biologisch abbaubar, ca. 3 Monate) Tj ET
+0.5 w 0.55 G 381.6 336.2 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 341.6 Td (interne Spezifikation SP-JLD-COAT) Tj ET
+0.5 w 0.55 G 50.0 319.6 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 325.0 Td (Wirkstoff) Tj ET
+0.5 w 0.55 G 173.8 319.6 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 325.0 Td (Sirolimus, 1,4 µg/mm² \(ca. 118 µg für 3,0 x 18 mm\)) Tj ET
+0.5 w 0.55 G 381.6 319.6 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 325.0 Td (Ph. Eur. / Wirkstoff-Masterfile \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 303.0 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 308.4 Td (Ballon) Tj ET
+0.5 w 0.55 G 173.8 303.0 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 308.4 Td (Polyamid \(Nylon 12\), semi-compliant) Tj ET
+0.5 w 0.55 G 381.6 303.0 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 308.4 Td (ISO 10555-4) Tj ET
+0.5 w 0.55 G 50.0 275.8 123.8 27.2 re S 0 G
+BT /F1 8.2 Tf 53.0 291.8 Td (Katheterschaft) Tj ET
+0.5 w 0.55 G 173.8 275.8 207.9 27.2 re S 0 G
+BT /F1 8.2 Tf 176.8 291.8 Td (Hypotube Edelstahl / Pebax, hydrophile Beschichtung) Tj ET
+BT /F1 8.2 Tf 176.8 281.2 Td (distal) Tj ET
+0.5 w 0.55 G 381.6 275.8 163.3 27.2 re S 0 G
+BT /F1 8.2 Tf 384.6 291.8 Td (ISO 10555-1) Tj ET
+0.5 w 0.55 G 50.0 259.2 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 264.6 Td (Röntgenmarker \(Ballon\)) Tj ET
+0.5 w 0.55 G 173.8 259.2 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 264.6 Td (Platin-Iridium) Tj ET
+0.5 w 0.55 G 381.6 259.2 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 264.6 Td (ASTM B684) Tj ET
+BT /F1 9 Tf 50.0 238.7 Td (Aufbau-Übersicht \(vollständige Stückliste, Fügefolge und Schnittstellen siehe TD-JLD-06\):) Tj ET
+0.86 g 50 216.7 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 216.7 39.6 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 222.1 Td (Pos.) Tj ET
+0.5 w 0.55 G 89.6 216.7 148.5 16.0 re S 0 G
+BT /F2 7.6 Tf 92.6 222.1 Td (Komponente) Tj ET
+0.5 w 0.55 G 238.1 216.7 183.2 16.0 re S 0 G
+BT /F2 7.6 Tf 241.1 222.1 Td (Werkstoff) Tj ET
+0.5 w 0.55 G 421.2 216.7 123.8 16.0 re S 0 G
+BT /F2 7.6 Tf 424.2 222.1 Td (Lieferant \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 190.7 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 206.1 Td (1) Tj ET
+0.5 w 0.55 G 89.6 190.7 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 206.1 Td (Stent JL-DES 3,0 x 18 mm \(Implantat\)) Tj ET
+0.5 w 0.55 G 238.1 190.7 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 206.1 Td (Baugruppe) Tj ET
+0.5 w 0.55 G 421.2 190.7 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 206.1 Td (Example Cardio-Ortho Ltd, Werk) Tj ET
+BT /F1 7.6 Tf 424.2 196.1 Td (Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 164.7 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 180.1 Td (1.1) Tj ET
+0.5 w 0.55 G 89.6 164.7 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 180.1 Td (Stentplattform) Tj ET
+0.5 w 0.55 G 238.1 164.7 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 180.1 Td (Co-Cr-Legierung L-605 \(Co-20Cr-15W-10Ni\)) Tj ET
+0.5 w 0.55 G 421.2 164.7 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 180.1 Td (Example Stent Tubing Inc., US) Tj ET
+BT /F1 7.6 Tf 424.2 170.1 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 138.7 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 154.1 Td (1.1.1) Tj ET
+0.5 w 0.55 G 89.6 138.7 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 154.1 Td (Verbinder \(Links\)) Tj ET
+0.5 w 0.55 G 238.1 138.7 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 154.1 Td (L-605 \(Teil von 1.1\)) Tj ET
+0.5 w 0.55 G 421.2 138.7 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 154.1 Td (Example Stent Tubing Inc., US) Tj ET
+BT /F1 7.6 Tf 424.2 144.1 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 112.7 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 128.1 Td (1.2) Tj ET
+0.5 w 0.55 G 89.6 112.7 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 128.1 Td (Polymerbeschichtung abluminal) Tj ET
+0.5 w 0.55 G 238.1 112.7 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 128.1 Td (PLGA 85:15 \(Mw ca. 120 kDa\), bioresorbierbar ca. 3) Tj ET
+BT /F1 7.6 Tf 241.1 118.1 Td (Monate) Tj ET
+0.5 w 0.55 G 421.2 112.7 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 128.1 Td (Example Resorbable Polymers) Tj ET
+BT /F1 7.6 Tf 424.2 118.1 Td (AG, CH \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 86.7 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 102.1 Td (1.3) Tj ET
+0.5 w 0.55 G 89.6 86.7 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 102.1 Td (Wirkstoff Sirolimus) Tj ET
+0.5 w 0.55 G 238.1 86.7 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 102.1 Td (Sirolimus \(Rapamycin\), Ph. Eur.) Tj ET
+0.5 w 0.55 G 421.2 86.7 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 102.1 Td (Example Pharma Ingredients, IT) Tj ET
+BT /F1 7.6 Tf 424.2 92.1 Td (\(fiktiv\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 10607 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 479.2 812 Td (TD-JLD-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 3) Tj ET
+0.86 g 50 774.0 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 774.0 39.6 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 779.4 Td (Pos.) Tj ET
+0.5 w 0.55 G 89.6 774.0 148.5 16.0 re S 0 G
+BT /F2 7.6 Tf 92.6 779.4 Td (Komponente) Tj ET
+0.5 w 0.55 G 238.1 774.0 183.2 16.0 re S 0 G
+BT /F2 7.6 Tf 241.1 779.4 Td (Werkstoff) Tj ET
+0.5 w 0.55 G 421.2 774.0 123.8 16.0 re S 0 G
+BT /F2 7.6 Tf 424.2 779.4 Td (Lieferant \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 748.0 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 763.4 Td (2) Tj ET
+0.5 w 0.55 G 89.6 748.0 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 763.4 Td (Ballonkatheter \(Rapid Exchange\)) Tj ET
+0.5 w 0.55 G 238.1 748.0 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 763.4 Td (Baugruppe) Tj ET
+0.5 w 0.55 G 421.2 748.0 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 763.4 Td (Example Cardio-Ortho Ltd, Werk) Tj ET
+BT /F1 7.6 Tf 424.2 753.4 Td (Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 722.0 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 737.4 Td (2.1) Tj ET
+0.5 w 0.55 G 89.6 722.0 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 737.4 Td (Ballon) Tj ET
+0.5 w 0.55 G 238.1 722.0 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 737.4 Td (Polyamid 12, semi-compliant) Tj ET
+0.5 w 0.55 G 421.2 722.0 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 737.4 Td (Example Catheter Extrusion Ltd,) Tj ET
+BT /F1 7.6 Tf 424.2 727.4 Td (IE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 696.0 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 711.4 Td (2.2) Tj ET
+0.5 w 0.55 G 89.6 696.0 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 711.4 Td (Katheterschaft) Tj ET
+0.5 w 0.55 G 238.1 696.0 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 711.4 Td (Hypotube 1.4401 proximal, Pebax distal, hydrophile) Tj ET
+BT /F1 7.6 Tf 241.1 701.4 Td (Beschichtung) Tj ET
+0.5 w 0.55 G 421.2 696.0 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 711.4 Td (Example Catheter Extrusion Ltd,) Tj ET
+BT /F1 7.6 Tf 424.2 701.4 Td (IE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 680.0 39.6 16.0 re S 0 G
+BT /F1 7.6 Tf 53.0 685.4 Td (2.3) Tj ET
+0.5 w 0.55 G 89.6 680.0 148.5 16.0 re S 0 G
+BT /F1 7.6 Tf 92.6 685.4 Td (Röntgenmarker \(2x\)) Tj ET
+0.5 w 0.55 G 238.1 680.0 183.2 16.0 re S 0 G
+BT /F1 7.6 Tf 241.1 685.4 Td (Pt-Ir 90/10) Tj ET
+0.5 w 0.55 G 421.2 680.0 123.8 16.0 re S 0 G
+BT /F1 7.6 Tf 424.2 685.4 Td (PlatiMark SA, CH \(fiktiv\)) Tj ET
+0.6 0.6 0.6 RG 0.6 w 50 485.0 495 187.0 re S
+0 0 0 RG 0.9 w 80.0 603.0 216.0 36.0 re S 0 g
+0 0 0 RG 0.9 w 80.0 603.0 m 98.0 639.0 l S
+0 0 0 RG 0.9 w 80.0 639.0 m 98.0 603.0 l S
+0 0 0 RG 0.9 w 104.0 603.0 m 122.0 639.0 l S
+0 0 0 RG 0.9 w 104.0 639.0 m 122.0 603.0 l S
+0 0 0 RG 0.9 w 128.0 603.0 m 146.0 639.0 l S
+0 0 0 RG 0.9 w 128.0 639.0 m 146.0 603.0 l S
+0 0 0 RG 0.9 w 152.0 603.0 m 170.0 639.0 l S
+0 0 0 RG 0.9 w 152.0 639.0 m 170.0 603.0 l S
+0 0 0 RG 0.9 w 176.0 603.0 m 194.0 639.0 l S
+0 0 0 RG 0.9 w 176.0 639.0 m 194.0 603.0 l S
+0 0 0 RG 0.9 w 200.0 603.0 m 218.0 639.0 l S
+0 0 0 RG 0.9 w 200.0 639.0 m 218.0 603.0 l S
+0 0 0 RG 0.9 w 224.0 603.0 m 242.0 639.0 l S
+0 0 0 RG 0.9 w 224.0 639.0 m 242.0 603.0 l S
+0 0 0 RG 0.9 w 248.0 603.0 m 266.0 639.0 l S
+0 0 0 RG 0.9 w 248.0 639.0 m 266.0 603.0 l S
+0 0 0 RG 0.9 w 272.0 603.0 m 290.0 639.0 l S
+0 0 0 RG 0.9 w 272.0 639.0 m 290.0 603.0 l S
+0 0 0 RG 0.9 w 98.0 621.0 m 104.0 621.0 l S
+0 0 0 RG 0.9 w 122.0 621.0 m 128.0 621.0 l S
+0 0 0 RG 0.9 w 146.0 621.0 m 152.0 621.0 l S
+0 0 0 RG 0.9 w 170.0 621.0 m 176.0 621.0 l S
+0 0 0 RG 0.9 w 194.0 621.0 m 200.0 621.0 l S
+0 0 0 RG 0.9 w 218.0 621.0 m 224.0 621.0 l S
+0 0 0 RG 0.9 w 242.0 621.0 m 248.0 621.0 l S
+0 0 0 RG 0.9 w 266.0 621.0 m 272.0 621.0 l S
+0.75 0.1 0.1 RG 0.6 w 80.0 591.0 m 296.0 591.0 l S
+80.0 591.0 m 84.5 593.1 l S
+80.0 591.0 m 84.5 588.9 l S
+296.0 591.0 m 291.5 588.9 l S
+296.0 591.0 m 291.5 593.1 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 190.0 593.0 Td (L 18,0 mm) Tj ET 0 0 0 rg
+0.75 0.1 0.1 RG 0.6 w 68.0 603.0 m 68.0 639.0 l S
+68.0 603.0 m 65.9 607.5 l S
+68.0 603.0 m 70.1 607.5 l S
+68.0 639.0 m 70.1 634.5 l S
+68.0 639.0 m 65.9 634.5 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 70.0 623.0 Td (Ø 3,0) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 150.0 663.0 m 120.0 639.0 l S
+120.0 639.0 m 122.2 643.5 l S
+120.0 639.0 m 124.9 640.2 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 152.0 664.0 Td (1.1 Stentplattform CoCr L-605, Strebe 81 µm) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 180.0 575.0 m 200.0 621.0 l S
+200.0 621.0 m 200.1 616.0 l S
+200.0 621.0 m 196.3 617.7 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 81.1 576.0 Td (1.1.1 Verbinder \(Link\) 2 je Ring) Tj ET 0 0 0 rg
+0 0 0 RG 0.9 w 0.75 g 390.0 563.0 60.0 54.0 re B 0 g
+0 0 0 RG 0.9 w 0.92 g 390.0 617.0 60.0 12.0 re B 0 g
+0 0 0 RG 0.9 w 390.0 629.0 60.0 0.1 re S 0 g
+0.75 0.1 0.1 RG 0.6 w 380.0 563.0 m 380.0 617.0 l S
+380.0 563.0 m 377.9 567.5 l S
+380.0 563.0 m 382.1 567.5 l S
+380.0 617.0 m 382.1 612.5 l S
+380.0 617.0 m 377.9 612.5 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 382.0 592.0 Td (81 µm) Tj ET 0 0 0 rg
+0.75 0.1 0.1 RG 0.6 w 460.0 617.0 m 460.0 629.0 l S
+460.0 617.0 m 457.9 621.5 l S
+460.0 617.0 m 462.1 621.5 l S
+460.0 629.0 m 462.1 624.5 l S
+460.0 629.0 m 457.9 624.5 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 462.0 625.0 Td (7 µm) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 480.0 653.0 m 450.0 625.0 l S
+450.0 625.0 m 451.9 629.6 l S
+450.0 625.0 m 454.7 626.6 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 482.0 654.0 Td (1.2 PLGA + 1.3 Sirolimus 1,4 µg/mm²) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 480.0 573.0 m 450.0 591.0 l S
+450.0 591.0 m 455.0 590.5 l S
+450.0 591.0 m 452.8 586.9 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 482.0 574.0 Td (1.1 Strebe L-605, EP) Tj ET 0 0 0 rg
+BT /F1 7.2 Tf 390.0 547.0 Td (Querschnitt Strebe \(abluminal oben, schematisch\)) Tj ET
+0 0 0 RG 0.9 w 80.0 523.0 216.0 14.0 re S 0 g
+BT /F1 7.2 Tf 80.0 511.0 Td (2.1 Ballon Nylon 12 \(NP 9 atm, RBP 16 atm\) mit 2.3 Pt-Ir-Markern) Tj ET
+0 0 0 RG 0.9 w 0.4 g 120.0 523.0 4.0 14.0 re B 0 g
+0 0 0 RG 0.9 w 0.4 g 252.0 523.0 4.0 14.0 re B 0 g
+0.3 0.3 0.3 rg BT /F2 7.6 Tf 56.0 490.0 Td (Abb. 1 JL-DES 3,0 x 18 – Stent \(abgerollt/seitlich\), Strebenquerschnitt mit Beschichtung, Ballon \(schematisch\)) Tj ET 0 0 0 rg
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 451.0 Td (3 Abmessungen und Leistungsmerkmale \(Modell JL-DES-3.0x18\)) Tj ET 0 0 0 rg
+0.86 g 50 429.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 429.4 222.8 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 434.8 Td (Merkmal) Tj ET
+0.5 w 0.55 G 272.8 429.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 275.8 434.8 Td (Nennwert) Tj ET
+0.5 w 0.55 G 421.2 429.4 123.8 16.6 re S 0 G
+BT /F2 8.2 Tf 424.2 434.8 Td (Toleranz / Akzeptanz) Tj ET
+0.5 w 0.55 G 50.0 412.8 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 418.2 Td (Nenndurchmesser x Länge) Tj ET
+0.5 w 0.55 G 272.8 412.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 418.2 Td (3,0 x 18 mm) Tj ET
+0.5 w 0.55 G 421.2 412.8 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 418.2 Td (-) Tj ET
+0.5 w 0.55 G 50.0 396.2 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 401.6 Td (Strebendicke) Tj ET
+0.5 w 0.55 G 272.8 396.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 401.6 Td (81 µm) Tj ET
+0.5 w 0.55 G 421.2 396.2 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 401.6 Td (76-86 µm) Tj ET
+0.5 w 0.55 G 50.0 379.6 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 385.0 Td (Beschichtungsdicke \(abluminal\)) Tj ET
+0.5 w 0.55 G 272.8 379.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 385.0 Td (7 µm) Tj ET
+0.5 w 0.55 G 421.2 379.6 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 385.0 Td (5,0-9,0 µm) Tj ET
+0.5 w 0.55 G 50.0 363.0 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 368.4 Td (Sirolimus-Gehalt) Tj ET
+0.5 w 0.55 G 272.8 363.0 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 368.4 Td (100 % LC) Tj ET
+0.5 w 0.55 G 421.2 363.0 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 368.4 Td (90-110 % LC) Tj ET
+0.5 w 0.55 G 50.0 346.4 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 351.8 Td (Crossing-Profil) Tj ET
+0.5 w 0.55 G 272.8 346.4 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 351.8 Td (1,02 mm) Tj ET
+0.5 w 0.55 G 421.2 346.4 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 351.8 Td (<= 1,10 mm) Tj ET
+0.5 w 0.55 G 50.0 329.8 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 335.2 Td (Nenndruck \(NP\) / Rated Burst Pressure \(RBP\)) Tj ET
+0.5 w 0.55 G 272.8 329.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 335.2 Td (9 atm / 16 atm) Tj ET
+0.5 w 0.55 G 421.2 329.8 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 335.2 Td (-) Tj ET
+0.5 w 0.55 G 50.0 313.2 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 318.6 Td (Nutzlänge Katheter) Tj ET
+0.5 w 0.55 G 272.8 313.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 318.6 Td (142 cm) Tj ET
+0.5 w 0.55 G 421.2 313.2 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 318.6 Td (± 2 cm) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 279.2 Td (4 Varianten / Bestellnummern \(REF\)) Tj ET 0 0 0 rg
+0.86 g 50 257.6 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 257.6 198.0 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 263.0 Td (REF) Tj ET
+0.5 w 0.55 G 248.0 257.6 297.0 16.6 re S 0 G
+BT /F2 8.2 Tf 251.0 263.0 Td (Beschreibung) Tj ET
+0.5 w 0.55 G 50.0 241.0 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 246.4 Td (JL-DES-2.25x08 ... JL-DES-4.0x38) Tj ET
+0.5 w 0.55 G 248.0 241.0 297.0 16.6 re S 0 G
+BT /F1 8.2 Tf 251.0 246.4 Td (Durchmesser 2,25-4,0 mm, Längen 8-38 mm) Tj ET
+0.5 w 0.55 G 50.0 224.4 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 229.8 Td (JL-DES-3.0x18) Tj ET
+0.5 w 0.55 G 248.0 224.4 297.0 16.6 re S 0 G
+BT /F1 8.2 Tf 251.0 229.8 Td (3,0 x 18 mm \(Pilot-Stammdaten\)) Tj ET
+BT /F1 8.5 Tf 50.0 204.4 Td (Hinweis: Im Pilot-Stammdatensatz ist nur JL-DES-3.0x18 mit UDI-DI 05391234500024 angelegt.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 174.4 Td (5 Zweckbestimmung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 158.4 Td (Verbesserung des Koronarlumens bei Patienten mit symptomatischer koronarer Herzkrankheit durch De-novo- oder) Tj ET
+BT /F1 9.5 Tf 50.0 145.4 Td (Restenose-Läsionen in nativen Koronararterien mit Referenzdurchmesser 2,25-4,0 mm.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 115.4 Td (6 Kontraindikationen) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 52.0 99.4 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 99.4 Td (Kontraindikation gegen duale Thrombozytenaggregationshemmung \(DAPT\) oder Antikoagulation) Tj ET
+BT /F1 9.5 Tf 52.0 86.4 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 86.4 Td (Bekannte Überempfindlichkeit gegen Sirolimus, PLGA, Kobalt, Chrom, Nickel oder Wolfram) Tj ET
+BT /F1 9.5 Tf 52.0 73.4 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 73.4 Td (Läsionen, die mit dem Ballon nicht vollständig vordilatiert werden können) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 6974 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 479.2 812 Td (TD-JLD-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 3 von 3) Tj ET
+BT /F1 9.5 Tf 52.0 777.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 777.0 Td (Ungeschützter Hauptstamm \(nicht validiert\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 747.0 Td (7 Sterilisation, Lagerung, Haltbarkeit, Lebensdauer) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 725.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 730.4 Td (Sterilisation) Tj ET
+0.5 w 0.55 G 198.5 725.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 730.4 Td (Ethylenoxid \(ISO 11135\), SAL 10^-6; EO-Restgehalt nach ISO 10993-7.) Tj ET
+0.5 w 0.55 G 50.0 708.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 713.4 Td (Lagerung) Tj ET
+0.5 w 0.55 G 198.5 708.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 713.4 Td (Unter 25 °C, trocken, Folienbeutel ungeöffnet \(Stickstoffatmosphäre\)) Tj ET
+0.5 w 0.55 G 50.0 691.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 696.4 Td (Haltbarkeit) Tj ET
+0.5 w 0.55 G 198.5 691.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 696.4 Td (24 Monate) Tj ET
+0.5 w 0.55 G 50.0 674.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 679.4 Td (Lebensdauer / Auslegung) Tj ET
+0.5 w 0.55 G 198.5 674.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 679.4 Td (Implantat: dauerhaft; Strukturfestigkeit 10 Jahre \(400 Mio. Zyklen\)) Tj ET
+0.5 w 0.55 G 50.0 657.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 662.4 Td (MRT-Sicherheit) Tj ET
+0.5 w 0.55 G 198.5 657.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 662.4 Td (MR Conditional \(1,5 T und 3 T\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 623.0 Td (8 Angewandte Normen und Leitfäden) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 52.0 607.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 607.0 Td (ISO 25539-2:2020 Endovaskuläre Implantate - Gefäßstents) Tj ET
+BT /F1 9.5 Tf 52.0 594.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 594.0 Td (ISO 10555-1, ISO 10555-4 \(Ballonkatheter\)) Tj ET
+BT /F1 9.5 Tf 52.0 581.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 581.0 Td (ASTM F2394, F2079, F2477, F2129, F3067) Tj ET
+BT /F1 9.5 Tf 52.0 568.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 568.0 Td (USP <788> Partikel) Tj ET
+BT /F1 9.5 Tf 52.0 555.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 555.0 Td (ISO 10993-1 ff., ISO 10993-7) Tj ET
+BT /F1 9.5 Tf 52.0 542.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 542.0 Td (ISO 11135, ISO 11607) Tj ET
+BT /F1 9.5 Tf 52.0 529.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 529.0 Td (MDCG 2024-1-2 \(DSVG Koronarstents\)) Tj ET
+BT /F1 9.5 Tf 52.0 516.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 516.0 Td (ISO 14971:2019) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 486.0 Td (9 Chargen im Pilot-Datensatz) Tj ET 0 0 0 rg
+0.86 g 50 464.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 464.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 469.8 Td (Los) Tj ET
+0.5 w 0.55 G 198.5 464.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 201.5 469.8 Td (Herstelldatum) Tj ET
+0.5 w 0.55 G 347.0 464.4 198.0 16.6 re S 0 G
+BT /F2 8.2 Tf 350.0 469.8 Td (Chargenfreigabe) Tj ET
+0.5 w 0.55 G 50.0 447.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 453.2 Td (JLD-2025-112) Tj ET
+0.5 w 0.55 G 198.5 447.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 453.2 Td (2025-03-20) Tj ET
+0.5 w 0.55 G 347.0 447.8 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 453.2 Td (LR-JLD-2025-112) Tj ET
+0.5 w 0.55 G 50.0 431.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 436.6 Td (JLD-2025-139) Tj ET
+0.5 w 0.55 G 198.5 431.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 436.6 Td (2025-07-11) Tj ET
+0.5 w 0.55 G 347.0 431.2 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 436.6 Td (LR-JLD-2025-139) Tj ET
+0.5 w 0.55 G 50.0 414.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 420.0 Td (JLD-2025-161) Tj ET
+0.5 w 0.55 G 198.5 414.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 420.0 Td (2025-11-04) Tj ET
+0.5 w 0.55 G 347.0 414.6 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 420.0 Td (LR-JLD-2025-161) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 380.6 Td (11 Zusammenfassung klinischer Daten \(fiktiv, SSED/SSCP-Struktur\)) Tj ET 0 0 0 rg
+0.86 g 50 349.6 495 26.0 re f 0 g
+0.5 w 0.55 G 50.0 349.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 53.0 365.0 Td (Studie / Quelle) Tj ET
+0.5 w 0.55 G 149.0 349.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 152.0 365.0 Td (Design) Tj ET
+0.5 w 0.55 G 248.0 349.6 39.6 26.0 re S 0 G
+BT /F2 7.6 Tf 251.0 365.0 Td (n) Tj ET
+0.5 w 0.55 G 287.6 349.6 59.4 26.0 re S 0 G
+BT /F2 7.6 Tf 290.6 365.0 Td (Nachbeobacht) Tj ET
+BT /F2 7.6 Tf 290.6 355.0 Td (ung) Tj ET
+0.5 w 0.55 G 347.0 349.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 350.0 365.0 Td (Endpunkt) Tj ET
+0.5 w 0.55 G 446.0 349.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 449.0 365.0 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 50.0 313.6 99.0 36.0 re S 0 G
+BT /F1 7.6 Tf 53.0 339.0 Td (EXCO-JLD-RCT \(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 313.6 99.0 36.0 re S 0 G
+BT /F1 7.6 Tf 152.0 339.0 Td (randomisiert vs.) Tj ET
+BT /F1 7.6 Tf 152.0 329.0 Td (Referenz-DES,) Tj ET
+BT /F1 7.6 Tf 152.0 319.0 Td (Nichtunterlegenheit) Tj ET
+0.5 w 0.55 G 248.0 313.6 39.6 36.0 re S 0 G
+BT /F1 7.6 Tf 251.0 339.0 Td (1.040) Tj ET
+0.5 w 0.55 G 287.6 313.6 59.4 36.0 re S 0 G
+BT /F1 7.6 Tf 290.6 339.0 Td (12 Monate) Tj ET
+0.5 w 0.55 G 347.0 313.6 99.0 36.0 re S 0 G
+BT /F1 7.6 Tf 350.0 339.0 Td (Target Lesion Failure 12 M) Tj ET
+0.5 w 0.55 G 446.0 313.6 99.0 36.0 re S 0 G
+BT /F1 7.6 Tf 449.0 339.0 Td (5,8 % vs. 6,1 % \(NI erfüllt\)) Tj ET
+0.5 w 0.55 G 50.0 287.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 303.0 Td (EXCO-JLD-RCT \(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 287.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 303.0 Td (dto.) Tj ET
+0.5 w 0.55 G 248.0 287.6 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 251.0 303.0 Td (1.040) Tj ET
+0.5 w 0.55 G 287.6 287.6 59.4 26.0 re S 0 G
+BT /F1 7.6 Tf 290.6 303.0 Td (12 Monate) Tj ET
+0.5 w 0.55 G 347.0 287.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 350.0 303.0 Td (Definitive/wahrscheinliche) Tj ET
+BT /F1 7.6 Tf 350.0 293.0 Td (Stentthrombose \(ARC-2\)) Tj ET
+0.5 w 0.55 G 446.0 287.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 449.0 303.0 Td (0,7 %) Tj ET
+0.5 w 0.55 G 50.0 261.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 277.0 Td (EXCO-JLD-PMCF \(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 261.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 277.0 Td (All-comers-Register) Tj ET
+0.5 w 0.55 G 248.0 261.6 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 251.0 277.0 Td (3.200) Tj ET
+BT /F1 7.6 Tf 251.0 267.0 Td (\(laufend\)) Tj ET
+0.5 w 0.55 G 287.6 261.6 59.4 26.0 re S 0 G
+BT /F1 7.6 Tf 290.6 277.0 Td (5 Jahre) Tj ET
+0.5 w 0.55 G 347.0 261.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 350.0 277.0 Td (Stentthrombose 1 J) Tj ET
+0.5 w 0.55 G 446.0 261.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 449.0 277.0 Td (0,9 %) Tj ET
+BT /F1 8 Tf 50.0 242.1 Td (Die klinischen Daten sind frei erfunden und dienen ausschließlich dem Test der Signal- und Korrelationsagenten. Struktur angelehnt an) Tj ET
+BT /F1 8 Tf 50.0 230.6 Td (FDA SSED \(Abschnitt X Summary of Clinical Studies\) und MDCG 2019-9 \(SSCP Abschnitt 5\).) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Title (TD-JLD-01 Technische Spezifikation) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000009732 00000 n 
+0000009868 00000 n 
+0000020528 00000 n 
+0000020665 00000 n 
+0000027692 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+27849
+%%EOF

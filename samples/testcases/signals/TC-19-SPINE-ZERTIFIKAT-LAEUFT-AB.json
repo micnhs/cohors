@@ -1,0 +1,33 @@
+{
+  "sampleId": "TC-19-SPINE-ZERTIFIKAT-LAEUFT-AB",
+  "scenario": "testcase",
+  "testCase": "TC-19",
+  "flow": "submit",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "channel": "EUDAMED",
+    "precheck": "WARNING: certificate expires within 60 days"
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 5,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Wirbelsäulenzentrum Beispielwald (fiktiv)",
+    "title": "Klinikmeldung: Migration Bandscheibenprothese mit Revision",
+    "narrative": "46-jähriger Patient, SpinaDisc C (Lot SDC-2025-005) C6/C7. Migration der kaudalen Komponente um 4 mm mit Radikulopathie, stationäre Aufnahme und Revision mit Fusion.",
+    "device": {
+      "tradeName": "SpinaDisc C",
+      "udiDi": "05391234500055",
+      "lot": "SDC-2025-005"
+    },
+    "patient": {
+      "ageYears": 46,
+      "sex": "M"
+    },
+    "externalRef": "TC-19-SPINE-ZERTIFIKAT-LAEUFT-AB"
+  }
+}

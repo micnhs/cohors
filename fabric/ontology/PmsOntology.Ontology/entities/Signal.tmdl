@@ -1,0 +1,123 @@
+/// Eingangssignal (Klinik, Literatur, Behörde, EUDAMED, Qualitätsprüfung, Patient, Social Media) – RefArch E-03.
+entity Signal
+	lineageTag: d267dfe0-9f55-e227-20c5-1421ac2a71ce
+	backingTable: fact_signal
+	keyProperty: signal_id
+	synonym Meldung
+	synonym Eingangssignal
+
+	property signal_id
+		dataType: string
+		lineageTag: 412bc7f2-1c6c-87f3-9883-670d85ffe45e
+		backingConfiguration
+			valueColumn: fact_signal.signal_id
+
+	property source
+		dataType: string
+		lineageTag: 6d4dd3f3-e857-3ede-8716-ce05a6e4dc5a
+		backingConfiguration
+			valueColumn: fact_signal.source
+
+	property raw_document_ref
+		dataType: string
+		lineageTag: 15c095e0-eb39-a747-02e5-35000c410241
+		backingConfiguration
+			valueColumn: fact_signal.raw_document_ref
+
+	property device_id
+		dataType: string
+		lineageTag: ffe3d0ea-1846-e1d5-714a-4e063051d80a
+		backingConfiguration
+			valueColumn: fact_signal.device_id
+
+	property lot_id
+		dataType: string
+		lineageTag: a8c155ed-b3a8-944f-5229-9145480cdd9e
+		backingConfiguration
+			valueColumn: fact_signal.lot_id
+
+	property jurisdiction
+		dataType: string
+		lineageTag: 86ded1f5-0062-385a-cf6d-7121577bdc6d
+		backingConfiguration
+			valueColumn: fact_signal.jurisdiction
+
+	property awareness_date
+		dataType: dateTime
+		lineageTag: ab0b1d43-4ce5-954f-499d-17e9a642350d
+		backingConfiguration
+			valueColumn: fact_signal.awareness_date
+
+	property extraction_confidence
+		dataType: double
+		lineageTag: 28404848-5bc3-4426-aaa0-5eeaa0b0a931
+		backingConfiguration
+			valueColumn: fact_signal.extraction_confidence
+
+	property status
+		dataType: string
+		lineageTag: 393515a3-f4f0-c91f-fde0-ebc978c24300
+		backingConfiguration
+			valueColumn: fact_signal.status
+
+	property fiscal_quarter
+		dataType: string
+		lineageTag: 4b963a2f-0ebf-f9dc-add3-ed43ae4634bd
+		backingConfiguration
+			valueColumn: fact_signal.fiscal_quarter
+
+	property device_family
+		dataType: string
+		lineageTag: 97a5b837-631d-6e56-26ef-8fcf3c981751
+		backingConfiguration
+			valueColumn: fact_signal.device_family
+
+	/// Ereignisdatum; Zeitbezug der Inzidenzraten (wie pms_analytics).
+	property event_date
+		dataType: dateTime
+		lineageTag: 9726d5a9-e2d2-4e93-9139-5b46edff497a
+		backingConfiguration
+			valueColumn: fact_signal.event_date
+
+	/// Quartal des Ereignisdatums (YYYY-Qn), Zeitbezug der Raten. fiscal_quarter ist das Eingangsquartal.
+	property event_quarter
+		dataType: string
+		lineageTag: 30ff3ee5-dcda-43e0-bd32-755cc9d82886
+		backingConfiguration
+			valueColumn: fact_signal.event_quarter
+
+	/// IMDRF-Code des Signals, bereinigt (getrimmt, Großbuchstaben) wie pms_analytics.
+	property imdrf_code
+		dataType: string
+		lineageTag: e797db79-b89d-40ed-8d06-7114ebf514d3
+		backingConfiguration
+			valueColumn: fact_signal.imdrf_code
+
+	/// Schwerwiegendes Vorkommnis laut Signal.
+	property is_serious
+		dataType: boolean
+		lineageTag: 33066b9c-f914-42bc-9b28-9a0b21ecb9e2
+		backingConfiguration
+			valueColumn: fact_signal.is_serious
+
+	/// Original-Signal, falls dieses Signal ein Duplikat ist; nur gesetzt, wenn das Original sichtbar ist (keine Evaluationsdaten).
+	property duplicate_of_signal_id
+		dataType: string
+		lineageTag: e1c5cd6a-2d94-49cc-bb03-5ae5d18df1b3
+		backingConfiguration
+			valueColumn: fact_signal.duplicate_of_signal_id
+
+	/// 1 = Duplikat eines anderen Signals; zählt nicht in Inzidenzraten.
+	property is_duplicate
+		dataType: int64
+		lineageTag: 8ef4caa0-409a-4c40-bc44-a652b32fcddc
+		backingConfiguration
+			valueColumn: fact_signal.is_duplicate
+
+	/// 1 = zählt für Inzidenzraten nach der verbindlichen Zählregel pms_analytics.v_signal_countable: kein Duplikat, keine Evaluationsdaten, Quelle HOSPITAL/PATIENT/EUDAMED, Ereignisdatum gesetzt, Produkt bekannt.
+	property is_countable
+		dataType: int64
+		lineageTag: 65a0d9fb-d850-49ac-a435-449372ab7ed0
+		backingConfiguration
+			valueColumn: fact_signal.is_countable
+

@@ -1,0 +1,4 @@
+affected_id,change_id,part_id,from_revision_id,to_revision_id,affected_parameter_id,description,data_origin,source_modified_at
+AFF-001,DEV-GLVR-2025-002,P-GLVR-1.1.1,P-GLVR-PP/B,,PP-GLVR-B-04,Werkzeugwechselintervall befristet 1400 Teile (Sollwert 1000),SYNTHETIC,2025-11-14T15:08:00
+AFF-002,ECO-GLVR-2025-011,P-GLVR-PP,P-GLVR-PP/B,P-GLVR-PP/C,PP-GLVR-C-08,Neue 100-%-Radiusprüfung und Standzeit-Verriegelung,SYNTHETIC,2025-11-14T16:52:00
+AFF-003,CR-GLVR-2025-012,P-GLVR-1.2,P-GLVR-1.2/B,,PP-GLVR-B-07,"Neuer Plasmabrenner, Parameter-Requalifizierung",SYNTHETIC,2025-11-14T15:47:00

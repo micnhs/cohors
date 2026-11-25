@@ -1,0 +1,30 @@
+{
+  "sampleId": "S11-STENT-TOD-DUPLIKAT",
+  "scenario": "stent",
+  "conceptRef": "Konzept Kap. 12 Nr. 11",
+  "expected": {
+    "duplicateOf": "S02-STENT-TOD",
+    "note": "Gleicher Fall über Händler gemeldet → Dedup"
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "EUDAMED",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Vigilanzmeldung via Händler (fiktiv)",
+    "title": "Händlermeldung: Todesfall nach Stentimplantation",
+    "narrative": "Händler meldet: 68-jähriger Patient nach Implantation Jelmoran DES Lot JLD-2025-139 an Stent-Thrombose verstorben.",
+    "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024",
+      "lot": "JLD-2025-139"
+    },
+    "patient": {
+      "ageYears": 68,
+      "sex": "M"
+    },
+    "externalRef": "S11-STENT-TOD-DUPLIKAT"
+  }
+}

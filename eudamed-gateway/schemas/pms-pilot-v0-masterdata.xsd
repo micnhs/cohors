@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PMS pilot schema "pms-pilot-v0" - master data entities returned by PullResponse (Actor, UDI/Device, NB certificate). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pms="urn:eu:pms-pilot:v0"
+           targetNamespace="urn:eu:pms-pilot:v0"
+           elementFormDefault="qualified"
+           version="pms-pilot-v0">
+
+  <xs:include schemaLocation="pms-pilot-v0-common.xsd"/>
+
+  <xs:element name="Actor">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="actorCode" type="pms:NonEmptyString"/>
+        <xs:element name="role" type="pms:ActorRole"/>
+        <xs:element name="name" type="pms:NonEmptyString"/>
+        <xs:element name="status">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="ACTIVE"/>
+              <xs:enumeration value="INACTIVE"/>
+              <xs:enumeration value="SUSPENDED"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="address" type="pms:AddressType"/>
+        <xs:element name="email" type="xs:string" minOccurs="0"/>
+        <xs:element name="competentAuthority" type="xs:string" minOccurs="0"/>
+        <xs:element name="mandates" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="mandatorActorCode" type="xs:string" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="lastUpdate" type="xs:date" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute ref="pms:schemaVersion" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Device">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="basicUdiDi" type="pms:NonEmptyString"/>
+        <xs:element name="udiDi" type="pms:NonEmptyString"/>
+        <xs:element name="issuingEntity" type="xs:string"/>
+        <xs:element name="tradeName" type="pms:NonEmptyString"/>
+        <xs:element name="model" type="xs:string" minOccurs="0"/>
+        <xs:element name="deviceFamily" type="xs:string"/>
+        <xs:element name="riskClass" type="pms:RiskClass"/>
+        <xs:element name="implantable" type="xs:boolean"/>
+        <xs:element name="emdnCode" type="xs:string" minOccurs="0"/>
+        <xs:element name="gmdnCode" type="xs:string" minOccurs="0"/>
+        <xs:element name="manufacturerSrn" type="pms:SrnType"/>
+        <xs:element name="authorisedRepresentativeSrn" type="pms:SrnType" minOccurs="0"/>
+        <xs:element name="legacyDevice" type="xs:boolean"/>
+        <xs:element name="registrationStatus">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="REGISTERED"/>
+              <xs:enumeration value="SUBMITTED"/>
+              <xs:enumeration value="DISCARDED"/>
+              <xs:enumeration value="NOT_REGISTERED"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="marketStatus" type="xs:string" minOccurs="0"/>
+        <xs:element name="markets" type="pms:CountryListType" minOccurs="0"/>
+        <xs:element name="certificateNumbers" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="certificateNumber" type="xs:string" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="lastUpdate" type="xs:date" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute ref="pms:schemaVersion" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Certificate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="certificateNumber" type="pms:NonEmptyString"/>
+        <xs:element name="notifiedBodyNumber" type="pms:NonEmptyString"/>
+        <xs:element name="notifiedBodyName" type="xs:string" minOccurs="0"/>
+        <xs:element name="certificateType" type="xs:string"/>
+        <xs:element name="legislation">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="MDR"/>
+              <xs:enumeration value="MDD"/>
+              <xs:enumeration value="AIMDD"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="manufacturerSrn" type="pms:SrnType"/>
+        <xs:element name="issueDate" type="xs:date"/>
+        <xs:element name="expiryDate" type="xs:date"/>
+        <!-- Art. 120(2) MDR / Reg. (EU) 2023/607 transition extension for legacy (MDD/AIMDD) certificates -->
+        <xs:element name="transitionExtendedUntil" type="xs:date" minOccurs="0"/>
+        <xs:element name="status">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="VALID"/>
+              <xs:enumeration value="EXPIRED"/>
+              <xs:enumeration value="SUSPENDED"/>
+              <xs:enumeration value="WITHDRAWN"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="basicUdiDis">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="basicUdiDi" type="xs:string" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute ref="pms:schemaVersion" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

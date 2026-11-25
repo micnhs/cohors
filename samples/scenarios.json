@@ -1,0 +1,51 @@
+{
+  "tavi": [
+    "S01-TAVI-THROMBOSE"
+  ],
+  "stent": [
+    "S02-STENT-TOD",
+    "S11-STENT-TOD-DUPLIKAT"
+  ],
+  "icd-cluster": [
+    "S03a-ICD-BATTERIE",
+    "S03b-ICD-BATTERIE",
+    "S03c-ICD-BATTERIE"
+  ],
+  "hip-fracture": [
+    "S04a-HIP-QS-ERMUEDUNG",
+    "S04b-HIP-FELD-BRUCH"
+  ],
+  "hip-trend": [
+    "S09a-HIP-LOCKERUNG",
+    "S09b-HIP-LOCKERUNG",
+    "S09c-HIP-LOCKERUNG",
+    "S09d-HIP-LOCKERUNG"
+  ],
+  "gb-ni": [
+    "S10a-GB-SPINE",
+    "S10b-NI-TAVI"
+  ],
+  "all": [
+    "S01-TAVI-THROMBOSE",
+    "S02-STENT-TOD",
+    "S03a-ICD-BATTERIE",
+    "S03b-ICD-BATTERIE",
+    "S03c-ICD-BATTERIE",
+    "S04a-HIP-QS-ERMUEDUNG",
+    "S04b-HIP-FELD-BRUCH",
+    "S05-KNIE-LITERATUR",
+    "S06-FSN-WETTBEWERBER",
+    "S07-PATIENT-SCHMERZ",
+    "S08-SOCIAL-GERUECHT",
+    "S09a-HIP-LOCKERUNG",
+    "S09b-HIP-LOCKERUNG",
+    "S09c-HIP-LOCKERUNG",
+    "S09d-HIP-LOCKERUNG",
+    "S10a-GB-SPINE",
+    "S10b-NI-TAVI",
+    "S11-STENT-TOD-DUPLIKAT",
+    "S12-KNIE-INFEKTION-NICHT-PRODUKT",
+    "S13-ICD-LEGACY-MDD",
+    "S14-STENT-INFO-FEHLT"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "testCase": "TC-17",
+  "fictional": true,
+  "manufacturer": {
+    "name": "Example Cardio-Ortho Ltd",
+    "srn": "IE-MF-000012345"
+  },
+  "product": {
+    "tradeName": "Jelmoran DES",
+    "model": "JL-DES-3.0x18",
+    "deviceFamily": "Stent",
+    "basicUdiDi": "B-UDI-IEMF-JLDES",
+    "udiDi": "05391234500024",
+    "emdnCode": "P0704030102",
+    "legacyMddDevice": false,
+    "quarterlyImplants": 5000
+  },
+  "lot": {
+    "lotNumber": "JLD-2025-139",
+    "manufacturingDate": "2025-07-11",
+    "inSeed": true
+  },
+  "certificate": {
+    "certificateNumber": "NB9901-TD-2024-0101",
+    "type": "EU technical documentation assessment certificate (Annex IX Ch. II)",
+    "notifiedBody": "Fictional Notified Body Europe (NB 9901)",
+    "validFrom": "2024-03-01",
+    "validUntil": "2029-02-28",
+    "status": "VALID"
+  },
+  "exposure": {
+    "implantsPerQuarterTotal": 5000,
+    "marketShare": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "JLD-2025-112",
+      "JLD-2025-139",
+      "JLD-2025-161"
+    ]
+  },
+  "psrAgreements": [
+    "IE"
+  ],
+  "technicalDocumentation": [
+    "samples/documents/technical-docs/jelmoran-des/TD-JLD-01_Technische_Spezifikation.pdf",
+    "samples/documents/technical-docs/jelmoran-des/TD-JLD-02_Design-Verifizierungsbericht.pdf",
+    "samples/documents/technical-docs/jelmoran-des/TD-JLD-03_Risikomanagement-Auszug.pdf",
+    "samples/documents/technical-docs/jelmoran-des/TD-JLD-04_PMS-PMCF-Plan-Auszug.pdf",
+    "samples/documents/technical-docs/jelmoran-des/TD-JLD-05_IFU-Auszug.pdf",
+    "samples/documents/technical-docs/jelmoran-des/TD-JLD-06_Konstruktion-Stueckliste.pdf",
+    "samples/documents/technical-docs/jelmoran-des/LR-JLD-2025-139_Chargenfreigabe.pdf"
+  ]
+}

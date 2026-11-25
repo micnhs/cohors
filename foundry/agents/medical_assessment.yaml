@@ -1,0 +1,38 @@
+# Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
+name: pms-medical-assessment
+backend_name: medical_assessment
+version: 1.5.1
+model: ${AGENT_MODEL_MEDICAL:-gpt-6.2-astra}
+reasoning_effort: ${AGENT_REASONING_MEDICAL:-high}
+description: >-
+  Medizinische Bewertung (Schaden, Schweregrad, IMDRF A/E/F, Kausalität MDCG 2023-3) inkl. ausführlicher medizinisch-technischer Begründung (9 Abschnitte, mit Zitaten).
+instructions_file: ../prompts/medical_assessment.md
+response_format: json_object
+tools:
+  - type: function
+    name: search_knowledge_base
+    enabled_if: FOUNDRY_IQ_TOOLS_ENABLED   # audited Foundry IQ retrieval executed by the backend; replaces the index tools below
+    bound_at_runtime: true
+  # API contract Eval2 §6: no hosted historical-signals index and no Foundry IQ KB via MCP (kb-pms-* also span
+  # ks-historical-signals with seriousness/IMDRF codes of other cases) - only normative indexes, as for the verifier.
+  # Similar signals only via find_similar_signals: the backend returns them without seriousness/IMDRF code of other
+  # cases and without precedent source cases.
+  - type: azure_ai_search
+    connection: ${AZURE_SEARCH_CONNECTION_NAME:-aisearch}
+    index: product-knowledge
+    query_type: vector_semantic_hybrid
+  - type: azure_ai_search
+    connection: ${AZURE_SEARCH_CONNECTION_NAME:-aisearch}
+    index: regulatory-corpus
+    query_type: vector_semantic_hybrid
+  - type: function
+    name: risk_management_hazard
+    bound_at_runtime: true   # implemented in backend/app/agents/foundry.py
+  - type: function
+    name: find_similar_signals
+    bound_at_runtime: true   # implemented in backend/app/agents/foundry.py
+  - type: function
+    name: lookup_device
+    bound_at_runtime: true   # implemented in backend/app/agents/foundry.py
+
+evals: ../evals/medical_assessment.jsonl

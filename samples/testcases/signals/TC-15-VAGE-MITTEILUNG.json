@@ -1,0 +1,45 @@
+{
+  "sampleId": "TC-15-VAGE-MITTEILUNG",
+  "scenario": "testcase",
+  "testCase": "TC-15",
+  "flow": "vague",
+  "expected": {
+    "criticality": "DEATH_OR_SERIOUS_DETERIORATION",
+    "deadlineDays": 10,
+    "deadlineNote": "Serious outcome on an unidentified device: no anticipated hazard can be matched, so the stricter 10-day deadline applies (conservative); it stays after the device is identified.",
+    "channel": "EUDAMED",
+    "sourceReliability": "VAGUE",
+    "awarenessClarification": "PENDING -> IN_DOUBT",
+    "notReportableBlocked": "422 AWARENESS_IN_DOUBT_REPORT_REQUIRED",
+    "informationRequest": [
+      "UDI_DI",
+      "LOT_NUMBER",
+      "EVENT_DATE",
+      "CLINICAL_DOCUMENTATION"
+    ],
+    "reports": [
+      "MIR_INITIAL (incomplete, acknowledgeIncomplete)",
+      "MIR_FOLLOWUP"
+    ],
+    "deadlineInvariant": "Due date of the initial report unchanged by the information request and the follow-up",
+    "initialSubmitPrecondition": "Device identification (UDI-DI) known; without it the submit pre-check fails with MASTER_DATA_PRECHECK_FAILED.",
+    "imdrf": [
+      "A26",
+      "E2401",
+      "F19"
+    ],
+    "note": "Missing at receipt: device, lot, facility, event date, clinical documentation."
+  },
+  "awarenessDaysAgo": 3,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "PATIENT",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Patientenhotline Example Cardio-Ortho (fiktiv)",
+    "title": "Hotline-Anruf: Implantat 'kaputt', erneute Operation",
+    "narrative": "Anruf über die Patientenhotline: Eine Anruferin gibt an, ihr Implantat von Example Cardio-Ortho sei 'kaputtgegangen'. Sie habe sich vor einigen Wochen einer Re-Operation unterziehen müssen. Welches Produkt, welche Klinik und wann operiert wurde, weiß sie nicht. Sie sucht ihre Unterlagen heraus und meldet sich wieder. Rückruf vereinbart.",
+    "externalRef": "TC-15-VAGE-MITTEILUNG"
+  }
+}

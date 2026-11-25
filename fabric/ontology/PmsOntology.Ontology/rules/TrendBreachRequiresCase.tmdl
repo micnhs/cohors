@@ -1,0 +1,9 @@
+rule TrendBreachRequiresCase
+	lineageTag: 091108ac-2a4c-171e-9fab-a254723e9b10
+	statement: Ein Trendsignal mit is_breach = true muss einen Fall auslösen (Trend Signal Raised Case) und führt zu einem Trendbericht nach MDR Art. 88.
+	ruleReferencedEntity TrendSignal
+		propertyScope: specific
+		ruleReferencedProperty is_breach
+		ruleReferencedProperty threshold
+		ruleReferencedProperty value
+	ruleReferencedRelationship 'Trend Signal Raised Case'

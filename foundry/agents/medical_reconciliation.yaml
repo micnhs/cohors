@@ -1,0 +1,14 @@
+# Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
+name: pms-medical-reconciliation
+backend_name: medical_reconciliation
+version: 1.0.0
+model: ${AGENT_MODEL_MEDICAL_RECONCILIATION:-gpt-6.2-astra}
+reasoning_effort: ${AGENT_REASONING_MEDICAL_RECONCILIATION:-high}
+description: >-
+  Stufe 2 der medizinischen Bewertung: Abgleich der unabhängigen Stufe-1-Bewertung mit max. 3 QA-freigegebenen
+  Präzedenzfällen (gemischte Ergebnisse) mit expliziter Differenzanalyse; Anti-Anchoring-Guard, harte Regeln haben Vorrang.
+instructions_file: ../prompts/medical_reconciliation.md
+response_format: json_object
+tools: []   # precedents are retrieved deterministically by the backend (AI Search index pms-precedents / DB fallback)
+
+evals: ../evals/medical_reconciliation.jsonl

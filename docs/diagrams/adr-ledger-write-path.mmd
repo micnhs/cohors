@@ -1,0 +1,15 @@
+flowchart TD
+  SVC["Service step: review, pipeline or deadline job"] --> TX["Open database transaction"]
+  TX --> LOCK{"Exclusive chain lock<br/>granted within 60 s?"}
+  LOCK -->|no| FAIL["Roll back record and change,<br/>never append to a stale head"]
+  LOCK -->|yes| HEAD["Read chain head"]
+  HEAD --> HASH["Payload hash and record hash,<br/>SHA-256 over canonical JSON"]
+  HASH --> AE["Append audit event<br/>to append-only ledger table"]
+  AE --> BIZ["Change case, report or deadline<br/>in updatable ledger table with history"]
+  BIZ --> COMMIT["Commit, lock released"]
+  COMMIT --> DIG["Database ledger digest"]
+  DIG --> WORM["Immutable blob container,<br/>365 days, unlocked in the pilot"]
+  WORM -.->|planned for go-live| ACL["External anchor in<br/>Azure Confidential Ledger"]
+  VER["Integrity check on demand"] --> CHK["Recompute chain and verify<br/>ledger tables against digests"]
+  WORM --> CHK
+  CHK --> RES["Valid, fork warning,<br/>tampering error or not verified"]

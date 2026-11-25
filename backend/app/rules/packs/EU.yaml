@@ -1,0 +1,66 @@
+# Rule pack EU – Regulation (EU) 2017/745 (MDR), vigilance & PMS
+# Versioned; the version is written to every agent run and decision (ledger).
+jurisdiction: EU
+version: EU-MDR-2026.11.2
+effective_from: 2026-05-01
+regulation: "Regulation (EU) 2017/745 (MDR)"
+competent_authority: "National Competent Authority of the member state where the incident occurred"
+reporting:
+  channel: EUDAMED
+  form: MIR_7_3_1
+  form_label: "Manufacturer Incident Report (MIR) 7.3.1"
+  eudamed_vigilance_live: false
+  interim_note: >-
+    Vigilance module (VGL) not yet live (roadmap Q2 2027). Production interim route = national CA (MDCG 2021-1).
+    Pilot: submission to EUDAMED simulator via gateway.
+deadlines:
+  # Art. 87(3)-(5) MDR – calendar days from awareness date
+  SPHT: {days: 2, legal_basis: "Art. 87(4) MDR – serious public health threat"}
+  DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION: {days: 10, legal_basis: "Art. 87(5) MDR – death or unanticipated serious deterioration"}
+  OTHER_SERIOUS_INCIDENT: {days: 15, legal_basis: "Art. 87(3) MDR – serious incident"}
+  FSCA: {days: 0, legal_basis: "Art. 87(1)(b) MDR – report FSCA before undertaking it (except urgency)"}
+  TREND: {days: 15, legal_basis: "Art. 88 MDR – trend report (pilot SLA, method per PMS plan)"}
+  FOLLOW_UP: {days: 30, legal_basis: "Art. 89 MDR / MDCG 2023-3 – follow-up / final report (pilot SLA)"}
+  FSN_COMMENT: {hours: 48, legal_basis: "Art. 89(8) MDR – CA comment window on draft FSN (pilot: 48 h)"}
+  PSUR_CYCLE: {days: 365, legal_basis: "Art. 86(1) MDR – PSUR class III at least annually"}
+  MASTERDATA_UPDATE: {days: 30, legal_basis: "Art. 31(4)/29(4) MDR – update registration data within 30 days"}
+seriousness:
+  # Art. 2(58) MDR – serious deterioration in state of health
+  serious_outcomes:
+    - DEATH
+    - LIFE_THREATENING
+    - PERMANENT_IMPAIRMENT
+    - HOSPITALISATION
+    - PROLONGED_HOSPITALISATION
+    - SURGICAL_INTERVENTION
+    - MEDICAL_INTERVENTION_TO_PREVENT
+    - CHRONIC_DISEASE
+    - FOETAL_DISTRESS
+  spht_triggers:
+    # Art. 2(66) – risk of death/serious deterioration that may require prompt remedial action, unexpected/high rate
+    min_cluster_same_lot: 3
+    cluster_window_days: 90
+    keywords: ["multiple patients", "same lot", "batch-wide", "unexpected failure mode"]
+  expected_side_effects_excluded: true  # Art. 88 – documented side effects handled via trend reporting
+  # Loss of the therapeutic function of an active implant (ICD/pacemaker: no shock / no pacing) leaves the patient
+  # unprotected against a life-threatening arrhythmia -> serious deterioration, 10-day deadline (Art. 87(5) MDR),
+  # even if no arrhythmia actually occurred (MDCG 2023-3: "might have led to").
+  # Evaluation finding UT2-01 (document 01 of samples/documents/upload-test-2; pack v2026.11.2).
+  therapy_loss:
+    active_implant_families: [ICD]
+    imdrf_codes: [A071301]
+    category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+categories:
+  SPHT: {reportable: true, deadline: SPHT, report_type: MIR_INITIAL, fsca_review: true}
+  DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION: {reportable: true, deadline: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION, report_type: MIR_INITIAL}
+  OTHER_SERIOUS_INCIDENT: {reportable: true, deadline: OTHER_SERIOUS_INCIDENT, report_type: MIR_INITIAL}
+  TREND: {reportable: true, deadline: TREND, report_type: TREND}
+  NON_SERIOUS_INCIDENT: {reportable: false, trend_input: true}
+  EXPECTED_SIDE_EFFECT: {reportable: false, trend_input: true}
+  NOT_DEVICE_RELATED: {reportable: false}
+  INSUFFICIENT_INFORMATION: {reportable: false, note: "Missing data is no exclusion of causality – deadline keeps running"}
+  NO_INDIVIDUAL_INCIDENT: {reportable: false, note: "Aggregate literature (registry, cohort, review) / authority notice / internal test without patient – input to signal evaluation, risk management, PSUR (Art. 86) and possibly FSCA review; a single-patient publication (case report) is assessed as an individual incident"}
+periodic:
+  PSUR: {required: true, frequency_months: 12, recipient: NOTIFIED_BODY, channel: EUDAMED}
+  PSR: {requires_agreement: true, frequency_months: 3, channel: EUDAMED}
+  TREND: {channel: EUDAMED}

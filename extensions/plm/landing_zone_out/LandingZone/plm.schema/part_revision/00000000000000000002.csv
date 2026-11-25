@@ -1,0 +1,3 @@
+revision_id,part_id,revision,lifecycle_state,released_on,superseded_on,released_by_change_id,data_origin,source_modified_at,__rowMarker__
+P-GLVR-PP/C,P-GLVR-PP,C,RELEASED,2025-11-17,,ECO-GLVR-2025-011,SYNTHETIC,2025-11-17T09:30:00,1
+P-GLVR-PP/B,P-GLVR-PP,B,RELEASED,2024-03-18,2025-12-01,,SYNTHETIC,2025-11-17T09:30:00,1

@@ -1,0 +1,65 @@
+{
+  "keyColumns": [
+    "affected_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "affected_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "change_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "part_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "from_revision_id",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "to_revision_id",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "affected_parameter_id",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "description",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

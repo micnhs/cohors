@@ -1,0 +1,31 @@
+{
+  "sampleId": "S13-ICD-LEGACY-MDD",
+  "scenario": "legacy",
+  "conceptRef": "Konzept Kap. 12 Nr. 3",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "note": "Legacy-Device (MDD, Zertifikat NB9901-MDD-2019-0042 abgelaufen, keine Art.-120-Verlängerung) → Pre-Check FAIL (422)"
+  },
+  "awarenessDaysAgo": 3,
+  "eventDaysAgo": 5,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "IE",
+    "country": "IE",
+    "reporter": "Device-Klinik (fiktiv)",
+    "title": "Legacy-ICD: Oversensing mit inadäquater Schockabgabe",
+    "narrative": "73-jähriger Patient, Dunvoral ICD (MDD legacy) Lot DVL-1910-005. Oversensing mit inadäquaten Schocks, stationäre Aufnahme, Umprogrammierung.",
+    "device": {
+      "tradeName": "Dunvoral ICD (MDD legacy)",
+      "udiDi": "05391234500079",
+      "lot": "DVL-1910-005"
+    },
+    "patient": {
+      "ageYears": 73,
+      "sex": "M"
+    },
+    "externalRef": "S13-ICD-LEGACY-MDD"
+  }
+}

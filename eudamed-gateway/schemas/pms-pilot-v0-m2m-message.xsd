@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PMS pilot schema "pms-pilot-v0" - M2M (DTX) message, i.e. the XML that is base64-encoded into the AS4 payload.
+  Modelled on the EUDAMED M2M user guide: message types Push, PullRequest, PullResponse, Acknowledge;
+  addressing via sender/recipient node (nodeCode = SRN/NB/CA code, nodeID = eDelivery partyID) and
+  service (serviceID, serviceOperation, serviceAccessToken, serviceVersion); messageID/correlationID UUIDs;
+  paging (pageNumber starts at 0, pageSize); ackCode + per-entity processing report.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:m2m="urn:eu:pms-pilot:v0:m2m"
+           targetNamespace="urn:eu:pms-pilot:v0:m2m"
+           elementFormDefault="qualified"
+           version="pms-pilot-v0">
+
+  <xs:simpleType name="Uuid">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ServiceOperation">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="GET"/>
+      <xs:enumeration value="POST"/>
+      <xs:enumeration value="PUT"/>
+      <xs:enumeration value="PATCH"/>
+      <xs:enumeration value="CALLBACK"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AckCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="SUCCESS"/>
+      <xs:enumeration value="WARNING"/>
+      <xs:enumeration value="ERROR"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="NodeType">
+    <xs:sequence>
+      <xs:element name="nodeCode" type="xs:string"/>
+      <xs:element name="nodeID" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ServiceType">
+    <xs:sequence>
+      <xs:element name="serviceID" type="xs:string"/>
+      <xs:element name="serviceOperation" type="m2m:ServiceOperation" minOccurs="0"/>
+      <xs:element name="serviceAccessToken" type="xs:string" minOccurs="0"/>
+      <xs:element name="serviceVersion" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PartyType">
+    <xs:sequence>
+      <xs:element name="node" type="m2m:NodeType"/>
+      <xs:element name="service" type="m2m:ServiceType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="EntitiesType">
+    <xs:sequence>
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CriterionType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="operator" use="optional" default="EQUALS">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="EQUALS"/>
+              <xs:enumeration value="CONTAINS"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="MessageDetailType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="code" type="xs:string" use="required"/>
+        <xs:attribute name="severity" use="required">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="INFO"/>
+              <xs:enumeration value="WARNING"/>
+              <xs:enumeration value="ERROR"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="field" type="xs:string" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="EntityReportType">
+    <xs:sequence>
+      <xs:element name="entityType" type="xs:string"/>
+      <xs:element name="entityId" type="xs:string"/>
+      <xs:element name="status">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="ACCEPTED"/>
+            <xs:enumeration value="ACCEPTED_WITH_WARNINGS"/>
+            <xs:enumeration value="REJECTED"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="eudamedReference" type="xs:string" minOccurs="0"/>
+      <xs:element name="version" type="xs:positiveInteger" minOccurs="0"/>
+      <xs:element name="registrationDateTime" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="message" type="m2m:MessageDetailType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="BaseMessageType" abstract="true">
+    <xs:sequence>
+      <xs:element name="messageID" type="m2m:Uuid"/>
+      <xs:element name="correlationID" type="m2m:Uuid"/>
+      <xs:element name="creationDateTime" type="xs:dateTime"/>
+      <xs:element name="sender" type="m2m:PartyType"/>
+      <xs:element name="recipient" type="m2m:PartyType"/>
+    </xs:sequence>
+    <xs:attribute name="version" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="pms-pilot-v0"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:element name="Push">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="m2m:BaseMessageType">
+          <xs:sequence>
+            <xs:element name="payload">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="entities" type="m2m:EntitiesType"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="PullRequest">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="m2m:BaseMessageType">
+          <xs:sequence>
+            <xs:element name="payload">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="criteria">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="criterion" type="m2m:CriterionType" minOccurs="0" maxOccurs="unbounded"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="capabilities">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="pageNumber" type="xs:nonNegativeInteger"/>
+                  <xs:element name="pageSize" type="xs:positiveInteger"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="PullResponse">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="m2m:BaseMessageType">
+          <xs:sequence>
+            <xs:element name="responseCode" type="xs:string"/>
+            <xs:element name="payload">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="entities" type="m2m:EntitiesType"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="pagination">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="pageNumber" type="xs:nonNegativeInteger"/>
+                  <xs:element name="pageSize" type="xs:positiveInteger"/>
+                  <xs:element name="totalElements" type="xs:nonNegativeInteger"/>
+                  <xs:element name="totalPages" type="xs:nonNegativeInteger"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="message" type="m2m:MessageDetailType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Acknowledge">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="m2m:BaseMessageType">
+          <xs:sequence>
+            <xs:element name="refToMessageID" type="m2m:Uuid"/>
+            <xs:element name="ackCode" type="m2m:AckCode"/>
+            <xs:element name="payload">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="report">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="entityReport" type="m2m:EntityReportType" minOccurs="0" maxOccurs="unbounded"/>
+                        <xs:element name="message" type="m2m:MessageDetailType" minOccurs="0" maxOccurs="unbounded"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

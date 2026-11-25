@@ -1,0 +1,115 @@
+# Architecture decision records
+
+## What this page answers
+
+- Which architecture decisions shape Cohors, and which post-market surveillance (PMS) obligation drives each one?
+- What status, date and priority does each decision have?
+- How is each decision evidenced, and how should the evidence be read?
+
+**PMS link.** Post-market surveillance under the EU Medical Device Regulation (MDR) obliges a manufacturer to gather
+and analyse field data on its devices (Art. 83), to report serious incidents and field safety corrective actions
+(FSCA) within fixed deadlines (Art. 87), to report trends (Art. 88) and to keep the resulting records under the
+control of its quality management system (Art. 10(9); ISO 13485 §4.2.5). The person responsible for regulatory
+compliance (PRRC) must ensure that the PMS and reporting obligations are met (Art. 15(3)(c) and (d)). Every record
+below names the PMS step it serves, the obligation that drives it and the role that is accountable.
+
+The records document decisions that were already taken and implemented in the pilot. Only
+[ADR-010](ADR-010-model-selection-and-eval-gate.md) also names new work: the follow-up that Michael Niehues decided on
+2026-11-24 (a candidate mode for the gate, an A/A series for its tolerance, four-eyes approval of twin cases), marked
+as such and *open*. The records follow one line of argument:
+
+> Compliance by construction in post-market surveillance: the model proposes, a deterministic core decides, the
+> ledger proves.
+
+## Index
+
+| ADR | Decision | PMS step and driving obligation | Status | Date | Priority |
+|---|---|---|---|---|---|
+| [ADR-001](ADR-001-multi-agent-design.md) | One specialised agent per PMS step, not one generalist agent | Signal intake to report drafting; MDR Art. 83, 87 | Accepted | 2026-11-19 | Must |
+| [ADR-002](ADR-002-orchestration.md) | Deterministic orchestration in the backend; agents never steer the case flow | Case lifecycle from receipt to acknowledgement; ISO 13485 §4.1.6 | Accepted | 2026-11-19 | Must |
+| [ADR-003](ADR-003-human-in-the-loop.md) | Human gates and four-eyes approval for every regulatory decision | Reportability decision, submission, precedent approval; MDR Art. 15(3), 87 | Accepted | 2026-11-19 | Must |
+| [ADR-004](ADR-004-ledger-architecture.md) | Append-only SQL ledger with hash chain and WORM-protected digests | Records of every PMS step; ISO 13485 §4.2.5, MDR Art. 10(8) | Accepted | 2026-11-19 | Must |
+| [ADR-005](ADR-005-fabric-onelake-extension.md) | Fabric and OneLake as optional analytics and extension layer; Azure SQL stays the system of record, a switch to Fabric only is planned | Trend analysis, periodic safety update report (PSUR) inputs, product lifecycle management (PLM) and enterprise resource planning (ERP) context; MDR Art. 86, 88 | Accepted | 2026-11-21 | Must |
+| [ADR-006](ADR-006-eudamed-integration.md) | EUDAMED through a separate AS4 gateway with pre-check and simulator | Submission of manufacturer incident reports (MIR), FSCA and trend reports; MDR Art. 87(1), 92, 123(3)(ec) | Accepted | 2026-11-19 | Must |
+| [ADR-007](ADR-007-deadline-clock.md) | Deadline clock starts at the awareness date and is guarded against relaxation | Reportability decision and initial report; MDR Art. 87(3) to (7) | Accepted | 2026-11-19 | Must |
+| [ADR-008](ADR-008-blinded-verifier.md) | A blinded verifier gives a second medical opinion; a person resolves the dissent | Medical assessment of serious incidents; MDR Art. 87(1) and (7), ISO 13485 §8.2.2 | Accepted | 2026-11-20 | Should |
+| [ADR-010](ADR-010-model-selection-and-eval-gate.md) | Model profile per agent; learned rule and prompt changes released only after four-eyes approval and an evaluation gate | Change control of the AI components; MDR Art. 10(9), Annex III Section 1(b), ISO 13485 §4.1.6, §7.3.9 | Accepted | 2026-11-20 | Should |
+
+The date is the day the decision was first implemented. Later amendments are listed in each record.
+Must and Should follow the agreed scope of the artifact: ADR-001 to ADR-007 are mandatory, ADR-008 and ADR-010
+deepen it. ADR-009 and ADR-011 are not part of this artifact; their numbers are not reused.
+
+## Decision map
+
+The map groups the decisions by the part of the line of argument they carry.
+
+```mermaid
+flowchart LR
+  subgraph proposes["The model proposes"]
+    A1["ADR-001<br/>Agents per PMS step"]
+    A8["ADR-008<br/>Blinded verifier"]
+    A10["ADR-010<br/>Model routing, eval gate"]
+  end
+  subgraph decides["A deterministic core decides"]
+    A2["ADR-002<br/>Deterministic orchestration"]
+    A3["ADR-003<br/>Human gates, four-eyes"]
+    A7["ADR-007<br/>Deadline clock"]
+  end
+  subgraph proves["The ledger proves"]
+    A4["ADR-004<br/>Ledger"]
+    A6["ADR-006<br/>EUDAMED gateway"]
+  end
+  A5["ADR-005<br/>Fabric analytics extension"]
+  proposes -->|proposals| decides
+  decides -->|decisions and evidence| proves
+  proves -->|read-only mirror| A5
+```
+
+*Source: [adr-decision-map.mmd](../diagrams/adr-decision-map.mmd).*
+
+## How to read the evidence
+
+- **Files, tests and dates.** Each record cites files, tests and measurements in this repository, each with the date
+  of the change. The published snapshot is a single commit and the development history of the pilot is private, so
+  the records cite no commit hashes or branch names; a cited change description belongs to that private history.
+  "As of 2026-11-24" marks the state of the artifact on that day; "pilot deployment of 2026-11-21" marks the backend
+  revision that was deployed and measured in evaluation round 2.
+- **Numbers carry a label.** *measured*, *estimated*, *observed*, *configured*, `PENDING` or *open*, each with source
+  and date. Canonical evaluation values are in [test results](../evaluation/test-results.md); records copy them
+  verbatim. Costs are only linked: [cost model](../implementation/cost-model.md).
+- **Measured means evaluation round 2.** Measured evaluation values come from evaluation round 2: two repeated runs over
+  43 synthetic signals on 2026-11-21 against one deployed backend revision (pilot deployment of 2026-11-21). Later
+  changes, among them the protective deadline, the human resolution of AI dissent, serious public health threats (SPHT)
+  raised by agents alone as a proposal only, and the inherited evaluation-data flag, are implemented and tested with
+  mock agents only. Their effect with the deployed models is open; it needs a new evaluation run.
+- **Two markers.** An `AUTHOR-INPUT` comment marks a rationale or judgement that the repository does not evidence and
+  that Michael Niehues supplies. Once he has supplied it, his text replaces the comment and is attributed to him as
+  decision owner, with the date. `PENDING` marks a value or an effect that waits for a planned deployment or proof;
+  a check not planned before publication is labelled *open*, as in the test results. A decided follow-up that is not
+  implemented before publication is also labelled *open*.
+- **Legal sources** were checked against EUR-Lex or the European Commission website; the retrieval date is given in
+  each record. ISO clauses are cited by number with a paraphrase, never as standard text.
+- **German source documents** are marked "(German)".
+
+## Scope and disclaimer
+
+Cohors is a reference architecture and pilot, not a medical device and not a validated computerised system (no
+installation, operational or performance qualification has been performed). It runs on synthetic case data for a
+fictional manufacturer. Nothing here is legal advice; a manufacturer's own quality management system, procedures and
+notified body remain decisive.
+
+## Writing a new record
+
+Copy [adr-template.md](adr-template.md), give it the next number and add a row to the index. A record that replaces
+another one sets the old record to "Superseded by ADR-NNN" instead of editing its decision.
+
+## Related
+
+- [Documentation overview](../README.md)
+- [Post-market surveillance with Cohors](../post-market-surveillance.md)
+- [Regulatory requirements](../regulatory-requirements.md)
+- [System overview](../architecture/system-overview.md)
+- [Test results](../evaluation/test-results.md)
+- [Glossary](../glossary.md)
+- [Architekturkonzept PMS-Pilot](../Architekturkonzept_PMS_Pilot.md) (German)
+- [API-Vertrag Eval2 / MDR Art. 87](../API_Vertrag_Eval2_MDR87.md) (German)

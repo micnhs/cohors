@@ -1,0 +1,12 @@
+relationship series_indicator
+	fromColumn: indicator_series.indicator_id
+	toColumn: indicator.indicator_id
+
+relationship cusum_indicator
+	fromColumn: indicator_cusum.indicator_id
+	toColumn: indicator.indicator_id
+
+relationship plan_indicator_result
+	fromColumn: indicator.indicator_id
+	toColumn: plan_indicator.indicator_id
+	crossFilteringBehavior: bothDirections

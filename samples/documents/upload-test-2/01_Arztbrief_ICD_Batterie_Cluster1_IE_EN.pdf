@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 2690 >>
+stream
+BT /F2 13 Tf 50 782 Td (Example University Hospital Cork \(fictional\) - Cardiac Electrophysiology) Tj ET
+BT /F1 10 Tf 50 767 Td () Tj ET
+BT /F1 10 Tf 50 752 Td (To: Example Cardio-Ortho Ltd, Vigilance / PMS                     Date: 20 November 2026) Tj ET
+BT /F1 10 Tf 50 737 Td () Tj ET
+BT /F2 11 Tf 50 721 Td (Clinical letter / adverse incident notification) Tj ET
+BT /F1 10 Tf 50 706 Td (Patient: P-[pseudonymised], 58 years, male       MRN: [redacted]) Tj ET
+BT /F1 10 Tf 50 691 Td (Admission: 31 October 2026       Discharge: 03 November 2026) Tj ET
+BT /F1 10 Tf 50 676 Td () Tj ET
+BT /F2 11 Tf 50 660 Td (Device) Tj ET
+BT /F1 10 Tf 50 645 Td (- Dunvoral ICD, single chamber, model DVL-ICD-VR, UDI-DI 05391234500062) Tj ET
+BT /F1 10 Tf 50 630 Td (- Lot DVL-2507-018, implanted 11 months ago \(secondary prevention after VT\)) Tj ET
+BT /F1 10 Tf 50 615 Td () Tj ET
+BT /F2 11 Tf 50 599 Td (Course) Tj ET
+BT /F1 10 Tf 50 584 Td (Remote monitoring transmitted an Elective Replacement Indicator \(ERI\) alert on 30 October 2026.) Tj ET
+BT /F1 10 Tf 50 569 Td (Expected longevity at the last in-clinic check 3 months earlier was > 9 years. The patient was) Tj ET
+BT /F1 10 Tf 50 554 Td (called in the next morning; interrogation on 31 October 2026 showed the battery already at End of) Tj ET
+BT /F1 10 Tf 50 539 Td (Service \(EOS\), capacitor charge time prolonged to 28 s and loss of high-voltage therapy capability.) Tj ET
+BT /F1 10 Tf 50 524 Td (He reported dizziness and one near-syncope the previous evening.) Tj ET
+BT /F1 10 Tf 50 509 Td (He was admitted with continuous ECG monitoring and a wearable defibrillator; generator replacement) Tj ET
+BT /F1 10 Tf 50 494 Td (was performed as an urgent procedure on 01 November 2026 without complications. The explanted) Tj ET
+BT /F1 10 Tf 50 479 Td (generator was returned to the manufacturer \(returns kit RK-[redacted]\).) Tj ET
+BT /F1 10 Tf 50 464 Td () Tj ET
+BT /F2 11 Tf 50 448 Td (Assessment) Tj ET
+BT /F1 10 Tf 50 433 Td (Rapid, premature battery depletion within < 24 h after ERI, with loss of life-saving shock therapy.) Tj ET
+BT /F1 10 Tf 50 418 Td (Device malfunction is likely. Serious deterioration in state of health \(hospitalisation, urgent) Tj ET
+BT /F1 10 Tf 50 403 Td (surgical intervention\). Not described as an expected side-effect in the IFU.) Tj ET
+BT /F1 10 Tf 50 388 Td () Tj ET
+BT /F1 10 Tf 50 373 Td (Outcome: generator exchanged, stable, discharged home) Tj ET
+BT /F1 10 Tf 50 358 Td () Tj ET
+BT /F1 10 Tf 50 343 Td (Dr. N. Example \(fictional\), Consultant Electrophysiologist) Tj ET
+BT /F1 8 Tf 50 30 Td (FIKTIVES TESTDOKUMENT / FICTIONAL TEST DOCUMENT - 01_Arztbrief_ICD_Batterie_Cluster1_IE_EN - 1/1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (01_Arztbrief_ICD_Batterie_Cluster1_IE_EN) /Producer (PMS-Pilot upload-test-2 generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+0000003192 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+3309
+%%EOF

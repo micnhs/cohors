@@ -1,0 +1,34 @@
+{
+  "sampleId": "TC-23-GW-DUPLIKAT",
+  "scenario": "testcase",
+  "testCase": "TC-23",
+  "flow": "gateway:duplicate",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "channel": "EUDAMED",
+    "gatewayFault": "duplicate",
+    "gateway": "Second submit of the acknowledged report: 409 CONFLICT (only APPROVED reports can be submitted); one message in the gateway inbox, one submission."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Klinikum Beispieltal, Kardiologie (fiktiv)",
+    "title": "Klinikmeldung: Stentthrombose",
+    "narrative": "65-jähriger Patient, Jelmoran DES (Lot JLD-2025-112). Stentthrombose mit NSTEMI, erneute PCI.",
+    "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024",
+      "lot": "JLD-2025-112"
+    },
+    "patient": {
+      "ageYears": 65,
+      "sex": "M"
+    },
+    "externalRef": "TC-23-GW-DUPLIKAT"
+  }
+}

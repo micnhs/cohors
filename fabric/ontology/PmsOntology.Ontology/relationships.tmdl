@@ -1,0 +1,68 @@
+relationship rel_certificate_actor
+	fromColumn: dim_certificate.actor_id
+	toColumn: dim_actor.actor_id
+
+relationship rel_device_actor
+	fromColumn: dim_device.actor_id
+	toColumn: dim_actor.actor_id
+
+relationship rel_device_certificate
+	fromColumn: dim_device.certificate_id
+	toColumn: dim_certificate.certificate_id
+
+relationship rel_lot_device
+	fromColumn: dim_lot.device_id
+	toColumn: dim_device.device_id
+
+relationship rel_signal_device
+	fromColumn: fact_signal.device_id
+	toColumn: dim_device.device_id
+
+relationship rel_signal_lot
+	fromColumn: fact_signal.lot_id
+	toColumn: dim_lot.lot_id
+
+relationship rel_case_device
+	fromColumn: fact_case.device_id
+	toColumn: dim_device.device_id
+
+relationship rel_case_lot
+	fromColumn: fact_case.lot_id
+	toColumn: dim_lot.lot_id
+
+relationship rel_casesignal_case
+	fromColumn: fact_case_signal.case_id
+	toColumn: fact_case.case_id
+
+relationship rel_casesignal_signal
+	fromColumn: fact_case_signal.signal_id
+	toColumn: fact_signal.signal_id
+
+relationship rel_caseimdrf_case
+	fromColumn: fact_case_imdrf.case_id
+	toColumn: fact_case.case_id
+
+relationship rel_caseimdrf_code
+	fromColumn: fact_case_imdrf.imdrf_code
+	toColumn: dim_imdrf_code.imdrf_code
+
+relationship rel_report_case
+	fromColumn: fact_report.case_id
+	toColumn: fact_case.case_id
+
+relationship rel_submission_report
+	fromColumn: fact_submission.report_id
+	toColumn: fact_report.report_id
+
+relationship rel_trend_indicator
+	fromColumn: fact_trend_signal.indicator_id
+	toColumn: dim_pms_plan_indicator.indicator_id
+
+relationship rel_trend_imdrf
+	fromColumn: fact_trend_signal.imdrf_code
+	toColumn: dim_imdrf_code.imdrf_code
+
+relationship rel_trend_case
+	fromColumn: fact_trend_signal.case_id
+	toColumn: fact_case.case_id
+

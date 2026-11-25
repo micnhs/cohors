@@ -1,0 +1,20 @@
+%% Status model of a gateway submission. Persisted statuses: QUEUED, SENT, ACKNOWLEDGED, FAILED; the others are transient steps.
+%% Embedded in docs/implementation/eudamed-gateway.md
+stateDiagram-v2
+  [*] --> Received
+  Received --> Rejected: 422 mapping, XSD or pre-check
+  Received --> Replay: same key, accepted or in flight
+  Received --> QUEUED: accepted (202)
+  Replay --> [*]: 200, existing record
+  Rejected --> [*]
+  QUEUED --> Sending: dispatch
+  Sending --> Retrying: timeout, 429, 5xx
+  Retrying --> Sending: backoff
+  Sending --> SENT: AS4 Receipt
+  Sending --> FAILED: ebMS error or retries spent
+  SENT --> ACKNOWLEDGED: ackCode SUCCESS or WARNING
+  SENT --> FAILED: ackCode ERROR
+  FAILED --> QUEUED: resend (transport failure only)
+  ACKNOWLEDGED --> Callback
+  FAILED --> Callback
+  Callback --> [*]: signed POST to backend

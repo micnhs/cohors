@@ -1,0 +1,29 @@
+{
+  "sampleId": "PC1-SPINE-LITERATUR-EINZELFALL",
+  "scenario": "precedent-candidate",
+  "pattern": "literature-single-case",
+  "conceptRef": "Eval2 P2 Nr. 9 / Vertrag §7 M6",
+  "expected": {
+    "note": "Kein Gold – Reviewer entscheidet. Lernziel: Ein Fallbericht mit einem identifizierbaren Patienten ist ein Einzelvorkommnis (kein Trend-/PSUR-Input wie S05). Einsinken bei Osteopenie ist im RMF als erwartete Nebenwirkung geführt (HAZ-SDC-04, in der IFU genannt): Abgrenzung Einzelmeldung (Art. 87 Abs. 1 Buchst. a MDR) vs. Trendmeldung (Art. 88) trotz Explantation; Kontrast zur anterioren Migration mit Dysphagie (HAZ-SDC-08, nicht erwartet). Der Mock findet keinen RMF-Eintrag und stuft das Ereignis als unerwartet ein – die Korrektur durch den Reviewer gehört zum Lernziel."
+  },
+  "awarenessDaysAgo": 2,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "LITERATURE",
+    "jurisdiction": "EU",
+    "reporter": "Fict Spine Surg Case Rep. 2026;4(3):e0417 (fictional)",
+    "title": "Case report: symptomatic endplate subsidence after cervical disc arthroplasty with SpinaDisc C",
+    "narrative": "Case report (fictional), doi:10.0000/fict-ssc.2026.0417. A 58-year-old man received a single-level C5/C6 SpinaDisc C arthroplasty (UDI-DI 05391234500055, lot SDC-2025-012). Nine months later he developed right-sided C6 radicular arm pain with numbness of the thumb. CT showed the caudal component subsided 3 mm into the C6 endplate with loss of segmental height and foraminal narrowing; the keel position relative to the anterior vertebral margin was unchanged and swallowing was normal. DXA showed a T-score of -2.1 (osteopenia). The prosthesis was explanted and converted to an anterior cervical fusion; the arm pain resolved within six weeks. The authors note that subsidence is listed as a complication in the instructions for use and discuss preoperative bone-density screening.",
+    "device": {
+      "tradeName": "SpinaDisc C",
+      "udiDi": "05391234500055",
+      "lot": "SDC-2025-012"
+    },
+    "patient": {
+      "ageYears": 58,
+      "sex": "M"
+    },
+    "externalRef": "PC1-SPINE-LITERATUR-EINZELFALL"
+  }
+}

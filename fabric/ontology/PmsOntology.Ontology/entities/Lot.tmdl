@@ -1,0 +1,45 @@
+/// Charge/Serie eines Produkts (UDI-PI) – RefArch E-02.
+entity Lot
+	lineageTag: adef3151-faf9-6a50-39a4-be6986917d4b
+	backingTable: dim_lot
+	keyProperty: lot_id
+	synonym Charge
+	synonym Batch
+	synonym Serie
+
+	property lot_id
+		dataType: string
+		lineageTag: 3ccca535-29d5-7ad4-9586-ccb6b8f602f9
+		backingConfiguration
+			valueColumn: dim_lot.lot_id
+
+	property device_id
+		dataType: string
+		lineageTag: 350a7804-337e-39a1-3e8f-3200e3640360
+		backingConfiguration
+			valueColumn: dim_lot.device_id
+
+	property lot_number
+		dataType: string
+		lineageTag: a1111da9-65a9-9d44-d967-d013e7351869
+		backingConfiguration
+			valueColumn: dim_lot.lot_number
+
+	property udi_pi
+		dataType: string
+		lineageTag: ae8d0fca-7083-18a2-8a0d-926684d125b9
+		backingConfiguration
+			valueColumn: dim_lot.udi_pi
+
+	property manufacturing_date
+		dataType: dateTime
+		lineageTag: 2cd513f2-5827-7d74-35ed-1df7ad15f809
+		backingConfiguration
+			valueColumn: dim_lot.manufacturing_date
+
+	property device_family
+		dataType: string
+		lineageTag: d6a413e4-2824-2435-e094-8918ff5f5a7a
+		backingConfiguration
+			valueColumn: dim_lot.device_family
+

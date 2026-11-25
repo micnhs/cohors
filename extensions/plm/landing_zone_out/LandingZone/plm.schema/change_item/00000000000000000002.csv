@@ -1,0 +1,2 @@
+change_id,change_type,title,reason,status,created_on,approved_on,parent_change_id,capa_ref,data_origin,source_modified_at,__rowMarker__
+ECO-GLVR-2025-011,ECO,"Arbeitsplan Rev. C: Radiusprüfung 100 %, Standzeit-Verriegelung M20",Umsetzung ECR-GLVR-2025-006,RELEASED,2025-11-03,2025-11-17,ECR-GLVR-2025-006,CAPA-2025-0117,SYNTHETIC,2025-11-17T09:30:00,1

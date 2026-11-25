@@ -1,0 +1,77 @@
+/// PMS plan (mirrored table, Direct Lake): method and threshold per indicator
+table plan_indicator
+	lineageTag: 7a9e2808-ae00-451b-ba42-4fa52dad49f4
+
+	column indicator_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: indicator_id
+		lineageTag: 6d62ee6a-5f79-4952-bb1a-bd37ed237ae0
+
+	column code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: code
+		lineageTag: 92ba1e21-f49f-4334-8686-0dc69f426867
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+		lineageTag: fbf1ebf1-a5ce-48a9-b203-fe7917cc3118
+
+	column method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+		lineageTag: ed1a5b30-161c-44f8-956d-5d75c02cae96
+
+	column threshold
+		dataType: double
+		summarizeBy: none
+		sourceColumn: threshold
+		lineageTag: f881332e-74d7-4f60-aeaa-f7b8496c6967
+
+	column alpha
+		dataType: double
+		summarizeBy: none
+		sourceColumn: alpha
+		lineageTag: 4d0c88b5-a80b-47a2-877d-b6a08f18a21d
+
+	column baseline_quarters
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: baseline_quarters
+		lineageTag: be79c6fb-ef7c-413a-a97c-8a576a4c8c06
+
+	column device_family
+		dataType: string
+		summarizeBy: none
+		sourceColumn: device_family
+		lineageTag: 945e0cfd-f824-4241-b2d7-f58bd11946c9
+
+	column imdrf_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: imdrf_code
+		lineageTag: 93db5a4f-bc5d-47e6-b88b-c92dfcd0cc31
+
+	column market
+		dataType: string
+		summarizeBy: none
+		sourceColumn: market
+		lineageTag: e8277ff7-91c1-429c-bd36-25bb8dd80f15
+
+	column plan_version
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plan_version
+		lineageTag: 7135918b-ac65-4843-9df6-8aba215dbaeb
+
+	partition plan_indicator = entity
+		mode: directLake
+		source
+			entityName: pms_plan_indicator
+			schemaName: pms
+			expressionSource: DatabaseQuery

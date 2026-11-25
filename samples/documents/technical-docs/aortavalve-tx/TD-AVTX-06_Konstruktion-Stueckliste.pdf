@@ -1,0 +1,763 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 12230 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 472.5 812 Td (TD-AVTX-06 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 3) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Konstruktions- und Aufbaubeschreibung – AortaValve TX \(AVTX-26\)) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (MDR Anhang II Abschn. 1.1 \(Produktbeschreibung\) und 3 \(Auslegung und Herstellung\); Struktur angelehnt an) Tj ET 0 0 0 rg
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 743.0 Td (FDA SSED Abschn. IV) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 717.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 722.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 690.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 695.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 690.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 695.4 Td (TD-AVTX-06 / Rev. C) Tj ET
+0.5 w 0.55 G 50.0 673.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 678.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 673.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 678.4 Td (Freigegeben / 2025-01-20) Tj ET
+0.5 w 0.55 G 50.0 656.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 661.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 656.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 661.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 639.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 644.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 639.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 644.4 Td (AortaValve TX / AVTX-26) Tj ET
+0.5 w 0.55 G 50.0 622.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 627.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 622.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 627.4 Td (B-UDI-IEMF-AVTX / 05391234500017) Tj ET
+0.5 w 0.55 G 50.0 605.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 610.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 605.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 610.4 Td (P070201 / Heart Valve) Tj ET
+0.5 w 0.55 G 50.0 577.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 593.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 582.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 577.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 593.4 Td (NB9901-TD-2024-0101 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 582.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 549.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 565.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 549.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 565.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 554.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 515.0 Td (1 Schematische Zeichnung \(nicht maßstäblich\)) Tj ET 0 0 0 rg
+0.6 0.6 0.6 RG 0.6 w 50 325.0 495 187.0 re S
+0 0 0 RG 0.9 w 0.88 g 141.0 363.0 78.0 30.0 re B 0 g
+0 0 0 RG 0.9 w 141.0 363.0 m 141.0 393.0 l 147.0 423.0 l 140.0 463.0 l 135.0 498.0 l S
+0 0 0 RG 0.9 w 219.0 363.0 m 219.0 393.0 l 213.0 423.0 l 220.0 463.0 l 225.0 498.0 l S
+0 0 0 RG 0.9 w 141.0 363.0 m 147.5 378.0 l 154.0 363.0 l 160.5 378.0 l 167.0 363.0 l 173.5 378.0 l 180.0 363.0 l 186.5 378.0 l 193.0 363.0 l 199.5 378.0 l 206.0 363.0 l 212.5 378.0 l 219.0 363.0 l S
+0 0 0 RG 0.9 w 141.0 378.0 m 147.5 393.0 l 154.0 378.0 l 160.5 393.0 l 167.0 378.0 l 173.5 393.0 l 180.0 378.0 l 186.5 393.0 l 193.0 378.0 l 199.5 393.0 l 206.0 378.0 l 212.5 393.0 l 219.0 378.0 l S
+0 0 0 RG 0.9 w 144.0 393.0 m 153.0 423.0 l 162.0 393.0 l 171.0 423.0 l 180.0 393.0 l 189.0 423.0 l 198.0 393.0 l 207.0 423.0 l 216.0 393.0 l S
+0 0 0 RG 0.9 w 144.0 423.0 m 156.2 463.0 l 168.3 423.0 l 180.5 463.0 l 192.7 423.0 l 204.8 463.0 l 217.0 423.0 l S
+0 0 0 RG 0.9 w 138.0 463.0 m 152.0 498.0 l 166.0 463.0 l 180.0 498.0 l 194.0 463.0 l 208.0 498.0 l 222.0 463.0 l S
+0 0 0 RG 0.9 w 147.0 423.0 m 163.0 407.0 l 180.0 415.0 l S
+0 0 0 RG 0.9 w 180.0 415.0 m 197.0 407.0 l 213.0 423.0 l S
+0 0 0 RG 0.9 w 180.0 415.0 m 180.0 443.0 l S
+0 0 0 RG 0.9 w 147.0 423.0 m 147.0 447.0 l S
+0 0 0 RG 0.9 w 213.0 423.0 m 213.0 447.0 l S
+0.75 0.1 0.1 RG 0.6 w 90.0 363.0 m 90.0 498.0 l S
+90.0 363.0 m 87.9 367.5 l S
+90.0 363.0 m 92.1 367.5 l S
+90.0 498.0 m 92.1 493.5 l S
+90.0 498.0 m 87.9 493.5 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 92.0 432.5 Td (H 45,0) Tj ET 0 0 0 rg
+0.75 0.1 0.1 RG 0.6 w 141.0 351.0 m 219.0 351.0 l S
+141.0 351.0 m 145.5 353.1 l S
+141.0 351.0 m 145.5 348.9 l S
+219.0 351.0 m 214.5 348.9 l S
+219.0 351.0 m 214.5 353.1 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 182.0 353.0 Td (Ø 26,0 \(±0,3\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 275.0 493.0 m 223.0 488.0 l S
+223.0 488.0 m 227.3 490.5 l S
+223.0 488.0 m 227.7 486.3 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 277.0 494.0 Td (1.1 Rahmen Outflow-Krone \(NiTi, ASTM F2063\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 275.0 463.0 m 214.0 441.0 l S
+214.0 441.0 m 217.6 444.5 l S
+214.0 441.0 m 219.0 440.6 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 277.0 464.0 Td (1.2 Kommissurpfosten \(Naht 1.5\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 275.0 435.0 m 198.0 411.0 l S
+198.0 411.0 m 201.7 414.4 l S
+198.0 411.0 m 203.0 410.3 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 277.0 436.0 Td (1.3 Segel 3x Rinderperikard 0,30 mm) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 275.0 405.0 m 219.0 400.0 l S
+219.0 400.0 m 223.3 402.5 l S
+219.0 400.0 m 223.7 398.3 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 277.0 406.0 Td (1.4 innere Dichtschürze PET) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 275.0 377.0 m 220.0 373.0 l S
+220.0 373.0 m 224.4 375.4 l S
+220.0 373.0 m 224.7 371.2 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 277.0 378.0 Td (1.4 äußere Dichtschürze PET \(PVL-Abdichtung\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 275.0 351.0 m 218.0 365.0 l S
+218.0 365.0 m 222.9 366.0 l S
+218.0 365.0 m 221.9 361.9 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 277.0 352.0 Td (Einstrom / Verankerungszone: Radialkraft RRF >= 40 N) Tj ET 0 0 0 rg
+0 0 0 RG 0.9 w 470.0 443.0 80.0 20.0 re S 0 g
+BT /F1 7.2 Tf 455.0 469.0 Td (2.3 Kapsel gecrimpt Ø 5,9) Tj ET
+0 0 0 RG 0.9 w 435.0 453.0 m 470.0 453.0 l S
+BT /F1 7.2 Tf 422.0 443.0 Td (2.1 Schaft) Tj ET
+0.75 0.1 0.1 RG 0.6 w 470.0 435.0 m 550.0 435.0 l S
+470.0 435.0 m 474.5 437.1 l S
+470.0 435.0 m 474.5 432.9 l S
+550.0 435.0 m 545.5 432.9 l S
+550.0 435.0 m 545.5 437.1 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 512.0 437.0 Td (45 mm) Tj ET 0 0 0 rg
+0.3 0.3 0.3 rg BT /F2 7.6 Tf 56.0 330.0 Td (Abb. 1 AVTX-26 – Seitenansicht Klappe \(schematisch, Maße in mm\) und Kapsel des Einführsystems) Tj ET 0 0 0 rg
+BT /F1 8 Tf 50.0 305.5 Td (Maße in mm, sofern nicht anders angegeben. Positionsnummern entsprechen der Stückliste \(Abschnitt 2\).) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 275.5 Td (2 Stückliste / Komponentenbaum) Tj ET 0 0 0 rg
+0.86 g 50 245.3 495 25.2 re f 0 g
+0.5 w 0.55 G 50.0 245.3 29.7 25.2 re S 0 G
+BT /F2 7.2 Tf 53.0 260.3 Td (Pos.) Tj ET
+0.5 w 0.55 G 79.7 245.3 34.7 25.2 re S 0 G
+BT /F2 7.2 Tf 82.7 260.3 Td (Über-Po) Tj ET
+BT /F2 7.2 Tf 82.7 250.7 Td (s.) Tj ET
+0.5 w 0.55 G 114.4 245.3 99.0 25.2 re S 0 G
+BT /F2 7.2 Tf 117.4 260.3 Td (Komponente) Tj ET
+0.5 w 0.55 G 213.4 245.3 123.8 25.2 re S 0 G
+BT /F2 7.2 Tf 216.4 260.3 Td (Werkstoff) Tj ET
+0.5 w 0.55 G 337.1 245.3 84.2 25.2 re S 0 G
+BT /F2 7.2 Tf 340.1 260.3 Td (Norm) Tj ET
+0.5 w 0.55 G 421.2 245.3 123.8 25.2 re S 0 G
+BT /F2 7.2 Tf 424.2 260.3 Td (Abmessungen / Toleranzen) Tj ET
+0.5 w 0.55 G 50.0 220.1 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 235.1 Td (1) Tj ET
+0.5 w 0.55 G 79.7 220.1 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 235.1 Td (-) Tj ET
+0.5 w 0.55 G 114.4 220.1 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 235.1 Td (Klappenprothese AVTX-26) Tj ET
+BT /F1 7.2 Tf 117.4 225.5 Td (\(Implantat\)) Tj ET
+0.5 w 0.55 G 213.4 220.1 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 235.1 Td (Baugruppe) Tj ET
+0.5 w 0.55 G 337.1 220.1 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 235.1 Td (ISO 5840-1/-3) Tj ET
+0.5 w 0.55 G 421.2 220.1 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 235.1 Td (Ø 26,0 ± 0,3 mm; H 45,0 ± 0,5 mm) Tj ET
+0.5 w 0.55 G 50.0 194.9 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 209.9 Td (1.1) Tj ET
+0.5 w 0.55 G 79.7 194.9 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 209.9 Td (1) Tj ET
+0.5 w 0.55 G 114.4 194.9 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 209.9 Td (Stentrahmen) Tj ET
+BT /F1 7.2 Tf 117.4 200.3 Td (\(selbstexpandierend\)) Tj ET
+0.5 w 0.55 G 213.4 194.9 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 209.9 Td (Nitinol Ni 55,8 %, superelastisch) Tj ET
+0.5 w 0.55 G 337.1 194.9 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 209.9 Td (ASTM F2063-18; Af) Tj ET
+BT /F1 7.2 Tf 340.1 200.3 Td (ASTM F2082) Tj ET
+0.5 w 0.55 G 421.2 194.9 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 209.9 Td (Rohr Ø 7,0 x 0,45 mm; Strebenbreite) Tj ET
+BT /F1 7.2 Tf 424.2 200.3 Td (0,25 ± 0,01 mm; Af 15-25 °C) Tj ET
+0.5 w 0.55 G 50.0 169.7 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 184.7 Td (1.2) Tj ET
+0.5 w 0.55 G 79.7 169.7 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 184.7 Td (1.1) Tj ET
+0.5 w 0.55 G 114.4 169.7 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 184.7 Td (Kommissurpfosten \(3x,) Tj ET
+BT /F1 7.2 Tf 117.4 175.1 Td (integriert\)) Tj ET
+0.5 w 0.55 G 213.4 169.7 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 184.7 Td (Nitinol \(Teil von 1.1\)) Tj ET
+0.5 w 0.55 G 337.1 169.7 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 184.7 Td (ASTM F2063) Tj ET
+0.5 w 0.55 G 421.2 169.7 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 184.7 Td (Höhe 14 mm, Nahtfenster 2 x 0,6) Tj ET
+BT /F1 7.2 Tf 424.2 175.1 Td (mm) Tj ET
+0.5 w 0.55 G 50.0 134.9 29.7 34.8 re S 0 G
+BT /F1 7.2 Tf 53.0 159.5 Td (1.3) Tj ET
+0.5 w 0.55 G 79.7 134.9 34.7 34.8 re S 0 G
+BT /F1 7.2 Tf 82.7 159.5 Td (1) Tj ET
+0.5 w 0.55 G 114.4 134.9 99.0 34.8 re S 0 G
+BT /F1 7.2 Tf 117.4 159.5 Td (Segel \(3x\)) Tj ET
+0.5 w 0.55 G 213.4 134.9 123.8 34.8 re S 0 G
+BT /F1 7.2 Tf 216.4 159.5 Td (Rinderperikard, 0,2 % Glutaraldehyd) Tj ET
+BT /F1 7.2 Tf 216.4 149.9 Td (fixiert, Anti-Kalzifizierung \(fiktives) Tj ET
+BT /F1 7.2 Tf 216.4 140.3 Td (Verfahren AC-3\)) Tj ET
+0.5 w 0.55 G 337.1 134.9 84.2 34.8 re S 0 G
+BT /F1 7.2 Tf 340.1 159.5 Td (ISO 22442-1/-2/-3; ISO) Tj ET
+BT /F1 7.2 Tf 340.1 149.9 Td (5840-1 Anh.) Tj ET
+0.5 w 0.55 G 421.2 134.9 123.8 34.8 re S 0 G
+BT /F1 7.2 Tf 424.2 159.5 Td (Dicke 0,30 mm \(0,25-0,35\),) Tj ET
+BT /F1 7.2 Tf 424.2 149.9 Td (Segelhöhe 13,5 mm) Tj ET
+0.5 w 0.55 G 50.0 109.7 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 124.7 Td (1.4) Tj ET
+0.5 w 0.55 G 79.7 109.7 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 124.7 Td (1) Tj ET
+0.5 w 0.55 G 114.4 109.7 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 124.7 Td (Dichtschürze innen/außen) Tj ET
+0.5 w 0.55 G 213.4 109.7 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 124.7 Td (PET-Gewebe 40 den,) Tj ET
+BT /F1 7.2 Tf 216.4 115.1 Td (Leinwandbindung) Tj ET
+0.5 w 0.55 G 337.1 109.7 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 124.7 Td (ISO 7198) Tj ET
+0.5 w 0.55 G 421.2 109.7 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 124.7 Td (Höhe innen 12 mm, außen 8 mm) Tj ET
+0.5 w 0.55 G 50.0 94.1 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 99.5 Td (1.5) Tj ET
+0.5 w 0.55 G 79.7 94.1 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 99.5 Td (1) Tj ET
+0.5 w 0.55 G 114.4 94.1 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 117.4 99.5 Td (Nahtmaterial) Tj ET
+0.5 w 0.55 G 213.4 94.1 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 216.4 99.5 Td (PTFE monofil USP 5-0 / 4-0) Tj ET
+0.5 w 0.55 G 337.1 94.1 84.2 15.6 re S 0 G
+BT /F1 7.2 Tf 340.1 99.5 Td (USP <881>) Tj ET
+0.5 w 0.55 G 421.2 94.1 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 424.2 99.5 Td (ca. 220 Einzelstiche je Klappe) Tj ET
+0.5 w 0.55 G 50.0 78.5 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 83.9 Td (1.6) Tj ET
+0.5 w 0.55 G 79.7 78.5 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 83.9 Td (1) Tj ET
+0.5 w 0.55 G 114.4 78.5 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 117.4 83.9 Td (Röntgenmarker \(3x\)) Tj ET
+0.5 w 0.55 G 213.4 78.5 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 216.4 83.9 Td (Pt-Ir 90/10) Tj ET
+0.5 w 0.55 G 337.1 78.5 84.2 15.6 re S 0 G
+BT /F1 7.2 Tf 340.1 83.9 Td (ASTM B684) Tj ET
+0.5 w 0.55 G 421.2 78.5 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 424.2 83.9 Td (Ø 0,8 x 1,0 mm) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 15455 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 472.5 812 Td (TD-AVTX-06 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 3) Tj ET
+0.86 g 50 764.8 495 25.2 re f 0 g
+0.5 w 0.55 G 50.0 764.8 29.7 25.2 re S 0 G
+BT /F2 7.2 Tf 53.0 779.8 Td (Pos.) Tj ET
+0.5 w 0.55 G 79.7 764.8 34.7 25.2 re S 0 G
+BT /F2 7.2 Tf 82.7 779.8 Td (Über-Po) Tj ET
+BT /F2 7.2 Tf 82.7 770.2 Td (s.) Tj ET
+0.5 w 0.55 G 114.4 764.8 99.0 25.2 re S 0 G
+BT /F2 7.2 Tf 117.4 779.8 Td (Komponente) Tj ET
+0.5 w 0.55 G 213.4 764.8 123.8 25.2 re S 0 G
+BT /F2 7.2 Tf 216.4 779.8 Td (Werkstoff) Tj ET
+0.5 w 0.55 G 337.1 764.8 84.2 25.2 re S 0 G
+BT /F2 7.2 Tf 340.1 779.8 Td (Norm) Tj ET
+0.5 w 0.55 G 421.2 764.8 123.8 25.2 re S 0 G
+BT /F2 7.2 Tf 424.2 779.8 Td (Abmessungen / Toleranzen) Tj ET
+0.5 w 0.55 G 50.0 739.6 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 754.6 Td (2) Tj ET
+0.5 w 0.55 G 79.7 739.6 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 754.6 Td (-) Tj ET
+0.5 w 0.55 G 114.4 739.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 754.6 Td (Einführsystem AVTX-DS) Tj ET
+BT /F1 7.2 Tf 117.4 745.0 Td (\(nicht implantierbar\)) Tj ET
+0.5 w 0.55 G 213.4 739.6 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 754.6 Td (Baugruppe) Tj ET
+0.5 w 0.55 G 337.1 739.6 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 754.6 Td (ISO 10555-1; ISO) Tj ET
+BT /F1 7.2 Tf 340.1 745.0 Td (5840-3) Tj ET
+0.5 w 0.55 G 421.2 739.6 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 754.6 Td (Nutzlänge 110 cm) Tj ET
+0.5 w 0.55 G 50.0 714.4 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 729.4 Td (2.1) Tj ET
+0.5 w 0.55 G 79.7 714.4 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 729.4 Td (2) Tj ET
+0.5 w 0.55 G 114.4 714.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 729.4 Td (Außenschaft) Tj ET
+0.5 w 0.55 G 213.4 714.4 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 729.4 Td (Pebax 72D/55D, PTFE-Liner,) Tj ET
+BT /F1 7.2 Tf 216.4 719.8 Td (Edelstahl-Geflecht 1.4401) Tj ET
+0.5 w 0.55 G 337.1 714.4 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 729.4 Td (ISO 10555-1) Tj ET
+0.5 w 0.55 G 421.2 714.4 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 729.4 Td (18 Fr äquivalent) Tj ET
+0.5 w 0.55 G 50.0 689.2 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 704.2 Td (2.2) Tj ET
+0.5 w 0.55 G 79.7 689.2 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 704.2 Td (2) Tj ET
+0.5 w 0.55 G 114.4 689.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 704.2 Td (Innenschaft /) Tj ET
+BT /F1 7.2 Tf 117.4 694.6 Td (Führungsdrahtlumen) Tj ET
+0.5 w 0.55 G 213.4 689.2 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 704.2 Td (PEEK/PTFE) Tj ET
+0.5 w 0.55 G 337.1 689.2 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 704.2 Td (ISO 10555-1) Tj ET
+0.5 w 0.55 G 421.2 689.2 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 704.2 Td (Lumen 0,038") Tj ET
+0.5 w 0.55 G 50.0 673.6 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 679.0 Td (2.3) Tj ET
+0.5 w 0.55 G 79.7 673.6 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 679.0 Td (2) Tj ET
+0.5 w 0.55 G 114.4 673.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 117.4 679.0 Td (Kapsel) Tj ET
+0.5 w 0.55 G 213.4 673.6 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 216.4 679.0 Td (Nitinol-Geflecht, PET-Liner) Tj ET
+0.5 w 0.55 G 337.1 673.6 84.2 15.6 re S 0 G
+BT /F1 7.2 Tf 340.1 679.0 Td (ASTM F2063) Tj ET
+0.5 w 0.55 G 421.2 673.6 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 424.2 679.0 Td (Ø 5,9 mm \(max. 6,10\), Länge 45 mm) Tj ET
+0.5 w 0.55 G 50.0 658.0 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 663.4 Td (2.4) Tj ET
+0.5 w 0.55 G 79.7 658.0 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 663.4 Td (2) Tj ET
+0.5 w 0.55 G 114.4 658.0 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 117.4 663.4 Td (Griff mit Freisetzungsrad) Tj ET
+0.5 w 0.55 G 213.4 658.0 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 216.4 663.4 Td (PC/ABS, Edelstahl-Spindel) Tj ET
+0.5 w 0.55 G 337.1 658.0 84.2 15.6 re S 0 G
+BT /F1 7.2 Tf 340.1 663.4 Td (IEC 62366-1) Tj ET
+0.5 w 0.55 G 421.2 658.0 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 424.2 663.4 Td (-) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 624.0 Td (3 Lieferanten und Herstellprozesse) Tj ET 0 0 0 rg
+0.86 g 50 603.4 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 603.4 29.7 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 608.8 Td (Pos.) Tj ET
+0.5 w 0.55 G 79.7 603.4 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 82.7 608.8 Td (Komponente) Tj ET
+0.5 w 0.55 G 178.7 603.4 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 181.7 608.8 Td (Lieferant \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 603.4 193.1 15.6 re S 0 G
+BT /F2 7.2 Tf 280.7 608.8 Td (Herstellprozess) Tj ET
+0.5 w 0.55 G 470.8 603.4 74.2 15.6 re S 0 G
+BT /F2 7.2 Tf 473.8 608.8 Td (Losbezug im DHR) Tj ET
+0.5 w 0.55 G 50.0 578.2 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 593.2 Td (1) Tj ET
+0.5 w 0.55 G 79.7 578.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 593.2 Td (Klappenprothese AVTX-26) Tj ET
+BT /F1 7.2 Tf 82.7 583.6 Td (\(Implantat\)) Tj ET
+0.5 w 0.55 G 178.7 578.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 593.2 Td (Example Cardio-Ortho Ltd,) Tj ET
+BT /F1 7.2 Tf 181.7 583.6 Td (Werk Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 578.2 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 593.2 Td (Endmontage Reinraum ISO 7, Lagerung in Glutaraldehyd) Tj ET
+BT /F1 7.2 Tf 280.7 583.6 Td (0,2 %) Tj ET
+0.5 w 0.55 G 470.8 578.2 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 593.2 Td (-) Tj ET
+0.5 w 0.55 G 50.0 553.0 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 568.0 Td (1.1) Tj ET
+0.5 w 0.55 G 79.7 553.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 568.0 Td (Stentrahmen) Tj ET
+BT /F1 7.2 Tf 82.7 558.4 Td (\(selbstexpandierend\)) Tj ET
+0.5 w 0.55 G 178.7 553.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 568.0 Td (Example Nitinol Alloys) Tj ET
+BT /F1 7.2 Tf 181.7 558.4 Td (GmbH, DE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 553.0 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 568.0 Td (Laserschneiden \(Faserlaser\), Formsetzen 3-stufig 500 °C,) Tj ET
+BT /F1 7.2 Tf 280.7 558.4 Td (Sandstrahlen, Elektropolieren, Passivieren) Tj ET
+0.5 w 0.55 G 470.8 553.0 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 568.0 Td (Nitinol-Rohr) Tj ET
+0.5 w 0.55 G 50.0 527.8 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 542.8 Td (1.2) Tj ET
+0.5 w 0.55 G 79.7 527.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 542.8 Td (Kommissurpfosten \(3x,) Tj ET
+BT /F1 7.2 Tf 82.7 533.2 Td (integriert\)) Tj ET
+0.5 w 0.55 G 178.7 527.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 542.8 Td (Example Nitinol Alloys) Tj ET
+BT /F1 7.2 Tf 181.7 533.2 Td (GmbH, DE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 527.8 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 542.8 Td (integral lasergeschnitten) Tj ET
+0.5 w 0.55 G 470.8 527.8 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 542.8 Td (Nitinol-Rohr) Tj ET
+0.5 w 0.55 G 50.0 502.6 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 517.6 Td (1.3) Tj ET
+0.5 w 0.55 G 79.7 502.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 517.6 Td (Segel \(3x\)) Tj ET
+0.5 w 0.55 G 178.7 502.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 517.6 Td (Example Pericardial Tissue) Tj ET
+BT /F1 7.2 Tf 181.7 508.0 Td (Ltd, IE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 502.6 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 517.6 Td (Gewebeauswahl \(Dickenmessung 100 %\), Fixierung,) Tj ET
+BT /F1 7.2 Tf 280.7 508.0 Td (Laserzuschnitt, Kalzifizierungsbehandlung) Tj ET
+0.5 w 0.55 G 470.8 502.6 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 517.6 Td (Perikard-Charge) Tj ET
+0.5 w 0.55 G 50.0 477.4 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 492.4 Td (1.4) Tj ET
+0.5 w 0.55 G 79.7 477.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 492.4 Td (Dichtschürze innen/außen) Tj ET
+0.5 w 0.55 G 178.7 477.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 492.4 Td (Example Polyester Fabrics) Tj ET
+BT /F1 7.2 Tf 181.7 482.8 Td (BV, NL \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 477.4 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 492.4 Td (Ultraschallschneiden, Heißsiegeln der Kanten) Tj ET
+0.5 w 0.55 G 470.8 477.4 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 492.4 Td (PET-Gewebe) Tj ET
+0.5 w 0.55 G 50.0 452.2 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 467.2 Td (1.5) Tj ET
+0.5 w 0.55 G 79.7 452.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 467.2 Td (Nahtmaterial) Tj ET
+0.5 w 0.55 G 178.7 452.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 467.2 Td (Example Suture Products,) Tj ET
+BT /F1 7.2 Tf 181.7 457.6 Td (US \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 452.2 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 467.2 Td (Handnaht unter Mikroskop, Knoten 4-fach, 100 %) Tj ET
+BT /F1 7.2 Tf 280.7 457.6 Td (Sichtprüfung) Tj ET
+0.5 w 0.55 G 470.8 452.2 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 467.2 Td (-) Tj ET
+0.5 w 0.55 G 50.0 436.6 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 442.0 Td (1.6) Tj ET
+0.5 w 0.55 G 79.7 436.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 442.0 Td (Röntgenmarker \(3x\)) Tj ET
+0.5 w 0.55 G 178.7 436.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 181.7 442.0 Td (PlatiMark SA, CH \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 436.6 193.1 15.6 re S 0 G
+BT /F1 7.2 Tf 280.7 442.0 Td (Einpressen in Rahmenösen) Tj ET
+0.5 w 0.55 G 470.8 436.6 74.2 15.6 re S 0 G
+BT /F1 7.2 Tf 473.8 442.0 Td (-) Tj ET
+0.5 w 0.55 G 50.0 411.4 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 426.4 Td (2) Tj ET
+0.5 w 0.55 G 79.7 411.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 426.4 Td (Einführsystem AVTX-DS) Tj ET
+BT /F1 7.2 Tf 82.7 416.8 Td (\(nicht implantierbar\)) Tj ET
+0.5 w 0.55 G 178.7 411.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 426.4 Td (Example Cardio-Ortho Ltd,) Tj ET
+BT /F1 7.2 Tf 181.7 416.8 Td (Werk Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 411.4 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 426.4 Td (Montage, EO-Sterilisation \(getrennt von der Klappe\)) Tj ET
+0.5 w 0.55 G 470.8 411.4 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 426.4 Td (-) Tj ET
+0.5 w 0.55 G 50.0 386.2 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 401.2 Td (2.1) Tj ET
+0.5 w 0.55 G 79.7 386.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 401.2 Td (Außenschaft) Tj ET
+0.5 w 0.55 G 178.7 386.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 401.2 Td (Example Catheter Extrusion) Tj ET
+BT /F1 7.2 Tf 181.7 391.6 Td (Ltd, IE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 386.2 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 401.2 Td (Coextrusion, Reflow-Lamination) Tj ET
+0.5 w 0.55 G 470.8 386.2 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 401.2 Td (-) Tj ET
+0.5 w 0.55 G 50.0 361.0 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 376.0 Td (2.2) Tj ET
+0.5 w 0.55 G 79.7 361.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 376.0 Td (Innenschaft /) Tj ET
+BT /F1 7.2 Tf 82.7 366.4 Td (Führungsdrahtlumen) Tj ET
+0.5 w 0.55 G 178.7 361.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 376.0 Td (Example Catheter Extrusion) Tj ET
+BT /F1 7.2 Tf 181.7 366.4 Td (Ltd, IE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 361.0 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 376.0 Td (Extrusion) Tj ET
+0.5 w 0.55 G 470.8 361.0 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 376.0 Td (-) Tj ET
+0.5 w 0.55 G 50.0 335.8 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 350.8 Td (2.3) Tj ET
+0.5 w 0.55 G 79.7 335.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 350.8 Td (Kapsel) Tj ET
+0.5 w 0.55 G 178.7 335.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 350.8 Td (Example Nitinol Alloys) Tj ET
+BT /F1 7.2 Tf 181.7 341.2 Td (GmbH, DE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 335.8 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 350.8 Td (Flechten, Laminieren) Tj ET
+0.5 w 0.55 G 470.8 335.8 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 350.8 Td (-) Tj ET
+0.5 w 0.55 G 50.0 310.6 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 325.6 Td (2.4) Tj ET
+0.5 w 0.55 G 79.7 310.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 325.6 Td (Griff mit Freisetzungsrad) Tj ET
+0.5 w 0.55 G 178.7 310.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 325.6 Td (Example Moulding Plastics,) Tj ET
+BT /F1 7.2 Tf 181.7 316.0 Td (IE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 310.6 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 325.6 Td (Spritzguss, Montage) Tj ET
+0.5 w 0.55 G 470.8 310.6 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 325.6 Td (-) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 276.6 Td (4 Montage- und Fügefolge) Tj ET 0 0 0 rg
+0.86 g 50 255.8 495 15.8 re f 0 g
+0.5 w 0.55 G 50.0 255.8 39.6 15.8 re S 0 G
+BT /F2 7.4 Tf 53.0 261.2 Td (Schritt) Tj ET
+0.5 w 0.55 G 89.6 255.8 128.7 15.8 re S 0 G
+BT /F2 7.4 Tf 92.6 261.2 Td (Arbeitsgang) Tj ET
+0.5 w 0.55 G 218.3 255.8 178.2 15.8 re S 0 G
+BT /F2 7.4 Tf 221.3 261.2 Td (Parameter) Tj ET
+0.5 w 0.55 G 396.5 255.8 148.5 15.8 re S 0 G
+BT /F2 7.4 Tf 399.5 261.2 Td (Prüfung / Inspektion) Tj ET
+0.5 w 0.55 G 50.0 230.2 39.6 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 245.4 Td (M10) Tj ET
+0.5 w 0.55 G 89.6 230.2 128.7 25.6 re S 0 G
+BT /F1 7.4 Tf 92.6 245.4 Td (Rahmen formsetzen und) Tj ET
+BT /F1 7.4 Tf 92.6 235.6 Td (elektropolieren) Tj ET
+0.5 w 0.55 G 218.3 230.2 178.2 25.6 re S 0 G
+BT /F1 7.4 Tf 221.3 245.4 Td (3 Formsetzschritte 500 °C/10 min,) Tj ET
+BT /F1 7.4 Tf 221.3 235.6 Td (Wasserabschreckung; EP 1,2 V) Tj ET
+0.5 w 0.55 G 396.5 230.2 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 399.5 245.4 Td (Af \(DSC\) je Los, Maßprüfung 100 %) Tj ET
+0.5 w 0.55 G 50.0 204.6 39.6 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 219.8 Td (M20) Tj ET
+0.5 w 0.55 G 89.6 204.6 128.7 25.6 re S 0 G
+BT /F1 7.4 Tf 92.6 219.8 Td (Segel zuschneiden und paaren) Tj ET
+0.5 w 0.55 G 218.3 204.6 178.2 25.6 re S 0 G
+BT /F1 7.4 Tf 221.3 219.8 Td (Dickenklasse 0,28-0,32 mm je Klappe gepaart) Tj ET
+BT /F1 7.4 Tf 221.3 210.0 Td (\(Delta  <= 0,02 mm\)) Tj ET
+0.5 w 0.55 G 396.5 204.6 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 399.5 219.8 Td (Dickenmessung 100 %) Tj ET
+0.5 w 0.55 G 50.0 188.8 39.6 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 194.2 Td (M30) Tj ET
+0.5 w 0.55 G 89.6 188.8 128.7 15.8 re S 0 G
+BT /F1 7.4 Tf 92.6 194.2 Td (Schürzen an Rahmen nähen) Tj ET
+0.5 w 0.55 G 218.3 188.8 178.2 15.8 re S 0 G
+BT /F1 7.4 Tf 221.3 194.2 Td (innen 3 Lagen, außen 1 Lage; Stichabstand 1,0 mm) Tj ET
+0.5 w 0.55 G 396.5 188.8 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 399.5 194.2 Td (Sichtprüfung 100 %) Tj ET
+0.5 w 0.55 G 50.0 163.2 39.6 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 178.4 Td (M40) Tj ET
+0.5 w 0.55 G 89.6 163.2 128.7 25.6 re S 0 G
+BT /F1 7.4 Tf 92.6 178.4 Td (Segel an Kommissurpfosten und) Tj ET
+BT /F1 7.4 Tf 92.6 168.6 Td (Scallop nähen) Tj ET
+0.5 w 0.55 G 218.3 163.2 178.2 25.6 re S 0 G
+BT /F1 7.4 Tf 221.3 178.4 Td (Doppelstich, PTFE 5-0) Tj ET
+0.5 w 0.55 G 396.5 163.2 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 399.5 178.4 Td (Koaptation im Stehtest 100 %) Tj ET
+0.5 w 0.55 G 50.0 137.6 39.6 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 152.8 Td (M50) Tj ET
+0.5 w 0.55 G 89.6 137.6 128.7 25.6 re S 0 G
+BT /F1 7.4 Tf 92.6 152.8 Td (Funktionsprüfung) Tj ET
+0.5 w 0.55 G 218.3 137.6 178.2 25.6 re S 0 G
+BT /F1 7.4 Tf 221.3 152.8 Td (Pulsatile Kurzprüfung \(Stichprobe\), Leckage statisch) Tj ET
+BT /F1 7.4 Tf 221.3 143.0 Td (100 %) Tj ET
+0.5 w 0.55 G 396.5 137.6 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 399.5 152.8 Td (EOA, RF je Los) Tj ET
+0.5 w 0.55 G 50.0 121.8 39.6 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 127.2 Td (M60) Tj ET
+0.5 w 0.55 G 89.6 121.8 128.7 15.8 re S 0 G
+BT /F1 7.4 Tf 92.6 127.2 Td (Lagerung / Sterilisation Klappe) Tj ET
+0.5 w 0.55 G 218.3 121.8 178.2 15.8 re S 0 G
+BT /F1 7.4 Tf 221.3 127.2 Td (Glutaraldehyd 0,2 %, terminale Flüssigsterilisation) Tj ET
+0.5 w 0.55 G 396.5 121.8 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 399.5 127.2 Td (Restglutaraldehyd, Endotoxin) Tj ET
+0.5 w 0.55 G 50.0 96.2 39.6 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 111.4 Td (M70) Tj ET
+0.5 w 0.55 G 89.6 96.2 128.7 25.6 re S 0 G
+BT /F1 7.4 Tf 92.6 111.4 Td (Crimpen \(im OP, durch Anwender\)) Tj ET
+0.5 w 0.55 G 218.3 96.2 178.2 25.6 re S 0 G
+BT /F1 7.4 Tf 221.3 111.4 Td (Eiswasser 0-8 °C, Crimp-Tool AVTX-CT, Kapsel <=) Tj ET
+BT /F1 7.4 Tf 221.3 101.6 Td (6,10 mm) Tj ET
+0.5 w 0.55 G 396.5 96.2 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 399.5 111.4 Td (IFU 6.3; Simulated Use DV-AVTX-06) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 9145 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 472.5 812 Td (TD-AVTX-06 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 3 von 3) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 764.0 Td (5 Schnittstellen) Tj ET 0 0 0 rg
+0.86 g 50 743.2 495 15.8 re f 0 g
+0.5 w 0.55 G 50.0 743.2 99.0 15.8 re S 0 G
+BT /F2 7.4 Tf 53.0 748.6 Td (Schnittstelle) Tj ET
+0.5 w 0.55 G 149.0 743.2 123.8 15.8 re S 0 G
+BT /F2 7.4 Tf 152.0 748.6 Td (Beteiligte Teile) Tj ET
+0.5 w 0.55 G 272.8 743.2 148.5 15.8 re S 0 G
+BT /F2 7.4 Tf 275.8 748.6 Td (Spezifikation) Tj ET
+0.5 w 0.55 G 421.2 743.2 123.8 15.8 re S 0 G
+BT /F2 7.4 Tf 424.2 748.6 Td (Zugehörige Gefährdung) Tj ET
+0.5 w 0.55 G 50.0 717.6 99.0 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 732.8 Td (Rahmen / Annulus \(Patient\)) Tj ET
+0.5 w 0.55 G 149.0 717.6 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 152.0 732.8 Td (1.1 Einstromzone - nativer Annulus) Tj ET
+0.5 w 0.55 G 272.8 717.6 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 275.8 732.8 Td (Oversizing 10-20 % \(Perimeter\); RRF >=) Tj ET
+BT /F1 7.4 Tf 275.8 723.0 Td (40 N bei 23 mm) Tj ET
+0.5 w 0.55 G 421.2 717.6 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 424.2 732.8 Td (HAZ-AVTX-01 Migration,) Tj ET
+BT /F1 7.4 Tf 424.2 723.0 Td (HAZ-AVTX-07 Reizleitung) Tj ET
+0.5 w 0.55 G 50.0 692.0 99.0 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 707.2 Td (Rahmen / Segel) Tj ET
+0.5 w 0.55 G 149.0 692.0 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 152.0 707.2 Td (1.2 Kommissurpfosten - 1.3 Segel) Tj ET
+BT /F1 7.4 Tf 152.0 697.4 Td (\(Naht 1.5\)) Tj ET
+0.5 w 0.55 G 272.8 692.0 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 275.8 707.2 Td (Nahtkraft >= 8 N je Kommissur) Tj ET
+0.5 w 0.55 G 421.2 692.0 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 424.2 707.2 Td (HAZ-AVTX-03 Thrombose) Tj ET
+BT /F1 7.4 Tf 424.2 697.4 Td (\(Segelbeweglichkeit\)) Tj ET
+0.5 w 0.55 G 50.0 676.2 99.0 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 681.6 Td (Rahmen / Schürze) Tj ET
+0.5 w 0.55 G 149.0 676.2 123.8 15.8 re S 0 G
+BT /F1 7.4 Tf 152.0 681.6 Td (1.1 - 1.4) Tj ET
+0.5 w 0.55 G 272.8 676.2 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 275.8 681.6 Td (lückenlose Abdichtung Einstrom 12 mm) Tj ET
+0.5 w 0.55 G 421.2 676.2 123.8 15.8 re S 0 G
+BT /F1 7.4 Tf 424.2 681.6 Td (HAZ-AVTX-05 PVL) Tj ET
+0.5 w 0.55 G 50.0 650.6 99.0 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 665.8 Td (Klappe / Einführsystem) Tj ET
+0.5 w 0.55 G 149.0 650.6 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 152.0 665.8 Td (1.1 - 2.3 Kapsel) Tj ET
+0.5 w 0.55 G 272.8 650.6 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 275.8 665.8 Td (Haltekraft im Kapselsitz >= 15 N;) Tj ET
+BT /F1 7.4 Tf 275.8 656.0 Td (Rücknahme bis 80 % möglich) Tj ET
+0.5 w 0.55 G 421.2 650.6 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 424.2 665.8 Td (HAZ-AVTX-01 Fehlplatzierung) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 616.6 Td (6 Rückverfolgbarkeit Komponente – Gefährdung – Prüfung) Tj ET 0 0 0 rg
+0.86 g 50 596.0 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 596.0 29.7 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 601.4 Td (Pos.) Tj ET
+0.5 w 0.55 G 79.7 596.0 118.8 15.6 re S 0 G
+BT /F2 7.2 Tf 82.7 601.4 Td (Komponente) Tj ET
+0.5 w 0.55 G 198.5 596.0 198.0 15.6 re S 0 G
+BT /F2 7.2 Tf 201.5 601.4 Td (Gefährdungen \(TD-03\)) Tj ET
+0.5 w 0.55 G 396.5 596.0 148.5 15.6 re S 0 G
+BT /F2 7.2 Tf 399.5 601.4 Td (Verifizierung \(TD-02\) / Losprüfung \(LR\)) Tj ET
+0.5 w 0.55 G 50.0 561.2 29.7 34.8 re S 0 G
+BT /F1 7.2 Tf 53.0 585.8 Td (1) Tj ET
+0.5 w 0.55 G 79.7 561.2 118.8 34.8 re S 0 G
+BT /F1 7.2 Tf 82.7 585.8 Td (Klappenprothese AVTX-26) Tj ET
+BT /F1 7.2 Tf 82.7 576.2 Td (\(Implantat\)) Tj ET
+0.5 w 0.55 G 198.5 561.2 198.0 34.8 re S 0 G
+BT /F1 7.2 Tf 201.5 585.8 Td (HAZ-AVTX-01 Migration / Embolisation der Klappe;) Tj ET
+BT /F1 7.2 Tf 201.5 576.2 Td (HAZ-AVTX-03 Klappenthrombose \(Segelthrombose,) Tj ET
+BT /F1 7.2 Tf 201.5 566.6 Td (HALT\); HAZ-AVTX-05 Paravalvuläre Leckage) Tj ET
+0.5 w 0.55 G 396.5 561.2 148.5 34.8 re S 0 G
+BT /F1 7.2 Tf 399.5 585.8 Td (DV-AVTX-01, DV-AVTX-02, eoa, rf) Tj ET
+0.5 w 0.55 G 50.0 536.0 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 551.0 Td (1.1) Tj ET
+0.5 w 0.55 G 79.7 536.0 118.8 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 551.0 Td (Stentrahmen \(selbstexpandierend\)) Tj ET
+0.5 w 0.55 G 198.5 536.0 198.0 25.2 re S 0 G
+BT /F1 7.2 Tf 201.5 551.0 Td (HAZ-AVTX-01 Migration / Embolisation der Klappe;) Tj ET
+BT /F1 7.2 Tf 201.5 541.4 Td (HAZ-AVTX-07 Reizleitungsstörung mit Schrittmacherpflicht) Tj ET
+0.5 w 0.55 G 396.5 536.0 148.5 25.2 re S 0 G
+BT /F1 7.2 Tf 399.5 551.0 Td (DV-AVTX-03, DV-AVTX-04, DV-AVTX-05,) Tj ET
+BT /F1 7.2 Tf 399.5 541.4 Td (af, od, rrf) Tj ET
+0.5 w 0.55 G 50.0 520.4 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 525.8 Td (1.2) Tj ET
+0.5 w 0.55 G 79.7 520.4 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 525.8 Td (Kommissurpfosten \(3x, integriert\)) Tj ET
+0.5 w 0.55 G 198.5 520.4 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 525.8 Td (HAZ-AVTX-03 Klappenthrombose \(Segelthrombose, HALT\)) Tj ET
+0.5 w 0.55 G 396.5 520.4 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 525.8 Td (DV-AVTX-02) Tj ET
+0.5 w 0.55 G 50.0 504.8 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 510.2 Td (1.3) Tj ET
+0.5 w 0.55 G 79.7 504.8 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 510.2 Td (Segel \(3x\)) Tj ET
+0.5 w 0.55 G 198.5 504.8 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 510.2 Td (HAZ-AVTX-03 Klappenthrombose \(Segelthrombose, HALT\)) Tj ET
+0.5 w 0.55 G 396.5 504.8 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 510.2 Td (DV-AVTX-01, DV-AVTX-02, leaf, glut) Tj ET
+0.5 w 0.55 G 50.0 489.2 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 494.6 Td (1.4) Tj ET
+0.5 w 0.55 G 79.7 489.2 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 494.6 Td (Dichtschürze innen/außen) Tj ET
+0.5 w 0.55 G 198.5 489.2 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 494.6 Td (HAZ-AVTX-05 Paravalvuläre Leckage) Tj ET
+0.5 w 0.55 G 396.5 489.2 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 494.6 Td (DV-AVTX-01, seal) Tj ET
+0.5 w 0.55 G 50.0 473.6 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 479.0 Td (1.5) Tj ET
+0.5 w 0.55 G 79.7 473.6 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 479.0 Td (Nahtmaterial) Tj ET
+0.5 w 0.55 G 198.5 473.6 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 479.0 Td (HAZ-AVTX-03 Klappenthrombose \(Segelthrombose, HALT\)) Tj ET
+0.5 w 0.55 G 396.5 473.6 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 479.0 Td (DV-AVTX-02) Tj ET
+0.5 w 0.55 G 50.0 458.0 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 463.4 Td (1.6) Tj ET
+0.5 w 0.55 G 79.7 458.0 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 463.4 Td (Röntgenmarker \(3x\)) Tj ET
+0.5 w 0.55 G 198.5 458.0 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 463.4 Td (-) Tj ET
+0.5 w 0.55 G 396.5 458.0 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 463.4 Td (DV-AVTX-04) Tj ET
+0.5 w 0.55 G 50.0 432.8 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 447.8 Td (2) Tj ET
+0.5 w 0.55 G 79.7 432.8 118.8 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 447.8 Td (Einführsystem AVTX-DS \(nicht) Tj ET
+BT /F1 7.2 Tf 82.7 438.2 Td (implantierbar\)) Tj ET
+0.5 w 0.55 G 198.5 432.8 198.0 25.2 re S 0 G
+BT /F1 7.2 Tf 201.5 447.8 Td (HAZ-AVTX-01 Migration / Embolisation der Klappe) Tj ET
+0.5 w 0.55 G 396.5 432.8 148.5 25.2 re S 0 G
+BT /F1 7.2 Tf 399.5 447.8 Td (DV-AVTX-06, crimp, endo) Tj ET
+0.5 w 0.55 G 50.0 417.2 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 422.6 Td (2.1) Tj ET
+0.5 w 0.55 G 79.7 417.2 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 422.6 Td (Außenschaft) Tj ET
+0.5 w 0.55 G 198.5 417.2 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 422.6 Td (-) Tj ET
+0.5 w 0.55 G 396.5 417.2 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 422.6 Td (DV-AVTX-06) Tj ET
+0.5 w 0.55 G 50.0 401.6 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 407.0 Td (2.2) Tj ET
+0.5 w 0.55 G 79.7 401.6 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 407.0 Td (Innenschaft / Führungsdrahtlumen) Tj ET
+0.5 w 0.55 G 198.5 401.6 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 407.0 Td (-) Tj ET
+0.5 w 0.55 G 396.5 401.6 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 407.0 Td (DV-AVTX-06) Tj ET
+0.5 w 0.55 G 50.0 386.0 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 391.4 Td (2.3) Tj ET
+0.5 w 0.55 G 79.7 386.0 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 391.4 Td (Kapsel) Tj ET
+0.5 w 0.55 G 198.5 386.0 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 391.4 Td (HAZ-AVTX-01 Migration / Embolisation der Klappe) Tj ET
+0.5 w 0.55 G 396.5 386.0 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 391.4 Td (crimp) Tj ET
+0.5 w 0.55 G 50.0 370.4 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 375.8 Td (2.4) Tj ET
+0.5 w 0.55 G 79.7 370.4 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 375.8 Td (Griff mit Freisetzungsrad) Tj ET
+0.5 w 0.55 G 198.5 370.4 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 375.8 Td (HAZ-AVTX-01 Migration / Embolisation der Klappe) Tj ET
+0.5 w 0.55 G 396.5 370.4 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 375.8 Td (DV-AVTX-06) Tj ET
+BT /F1 8 Tf 50.0 350.9 Td (Diese Matrix ist die Grundlage für die technische Korrelation eingehender Signale: Ein Vorkommnis wird über den IMDRF-Code der) Tj ET
+BT /F1 8 Tf 50.0 339.4 Td (Gefährdung zugeordnet, von dort auf die beteiligten Komponenten und deren Prüfungen sowie – über das Chargenprotokoll – auf die) Tj ET
+BT /F1 8 Tf 50.0 327.9 Td (eingesetzten Komponentenlose und Lieferanten.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Title (TD-AVTX-06 Konstruktionsbeschreibung / Stückliste) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000012745 00000 n 
+0000012881 00000 n 
+0000028389 00000 n 
+0000028526 00000 n 
+0000037724 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+37896
+%%EOF

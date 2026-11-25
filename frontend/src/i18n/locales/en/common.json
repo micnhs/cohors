@@ -1,0 +1,58 @@
+{
+  "yes": "Yes",
+  "no": "No",
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "app": {
+    "notFound": "Page not found.",
+    "signingIn": "Signing in with Microsoft Entra ID …",
+    "signInFailed": "Sign-in failed: {{error}}",
+    "mockData": "Mock data"
+  },
+  "brand": {
+    "footer": "Cohors – PMS pilot for Class III implants",
+    "tagline": "Post-market surveillance for Class III implants",
+    "logoAlt": "Cohors logo",
+    "logoAnimation": "Cohors logo (animation)",
+    "home": "Cohors – Home",
+    "sub": "PMS pilot · Vigilance for Class III implants"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "dashboard": "Dashboard",
+    "signals": "Signal intake",
+    "cases": "Cases",
+    "deadlines": "Deadlines & escalations",
+    "knowledge": "Documents / knowledge base",
+    "pmsReports": "PMS reports",
+    "masterData": "Master data",
+    "products": "Product database",
+    "learningDashboard": "Deviation analysis",
+    "proposals": "Change proposals",
+    "gold": "Gold set & precedents",
+    "fsn": "FSN inbox",
+    "literature": "Literature monitoring",
+    "eudamedDeltas": "EUDAMED reconciliation",
+    "eudamedSim": "EUDAMED mailbox",
+    "groupVigilance": "Vigilance",
+    "groupPms": "PMS & master data",
+    "groupLearning": "Learning loop",
+    "groupMarket": "Market surveillance",
+    "groupIntegration": "Integration"
+  },
+  "alerts": {
+    "more_one": "(+{{count}} more)",
+    "more_other": "(+{{count}} more)",
+    "toCase": "Go to case",
+    "deadlines": "Deadlines"
+  },
+  "user": {
+    "demoLogin": "Demo login",
+    "demoUser": "Demo user",
+    "noRole": "no role",
+    "logout": "Sign out"
+  }
+}

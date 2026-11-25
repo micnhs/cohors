@@ -1,0 +1,5 @@
+change_id,change_type,title,reason,status,created_on,approved_on,parent_change_id,capa_ref,data_origin,source_modified_at
+DEV-GLVR-2025-002,DEVIATION,Befristete Abweichung: Werkzeugwechsel M20 nach 1400 statt 1000 Teilen,Lieferengpass Radiusfräser (synthetisch),CLOSED,2025-04-09,2025-04-14,,,SYNTHETIC,2025-11-14T14:52:00
+ECR-GLVR-2025-006,ECR,Hals-Schaft-Radius: 100-%-Prüfung und Werkzeugstandzeit-Verriegelung,CAPA-Folgemaßnahme nach Rückstellmuster-Ermüdungsbruch,APPROVED,2025-10-20,2025-10-31,,CAPA-2025-0117,SYNTHETIC,2025-11-14T14:51:00
+ECO-GLVR-2025-011,ECO,"Arbeitsplan Rev. C: Radiusprüfung 100 %, Standzeit-Verriegelung M20",Umsetzung ECR-GLVR-2025-006,IN_REVIEW,2025-11-03,,ECR-GLVR-2025-006,CAPA-2025-0117,SYNTHETIC,2025-11-14T15:06:00
+CR-GLVR-2025-012,SUPPLIER_CHANGE,Lieferantenänderung: Plasmabrennerwechsel VPS-Beschichtung,Brennerwechsel bei Example Surface Coatings (Beschichtung nahe Grenzwert),CLOSED,2025-08-25,2025-09-01,,,SYNTHETIC,2025-11-14T17:55:00

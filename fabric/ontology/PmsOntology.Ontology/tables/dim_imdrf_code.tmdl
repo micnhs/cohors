@@ -1,0 +1,40 @@
+table dim_imdrf_code
+	lineageTag: 3005d637-1ee6-036b-caaa-9476ab77ac6e
+	sourceLineageTag: [pms_ontology].[dim_imdrf_code]
+
+	column imdrf_code
+		dataType: string
+		lineageTag: 1fda4ef7-c5b1-d058-5fe9-76860a1b83b0
+		sourceColumn: imdrf_code
+		sourceLineageTag: imdrf_code
+
+	column annex
+		dataType: string
+		lineageTag: 9d825b7b-affa-f010-4d00-203c5deb04b2
+		sourceColumn: annex
+		sourceLineageTag: annex
+
+	column term
+		dataType: string
+		lineageTag: 66a24896-c25c-cca0-7686-4e94548cfebf
+		sourceColumn: term
+		sourceLineageTag: term
+
+	column definition
+		dataType: string
+		lineageTag: 86e301d7-20b3-9537-7365-8ae80571efbe
+		sourceColumn: definition
+		sourceLineageTag: definition
+
+	column parent_code
+		dataType: string
+		lineageTag: 64c984ca-e1e4-69bc-a387-b868e65a2b34
+		sourceColumn: parent_code
+		sourceLineageTag: parent_code
+
+	partition dim_imdrf_code = entity
+		mode: directLake
+		source
+			entityName: dim_imdrf_code
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

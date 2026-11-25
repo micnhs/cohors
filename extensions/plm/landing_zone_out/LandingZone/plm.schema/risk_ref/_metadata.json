@@ -1,0 +1,60 @@
+{
+  "keyColumns": [
+    "risk_ref_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "risk_ref_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "object_type",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "object_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "hazard_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "relation",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "risk_file_ref",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

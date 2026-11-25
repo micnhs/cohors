@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph CORE["PMS core: system of record, always on"]
+    SQL[("Azure SQL<br/>cases, decisions, deadlines,<br/>ledger tables")]
+    DW["Deadline watch<br/>reads Azure SQL only"]
+    GATE{"Freshness gate and<br/>circuit breaker"}
+    FB["SQL fallback<br/>calc_source = sql_fallback"]
+    SNAP[("Evidence snapshot in SQL<br/>planned, phase 2")]
+  end
+  subgraph FAB["Fabric and OneLake: optional, read-only"]
+    MIR[("Mirrored PMS data")]
+    VIEWS["Analytics views<br/>rate per 1,000 units, baseline,<br/>Poisson test, CUSUM"]
+    SEM["Semantic model, ontology,<br/>data agent"]
+    PLM[("PLM mirror<br/>synthetic data")]
+    ERP[("ERP<br/>sketch only")]
+  end
+  AG["Correlation and risk agents<br/>one audited analytics tool"]
+  VER["Medical verifier<br/>no statistics or history tools"]
+  HUM["People: dashboards<br/>and data agent"]
+  SQL -- "continuous mirroring<br/>through a private gateway" --> MIR
+  MIR --> VIEWS
+  PLM --> VIEWS
+  ERP -.-> VIEWS
+  VIEWS --> SEM --> HUM
+  AG --> GATE
+  GATE -- "mirror provably current" --> VIEWS
+  GATE -- "stale or down" --> FB --> SQL
+  VIEWS -. "PLM evidence used in a decision" .-> SNAP
+  SQL --> DW
+  VER -. "no access" .-x GATE

@@ -1,0 +1,15 @@
+flowchart LR
+  AW["Awareness date, day 0<br/>signal date or receipt"] --> CLK["Deadline clock<br/>awareness + N days"]
+  RP[("Rule pack per jurisdiction<br/>2, 10, 15 days, versioned")] --> CLK
+  AI["AI first assessment<br/>proposal, verifier, fail-safe"] --> PROT{"Protect mode<br/>shortest wins"}
+  PROT -- "tighten" --> CLK
+  PROT -- "relax" --> BLK["Relaxation blocked<br/>and recorded"]
+  MED["Medical reviewer<br/>proposes a relaxation"] --> RA{"RA as second person<br/>confirm or keep stricter"}
+  RA -- "confirm" --> CLK
+  INFO["Information request<br/>to the reporter"] -. "never pauses or restarts" .-> CLK
+  CLK --> WATCH["Deadline watch job<br/>every 15 min, 50 to 100 %"]
+  WATCH -- "from 75 %" --> PRRC["In-app alert<br/>to the PRRC"]
+  CLK --> INC["Initial report, incomplete if needed<br/>PRRC acknowledges, Art. 87(6)"]
+  INC --> ACK["Submission and acknowledgement<br/>ADR-006"]
+  ACK --> LED[("Deadline met or missed<br/>audit chain, ADR-004")]
+  BLK --> LED

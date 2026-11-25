@@ -1,0 +1,84 @@
+table fact_trend_signal
+	lineageTag: 45712496-3c24-5b09-4cd5-4e8ed4091e9f
+	sourceLineageTag: [pms_ontology].[fact_trend_signal]
+
+	column trend_signal_id
+		dataType: string
+		lineageTag: 0fb1dfc0-ef5f-ad9a-90e7-6665d0f7da6f
+		sourceColumn: trend_signal_id
+		sourceLineageTag: trend_signal_id
+
+	column indicator_id
+		dataType: string
+		lineageTag: c2e60b7e-4e1c-9487-757c-6e47a9e4a134
+		sourceColumn: indicator_id
+		sourceLineageTag: indicator_id
+
+	column device_family
+		dataType: string
+		lineageTag: fde48bf9-1447-b4e4-0e38-a806a463c4eb
+		sourceColumn: device_family
+		sourceLineageTag: device_family
+
+	column imdrf_code
+		dataType: string
+		lineageTag: 371ae568-4830-cc5d-16db-bd0077f90d79
+		sourceColumn: imdrf_code
+		sourceLineageTag: imdrf_code
+
+	column market
+		dataType: string
+		lineageTag: 721d2827-b3fa-0400-f00b-de8a34fe1e98
+		sourceColumn: market
+		sourceLineageTag: market
+
+	column window_start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d70a8ba9-c16c-9957-1e2e-f0f04cd728a6
+		sourceColumn: window_start
+		sourceLineageTag: window_start
+
+	column window_end
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 76639198-82d0-dfe7-8136-454a7f84d366
+		sourceColumn: window_end
+		sourceLineageTag: window_end
+
+	column value
+		dataType: double
+		lineageTag: bdf84c67-1232-d5ef-03c8-7b00621c8c3c
+		sourceColumn: value
+		sourceLineageTag: value
+
+	column threshold
+		dataType: double
+		lineageTag: c0bf7566-f5a6-2326-fd86-586a1cd83425
+		sourceColumn: threshold
+		sourceLineageTag: threshold
+
+	column is_breach
+		dataType: boolean
+		lineageTag: dc942cca-376c-0005-83e8-96feb96fd0b9
+		sourceColumn: is_breach
+		sourceLineageTag: is_breach
+
+	column method
+		dataType: string
+		lineageTag: 0bc8fc08-44fd-bb6a-5ae8-189f54d4d339
+		sourceColumn: method
+		sourceLineageTag: method
+
+	column case_id
+		dataType: string
+		lineageTag: 14ed7500-10fd-0162-2ea3-f09c73406e41
+		sourceColumn: case_id
+		sourceLineageTag: case_id
+
+	partition fact_trend_signal = entity
+		mode: directLake
+		source
+			entityName: fact_trend_signal
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

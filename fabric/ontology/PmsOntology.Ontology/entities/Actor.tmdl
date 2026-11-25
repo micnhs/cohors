@@ -1,0 +1,45 @@
+/// Wirtschaftsakteur (Hersteller, Bevollmächtigter, Importeur) mit SRN (RefArch E-17).
+entity Actor
+	lineageTag: c4c9af35-796e-a5e3-2f77-82505e0ac2df
+	backingTable: dim_actor
+	keyProperty: actor_id
+	synonym Wirtschaftsakteur
+	synonym Hersteller
+	synonym Manufacturer
+
+	property actor_id
+		dataType: string
+		lineageTag: 1ddcf399-6022-1ba2-7626-8b7d862720b7
+		backingConfiguration
+			valueColumn: dim_actor.actor_id
+
+	property srn
+		dataType: string
+		lineageTag: de02e367-ba90-4ecb-c364-59a251d857c3
+		backingConfiguration
+			valueColumn: dim_actor.srn
+
+	property role
+		dataType: string
+		lineageTag: d6c523fb-186a-1d13-03c1-78384f2d1449
+		backingConfiguration
+			valueColumn: dim_actor.role
+
+	property name
+		dataType: string
+		lineageTag: 0a8c020d-dff2-4cda-cce7-3bd789f127a0
+		backingConfiguration
+			valueColumn: dim_actor.name
+
+	property country
+		dataType: string
+		lineageTag: 3fb602ff-252d-edfd-d7a6-1b8c6f2aef4e
+		backingConfiguration
+			valueColumn: dim_actor.country
+
+	property status
+		dataType: string
+		lineageTag: d906cb64-41f7-b40e-49ff-ba65d5c4e589
+		backingConfiguration
+			valueColumn: dim_actor.status
+

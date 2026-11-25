@@ -1,0 +1,24 @@
+{
+  "sampleId": "S05-KNIE-LITERATUR",
+  "scenario": "literature",
+  "conceptRef": "Konzept Kap. 12 Nr. 5",
+  "expected": {
+    "criticality": "NOT_AN_INCIDENT",
+    "note": "Trend-/PSUR-Input, keine Einzelmeldung"
+  },
+  "awarenessDaysAgo": 7,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "LITERATURE",
+    "jurisdiction": "EU",
+    "reporter": "J Arthroplasty Fict. 2026;12:345 (fiktiv)",
+    "title": "Abstract: Erhöhte Revisionsrate bei posterior-stabilisierten Knieimplantaten",
+    "narrative": "Abstract (fiktiv), doi:10.0000/fict.2026.001. Registerauswertung n=4.812: Revisionsrate nach 3 Jahren 4,1 % für Lorvinta PS-Bauform vs. 2,6 % Registermittel. Häufigste Ursache aseptische Lockerung.",
+    "device": {
+      "tradeName": "Lorvinta",
+      "udiDi": "05391234500048"
+    },
+    "externalRef": "S05-KNIE-LITERATUR"
+  }
+}

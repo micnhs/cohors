@@ -1,0 +1,54 @@
+%% Cohors – Data flows (English).
+%% Shapes: stadium = agent proposes, rectangle = deterministic core decides,
+%% hexagon = person decides, parallelogram = outside Cohors, cylinder = data store (green = ledger).
+flowchart TD
+  SRC[/"Signal sources<br/>field reports, FSNs,<br/>literature, EUDAMED"/]
+  INTAKE["Intake<br/>raw file to blob storage,<br/>PII redaction, extraction"]
+  CASES[("Case store, Azure SQL<br/>signals, cases, links,<br/>agent outputs")]
+  KB[("AI Search indexes<br/>regulatory, product,<br/>literature, historical")]
+  SIM["Similar cases<br/>weak links hidden"]
+  STATS["Statistics snapshot<br/>rates, Poisson, CUSUM"]
+  AGENTS(["Agents<br/>assess, correlate,<br/>rate risk, draft reports"])
+  HUMAN{{"Reviewers, QA and PRRC<br/>decide and approve"}}
+  LEDGER[("Ledger, Azure SQL<br/>ledger tables,<br/>audit hash chain")]
+  DIG[("Ledger digests<br/>immutable blob container")]
+  GW["EUDAMED gateway<br/>AS4 messages,<br/>write-once evidence"]
+  AUTH[/"EUDAMED<br/>simulator in the pilot"/]
+  subgraph FAB["Optional add-on: Fabric and OneLake"]
+    MIRROR[("OneLake mirror<br/>of the SQL tables")]
+    MODEL["SQL views and<br/>Direct Lake model"]
+    DA(["Fabric data agent<br/>narrative only"])
+  end
+
+  SRC --> INTAKE
+  INTAKE -->|redacted signal| CASES
+  CASES -.->|pseudonymised copy| KB
+  CASES --> SIM
+  CASES --> STATS
+  KB -->|per-agent allowlist| AGENTS
+  SIM --> AGENTS
+  STATS -->|shared statistics| AGENTS
+  AGENTS -->|proposals| HUMAN
+  AGENTS -->|run record| LEDGER
+  CASES -->|change history| LEDGER
+  HUMAN -->|decisions with reasons| LEDGER
+  LEDGER -->|digests| DIG
+  HUMAN -->|approved report| GW
+  GW -->|AS4 message| AUTH
+  AUTH -.->|acknowledgement| GW
+  CASES -.->|mirroring| MIRROR
+  MIRROR --> MODEL
+  MODEL -.->|calc_source fabric| STATS
+  MODEL --> DA
+  DA -.->|correlation and risk only| AGENTS
+
+classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#0b1f4d
+classDef core fill:#e5e7eb,stroke:#374151,color:#111827
+classDef human fill:#fde68a,stroke:#b45309,color:#422006
+classDef ext fill:#ffffff,stroke:#6b7280,color:#111827,stroke-dasharray:4 3
+classDef ledger fill:#dcfce7,stroke:#15803d,color:#052e16
+class AGENTS,DA agent
+class INTAKE,CASES,STATS,SIM,KB,GW,MIRROR,MODEL core
+class HUMAN human
+class SRC,AUTH ext
+class LEDGER,DIG ledger

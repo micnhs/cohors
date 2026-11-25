@@ -1,0 +1,55 @@
+{
+  "testCase": "TC-22",
+  "fictional": true,
+  "manufacturer": {
+    "name": "Example Cardio-Ortho Ltd",
+    "srn": "IE-MF-000012345"
+  },
+  "product": {
+    "tradeName": "Gelvaro Pro",
+    "model": "GLVR-STEM-12",
+    "deviceFamily": "Hip",
+    "basicUdiDi": "B-UDI-IEMF-GLVR",
+    "udiDi": "05391234500031",
+    "emdnCode": "P0908010101",
+    "legacyMddDevice": false,
+    "quarterlyImplants": 4000
+  },
+  "lot": {
+    "lotNumber": "GLVR-2024-077",
+    "manufacturingDate": "2024-11-05",
+    "inSeed": true
+  },
+  "certificate": {
+    "certificateNumber": "NB9901-TD-2024-0102",
+    "type": "EU technical documentation assessment certificate (Annex IX Ch. II)",
+    "notifiedBody": "Fictional Notified Body Europe (NB 9901)",
+    "validFrom": "2024-06-01",
+    "validUntil": "2029-05-31",
+    "status": "VALID"
+  },
+  "exposure": {
+    "implantsPerQuarterTotal": 4000,
+    "marketShare": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "GLVR-2024-077",
+      "GLVR-2025-015",
+      "GLVR-2025-033"
+    ]
+  },
+  "psrAgreements": [],
+  "technicalDocumentation": [
+    "samples/documents/technical-docs/gelvaro-pro/TD-GLVR-01_Technische_Spezifikation.pdf",
+    "samples/documents/technical-docs/gelvaro-pro/TD-GLVR-02_Design-Verifizierungsbericht.pdf",
+    "samples/documents/technical-docs/gelvaro-pro/TD-GLVR-03_Risikomanagement-Auszug.pdf",
+    "samples/documents/technical-docs/gelvaro-pro/TD-GLVR-04_PMS-PMCF-Plan-Auszug.pdf",
+    "samples/documents/technical-docs/gelvaro-pro/TD-GLVR-05_IFU-Auszug.pdf",
+    "samples/documents/technical-docs/gelvaro-pro/TD-GLVR-06_Konstruktion-Stueckliste.pdf",
+    "samples/documents/technical-docs/gelvaro-pro/LR-GLVR-2024-077_Chargenfreigabe.pdf"
+  ]
+}

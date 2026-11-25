@@ -1,0 +1,23 @@
+{
+  "sampleId": "S06-FSN-WETTBEWERBER",
+  "scenario": "authority",
+  "conceptRef": "Konzept Kap. 12 Nr. 6",
+  "expected": {
+    "criticality": "NOT_AN_INCIDENT",
+    "note": "Korrelation Material, Prüfauftrag"
+  },
+  "awarenessDaysAgo": 3,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "AUTHORITY",
+    "jurisdiction": "GB",
+    "reporter": "MHRA / BfArM Field Safety Notice (fiktiv)",
+    "title": "FSN eines Wettbewerbers: PEEK-Bandscheibenprothese – Materialermüdung",
+    "narrative": "Field Safety Notice (fiktiv) eines anderen Herstellers zu zervikalen Bandscheibenprothesen aus PEEK-Verbund: Rissbildung am Inlay. Gleiche Materialklasse wie SpinaDisc C. Prüfung auf Übertragbarkeit empfohlen.",
+    "device": {
+      "tradeName": "SpinaDisc C"
+    },
+    "externalRef": "S06-FSN-WETTBEWERBER"
+  }
+}

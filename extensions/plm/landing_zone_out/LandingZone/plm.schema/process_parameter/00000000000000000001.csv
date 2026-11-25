@@ -1,0 +1,9 @@
+parameter_id,revision_id,operation_step,parameter_name,nominal,lower_limit,upper_limit,unit,linked_part_id,data_origin,source_modified_at
+PP-GLVR-B-01,P-GLVR-PP/B,M10,Glühtemperatur,700.0,690.0,710.0,°C,P-GLVR-1.1,SYNTHETIC,2025-11-14T15:34:00
+PP-GLVR-B-02,P-GLVR-PP/B,M10,Beizzeit nach Wärmebehandlung,12.0,12.0,15.0,min,P-GLVR-1.1,SYNTHETIC,2025-11-14T16:55:00
+PP-GLVR-B-03,P-GLVR-PP/B,M10,Alpha-Case-Tiefe,,,5.0,µm,P-GLVR-1.1,SYNTHETIC,2025-11-14T14:25:00
+PP-GLVR-B-04,P-GLVR-PP/B,M20,Werkzeugwechselintervall Radiusfräser,1000.0,,1000.0,Teile,P-GLVR-1.1.1,SYNTHETIC,2025-11-14T17:31:00
+PP-GLVR-B-05,P-GLVR-PP/B,M20,Übergangsradius Hals-Schaft,2.0,1.8,2.2,mm,P-GLVR-1.1.1,SYNTHETIC,2025-11-14T15:25:00
+PP-GLVR-B-06,P-GLVR-PP/B,M30,Almen-Intensität Kugelstrahlen,,0.15,0.25,mmA,P-GLVR-1.1.1,SYNTHETIC,2025-11-14T16:12:00
+PP-GLVR-B-07,P-GLVR-PP/B,M40,Plasmabrenner-Standzeit,120.0,,120.0,h,P-GLVR-1.2,SYNTHETIC,2025-11-14T16:25:00
+PP-GLVR-C-08,P-GLVR-PP/C,M20,Radiusprüfung Umfang (100 %) mit Standzeit-Verriegelung,100.0,100.0,,%,P-GLVR-1.1.1,SYNTHETIC,2025-11-14T17:07:00

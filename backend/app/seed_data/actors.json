@@ -1,0 +1,44 @@
+[
+  {
+    "srn": "IE-MF-000012345",
+    "role": "MF",
+    "name": "Example Cardio-Ortho Ltd",
+    "country": "IE",
+    "status": "ACTIVE"
+  },
+  {
+    "srn": "DE-AR-000098765",
+    "role": "AR",
+    "name": "Aurelis EU Representative GmbH (fiktiv)",
+    "country": "DE",
+    "status": "ACTIVE"
+  },
+  {
+    "srn": "DE-IM-000055501",
+    "role": "IM",
+    "name": "MedImport Rhein GmbH (fiktiv)",
+    "country": "DE",
+    "status": "ACTIVE"
+  },
+  {
+    "srn": "NB-9901",
+    "role": "NB",
+    "name": "Fictional Notified Body Europe (NB 9901)",
+    "country": "NL",
+    "status": "ACTIVE"
+  },
+  {
+    "srn": "GB-MF-000034567",
+    "role": "MF",
+    "name": "Example Cardio-Ortho UK Ltd",
+    "country": "GB",
+    "status": "ACTIVE"
+  },
+  {
+    "srn": "IE-MF-000099999",
+    "role": "MF",
+    "name": "Defunct Implants Ltd (fiktiv)",
+    "country": "IE",
+    "status": "SUSPENDED"
+  }
+]

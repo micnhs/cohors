@@ -1,0 +1,120 @@
+table fact_signal
+	lineageTag: c3530234-c94d-354e-c652-36c386fa03de
+	sourceLineageTag: [pms_ontology].[fact_signal]
+
+	column signal_id
+		dataType: string
+		lineageTag: 39db6d42-461d-84a5-a283-36a251324c4f
+		sourceColumn: signal_id
+		sourceLineageTag: signal_id
+
+	column source
+		dataType: string
+		lineageTag: 0af9a952-4bf0-6283-a5c9-bc163930750b
+		sourceColumn: source
+		sourceLineageTag: source
+
+	column raw_document_ref
+		dataType: string
+		lineageTag: 44137a25-3912-a676-4bdc-5d524e1067c6
+		sourceColumn: raw_document_ref
+		sourceLineageTag: raw_document_ref
+
+	column device_id
+		dataType: string
+		lineageTag: e1cb3b31-762a-9eda-c915-b72efc0f25f4
+		sourceColumn: device_id
+		sourceLineageTag: device_id
+
+	column lot_id
+		dataType: string
+		lineageTag: 1fc73d1b-abe1-fa05-63bb-a1b88e2c4822
+		sourceColumn: lot_id
+		sourceLineageTag: lot_id
+
+	column jurisdiction
+		dataType: string
+		lineageTag: 8f05c541-db0c-0017-cf45-4e179ad96770
+		sourceColumn: jurisdiction
+		sourceLineageTag: jurisdiction
+
+	column awareness_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 77fa9e37-f8c0-cb15-24dd-2580d919f3d8
+		sourceColumn: awareness_date
+		sourceLineageTag: awareness_date
+
+	column extraction_confidence
+		dataType: double
+		lineageTag: d1fb9f99-10b0-58a7-659f-ebeb8ae04e72
+		sourceColumn: extraction_confidence
+		sourceLineageTag: extraction_confidence
+
+	column status
+		dataType: string
+		lineageTag: e7c5cb48-af0b-e193-f431-5db5757aa6d4
+		sourceColumn: status
+		sourceLineageTag: status
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: c027ffef-28aa-5f69-94c0-d928d7d643ae
+		sourceColumn: fiscal_quarter
+		sourceLineageTag: fiscal_quarter
+
+	column device_family
+		dataType: string
+		lineageTag: df064e19-9f96-1171-9fce-4829186ff52c
+		sourceColumn: device_family
+		sourceLineageTag: device_family
+
+	column event_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fc6f7708-c302-46c1-9e5e-28912afd22bb
+		sourceColumn: event_date
+		sourceLineageTag: event_date
+
+	column event_quarter
+		dataType: string
+		lineageTag: 8ec6c236-041e-4c0f-8903-591964ea2b33
+		sourceColumn: event_quarter
+		sourceLineageTag: event_quarter
+
+	column imdrf_code
+		dataType: string
+		lineageTag: 172faa0a-3cf1-4bd3-88b3-d2c23747a63c
+		sourceColumn: imdrf_code
+		sourceLineageTag: imdrf_code
+
+	column is_serious
+		dataType: boolean
+		lineageTag: 8efc8b20-65db-4e8c-8309-53c7b9c5dffc
+		sourceColumn: is_serious
+		sourceLineageTag: is_serious
+
+	column duplicate_of_signal_id
+		dataType: string
+		lineageTag: 20ab4f12-ce02-4823-8415-952b1b8ca41b
+		sourceColumn: duplicate_of_signal_id
+		sourceLineageTag: duplicate_of_signal_id
+
+	column is_duplicate
+		dataType: int64
+		lineageTag: 683752c1-137b-4730-a526-da6df92a1bda
+		sourceColumn: is_duplicate
+		sourceLineageTag: is_duplicate
+
+	column is_countable
+		dataType: int64
+		lineageTag: 6d53c677-2574-4437-b416-3b803ec9cd5f
+		sourceColumn: is_countable
+		sourceLineageTag: is_countable
+
+	partition fact_signal = entity
+		mode: directLake
+		source
+			entityName: fact_signal
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

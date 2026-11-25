@@ -1,0 +1,31 @@
+{
+  "sampleId": "S03b-ICD-BATTERIE",
+  "scenario": "icd-cluster",
+  "conceptRef": "Konzept Kap. 12 Nr. 3",
+  "expected": {
+    "criticality": "DEATH_OR_SERIOUS_DETERIORATION",
+    "deadlineDays": 10,
+    "note": "Häufung: 3 Meldungen gleiches Lot DVL-2505-033 → SPHT, FSCA-Vorschlag"
+  },
+  "awarenessDaysAgo": 2,
+  "eventDaysAgo": 6,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Device-Klinik (fiktiv)",
+    "title": "ICD Batterie-Frühentladung (Meldung 2/3)",
+    "narrative": "64-jährige Patientin, Dunvoral ICD Lot DVL-2505-033, implantiert vor 14 Monaten. Routineabfrage zeigt unerwartete Batterie-Frühentladung (ERI). Stationäre Aufnahme zur Überwachung, Aggregatwechsel.",
+    "device": {
+      "tradeName": "Dunvoral ICD",
+      "udiDi": "05391234500062",
+      "lot": "DVL-2505-033"
+    },
+    "patient": {
+      "ageYears": 64,
+      "sex": "F"
+    },
+    "externalRef": "S03b-ICD-BATTERIE"
+  }
+}

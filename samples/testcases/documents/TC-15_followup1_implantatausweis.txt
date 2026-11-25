@@ -1,0 +1,10 @@
+Implantatausweis (Kopie, vom Patienten nachgereicht) - fiktiv
+
+Patientin: Pseudonym P-TC15, 71 Jahre, weiblich
+Implantat: Lorvinta LRV-CR-4 (Knieendoprothese)
+Hersteller: Example Cardio-Ortho Ltd
+UDI-DI: (01)05391234500048
+Charge: unleserlich (Etikett beschädigt)
+Klinik: Orthopädische Klinik Beispielheim (fiktiv)
+
+Anrufnotiz Hotline: Re-Operation wegen Lockerung, Datum der Revision noch unbekannt; Arztbrief wird bei der Klinik angefordert.

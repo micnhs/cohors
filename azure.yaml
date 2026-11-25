@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# PMS pilot for class III implants – Azure Developer CLI
+#   azd auth login && azd up
+# Details: infra/README.md
+name: pms-pilot
+metadata:
+  template: pms-pilot-class3-implants@0.1.0
+
+infra:
+  provider: bicep
+  path: infra
+  module: main
+
+services:
+  backend:
+    project: ./backend
+    host: containerapp
+    language: docker
+    docker:
+      path: Dockerfile
+      remoteBuild: true
+    hooks:
+      # Agent 6 (Deadline Watch) is a Container Apps Job running the backend image
+      postdeploy:
+        windows:
+          shell: pwsh
+          run: ../infra/scripts/update-job-image.ps1
+          continueOnError: false
+        posix:
+          shell: sh
+          run: ../infra/scripts/update-job-image.sh
+          continueOnError: false
+  eudamed-gateway:
+    project: ./eudamed-gateway
+    host: containerapp
+    language: docker
+    docker:
+      path: Dockerfile
+      remoteBuild: true
+  frontend:
+    project: ./frontend
+    host: containerapp
+    language: docker
+    docker:
+      path: Dockerfile
+      remoteBuild: true
+
+hooks:
+  # Entra ID app registration (app roles MedicalReviewer, RAReviewer, PRRC, Auditor, QA, Admin) -> ENTRA_CLIENT_ID
+  preprovision:
+    windows:
+      shell: pwsh
+      run: ./infra/scripts/entra-app.ps1
+      continueOnError: false
+      interactive: true
+    posix:
+      shell: sh
+      run: ./infra/scripts/entra-app.sh
+      continueOnError: false
+      interactive: true
+  # SQL users/permissions (managed identity, ledger), Content Understanding analyzers,
+  # AI Search indexes + Foundry IQ knowledge sources/bases, SPA redirect URI
+  postprovision:
+    windows:
+      shell: pwsh
+      run: ./infra/scripts/postprovision.ps1
+      continueOnError: false
+      interactive: true
+    posix:
+      shell: sh
+      run: ./infra/scripts/postprovision.sh
+      continueOnError: false
+      interactive: true

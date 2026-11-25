@@ -1,0 +1,41 @@
+/// RA reportability decisions per final category; evaluation cases excluded
+table kpi_reportability
+	lineageTag: 0f6f6c48-3e4e-4e77-a482-0a3d38c88bf2
+
+	measure 'Reportability Decisions' = SUM ( kpi_reportability[decisions] )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: e2bf13a3-bcba-4df1-8d9f-99c115eccb60
+
+	/// Share of RA decisions that confirmed a reporting obligation
+	measure 'Reportable Share %' = ROUND ( DIVIDE ( SUM ( kpi_reportability[reportable] ) * 100, SUM ( kpi_reportability[decisions] ), 0 ), 1 )
+		formatString: 0.0
+		displayFolder: 4 Reporting
+		lineageTag: eb393287-7837-44b6-84b3-b1b64f31a186
+
+	column final_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: final_category
+		lineageTag: f1ae273d-3099-4df0-8b3a-983865c76ea0
+
+	column decisions
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: decisions
+		lineageTag: 3448d5ce-1f1d-42a3-a519-71f863f08180
+
+	column reportable
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: reportable
+		lineageTag: b2d6a54b-ee5e-4a11-a53d-c9ded5573353
+
+	partition kpi_reportability = entity
+		mode: directLake
+		source
+			entityName: v_kpi_reportability
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

@@ -1,0 +1,55 @@
+{
+  "testCase": "TC-25",
+  "fictional": true,
+  "manufacturer": {
+    "name": "Example Cardio-Ortho Ltd",
+    "srn": "IE-MF-000012345"
+  },
+  "product": {
+    "tradeName": "Dunvoral ICD",
+    "model": "DVL-ICD-VR",
+    "deviceFamily": "ICD",
+    "basicUdiDi": "B-UDI-IEMF-DVLICD",
+    "udiDi": "05391234500062",
+    "emdnCode": "J0105010101",
+    "legacyMddDevice": false,
+    "quarterlyImplants": 900
+  },
+  "lot": {
+    "lotNumber": "DVL-2504-012",
+    "manufacturingDate": "2025-04-12",
+    "inSeed": true
+  },
+  "certificate": {
+    "certificateNumber": "NB9901-TD-2024-0101",
+    "type": "EU technical documentation assessment certificate (Annex IX Ch. II)",
+    "notifiedBody": "Fictional Notified Body Europe (NB 9901)",
+    "validFrom": "2024-03-01",
+    "validUntil": "2029-02-28",
+    "status": "VALID"
+  },
+  "exposure": {
+    "implantsPerQuarterTotal": 900,
+    "marketShare": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "DVL-2504-012",
+      "DVL-2505-033",
+      "DVL-2507-018"
+    ]
+  },
+  "psrAgreements": [],
+  "technicalDocumentation": [
+    "samples/documents/technical-docs/dunvoral-icd/TD-DVL-01_Technische_Spezifikation.pdf",
+    "samples/documents/technical-docs/dunvoral-icd/TD-DVL-02_Design-Verifizierungsbericht.pdf",
+    "samples/documents/technical-docs/dunvoral-icd/TD-DVL-03_Risikomanagement-Auszug.pdf",
+    "samples/documents/technical-docs/dunvoral-icd/TD-DVL-04_PMS-PMCF-Plan-Auszug.pdf",
+    "samples/documents/technical-docs/dunvoral-icd/TD-DVL-05_IFU-Auszug.pdf",
+    "samples/documents/technical-docs/dunvoral-icd/TD-DVL-06_Konstruktion-Stueckliste.pdf",
+    "samples/documents/technical-docs/dunvoral-icd/LR-DVL-2504-012_Chargenfreigabe.pdf"
+  ]
+}

@@ -1,0 +1,12 @@
+# Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
+name: pms-deadline-watch
+backend_name: deadline_watch
+version: 1.0.0
+model: ${AGENT_MODEL_REPORTING:-gpt-6.1-terra}
+reasoning_effort: low
+description: >-
+  Formuliert Eskalationsnachrichten; Fristberechnung und Eskalationsstufen 50/75/90 % deterministisch (Container Apps Job).
+instructions_file: ../prompts/deadline_watch.md
+response_format: json_object
+tools: []
+evals: ../evals/deadline_watch.jsonl

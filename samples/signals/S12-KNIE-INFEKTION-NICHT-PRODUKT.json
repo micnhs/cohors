@@ -1,0 +1,30 @@
+{
+  "sampleId": "S12-KNIE-INFEKTION-NICHT-PRODUKT",
+  "scenario": "misc",
+  "conceptRef": "Konzept Kap. 12 Nr. 7",
+  "expected": {
+    "criticality": "NOT_AN_INCIDENT",
+    "note": "Nicht produktbezogen → RA: NOT_REPORTABLE"
+  },
+  "awarenessDaysAgo": 4,
+  "eventDaysAgo": 8,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "IE",
+    "country": "IE",
+    "reporter": "Orthopädie (fiktiv)",
+    "title": "Periprothetische Infektion nach Knie-TEP – nicht produktbezogen",
+    "narrative": "70-jähriger Patient, Lorvinta. Frühe Wundinfektion durch Staph. aureus bei Diabetes, kein Zusammenhang mit dem Implantat. Antibiotische Therapie ambulant.",
+    "device": {
+      "tradeName": "Lorvinta",
+      "udiDi": "05391234500048",
+      "lot": "LRV-2025-029"
+    },
+    "patient": {
+      "ageYears": 70,
+      "sex": "M"
+    },
+    "externalRef": "S12-KNIE-INFEKTION-NICHT-PRODUKT"
+  }
+}

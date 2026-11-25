@@ -1,0 +1,19 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	directLakeBehavior: automatic
+	discourageImplicitMeasures
+
+ref table indicator
+ref table indicator_series
+ref table indicator_cusum
+ref table family_rate
+ref table plan_indicator
+ref table kpi_open_cases
+ref table kpi_submissions
+ref table kpi_ai_override
+ref table kpi_reports
+ref table kpi_submission_timing
+ref table kpi_reportability
+ref table data_freshness

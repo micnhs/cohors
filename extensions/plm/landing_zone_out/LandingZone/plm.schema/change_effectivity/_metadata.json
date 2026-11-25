@@ -1,0 +1,65 @@
+{
+  "keyColumns": [
+    "effectivity_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "effectivity_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "change_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "effectivity_type",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "device_model",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "lot_number",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "date_from",
+        "DataType": "IDate",
+        "IsNullable": true
+      },
+      {
+        "Name": "date_to",
+        "DataType": "IDate",
+        "IsNullable": true
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

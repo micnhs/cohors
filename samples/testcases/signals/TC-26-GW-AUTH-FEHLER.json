@@ -1,0 +1,36 @@
+{
+  "sampleId": "TC-26-GW-AUTH-FEHLER",
+  "scenario": "testcase",
+  "testCase": "TC-26",
+  "flow": "gateway:auth",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 2,
+    "channel": "EUDAMED",
+    "gatewayFault": "auth",
+    "gateway": "Missing or wrong gateway API key: EUDAMED gateway answers 401 (no key configured: 503); backend API answers 502, records SUBMISSION_ERROR, report stays APPROVED.",
+    "sphtCheck": "REVIEW_REQUIRED (RISK_AGENT rate signal) -> CONFIRM",
+    "deadlineNote": "Order-dependent: after the baseline and TC-15...TC-19 the quarterly rate of the device family exceeds its baseline (p < 0.05); the risk agent proposes SPHT, the 2-day deadline is protected until the medical reviewer decides; the driver confirms. Injected alone: 15 days."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "IE",
+    "reporter": "Beispielklinik Galway, Cardiology (fictional)",
+    "title": "Hospital report: Stent thrombosis",
+    "narrative": "56-year-old female patient, Jelmoran DES (Lot JLD-2025-161). Stent thrombosis with NSTEMI, repeat PCI.",
+    "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024",
+      "lot": "JLD-2025-161"
+    },
+    "patient": {
+      "ageYears": 56,
+      "sex": "F"
+    },
+    "externalRef": "TC-26-GW-AUTH-FEHLER"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "1.0.0",
+  "fewShots": [
+    {
+      "id": "47e5a8f2-c1e3-4b6f-830c-80788ced920d",
+      "question": "Which signals and lots belong to case PMS-2026-00040?",
+      "query": "SELECT c.case_number, cs.link_type, s.signal_id, s.source, s.awareness_date, s.event_date, s.is_duplicate, s.is_countable, l.lot_number\nFROM pms_ontology.fact_case c\nJOIN pms_ontology.fact_case_signal cs ON cs.case_id = c.case_id\nJOIN pms_ontology.fact_signal s ON s.signal_id = cs.signal_id\nLEFT JOIN pms_ontology.dim_lot l ON l.lot_id = s.lot_id\nWHERE c.case_number = 'PMS-2026-00040'\nORDER BY cs.link_type, s.awareness_date"
+    },
+    {
+      "id": "37dc9d99-11fd-4191-9522-6eb442b0243d",
+      "question": "Which trend signals breached the PMS plan threshold and which case did they raise?",
+      "query": "SELECT i.code, i.name, t.method, t.device_family, t.market, t.imdrf_code, t.window_start, t.window_end, t.value, t.threshold, c.case_number, c.status, c.is_reportable\nFROM pms_ontology.fact_trend_signal t\nJOIN pms_ontology.dim_pms_plan_indicator i ON i.indicator_id = t.indicator_id\nLEFT JOIN pms_ontology.fact_case c ON c.case_id = t.case_id\nWHERE t.is_breach = 1\nORDER BY t.window_end DESC, i.code"
+    },
+    {
+      "id": "7e1edae7-a248-4ab4-a19a-2962ef88832a",
+      "question": "Which reports of case PMS-2026-00040 were submitted and were they acknowledged by EUDAMED?",
+      "query": "SELECT c.case_number, r.report_type, r.version, r.status, r.approved_at, s.channel, s.submitted_at, s.ack_code, s.eudamed_reference, s.acknowledged_at\nFROM pms_ontology.fact_case c\nJOIN pms_ontology.fact_report r ON r.case_id = c.case_id\nLEFT JOIN pms_ontology.fact_submission s ON s.report_id = r.report_id\nWHERE c.case_number = 'PMS-2026-00040'\nORDER BY r.created_at, s.submitted_at"
+    },
+    {
+      "id": "17f31fb6-c314-44b0-8d39-2717c3d01a0b",
+      "question": "Which devices are covered by certificate NB9901-TD-2024-0102 and how many open cases does each have?",
+      "query": "SELECT cert.certificate_number, cert.valid_until, d.trade_name, d.basic_udi_di, COUNT(c.case_id) AS open_cases\nFROM pms_ontology.dim_certificate cert\nJOIN pms_ontology.dim_device d ON d.certificate_id = cert.certificate_id\nLEFT JOIN pms_ontology.fact_case c ON c.device_id = d.device_id AND c.status NOT IN ('CLOSED', 'CLOSED_NOT_REPORTABLE')\nWHERE cert.certificate_number = 'NB9901-TD-2024-0102'\nGROUP BY cert.certificate_number, cert.valid_until, d.trade_name, d.basic_udi_di\nORDER BY d.trade_name"
+    },
+    {
+      "id": "9fbf3fe2-67f7-40b6-b6e2-1726cb5871ba",
+      "question": "Which IMDRF codes are coded most often per device family?",
+      "query": "SELECT c.device_family, ci.annex, ci.imdrf_code, ic.term, COUNT(DISTINCT ci.case_id) AS case_count\nFROM pms_ontology.fact_case_imdrf ci\nJOIN pms_ontology.fact_case c ON c.case_id = ci.case_id\nLEFT JOIN pms_ontology.dim_imdrf_code ic ON ic.imdrf_code = ci.imdrf_code\nGROUP BY c.device_family, ci.annex, ci.imdrf_code, ic.term\nORDER BY c.device_family, case_count DESC, ci.imdrf_code"
+    },
+    {
+      "id": "44c6f72d-7b46-4b48-bf35-b7a1a9d7c52e",
+      "question": "Which signals were flagged as duplicates and of which original signal?",
+      "query": "SELECT s.signal_id, s.source, s.awareness_date, s.device_family, s.duplicate_of_signal_id, o.source AS original_source, o.awareness_date AS original_awareness_date\nFROM pms_ontology.fact_signal s\nLEFT JOIN pms_ontology.fact_signal o ON o.signal_id = s.duplicate_of_signal_id\nWHERE s.is_duplicate = 1\nORDER BY s.awareness_date DESC"
+    }
+  ]
+}

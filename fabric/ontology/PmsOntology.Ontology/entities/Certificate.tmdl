@@ -1,0 +1,44 @@
+/// Zertifikat der Benannten Stelle inkl. Gültigkeit.
+entity Certificate
+	lineageTag: 5db7d252-fbc5-2f15-6357-dec4c6ddecb4
+	backingTable: dim_certificate
+	keyProperty: certificate_id
+	synonym Zertifikat
+	synonym NB-Zertifikat
+
+	property certificate_id
+		dataType: string
+		lineageTag: 94705e26-12b6-24e5-e98b-9286e57d0476
+		backingConfiguration
+			valueColumn: dim_certificate.certificate_id
+
+	property nb_number
+		dataType: string
+		lineageTag: e57f7ff8-9907-7834-1a53-cef1282252c2
+		backingConfiguration
+			valueColumn: dim_certificate.nb_number
+
+	property certificate_number
+		dataType: string
+		lineageTag: 50856ba5-d166-ec21-2a4a-509f3b7e40f5
+		backingConfiguration
+			valueColumn: dim_certificate.certificate_number
+
+	property certificate_type
+		dataType: string
+		lineageTag: 4145e2df-d1a4-c497-51d8-c668d11d2c03
+		backingConfiguration
+			valueColumn: dim_certificate.certificate_type
+
+	property valid_until
+		dataType: dateTime
+		lineageTag: f57c5142-a9de-0e17-9f6c-faa903acd2a9
+		backingConfiguration
+			valueColumn: dim_certificate.valid_until
+
+	property actor_id
+		dataType: string
+		lineageTag: c30f302e-6691-1093-3b94-fa53f45d6bc0
+		backingConfiguration
+			valueColumn: dim_certificate.actor_id
+

@@ -1,0 +1,110 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 5530 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 479.7 812 Td (TD-JLD-05 Rev. E) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 1) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Gebrauchsanweisung \(Auszug\) – Jelmoran DES \(JL-DES-3.0x18\)) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (MDR Anhang I Kapitel III Abschn. 23.4) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 731.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 736.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 704.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 709.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 704.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 709.4 Td (TD-JLD-05 / Rev. E) Tj ET
+0.5 w 0.55 G 50.0 687.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 692.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 687.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 692.4 Td (Freigegeben / 2025-02-01) Tj ET
+0.5 w 0.55 G 50.0 670.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 675.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 670.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 675.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 653.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 658.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 653.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 658.4 Td (Jelmoran DES / JL-DES-3.0x18) Tj ET
+0.5 w 0.55 G 50.0 636.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 641.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 636.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 641.4 Td (B-UDI-IEMF-JLDES / 05391234500024) Tj ET
+0.5 w 0.55 G 50.0 619.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 624.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 619.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 624.4 Td (P0704030102 / Stent) Tj ET
+0.5 w 0.55 G 50.0 591.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 607.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 596.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 591.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 607.4 Td (NB9901-TD-2024-0101 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 596.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 563.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 579.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 563.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 579.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 568.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 529.0 Td (1 Produktbeschreibung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 513.0 Td (Ballonexpandierbarer, medikamentenfreisetzender Koronarstent \(DES\) aus Kobalt-Chrom \(L-605\) mit abluminaler,) Tj ET
+BT /F1 9.5 Tf 50.0 500.0 Td (biologisch abbaubarer PLGA-Beschichtung und Sirolimus \(1,4 µg/mm² Stentoberfläche\), vormontiert auf einem) Tj ET
+BT /F1 9.5 Tf 50.0 487.0 Td (semi-compliant Rapid-Exchange-Ballonkatheter. Kombinationsprodukt nach Art. 1 Abs. 8 MDR \(arzneilich wirksamer) Tj ET
+BT /F1 9.5 Tf 50.0 474.0 Td (Bestandteil mit unterstützender Funktion; Konsultationsverfahren Anhang IX Abschn. 5.2\).) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 444.0 Td (2 Zweckbestimmung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 428.0 Td (Verbesserung des Koronarlumens bei Patienten mit symptomatischer koronarer Herzkrankheit durch De-novo- oder) Tj ET
+BT /F1 9.5 Tf 50.0 415.0 Td (Restenose-Läsionen in nativen Koronararterien mit Referenzdurchmesser 2,25-4,0 mm.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 385.0 Td (3 Kontraindikationen) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 52.0 369.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 369.0 Td (Kontraindikation gegen duale Thrombozytenaggregationshemmung \(DAPT\) oder Antikoagulation) Tj ET
+BT /F1 9.5 Tf 52.0 356.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 356.0 Td (Bekannte Überempfindlichkeit gegen Sirolimus, PLGA, Kobalt, Chrom, Nickel oder Wolfram) Tj ET
+BT /F1 9.5 Tf 52.0 343.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 343.0 Td (Läsionen, die mit dem Ballon nicht vollständig vordilatiert werden können) Tj ET
+BT /F1 9.5 Tf 52.0 330.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 330.0 Td (Ungeschützter Hauptstamm \(nicht validiert\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 300.0 Td (5.2 Antithrombotische Therapie) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 284.0 Td (DAPT nach Leitlinie \(in der Regel 6-12 Monate\). Vorzeitiger Abbruch erhöht das Risiko einer Stentthrombose.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 254.0 Td (5.3 Mögliche Komplikationen) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 238.0 Td (Restenose, Stentthrombose, Myokardinfarkt, Dissektion, Perforation, Blutungen, allergische Reaktionen, Tod.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 208.0 Td (5.4 Ballon-Inflation) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 192.0 Td (Nenndruck 9 atm, Rated Burst Pressure 16 atm. Den RBP nicht überschreiten. Zur Nachdilatation einen) Tj ET
+BT /F1 9.5 Tf 50.0 179.0 Td (nicht-compliant Ballon verwenden.) Tj ET
+BT /F1 8.5 Tf 50.0 163.0 Td (Sterilisation: Ethylenoxid \(ISO 11135\), SAL 10^-6; EO-Restgehalt nach ISO 10993-7. Haltbarkeit: 24 Monate. MRT: MR Conditional) Tj ET
+BT /F1 8.5 Tf 50.0 151.0 Td (\(1,5 T und 3 T\). Schwerwiegende Vorkommnisse sind dem Hersteller und der zuständigen Behörde des Mitgliedstaats zu melden.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (TD-JLD-05 IFU-Auszug) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+0000006032 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+6174
+%%EOF

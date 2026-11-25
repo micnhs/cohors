@@ -1,0 +1,200 @@
+[
+  {
+    "device_family": "Hip",
+    "imdrf_code": "A0103",
+    "is_serious": false,
+    "source": "HOSPITAL",
+    "narrative": "Aseptische Lockerung des Hüftschafts in Verlaufskontrolle, Beobachtung.",
+    "counts_per_quarter": {
+      "2024-Q4": 2,
+      "2025-Q1": 1,
+      "2025-Q2": 3,
+      "2025-Q3": 2,
+      "2025-Q4": 2,
+      "2026-Q1": 1,
+      "2026-Q2": 2,
+      "2026-Q3": 3,
+      "2026-Q4": 1
+    }
+  },
+  {
+    "device_family": "Hip",
+    "imdrf_code": "A040101",
+    "is_serious": true,
+    "source": "HOSPITAL",
+    "narrative": "Schaftfraktur, Revisionsoperation erforderlich.",
+    "counts_per_quarter": {
+      "2024-Q4": 0,
+      "2025-Q1": 1,
+      "2025-Q2": 0,
+      "2025-Q3": 0,
+      "2025-Q4": 1,
+      "2026-Q1": 0,
+      "2026-Q2": 0,
+      "2026-Q3": 1,
+      "2026-Q4": 0
+    }
+  },
+  {
+    "device_family": "Knee",
+    "imdrf_code": "E2330",
+    "is_serious": false,
+    "source": "PATIENT",
+    "narrative": "Anhaltende Knieschmerzen nach TKA, keine Revision.",
+    "counts_per_quarter": {
+      "2024-Q4": 3,
+      "2025-Q1": 4,
+      "2025-Q2": 3,
+      "2025-Q3": 2,
+      "2025-Q4": 4,
+      "2026-Q1": 3,
+      "2026-Q2": 3,
+      "2026-Q3": 4,
+      "2026-Q4": 1
+    }
+  },
+  {
+    "device_family": "Knee",
+    "imdrf_code": "E1615",
+    "is_serious": true,
+    "source": "HOSPITAL",
+    "narrative": "Instabilität des Kniegelenks, Revision mit Inlaywechsel.",
+    "counts_per_quarter": {
+      "2024-Q4": 1,
+      "2025-Q1": 0,
+      "2025-Q2": 1,
+      "2025-Q3": 1,
+      "2025-Q4": 0,
+      "2026-Q1": 1,
+      "2026-Q2": 1,
+      "2026-Q3": 0,
+      "2026-Q4": 0
+    }
+  },
+  {
+    "device_family": "ICD",
+    "imdrf_code": "A070504",
+    "is_serious": true,
+    "source": "HOSPITAL",
+    "narrative": "Vorzeitige Batterieerschöpfung, elektiver Aggregatwechsel.",
+    "counts_per_quarter": {
+      "2024-Q4": 0,
+      "2025-Q1": 1,
+      "2025-Q2": 0,
+      "2025-Q3": 0,
+      "2025-Q4": 1,
+      "2026-Q1": 0,
+      "2026-Q2": 0,
+      "2026-Q3": 0,
+      "2026-Q4": 0
+    }
+  },
+  {
+    "device_family": "ICD",
+    "imdrf_code": "A070909",
+    "is_serious": false,
+    "source": "HOSPITAL",
+    "narrative": "Oversensing ohne inadäquate Therapie, Umprogrammierung.",
+    "counts_per_quarter": {
+      "2024-Q4": 1,
+      "2025-Q1": 1,
+      "2025-Q2": 0,
+      "2025-Q3": 2,
+      "2025-Q4": 1,
+      "2026-Q1": 1,
+      "2026-Q2": 0,
+      "2026-Q3": 1,
+      "2026-Q4": 0
+    }
+  },
+  {
+    "device_family": "Stent",
+    "imdrf_code": "E0514",
+    "is_serious": true,
+    "source": "HOSPITAL",
+    "narrative": "Späte Stentthrombose, PCI erforderlich.",
+    "counts_per_quarter": {
+      "2024-Q4": 1,
+      "2025-Q1": 1,
+      "2025-Q2": 2,
+      "2025-Q3": 1,
+      "2025-Q4": 1,
+      "2026-Q1": 0,
+      "2026-Q2": 1,
+      "2026-Q3": 1,
+      "2026-Q4": 0
+    }
+  },
+  {
+    "device_family": "Stent",
+    "imdrf_code": "A24",
+    "is_serious": false,
+    "source": "HOSPITAL",
+    "narrative": "In-Stent-Restenose ohne akute Symptomatik.",
+    "counts_per_quarter": {
+      "2024-Q4": 4,
+      "2025-Q1": 5,
+      "2025-Q2": 3,
+      "2025-Q3": 4,
+      "2025-Q4": 4,
+      "2026-Q1": 5,
+      "2026-Q2": 3,
+      "2026-Q3": 4,
+      "2026-Q4": 2
+    }
+  },
+  {
+    "device_family": "Heart Valve",
+    "imdrf_code": "E0514",
+    "is_serious": true,
+    "source": "HOSPITAL",
+    "narrative": "Subklinische Klappenthrombose, Antikoagulation eingeleitet.",
+    "counts_per_quarter": {
+      "2024-Q4": 1,
+      "2025-Q1": 0,
+      "2025-Q2": 1,
+      "2025-Q3": 1,
+      "2025-Q4": 0,
+      "2026-Q1": 1,
+      "2026-Q2": 1,
+      "2026-Q3": 0,
+      "2026-Q4": 0
+    }
+  },
+  {
+    "device_family": "Heart Valve",
+    "imdrf_code": "A24",
+    "is_serious": false,
+    "source": "HOSPITAL",
+    "narrative": "Leichte paravalvuläre Leckage ohne klinische Relevanz.",
+    "counts_per_quarter": {
+      "2024-Q4": 3,
+      "2025-Q1": 2,
+      "2025-Q2": 3,
+      "2025-Q3": 4,
+      "2025-Q4": 2,
+      "2026-Q1": 3,
+      "2026-Q2": 3,
+      "2026-Q3": 2,
+      "2026-Q4": 1
+    }
+  },
+  {
+    "device_family": "Spine",
+    "imdrf_code": "A010402",
+    "is_serious": false,
+    "source": "HOSPITAL",
+    "narrative": "Geringe Migration der Bandscheibenprothese radiologisch, asymptomatisch.",
+    "counts_per_quarter": {
+      "2024-Q4": 0,
+      "2025-Q1": 1,
+      "2025-Q2": 0,
+      "2025-Q3": 1,
+      "2025-Q4": 0,
+      "2026-Q1": 0,
+      "2026-Q2": 1,
+      "2026-Q3": 0,
+      "2026-Q4": 0
+    }
+  }
+]

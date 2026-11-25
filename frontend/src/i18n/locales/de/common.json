@@ -1,0 +1,58 @@
+{
+  "yes": "Ja",
+  "no": "Nein",
+  "language": {
+    "label": "Sprache",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "app": {
+    "notFound": "Seite nicht gefunden.",
+    "signingIn": "Anmeldung über Microsoft Entra ID …",
+    "signInFailed": "Anmeldung fehlgeschlagen: {{error}}",
+    "mockData": "Mock-Daten"
+  },
+  "brand": {
+    "footer": "Cohors – PMS-Pilot Klasse-III-Implantate",
+    "tagline": "Post-Market Surveillance für Klasse-III-Implantate",
+    "logoAlt": "Cohors-Logo",
+    "logoAnimation": "Cohors-Logo (Animation)",
+    "home": "Cohors – Startseite",
+    "sub": "PMS-Pilot · Vigilanz Klasse-III-Implantate"
+  },
+  "nav": {
+    "main": "Hauptnavigation",
+    "dashboard": "Dashboard",
+    "signals": "Signal-Eingang",
+    "cases": "Fallliste",
+    "deadlines": "Fristen & Eskalationen",
+    "knowledge": "Dokumente / Wissensbasis",
+    "pmsReports": "PMS-Reports",
+    "masterData": "Stammdaten",
+    "products": "Produktdatenbank",
+    "learningDashboard": "Abweichungsanalyse",
+    "proposals": "Änderungsvorschläge",
+    "gold": "Gold-Set & Präzedenzfälle",
+    "fsn": "FSN-Eingang",
+    "literature": "Literatur-Monitoring",
+    "eudamedDeltas": "EUDAMED-Abgleich",
+    "eudamedSim": "EUDAMED-Postfach",
+    "groupVigilance": "Vigilanz",
+    "groupPms": "PMS & Stammdaten",
+    "groupLearning": "Lernkreislauf",
+    "groupMarket": "Marktbeobachtung",
+    "groupIntegration": "Integration"
+  },
+  "alerts": {
+    "more_one": "(+{{count}} weitere)",
+    "more_other": "(+{{count}} weitere)",
+    "toCase": "Zum Fall",
+    "deadlines": "Fristen"
+  },
+  "user": {
+    "demoLogin": "Demo-Login",
+    "demoUser": "Demo-Benutzer",
+    "noRole": "keine Rolle",
+    "logout": "Abmelden"
+  }
+}

@@ -1,0 +1,16 @@
+%% Profile C: the steps and azd hooks from sign-in to the QA release.
+%% Embedded in docs/implementation/deployment-guide.md
+flowchart TD
+  env["az login, azd auth login,<br/>azd env new, azd env set"] --> pre["preflight.py<br/>(read-only)"]
+  pre --> up["azd up"]
+  up --> hook1["preprovision hook:<br/>self-signed TLS certificate,<br/>Entra app registration"]
+  hook1 --> prov["Provision resources<br/>from infra/main.bicep"]
+  prov --> hook2["postprovision hook:<br/>redirect URI, analyzers,<br/>search index, knowledge bases"]
+  hook2 --> deploy["Build images in ACR,<br/>deploy 3 container apps"]
+  deploy --> hook3["postdeploy hook:<br/>job images, SQL setup job,<br/>backend restart"]
+  hook3 --> reprov["First azd up only:<br/>set SERVICE_*_RESOURCE_EXISTS,<br/>azd provision again"]
+  reprov --> agents["Create Foundry agents<br/>(manual)"]
+  agents --> smoke["Smoke checks<br/>(read-only)"]
+  smoke --> roles["Assign app roles,<br/>four eyes"]
+  roles --> data["Optional:<br/>inject demo signals"]
+  data --> release(["QA release before<br/>any PMS use"])

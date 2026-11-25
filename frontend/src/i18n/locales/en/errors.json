@@ -1,0 +1,35 @@
+{
+  "known": {
+    "manualAssessmentRequired": "No AI assessment available – please set the category manually (Modify + Accept).",
+    "fourEyes": "Four-eyes principle: the author must not approve their own report.",
+    "justificationRequired": "Justification is required.",
+    "deadlineConfirm": "This change moves an open reporting deadline – please confirm.",
+    "invalidTransition": "This action is not allowed in the current case status (invalid status transition).",
+    "lotMismatch": "The lot does not match the selected product (master data).",
+    "unknownMasterData": "Product or lot is not known in the master data.",
+    "forbidden": "You are not authorised for this action (required role missing).",
+    "unauthenticated": "Not signed in or session expired – please sign in again.",
+    "alreadyExists": "The entry or link already exists.",
+    "aiRunning": "The AI analysis is already running – please wait.",
+    "simAdminDisabled": "The EUDAMED simulator admin API is switched off (default). For demos, switch it on with SIM_ADMIN_ENABLED=true: locally in .env, in Azure with azd env set SIM_ADMIN_ENABLED true and azd provision.",
+    "notFound": "Not found – the entry does not exist (any more).",
+    "validation": "Input incomplete or invalid.",
+    "network": "Network error – server not reachable."
+  },
+  "status": {
+    "400": "Invalid request.",
+    "401": "Not signed in or session expired – please sign in again.",
+    "403": "You are not authorised for this action (required role missing).",
+    "404": "Not found – the entry does not exist (any more).",
+    "409": "Conflict with the current processing state (e.g. invalid status transition). Please refresh the page.",
+    "413": "File too large.",
+    "415": "File format not supported.",
+    "422": "Input incomplete or invalid.",
+    "429": "Too many requests – please wait a moment.",
+    "500": "Internal server error.",
+    "502": "Service temporarily unavailable.",
+    "503": "Service temporarily unavailable.",
+    "504": "Server timeout."
+  },
+  "unknown": "Unknown error (HTTP {{status}})."
+}

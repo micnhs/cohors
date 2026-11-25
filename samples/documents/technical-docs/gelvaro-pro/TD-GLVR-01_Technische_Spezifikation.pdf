@@ -1,0 +1,471 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 8750 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 471.7 812 Td (TD-GLVR-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 3) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Technische Spezifikation / Produktdatenblatt – Gelvaro Pro) Tj ET
+BT /F2 15 Tf 50.0 752.0 Td (\(GLVR-STEM-12\)) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 738.0 Td (Teil der Technischen Dokumentation nach MDR \(EU\) 2017/745 Anhang II Abschn. 1 und 3) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 712.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 717.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 685.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 690.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 685.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 690.4 Td (TD-GLVR-01 / Rev. C) Tj ET
+0.5 w 0.55 G 50.0 668.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 673.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 668.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 673.4 Td (Freigegeben / 2025-01-20) Tj ET
+0.5 w 0.55 G 50.0 651.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 656.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 651.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 656.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 634.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 639.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 634.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 639.4 Td (Gelvaro Pro / GLVR-STEM-12) Tj ET
+0.5 w 0.55 G 50.0 617.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 622.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 617.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 622.4 Td (B-UDI-IEMF-GLVR / 05391234500031) Tj ET
+0.5 w 0.55 G 50.0 600.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 605.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 600.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 605.4 Td (P0908010101 / Hip) Tj ET
+0.5 w 0.55 G 50.0 572.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 588.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 577.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 572.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 588.4 Td (NB9901-TD-2024-0102 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 577.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 555.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 560.4 Td (Haltbarkeit \(Shelf Life\)) Tj ET
+0.5 w 0.55 G 198.5 555.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 560.4 Td (5 Jahre) Tj ET
+0.5 w 0.55 G 50.0 538.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 543.4 Td (Risikoklasse) Tj ET
+0.5 w 0.55 G 198.5 538.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 543.4 Td (III \(MDR Anhang VIII\)) Tj ET
+0.5 w 0.55 G 50.0 510.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 526.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 510.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 526.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 515.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 476.0 Td (1 Produktbeschreibung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 460.0 Td (Zementfreier, gerader Hüftschaft mit rechteckigem, konischem Querschnitt aus geschmiedetem Ti-6Al-4V, proximal) Tj ET
+BT /F1 9.5 Tf 50.0 447.0 Td (mit Titan-Plasmaspray und Hydroxylapatit \(HA\) beschichtet. Konusverbindung 12/14 für Keramik- und CoCr-Köpfe.) Tj ET
+BT /F1 9.5 Tf 50.0 434.0 Td (Modell GLVR-STEM-12 = Schaftgröße 12, Standard-Offset, CCD-Winkel 135°.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 404.0 Td (2 Werkstoffe und Komponenten) Tj ET 0 0 0 rg
+0.86 g 50 382.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 382.4 123.8 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 387.8 Td (Komponente) Tj ET
+0.5 w 0.55 G 173.8 382.4 207.9 16.6 re S 0 G
+BT /F2 8.2 Tf 176.8 387.8 Td (Werkstoff / Ausführung) Tj ET
+0.5 w 0.55 G 381.6 382.4 163.3 16.6 re S 0 G
+BT /F2 8.2 Tf 384.6 387.8 Td (Norm / Spezifikation) Tj ET
+0.5 w 0.55 G 50.0 365.8 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 371.2 Td (Schaft) Tj ET
+0.5 w 0.55 G 173.8 365.8 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 371.2 Td (Ti-6Al-4V ELI, geschmiedet) Tj ET
+0.5 w 0.55 G 381.6 365.8 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 371.2 Td (ISO 5832-3; ASTM F136) Tj ET
+0.5 w 0.55 G 50.0 349.2 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 354.6 Td (Proximale Beschichtung 1) Tj ET
+0.5 w 0.55 G 173.8 349.2 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 354.6 Td (Titan-Plasmaspray \(VPS\), porös) Tj ET
+0.5 w 0.55 G 381.6 349.2 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 354.6 Td (ASTM F1580; Schichtdicke 300-500 µm) Tj ET
+0.5 w 0.55 G 50.0 332.6 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 338.0 Td (Proximale Beschichtung 2) Tj ET
+0.5 w 0.55 G 173.8 332.6 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 338.0 Td (Hydroxylapatit, plasmagespritzt) Tj ET
+0.5 w 0.55 G 381.6 332.6 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 338.0 Td (ISO 13779-2; Schichtdicke 50-90 µm) Tj ET
+0.5 w 0.55 G 50.0 316.0 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 321.4 Td (Konus) Tj ET
+0.5 w 0.55 G 173.8 316.0 207.9 16.6 re S 0 G
+BT /F1 8.2 Tf 176.8 321.4 Td (12/14, gedreht) Tj ET
+0.5 w 0.55 G 381.6 316.0 163.3 16.6 re S 0 G
+BT /F1 8.2 Tf 384.6 321.4 Td (interne Zeichnung GLVR-Z-0012) Tj ET
+BT /F1 9 Tf 50.0 295.5 Td (Aufbau-Übersicht \(vollständige Stückliste, Fügefolge und Schnittstellen siehe TD-GLVR-06\):) Tj ET
+0.86 g 50 273.5 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 273.5 39.6 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 278.9 Td (Pos.) Tj ET
+0.5 w 0.55 G 89.6 273.5 148.5 16.0 re S 0 G
+BT /F2 7.6 Tf 92.6 278.9 Td (Komponente) Tj ET
+0.5 w 0.55 G 238.1 273.5 183.2 16.0 re S 0 G
+BT /F2 7.6 Tf 241.1 278.9 Td (Werkstoff) Tj ET
+0.5 w 0.55 G 421.2 273.5 123.8 16.0 re S 0 G
+BT /F2 7.6 Tf 424.2 278.9 Td (Lieferant \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 247.5 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 262.9 Td (1) Tj ET
+0.5 w 0.55 G 89.6 247.5 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 262.9 Td (Hüftschaft GLVR-STEM-12 \(zementfrei\)) Tj ET
+0.5 w 0.55 G 238.1 247.5 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 262.9 Td (Baugruppe) Tj ET
+0.5 w 0.55 G 421.2 247.5 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 262.9 Td (Example Cardio-Ortho Ltd, Werk) Tj ET
+BT /F1 7.6 Tf 424.2 252.9 Td (Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 221.5 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 236.9 Td (1.1) Tj ET
+0.5 w 0.55 G 89.6 221.5 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 236.9 Td (Schaftkörper) Tj ET
+0.5 w 0.55 G 238.1 221.5 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 236.9 Td (Ti-6Al-4V ELI) Tj ET
+0.5 w 0.55 G 421.2 221.5 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 236.9 Td (Example Titanium Forgings Ltd,) Tj ET
+BT /F1 7.6 Tf 424.2 226.9 Td (UK \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 195.5 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 210.9 Td (1.1.1) Tj ET
+0.5 w 0.55 G 89.6 195.5 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 210.9 Td (Hals-Schaft-Übergangsradius) Tj ET
+0.5 w 0.55 G 238.1 195.5 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 210.9 Td (Ti-6Al-4V ELI \(Teil von 1.1\)) Tj ET
+0.5 w 0.55 G 421.2 195.5 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 210.9 Td (Example Cardio-Ortho Ltd, Werk) Tj ET
+BT /F1 7.6 Tf 424.2 200.9 Td (Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 169.5 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 184.9 Td (1.2) Tj ET
+0.5 w 0.55 G 89.6 169.5 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 184.9 Td (Proximale Beschichtung VPS-Titan) Tj ET
+0.5 w 0.55 G 238.1 169.5 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 184.9 Td (Reintitanpulver Grade 2, vakuumplasmagespritzt) Tj ET
+0.5 w 0.55 G 421.2 169.5 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 184.9 Td (Example Surface Coatings GmbH,) Tj ET
+BT /F1 7.6 Tf 424.2 174.9 Td (DE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 143.5 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 158.9 Td (1.3) Tj ET
+0.5 w 0.55 G 89.6 143.5 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 158.9 Td (Hydroxylapatit-Deckschicht) Tj ET
+0.5 w 0.55 G 238.1 143.5 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 158.9 Td (HA, plasmagespritzt) Tj ET
+0.5 w 0.55 G 421.2 143.5 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 158.9 Td (Example Surface Coatings GmbH,) Tj ET
+BT /F1 7.6 Tf 424.2 148.9 Td (DE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 117.5 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 132.9 Td (1.4) Tj ET
+0.5 w 0.55 G 89.6 117.5 148.5 26.0 re S 0 G
+BT /F1 7.6 Tf 92.6 132.9 Td (Konus 12/14) Tj ET
+0.5 w 0.55 G 238.1 117.5 183.2 26.0 re S 0 G
+BT /F1 7.6 Tf 241.1 132.9 Td (Ti-6Al-4V ELI \(Teil von 1.1\)) Tj ET
+0.5 w 0.55 G 421.2 117.5 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 132.9 Td (Example Cardio-Ortho Ltd, Werk) Tj ET
+BT /F1 7.6 Tf 424.2 122.9 Td (Galway \(fiktiv\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 7722 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 471.7 812 Td (TD-GLVR-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 3) Tj ET
+0.6 0.6 0.6 RG 0.6 w 50 580.0 495 210.0 re S
+0 0 0 RG 0.9 w 116.0 606.0 m 106.4 654.0 l 98.4 694.0 l 92.0 718.0 l 108.0 730.0 l 136.0 735.6 l 144.0 726.0 l 133.6 694.0 l 128.8 654.0 l 120.8 606.0 l 116.0 606.0 l S
+0 0 0 RG 0.9 w 0.9 g 95.2 686.0 41.6 40.0 re B 0 g
+0 0 0 RG 0.9 w 108.0 730.0 m 136.0 735.6 l 162.4 758.0 l S
+0 0 0 RG 0.9 w 144.0 726.0 m 172.0 750.0 l S
+0 0 0 RG 0.9 w 160.8 748.4 11.2 14.4 re S 0 g
+0 0 0 RG 0.9 w 196.0 766.0 m 196.0 775.7 188.1 783.6 178.4 783.6 c 168.7 783.6 160.8 775.7 160.8 766.0 c 160.8 756.3 168.7 748.4 178.4 748.4 c 188.1 748.4 196.0 756.3 196.0 766.0 c S
+0.75 0.1 0.1 RG 0.6 w 76.0 606.0 m 76.0 735.6 l S
+76.0 606.0 m 73.9 610.5 l S
+76.0 606.0 m 78.1 610.5 l S
+76.0 735.6 m 78.1 731.1 l S
+76.0 735.6 m 73.9 731.1 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 78.0 672.8 Td (L 165 \(Gr. 12\)) Tj ET 0 0 0 rg
+0.75 0.1 0.1 RG 0.6 w 117.6 774.0 m 178.4 774.0 l S
+117.6 774.0 m 122.1 776.1 l S
+117.6 774.0 m 122.1 771.9 l S
+178.4 774.0 m 173.9 771.9 l S
+178.4 774.0 m 173.9 776.1 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 150.0 776.0 Td (Offset 44) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 244.0 766.0 m 188.0 769.2 l S
+188.0 769.2 m 192.7 771.0 l S
+188.0 769.2 m 192.4 766.8 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 246.0 767.0 Td (3 Kugelkopf 32 mm \(nicht im Lieferumfang\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 244.0 748.4 m 170.4 754.8 l S
+170.4 754.8 m 175.1 756.5 l S
+170.4 754.8 m 174.7 752.3 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 246.0 749.4 Td (1.4 Konus 12/14 \(5°43'\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 244.0 730.8 m 140.8 730.8 l S
+140.8 730.8 m 145.3 732.9 l S
+140.8 730.8 m 145.3 728.7 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 246.0 731.8 Td (1.1.1 Hals-Schaft-Übergang R 2,00 \(1,80-2,20\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 244.0 708.4 m 136.8 706.0 l S
+136.8 706.0 m 141.3 708.2 l S
+136.8 706.0 m 141.4 704.0 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 246.0 709.4 Td (1.2 VPS-Ti + 1.3 HA \(proximal 60 mm\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 244.0 670.0 m 130.4 666.0 l S
+130.4 666.0 m 134.9 668.3 l S
+130.4 666.0 m 135.0 664.1 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 246.0 671.0 Td (1.1 Schaft Ti-6Al-4V ELI, geschmiedet) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 244.0 630.0 m 120.8 622.0 l S
+120.8 622.0 m 125.2 624.4 l S
+120.8 622.0 m 125.5 620.2 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 246.0 631.0 Td (distale Einspannung ISO 7206-4 \(D = 80 mm\)) Tj ET 0 0 0 rg
+BT /F1 7.2 Tf 149.6 718.0 Td (CCD 135°) Tj ET
+0.3 0.3 0.3 rg BT /F2 7.6 Tf 56.0 585.0 Td (Abb. 1 Gelvaro GLVR-STEM-12 – Ansicht a.p. \(schematisch, Maße in mm\)) Tj ET 0 0 0 rg
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 546.0 Td (3 Abmessungen und Leistungsmerkmale \(Modell GLVR-STEM-12\)) Tj ET 0 0 0 rg
+0.86 g 50 524.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 524.4 222.8 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 529.8 Td (Merkmal) Tj ET
+0.5 w 0.55 G 272.8 524.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 275.8 529.8 Td (Nennwert) Tj ET
+0.5 w 0.55 G 421.2 524.4 123.8 16.6 re S 0 G
+BT /F2 8.2 Tf 424.2 529.8 Td (Toleranz / Akzeptanz) Tj ET
+0.5 w 0.55 G 50.0 507.8 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 513.2 Td (Schaftlänge \(Gr. 12\)) Tj ET
+0.5 w 0.55 G 272.8 507.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 513.2 Td (165 mm) Tj ET
+0.5 w 0.55 G 421.2 507.8 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 513.2 Td (± 1,0 mm) Tj ET
+0.5 w 0.55 G 50.0 491.2 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 496.6 Td (CCD-Winkel) Tj ET
+0.5 w 0.55 G 272.8 491.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 496.6 Td (135°) Tj ET
+0.5 w 0.55 G 421.2 491.2 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 496.6 Td (± 0,5°) Tj ET
+0.5 w 0.55 G 50.0 474.6 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 480.0 Td (Übergangsradius Hals/Schaft) Tj ET
+0.5 w 0.55 G 272.8 474.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 480.0 Td (2,00 mm) Tj ET
+0.5 w 0.55 G 421.2 474.6 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 480.0 Td (1,80-2,20 mm) Tj ET
+0.5 w 0.55 G 50.0 458.0 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 463.4 Td (Offset \(Gr. 12, Standard\)) Tj ET
+0.5 w 0.55 G 272.8 458.0 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 463.4 Td (44 mm) Tj ET
+0.5 w 0.55 G 421.2 458.0 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 463.4 Td (± 0,5 mm) Tj ET
+0.5 w 0.55 G 50.0 441.4 222.8 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 446.8 Td (Beschichtungshöhe proximal) Tj ET
+0.5 w 0.55 G 272.8 441.4 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 275.8 446.8 Td (60 mm) Tj ET
+0.5 w 0.55 G 421.2 441.4 123.8 16.6 re S 0 G
+BT /F1 8.2 Tf 424.2 446.8 Td (± 2 mm) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 407.4 Td (4 Varianten / Bestellnummern \(REF\)) Tj ET 0 0 0 rg
+0.86 g 50 385.8 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 385.8 198.0 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 391.2 Td (REF) Tj ET
+0.5 w 0.55 G 248.0 385.8 297.0 16.6 re S 0 G
+BT /F2 8.2 Tf 251.0 391.2 Td (Beschreibung) Tj ET
+0.5 w 0.55 G 50.0 369.2 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 374.6 Td (GLVR-STEM-01 ... GLVR-STEM-14) Tj ET
+0.5 w 0.55 G 248.0 369.2 297.0 16.6 re S 0 G
+BT /F1 8.2 Tf 251.0 374.6 Td (Größen 1-14, Standard-Offset) Tj ET
+0.5 w 0.55 G 50.0 352.6 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 358.0 Td (GLVR-STEM-L-01 ... -14) Tj ET
+0.5 w 0.55 G 248.0 352.6 297.0 16.6 re S 0 G
+BT /F1 8.2 Tf 251.0 358.0 Td (Lateralisiert \(+6 mm\)) Tj ET
+0.5 w 0.55 G 50.0 336.0 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 341.4 Td (GLVR-STEM-12) Tj ET
+0.5 w 0.55 G 248.0 336.0 297.0 16.6 re S 0 G
+BT /F1 8.2 Tf 251.0 341.4 Td (Größe 12, Standard \(Pilot-Stammdaten\)) Tj ET
+BT /F1 8.5 Tf 50.0 316.0 Td (Hinweis: Im Pilot-Stammdatensatz ist nur GLVR-STEM-12 mit UDI-DI 05391234500031 angelegt.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 286.0 Td (5 Zweckbestimmung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 270.0 Td (Zementfreie primäre Hüftendoprothetik \(Femurkomponente\) bei Coxarthrose, avaskulärer Nekrose,) Tj ET
+BT /F1 9.5 Tf 50.0 257.0 Td (Dysplasiecoxarthrose und Schenkelhalsfraktur bei ausreichender Knochenqualität.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 227.0 Td (6 Kontraindikationen) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 52.0 211.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 211.0 Td (Akute oder chronische Infektion) Tj ET
+BT /F1 9.5 Tf 52.0 198.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 198.0 Td (Unzureichende Knochensubstanz/Osteoporose mit fehlender Primärstabilität) Tj ET
+BT /F1 9.5 Tf 52.0 185.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 185.0 Td (Neuromuskuläre Erkrankungen mit Luxationsrisiko) Tj ET
+BT /F1 9.5 Tf 52.0 172.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 172.0 Td (Überempfindlichkeit gegen Implantatwerkstoffe) Tj ET
+BT /F1 9.5 Tf 52.0 159.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 159.0 Td (Körpergewicht > 150 kg bei Schaftgrößen 1-3) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 129.0 Td (7 Sterilisation, Lagerung, Haltbarkeit, Lebensdauer) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 107.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 112.4 Td (Sterilisation) Tj ET
+0.5 w 0.55 G 198.5 107.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 112.4 Td (Gammastrahlung 25 kGy \(ISO 11137-2, VDmax25\), SAL 10^-6.) Tj ET
+0.5 w 0.55 G 50.0 90.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 95.4 Td (Lagerung) Tj ET
+0.5 w 0.55 G 198.5 90.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 95.4 Td (Trocken, Raumtemperatur, Originalverpackung) Tj ET
+0.5 w 0.55 G 50.0 73.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 78.4 Td (Haltbarkeit) Tj ET
+0.5 w 0.55 G 198.5 73.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 78.4 Td (5 Jahre) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 6046 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 471.7 812 Td (TD-GLVR-01 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 3 von 3) Tj ET
+0.5 w 0.55 G 50.0 773.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 778.4 Td (Lebensdauer / Auslegung) Tj ET
+0.5 w 0.55 G 198.5 773.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 778.4 Td (Auslegung >= 20 Jahre) Tj ET
+0.5 w 0.55 G 50.0 756.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 761.4 Td (MRT-Sicherheit) Tj ET
+0.5 w 0.55 G 198.5 756.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 761.4 Td (MR Conditional \(1,5 T und 3 T\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 722.0 Td (8 Angewandte Normen und Leitfäden) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 52.0 706.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 706.0 Td (ISO 7206-4:2010 \(+A1\) Schaftermüdung) Tj ET
+BT /F1 9.5 Tf 52.0 693.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 693.0 Td (ISO 7206-6:2013 Halsermüdung) Tj ET
+BT /F1 9.5 Tf 52.0 680.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 680.0 Td (ISO 7206-10, ISO 7206-13 \(Kopf-Konus\)) Tj ET
+BT /F1 9.5 Tf 52.0 667.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 667.0 Td (ISO 21535 Gelenkersatz Hüfte) Tj ET
+BT /F1 9.5 Tf 52.0 654.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 654.0 Td (ISO 5832-3, ISO 13779-2/-3) Tj ET
+BT /F1 9.5 Tf 52.0 641.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 641.0 Td (ASTM F1147, F1044, F1160, F1854, F1875) Tj ET
+BT /F1 9.5 Tf 52.0 628.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 628.0 Td (ISO 10993-1 ff., ISO 11137) Tj ET
+BT /F1 9.5 Tf 52.0 615.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 615.0 Td (ISO 14971:2019) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 585.0 Td (9 Chargen im Pilot-Datensatz) Tj ET 0 0 0 rg
+0.86 g 50 563.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 563.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 568.8 Td (Los) Tj ET
+0.5 w 0.55 G 198.5 563.4 148.5 16.6 re S 0 G
+BT /F2 8.2 Tf 201.5 568.8 Td (Herstelldatum) Tj ET
+0.5 w 0.55 G 347.0 563.4 198.0 16.6 re S 0 G
+BT /F2 8.2 Tf 350.0 568.8 Td (Chargenfreigabe) Tj ET
+0.5 w 0.55 G 50.0 546.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 552.2 Td (GLVR-2024-077) Tj ET
+0.5 w 0.55 G 198.5 546.8 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 552.2 Td (2024-11-05) Tj ET
+0.5 w 0.55 G 347.0 546.8 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 552.2 Td (LR-GLVR-2024-077) Tj ET
+0.5 w 0.55 G 50.0 530.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 535.6 Td (GLVR-2025-015) Tj ET
+0.5 w 0.55 G 198.5 530.2 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 535.6 Td (2025-04-22) Tj ET
+0.5 w 0.55 G 347.0 530.2 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 535.6 Td (LR-GLVR-2025-015) Tj ET
+0.5 w 0.55 G 50.0 513.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 519.0 Td (GLVR-2025-033) Tj ET
+0.5 w 0.55 G 198.5 513.6 148.5 16.6 re S 0 G
+BT /F1 8.2 Tf 201.5 519.0 Td (2025-09-09) Tj ET
+0.5 w 0.55 G 347.0 513.6 198.0 16.6 re S 0 G
+BT /F1 8.2 Tf 350.0 519.0 Td (LR-GLVR-2025-033) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 479.6 Td (11 Zusammenfassung klinischer Daten \(fiktiv, SSED/SSCP-Struktur\)) Tj ET 0 0 0 rg
+0.86 g 50 448.6 495 26.0 re f 0 g
+0.5 w 0.55 G 50.0 448.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 53.0 464.0 Td (Studie / Quelle) Tj ET
+0.5 w 0.55 G 149.0 448.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 152.0 464.0 Td (Design) Tj ET
+0.5 w 0.55 G 248.0 448.6 39.6 26.0 re S 0 G
+BT /F2 7.6 Tf 251.0 464.0 Td (n) Tj ET
+0.5 w 0.55 G 287.6 448.6 59.4 26.0 re S 0 G
+BT /F2 7.6 Tf 290.6 464.0 Td (Nachbeobacht) Tj ET
+BT /F2 7.6 Tf 290.6 454.0 Td (ung) Tj ET
+0.5 w 0.55 G 347.0 448.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 350.0 464.0 Td (Endpunkt) Tj ET
+0.5 w 0.55 G 446.0 448.6 99.0 26.0 re S 0 G
+BT /F2 7.6 Tf 449.0 464.0 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 50.0 422.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 438.0 Td (EXCO-GLVR-COHORT) Tj ET
+BT /F1 7.6 Tf 53.0 428.0 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 422.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 438.0 Td (prospektive Kohorte, 4) Tj ET
+BT /F1 7.6 Tf 152.0 428.0 Td (Zentren) Tj ET
+0.5 w 0.55 G 248.0 422.6 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 251.0 438.0 Td (318) Tj ET
+0.5 w 0.55 G 287.6 422.6 59.4 26.0 re S 0 G
+BT /F1 7.6 Tf 290.6 438.0 Td (5 Jahre) Tj ET
+0.5 w 0.55 G 347.0 422.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 350.0 438.0 Td (Revision jeglicher Ursache) Tj ET
+0.5 w 0.55 G 446.0 422.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 449.0 438.0 Td (2,2 % \(KM-Überleben 97,8) Tj ET
+BT /F1 7.6 Tf 449.0 428.0 Td (%\)) Tj ET
+0.5 w 0.55 G 50.0 396.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 412.0 Td (NJR/EPRD-Abgleich \(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 396.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 412.0 Td (Registerauswertung) Tj ET
+0.5 w 0.55 G 248.0 396.6 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 251.0 412.0 Td (6.900) Tj ET
+0.5 w 0.55 G 287.6 396.6 59.4 26.0 re S 0 G
+BT /F1 7.6 Tf 290.6 412.0 Td (bis 7 Jahre) Tj ET
+0.5 w 0.55 G 347.0 396.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 350.0 412.0 Td (Revision wegen) Tj ET
+BT /F1 7.6 Tf 350.0 402.0 Td (Schaftbruch) Tj ET
+0.5 w 0.55 G 446.0 396.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 449.0 412.0 Td (0,06 %) Tj ET
+0.5 w 0.55 G 50.0 370.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 386.0 Td (EXCO-GLVR-PMCF \(fiktiv\)) Tj ET
+0.5 w 0.55 G 149.0 370.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 386.0 Td (PMCF-Registerbeteiligung) Tj ET
+0.5 w 0.55 G 248.0 370.6 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 251.0 386.0 Td (laufend) Tj ET
+0.5 w 0.55 G 287.6 370.6 59.4 26.0 re S 0 G
+BT /F1 7.6 Tf 290.6 386.0 Td (10 Jahre) Tj ET
+0.5 w 0.55 G 347.0 370.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 350.0 386.0 Td (Aseptische Lockerung) Tj ET
+0.5 w 0.55 G 446.0 370.6 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 449.0 386.0 Td (jährliche Auswertung) Tj ET
+BT /F1 7.6 Tf 449.0 376.0 Td (PSUR) Tj ET
+BT /F1 8 Tf 50.0 351.1 Td (Die klinischen Daten sind frei erfunden und dienen ausschließlich dem Test der Signal- und Korrelationsagenten. Struktur angelehnt an) Tj ET
+BT /F1 8 Tf 50.0 339.6 Td (FDA SSED \(Abschnitt X Summary of Clinical Studies\) und MDCG 2019-9 \(SSCP Abschnitt 5\).) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Title (TD-GLVR-01 Technische Spezifikation) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000009264 00000 n 
+0000009400 00000 n 
+0000017174 00000 n 
+0000017311 00000 n 
+0000023410 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+23568
+%%EOF

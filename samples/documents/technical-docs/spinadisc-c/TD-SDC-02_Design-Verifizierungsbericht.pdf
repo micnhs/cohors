@@ -1,0 +1,639 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 9396 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.0 812 Td (TD-SDC-02 Rev. B) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 3) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Design-Verifizierungsbericht – SpinaDisc C \(SDC-6\)) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (Zusammenfassung der Verifizierungstests \(MDR Anhang II Abschn. 6.1 b, GSPR Anhang I\)) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 731.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 736.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 704.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 709.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 704.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 709.4 Td (TD-SDC-02 / Rev. B) Tj ET
+0.5 w 0.55 G 50.0 687.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 692.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 687.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 692.4 Td (Freigegeben / 2024-11-15) Tj ET
+0.5 w 0.55 G 50.0 670.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 675.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 670.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 675.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 653.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 658.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 653.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 658.4 Td (SpinaDisc C / SDC-6) Tj ET
+0.5 w 0.55 G 50.0 636.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 641.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 636.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 641.4 Td (B-UDI-IEMF-SDC / 05391234500055) Tj ET
+0.5 w 0.55 G 50.0 619.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 624.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 619.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 624.4 Td (P0912010201 / Spine) Tj ET
+0.5 w 0.55 G 50.0 591.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 607.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 596.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 591.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 607.4 Td (NB9901-TE-2021-0077 – EU type-examination certificate \(Annex X\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 563.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 579.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 563.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 579.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 568.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 529.0 Td (1 Zweck und Umfang) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 513.0 Td (Dieser Bericht fasst die Design-Verifizierung der Serienkonfiguration zusammen. Prüfmuster stammen aus) Tj ET
+BT /F1 9.5 Tf 50.0 500.0 Td (Validierungslosen, die nach dem freigegebenen Serienprozess gefertigt wurden. Alle Prüfungen erfolgten in einem) Tj ET
+BT /F1 9.5 Tf 50.0 487.0 Td (nach ISO/IEC 17025 akkreditierten Labor \(fiktiv\). Akzeptanzkriterien sind aus der zitierten Norm bzw. aus den) Tj ET
+BT /F1 9.5 Tf 50.0 474.0 Td (Design-Inputs abgeleitet.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 444.0 Td (2 Übersicht) Tj ET 0 0 0 rg
+0.86 g 50 422.4 495 16.6 re f 0 g
+0.5 w 0.55 G 50.0 422.4 79.2 16.6 re S 0 G
+BT /F2 8.2 Tf 53.0 427.8 Td (Prüfung) Tj ET
+0.5 w 0.55 G 129.2 422.4 178.2 16.6 re S 0 G
+BT /F2 8.2 Tf 132.2 427.8 Td (Titel) Tj ET
+0.5 w 0.55 G 307.4 422.4 168.3 16.6 re S 0 G
+BT /F2 8.2 Tf 310.4 427.8 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 475.7 422.4 69.3 16.6 re S 0 G
+BT /F2 8.2 Tf 478.7 427.8 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 50.0 405.8 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 411.2 Td (DV-SDC-01) Tj ET
+0.5 w 0.55 G 129.2 405.8 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 411.2 Td (Verschleiß) Tj ET
+0.5 w 0.55 G 307.4 405.8 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 411.2 Td (ISO 18192-1) Tj ET
+0.5 w 0.55 G 475.7 405.8 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 411.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 389.2 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 394.6 Td (DV-SDC-02) Tj ET
+0.5 w 0.55 G 129.2 389.2 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 394.6 Td (Statische und dynamische Festigkeit) Tj ET
+0.5 w 0.55 G 307.4 389.2 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 394.6 Td (ASTM F2346) Tj ET
+0.5 w 0.55 G 475.7 389.2 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 394.6 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 351.4 79.2 37.8 re S 0 G
+BT /F1 8.2 Tf 53.0 378.0 Td (DV-SDC-03) Tj ET
+0.5 w 0.55 G 129.2 351.4 178.2 37.8 re S 0 G
+BT /F1 8.2 Tf 132.2 378.0 Td (Expulsionsresistenz \(Push-out\) und) Tj ET
+BT /F1 8.2 Tf 132.2 367.4 Td (Subsidence) Tj ET
+0.5 w 0.55 G 307.4 351.4 168.3 37.8 re S 0 G
+BT /F1 8.2 Tf 310.4 378.0 Td (Interne Methode TM-SDC-03 \(Push-out in) Tj ET
+BT /F1 8.2 Tf 310.4 367.4 Td (PU-Schaum 20 pcf, ASTM F1839\); ASTM) Tj ET
+BT /F1 8.2 Tf 310.4 356.8 Td (F2267) Tj ET
+0.5 w 0.55 G 475.7 351.4 69.3 37.8 re S 0 G
+BT /F1 8.2 Tf 478.7 378.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 334.8 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 340.2 Td (DV-SDC-04) Tj ET
+0.5 w 0.55 G 129.2 334.8 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 340.2 Td (Beschichtung) Tj ET
+0.5 w 0.55 G 307.4 334.8 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 340.2 Td (ASTM F1147; ASTM F1044) Tj ET
+0.5 w 0.55 G 475.7 334.8 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 340.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 318.2 79.2 16.6 re S 0 G
+BT /F1 8.2 Tf 53.0 323.6 Td (DV-SDC-BIO) Tj ET
+0.5 w 0.55 G 129.2 318.2 178.2 16.6 re S 0 G
+BT /F1 8.2 Tf 132.2 323.6 Td (Biologische Beurteilung) Tj ET
+0.5 w 0.55 G 307.4 318.2 168.3 16.6 re S 0 G
+BT /F1 8.2 Tf 310.4 323.6 Td (ISO 10993-1:2018) Tj ET
+0.5 w 0.55 G 475.7 318.2 69.3 16.6 re S 0 G
+BT /F1 8.2 Tf 478.7 323.6 Td (bestanden) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 284.2 Td (3 DV-SDC-01: Verschleiß) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 262.2 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 267.6 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 262.2 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 267.6 Td (ISO 18192-1) Tj ET
+0.5 w 0.55 G 50.0 245.2 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 250.6 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 245.2 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 250.6 Td (6) Tj ET
+0.5 w 0.55 G 50.0 228.2 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 233.6 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 228.2 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 233.6 Td (Kombinierte Bewegung FE ± 7,5°, LB ± 6°, AR ± 4°, Axiallast 50-150 N, 10 Mio. Zyklen.) Tj ET
+0.86 g 50 202.6 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 202.6 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 208.0 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 202.6 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 208.0 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 202.6 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 208.0 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 202.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 208.0 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 202.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 208.0 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 202.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 208.0 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 202.6 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 208.0 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 202.6 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 208.0 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 177.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 192.4 Td (Verschleißrate Kern) Tj ET
+0.5 w 0.55 G 149.0 177.4 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 192.4 Td (<= 3,0 mg / Mio.) Tj ET
+BT /F1 7.2 Tf 152.0 182.8 Td (\(Benchmark\)) Tj ET
+0.5 w 0.55 G 228.2 177.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 192.4 Td (1,1 ± 0,2 mg / Mio.) Tj ET
+0.5 w 0.55 G 327.2 177.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 192.4 Td (0,7) Tj ET
+0.5 w 0.55 G 366.8 177.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 192.4 Td (1,1) Tj ET
+0.5 w 0.55 G 406.4 177.4 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 192.4 Td (1,5) Tj ET
+0.5 w 0.55 G 446.0 177.4 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 192.4 Td (0,2) Tj ET
+0.5 w 0.55 G 480.7 177.4 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 192.4 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 161.8 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 167.2 Td (Funktionsverlust / Bruch) Tj ET
+0.5 w 0.55 G 149.0 161.8 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 167.2 Td (keiner) Tj ET
+0.5 w 0.55 G 228.2 161.8 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 167.2 Td (keiner) Tj ET
+0.5 w 0.55 G 327.2 161.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 167.2 Td (-) Tj ET
+0.5 w 0.55 G 366.8 161.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 167.2 Td (-) Tj ET
+0.5 w 0.55 G 406.4 161.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 167.2 Td (-) Tj ET
+0.5 w 0.55 G 446.0 161.8 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 167.2 Td (-) Tj ET
+0.5 w 0.55 G 480.7 161.8 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 167.2 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 140.8 Td (Schlussfolgerung: Anforderung erfüllt.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 110.8 Td (4 DV-SDC-02: Statische und dynamische Festigkeit) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 88.8 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 94.2 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 88.8 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 94.2 Td (ASTM F2346) Tj ET
+0.5 w 0.55 G 50.0 71.8 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 77.2 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 71.8 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 77.2 Td (je 5-6) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 14872 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.0 812 Td (TD-SDC-02 Rev. B) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 3) Tj ET
+0.5 w 0.55 G 50.0 773.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 778.4 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 773.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 778.4 Td (Axialkompression, Kompression-Scherung, Torsion; dynamisch 10 Mio. Zyklen \(Runout\).) Tj ET
+0.86 g 50 747.4 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 747.4 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 752.8 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 747.4 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 752.8 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 747.4 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 752.8 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 747.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 752.8 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 747.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 752.8 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 747.4 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 752.8 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 747.4 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 752.8 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 747.4 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 752.8 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 722.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 737.2 Td (Dynamische) Tj ET
+BT /F1 7.2 Tf 53.0 727.6 Td (Axialkompression Runout) Tj ET
+0.5 w 0.55 G 149.0 722.2 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 737.2 Td (>= 1200 N) Tj ET
+0.5 w 0.55 G 228.2 722.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 737.2 Td (1500 N) Tj ET
+0.5 w 0.55 G 327.2 722.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 737.2 Td (-) Tj ET
+0.5 w 0.55 G 366.8 722.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 737.2 Td (1.500) Tj ET
+0.5 w 0.55 G 406.4 722.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 737.2 Td (-) Tj ET
+0.5 w 0.55 G 446.0 722.2 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 737.2 Td (-) Tj ET
+0.5 w 0.55 G 480.7 722.2 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 737.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 687.4 99.0 34.8 re S 0 G
+BT /F1 7.2 Tf 53.0 712.0 Td (Dynamische) Tj ET
+BT /F1 7.2 Tf 53.0 702.4 Td (Kompression-Scherung) Tj ET
+BT /F1 7.2 Tf 53.0 692.8 Td (Runout) Tj ET
+0.5 w 0.55 G 149.0 687.4 79.2 34.8 re S 0 G
+BT /F1 7.2 Tf 152.0 712.0 Td (>= 150 N) Tj ET
+0.5 w 0.55 G 228.2 687.4 99.0 34.8 re S 0 G
+BT /F1 7.2 Tf 231.2 712.0 Td (250 N) Tj ET
+0.5 w 0.55 G 327.2 687.4 39.6 34.8 re S 0 G
+BT /F1 7.2 Tf 330.2 712.0 Td (-) Tj ET
+0.5 w 0.55 G 366.8 687.4 39.6 34.8 re S 0 G
+BT /F1 7.2 Tf 369.8 712.0 Td (250) Tj ET
+0.5 w 0.55 G 406.4 687.4 39.6 34.8 re S 0 G
+BT /F1 7.2 Tf 409.4 712.0 Td (-) Tj ET
+0.5 w 0.55 G 446.0 687.4 34.7 34.8 re S 0 G
+BT /F1 7.2 Tf 449.0 712.0 Td (-) Tj ET
+0.5 w 0.55 G 480.7 687.4 64.4 34.8 re S 0 G
+BT /F1 7.2 Tf 483.7 712.0 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 662.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 677.2 Td (Statische Torsion) Tj ET
+BT /F1 7.2 Tf 53.0 667.6 Td (\(Fließgrenze\)) Tj ET
+0.5 w 0.55 G 149.0 662.2 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 677.2 Td (>= 3 Nm) Tj ET
+0.5 w 0.55 G 228.2 662.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 677.2 Td (8,4 Nm) Tj ET
+0.5 w 0.55 G 327.2 662.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 677.2 Td (-) Tj ET
+0.5 w 0.55 G 366.8 662.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 677.2 Td (8,4) Tj ET
+0.5 w 0.55 G 406.4 662.2 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 677.2 Td (-) Tj ET
+0.5 w 0.55 G 446.0 662.2 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 677.2 Td (-) Tj ET
+0.5 w 0.55 G 480.7 662.2 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 677.2 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 641.2 Td (Schlussfolgerung: Anforderung erfüllt.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 611.2 Td (5 DV-SDC-03: Expulsionsresistenz \(Push-out\) und Subsidence) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 578.2 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 594.6 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 578.2 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 594.6 Td (Interne Methode TM-SDC-03 \(Push-out in PU-Schaum 20 pcf, ASTM F1839\); ASTM) Tj ET
+BT /F1 8.6 Tf 201.5 583.6 Td (F2267) Tj ET
+0.5 w 0.55 G 50.0 561.2 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 566.6 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 561.2 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 566.6 Td (10 / 6) Tj ET
+0.5 w 0.55 G 50.0 544.2 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 549.6 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 544.2 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 549.6 Td (Anteriorer Push-out unter 100 N Vorlast; Subsidence-Steifigkeit.) Tj ET
+0.86 g 50 518.6 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 518.6 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 524.0 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 518.6 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 524.0 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 518.6 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 524.0 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 518.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 524.0 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 518.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 524.0 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 518.6 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 524.0 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 518.6 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 524.0 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 518.6 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 524.0 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 503.0 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 508.4 Td (Push-out-Kraft anterior) Tj ET
+0.5 w 0.55 G 149.0 503.0 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 508.4 Td (>= 150 N) Tj ET
+0.5 w 0.55 G 228.2 503.0 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 508.4 Td (214 ± 21 N \(min. 181\)) Tj ET
+0.5 w 0.55 G 327.2 503.0 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 508.4 Td (181) Tj ET
+0.5 w 0.55 G 366.8 503.0 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 508.4 Td (214) Tj ET
+0.5 w 0.55 G 406.4 503.0 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 508.4 Td (262) Tj ET
+0.5 w 0.55 G 446.0 503.0 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 508.4 Td (21) Tj ET
+0.5 w 0.55 G 480.7 503.0 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 508.4 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 477.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 492.8 Td (Sensitivität Kielhöhe -0,1) Tj ET
+BT /F1 7.2 Tf 53.0 483.2 Td (mm) Tj ET
+0.5 w 0.55 G 149.0 477.8 79.2 25.2 re S 0 G
+BT /F1 7.2 Tf 152.0 492.8 Td (Information) Tj ET
+0.5 w 0.55 G 228.2 477.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 231.2 492.8 Td (-18 N) Tj ET
+0.5 w 0.55 G 327.2 477.8 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 330.2 492.8 Td (-) Tj ET
+0.5 w 0.55 G 366.8 477.8 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 369.8 492.8 Td (-18) Tj ET
+0.5 w 0.55 G 406.4 477.8 39.6 25.2 re S 0 G
+BT /F1 7.2 Tf 409.4 492.8 Td (-) Tj ET
+0.5 w 0.55 G 446.0 477.8 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 449.0 492.8 Td (-) Tj ET
+0.5 w 0.55 G 480.7 477.8 64.4 25.2 re S 0 G
+BT /F1 7.2 Tf 483.7 492.8 Td (-) Tj ET
+0.5 w 0.55 G 50.0 462.2 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 467.6 Td (Sensitivität Rz -20 µm) Tj ET
+0.5 w 0.55 G 149.0 462.2 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 467.6 Td (Information) Tj ET
+0.5 w 0.55 G 228.2 462.2 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 467.6 Td (-21 N) Tj ET
+0.5 w 0.55 G 327.2 462.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 467.6 Td (-) Tj ET
+0.5 w 0.55 G 366.8 462.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 467.6 Td (-21) Tj ET
+0.5 w 0.55 G 406.4 462.2 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 467.6 Td (-) Tj ET
+0.5 w 0.55 G 446.0 462.2 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 467.6 Td (-) Tj ET
+0.5 w 0.55 G 480.7 462.2 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 467.6 Td (-) Tj ET
+0.5 w 0.55 G 50.0 446.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 452.0 Td (Subsidence-Steifigkeit Kp) Tj ET
+0.5 w 0.55 G 149.0 446.6 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 452.0 Td (>= 400 N/mm) Tj ET
+0.5 w 0.55 G 228.2 446.6 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 452.0 Td (560 N/mm) Tj ET
+0.5 w 0.55 G 327.2 446.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 452.0 Td (-) Tj ET
+0.5 w 0.55 G 366.8 446.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 452.0 Td (-) Tj ET
+0.5 w 0.55 G 406.4 446.6 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 452.0 Td (-) Tj ET
+0.5 w 0.55 G 446.0 446.6 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 452.0 Td (-) Tj ET
+0.5 w 0.55 G 480.7 446.6 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 452.0 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 425.6 Td (Schlussfolgerung: Anforderung erfüllt. Kielhöhe und Plasmaspray-Rauheit bestimmen die Migrationsresistenz; beide) Tj ET
+BT /F1 9.5 Tf 50.0 412.6 Td (werden je Los geprüft und die Push-out-Kraft je Los in einer Stichprobe bestimmt \(HAZ-SDC-02\).) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 382.6 Td (6 DV-SDC-04: Beschichtung) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 360.6 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 366.0 Td (Norm / Methode) Tj ET
+0.5 w 0.55 G 198.5 360.6 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 366.0 Td (ASTM F1147; ASTM F1044) Tj ET
+0.5 w 0.55 G 50.0 343.6 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 349.0 Td (Stichprobe \(n\)) Tj ET
+0.5 w 0.55 G 198.5 343.6 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 349.0 Td (je 10) Tj ET
+0.5 w 0.55 G 50.0 326.6 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 332.0 Td (Prüfaufbau) Tj ET
+0.5 w 0.55 G 198.5 326.6 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 332.0 Td (Ti-Plasmaspray auf Prüfkörpern aus dem Serienprozess.) Tj ET
+0.86 g 50 301.0 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 301.0 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 306.4 Td (Merkmal) Tj ET
+0.5 w 0.55 G 149.0 301.0 79.2 15.6 re S 0 G
+BT /F2 7.2 Tf 152.0 306.4 Td (Akzeptanzkriterium) Tj ET
+0.5 w 0.55 G 228.2 301.0 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 231.2 306.4 Td (Messergebnis) Tj ET
+0.5 w 0.55 G 327.2 301.0 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 330.2 306.4 Td (Min) Tj ET
+0.5 w 0.55 G 366.8 301.0 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 369.8 306.4 Td (Mittel) Tj ET
+0.5 w 0.55 G 406.4 301.0 39.6 15.6 re S 0 G
+BT /F2 7.2 Tf 409.4 306.4 Td (Max) Tj ET
+0.5 w 0.55 G 446.0 301.0 34.7 15.6 re S 0 G
+BT /F2 7.2 Tf 449.0 306.4 Td (SD) Tj ET
+0.5 w 0.55 G 480.7 301.0 64.4 15.6 re S 0 G
+BT /F2 7.2 Tf 483.7 306.4 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 285.4 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 290.8 Td (Haftzugfestigkeit) Tj ET
+0.5 w 0.55 G 149.0 285.4 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 290.8 Td (>= 22 MPa) Tj ET
+0.5 w 0.55 G 228.2 285.4 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 290.8 Td (33,0 ± 2,4 MPa) Tj ET
+0.5 w 0.55 G 327.2 285.4 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 290.8 Td (27,8) Tj ET
+0.5 w 0.55 G 366.8 285.4 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 290.8 Td (33,0) Tj ET
+0.5 w 0.55 G 406.4 285.4 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 290.8 Td (38,2) Tj ET
+0.5 w 0.55 G 446.0 285.4 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 290.8 Td (2,4) Tj ET
+0.5 w 0.55 G 480.7 285.4 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 290.8 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 269.8 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 275.2 Td (Scherfestigkeit) Tj ET
+0.5 w 0.55 G 149.0 269.8 79.2 15.6 re S 0 G
+BT /F1 7.2 Tf 152.0 275.2 Td (>= 20 MPa) Tj ET
+0.5 w 0.55 G 228.2 269.8 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 231.2 275.2 Td (28,1 ± 1,6 MPa) Tj ET
+0.5 w 0.55 G 327.2 269.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 330.2 275.2 Td (24,4) Tj ET
+0.5 w 0.55 G 366.8 269.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 369.8 275.2 Td (28,1) Tj ET
+0.5 w 0.55 G 406.4 269.8 39.6 15.6 re S 0 G
+BT /F1 7.2 Tf 409.4 275.2 Td (31,5) Tj ET
+0.5 w 0.55 G 446.0 269.8 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 449.0 275.2 Td (1,6) Tj ET
+0.5 w 0.55 G 480.7 269.8 64.4 15.6 re S 0 G
+BT /F1 7.2 Tf 483.7 275.2 Td (bestanden) Tj ET
+BT /F1 9.5 Tf 50.0 248.8 Td (Schlussfolgerung: Akzeptabel.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 218.8 Td (7 Biologische Beurteilung \(ISO 10993-1:2018\)) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 202.8 Td (Kategorisierung: Implantat, Kontakt mit Gewebe/Knochen, dauerhaft \(> 30 Tage\). Prüfungen am sterilen Endprodukt) Tj ET
+BT /F1 9.5 Tf 50.0 189.8 Td (bzw. an repräsentativen Extrakten.) Tj ET
+0.86 g 50 167.8 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 167.8 99.0 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 173.2 Td (Endpunkt) Tj ET
+0.5 w 0.55 G 149.0 167.8 69.3 16.0 re S 0 G
+BT /F2 7.6 Tf 152.0 173.2 Td (Norm) Tj ET
+0.5 w 0.55 G 218.3 167.8 108.9 16.0 re S 0 G
+BT /F2 7.6 Tf 221.3 173.2 Td (Methode) Tj ET
+0.5 w 0.55 G 327.2 167.8 89.1 16.0 re S 0 G
+BT /F2 7.6 Tf 330.2 173.2 Td (Akzeptanz) Tj ET
+0.5 w 0.55 G 416.3 167.8 64.4 16.0 re S 0 G
+BT /F2 7.6 Tf 419.3 173.2 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 480.7 167.8 64.4 16.0 re S 0 G
+BT /F2 7.6 Tf 483.7 173.2 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 141.8 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 157.2 Td (Zytotoxizität) Tj ET
+0.5 w 0.55 G 149.0 141.8 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 157.2 Td (ISO 10993-5) Tj ET
+0.5 w 0.55 G 218.3 141.8 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 157.2 Td (Elutionstest L929,) Tj ET
+BT /F1 7.6 Tf 221.3 147.2 Td (MEM-Extrakt) Tj ET
+0.5 w 0.55 G 327.2 141.8 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 157.2 Td (Reaktivität Grad <= 2) Tj ET
+0.5 w 0.55 G 416.3 141.8 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 157.2 Td (Grad 0) Tj ET
+0.5 w 0.55 G 480.7 141.8 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 157.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 115.8 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 131.2 Td (Sensibilisierung) Tj ET
+0.5 w 0.55 G 149.0 115.8 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 131.2 Td (ISO 10993-10) Tj ET
+0.5 w 0.55 G 218.3 115.8 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 131.2 Td (GPMT, polare/unpolare) Tj ET
+BT /F1 7.6 Tf 221.3 121.2 Td (Extrakte) Tj ET
+0.5 w 0.55 G 327.2 115.8 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 131.2 Td (keine Sensibilisierung) Tj ET
+0.5 w 0.55 G 416.3 115.8 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 131.2 Td (0/10 Tiere) Tj ET
+0.5 w 0.55 G 480.7 115.8 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 131.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 89.8 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 105.2 Td (Irritation / intrakutane) Tj ET
+BT /F1 7.6 Tf 53.0 95.2 Td (Reaktivität) Tj ET
+0.5 w 0.55 G 149.0 89.8 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 105.2 Td (ISO 10993-23) Tj ET
+0.5 w 0.55 G 218.3 89.8 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 105.2 Td (Kaninchen, intrakutan) Tj ET
+0.5 w 0.55 G 327.2 89.8 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 105.2 Td (Differenzscore <= 1,0) Tj ET
+0.5 w 0.55 G 416.3 89.8 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 105.2 Td (0,2) Tj ET
+0.5 w 0.55 G 480.7 89.8 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 105.2 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 63.8 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 79.2 Td (Akute systemische) Tj ET
+BT /F1 7.6 Tf 53.0 69.2 Td (Toxizität) Tj ET
+0.5 w 0.55 G 149.0 63.8 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 79.2 Td (ISO 10993-11) Tj ET
+0.5 w 0.55 G 218.3 63.8 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 79.2 Td (Maus, i.v./i.p.) Tj ET
+0.5 w 0.55 G 327.2 63.8 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 79.2 Td (keine Toxizitätszeichen) Tj ET
+0.5 w 0.55 G 416.3 63.8 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 79.2 Td (keine) Tj ET
+0.5 w 0.55 G 480.7 63.8 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 79.2 Td (bestanden) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 4935 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.0 812 Td (TD-SDC-02 Rev. B) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 3 von 3) Tj ET
+0.86 g 50 774.0 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 774.0 99.0 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 779.4 Td (Endpunkt) Tj ET
+0.5 w 0.55 G 149.0 774.0 69.3 16.0 re S 0 G
+BT /F2 7.6 Tf 152.0 779.4 Td (Norm) Tj ET
+0.5 w 0.55 G 218.3 774.0 108.9 16.0 re S 0 G
+BT /F2 7.6 Tf 221.3 779.4 Td (Methode) Tj ET
+0.5 w 0.55 G 327.2 774.0 89.1 16.0 re S 0 G
+BT /F2 7.6 Tf 330.2 779.4 Td (Akzeptanz) Tj ET
+0.5 w 0.55 G 416.3 774.0 64.4 16.0 re S 0 G
+BT /F2 7.6 Tf 419.3 779.4 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 480.7 774.0 64.4 16.0 re S 0 G
+BT /F2 7.6 Tf 483.7 779.4 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 748.0 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 763.4 Td (Materialvermittelte) Tj ET
+BT /F1 7.6 Tf 53.0 753.4 Td (Pyrogenität) Tj ET
+0.5 w 0.55 G 149.0 748.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 763.4 Td (ISO 10993-11 /) Tj ET
+BT /F1 7.6 Tf 152.0 753.4 Td (USP <151>) Tj ET
+0.5 w 0.55 G 218.3 748.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 763.4 Td (Kaninchen-Pyrogentest) Tj ET
+0.5 w 0.55 G 327.2 748.0 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 763.4 Td (Temperaturanstieg < 0,5) Tj ET
+BT /F1 7.6 Tf 330.2 753.4 Td (°C) Tj ET
+0.5 w 0.55 G 416.3 748.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 763.4 Td (max. 0,15 °C) Tj ET
+0.5 w 0.55 G 480.7 748.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 763.4 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 722.0 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 737.4 Td (Subchronische/chronische) Tj ET
+BT /F1 7.6 Tf 53.0 727.4 Td (Toxizität) Tj ET
+0.5 w 0.55 G 149.0 722.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 737.4 Td (ISO 10993-11) Tj ET
+0.5 w 0.55 G 218.3 722.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 737.4 Td (Ratte, 13/26 Wochen,) Tj ET
+BT /F1 7.6 Tf 221.3 727.4 Td (Implantation) Tj ET
+0.5 w 0.55 G 327.2 722.0 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 737.4 Td (keine systemischen) Tj ET
+BT /F1 7.6 Tf 330.2 727.4 Td (Befunde) Tj ET
+0.5 w 0.55 G 416.3 722.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 737.4 Td (keine) Tj ET
+0.5 w 0.55 G 480.7 722.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 737.4 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 696.0 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 711.4 Td (Genotoxizität) Tj ET
+0.5 w 0.55 G 149.0 696.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 711.4 Td (ISO 10993-3) Tj ET
+0.5 w 0.55 G 218.3 696.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 711.4 Td (Ames, Maus-Lymphom,) Tj ET
+BT /F1 7.6 Tf 221.3 701.4 Td (Mikronukleus) Tj ET
+0.5 w 0.55 G 327.2 696.0 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 711.4 Td (negativ) Tj ET
+0.5 w 0.55 G 416.3 696.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 711.4 Td (negativ) Tj ET
+0.5 w 0.55 G 480.7 696.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 711.4 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 670.0 99.0 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 685.4 Td (Implantation \(lokale) Tj ET
+BT /F1 7.6 Tf 53.0 675.4 Td (Effekte\)) Tj ET
+0.5 w 0.55 G 149.0 670.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 152.0 685.4 Td (ISO 10993-6) Tj ET
+0.5 w 0.55 G 218.3 670.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 221.3 685.4 Td (Kaninchen, 4/13/26 Wochen) Tj ET
+0.5 w 0.55 G 327.2 670.0 89.1 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 685.4 Td (vergleichbar Referenz) Tj ET
+0.5 w 0.55 G 416.3 670.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 419.3 685.4 Td (nicht reizend) Tj ET
+0.5 w 0.55 G 480.7 670.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 685.4 Td (bestanden) Tj ET
+0.5 w 0.55 G 50.0 624.0 99.0 46.0 re S 0 G
+BT /F1 7.6 Tf 53.0 659.4 Td (Chemische) Tj ET
+BT /F1 7.6 Tf 53.0 649.4 Td (Charakterisierung /) Tj ET
+BT /F1 7.6 Tf 53.0 639.4 Td (toxikologische) Tj ET
+BT /F1 7.6 Tf 53.0 629.4 Td (Risikobewertung) Tj ET
+0.5 w 0.55 G 149.0 624.0 69.3 46.0 re S 0 G
+BT /F1 7.6 Tf 152.0 659.4 Td (ISO 10993-18 /) Tj ET
+BT /F1 7.6 Tf 152.0 649.4 Td (-17) Tj ET
+0.5 w 0.55 G 218.3 624.0 108.9 46.0 re S 0 G
+BT /F1 7.6 Tf 221.3 659.4 Td (E&L, Bewertung gegen) Tj ET
+BT /F1 7.6 Tf 221.3 649.4 Td (TTC/TI) Tj ET
+0.5 w 0.55 G 327.2 624.0 89.1 46.0 re S 0 G
+BT /F1 7.6 Tf 330.2 659.4 Td (Margin of Safety >= 1) Tj ET
+0.5 w 0.55 G 416.3 624.0 64.4 46.0 re S 0 G
+BT /F1 7.6 Tf 419.3 659.4 Td (MoS >= 4,2) Tj ET
+0.5 w 0.55 G 480.7 624.0 64.4 46.0 re S 0 G
+BT /F1 7.6 Tf 483.7 659.4 Td (bestanden) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 590.0 Td (8 Gesamtbewertung) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 574.0 Td (Alle Verifizierungsprüfungen haben die Akzeptanzkriterien erfüllt. Die in den Schlussfolgerungen genannten kritischen) Tj ET
+BT /F1 9.5 Tf 50.0 561.0 Td (Parameter sind als Prüfmerkmale in die Chargenfreigabe \(LR-Dokumente\) übernommen und im Risikomanagement) Tj ET
+BT /F1 9.5 Tf 50.0 548.0 Td (\(TD-SDC-03\) verknüpft.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Title (TD-SDC-02 Design-Verifizierungsbericht) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000009910 00000 n 
+0000010046 00000 n 
+0000024971 00000 n 
+0000025108 00000 n 
+0000030096 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+30257
+%%EOF

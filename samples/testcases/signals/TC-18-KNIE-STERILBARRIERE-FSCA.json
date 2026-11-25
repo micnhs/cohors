@@ -1,0 +1,30 @@
+{
+  "sampleId": "TC-18-KNIE-STERILBARRIERE-FSCA",
+  "scenario": "testcase",
+  "testCase": "TC-18",
+  "flow": "fsca",
+  "expected": {
+    "criticality": "NOT_AN_INCIDENT",
+    "raDecision": "REPORTABLE",
+    "reportType": "FSCA",
+    "channel": "EUDAMED",
+    "note": "No individual incident; FSCA reporting is a separate RA decision."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "QUALITY_TEST",
+    "jurisdiction": "EU",
+    "country": "IE",
+    "reporter": "QS-Labor Example Cardio-Ortho (fiktiv)",
+    "title": "QS-Befund: Siegelnaht Sterilbarriere, Lot LRV-2025-044",
+    "narrative": "Stabilitätsprüfung (Rückstellmuster) Lorvinta Lot LRV-2025-044: Siegelnahtfestigkeit der Sterilbarriere bei 4 von 32 Mustern unter Spezifikation (Farbstoffpenetration positiv). Ausgelieferte Einheiten im Markt. Kein Patientenbezug. Rückruf zur Prüfung (FSCA) vorgeschlagen.",
+    "device": {
+      "tradeName": "Lorvinta",
+      "udiDi": "05391234500048",
+      "lot": "LRV-2025-044"
+    },
+    "externalRef": "TC-18-KNIE-STERILBARRIERE-FSCA"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "sampleId": "TC-25-GW-NICHT-VERFUEGBAR",
+  "scenario": "testcase",
+  "testCase": "TC-25",
+  "flow": "gateway:unavailable_once",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "channel": "EUDAMED",
+    "gatewayFault": "unavailable_once",
+    "gateway": "Gateway unavailable (503) once: absorbed by the client retry, ACKNOWLEDGED on the first submit."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Herzzentrum Beispielau, Rhythmologie (fiktiv)",
+    "title": "Klinikmeldung: Oversensing",
+    "narrative": "70-jähriger Patient, Dunvoral ICD (Lot DVL-2504-012). Oversensing mit inadäquatem Schock, Aggregatwechsel.",
+    "device": {
+      "tradeName": "Dunvoral ICD",
+      "udiDi": "05391234500062",
+      "lot": "DVL-2504-012"
+    },
+    "patient": {
+      "ageYears": 70,
+      "sex": "M"
+    },
+    "externalRef": "TC-25-GW-NICHT-VERFUEGBAR"
+  }
+}

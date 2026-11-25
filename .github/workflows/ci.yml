@@ -1,0 +1,127 @@
+# Continuous integration for Cohors.
+# Runs the backend, EUDAMED gateway, PLM extension and frontend tests, checks that the
+# relative links in the Markdown files resolve, and scans the git history for secrets.
+# No Azure credentials are used: the backend tests run against SQLite with the mock agent
+# provider, and the gateway tests run against its built-in simulator.
+# Actions are pinned to full commit SHAs; downloaded tools are checked against SHA-256 checksums.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    name: Tests (${{ matrix.component }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: backend
+            working-directory: backend
+            install: pip install -r requirements-dev.txt
+            test: python -m pytest tests -q
+          - component: eudamed-gateway
+            working-directory: eudamed-gateway
+            install: pip install -r requirements-dev.txt
+            test: python -m pytest -q
+          - component: plm-extension
+            working-directory: .
+            install: pip install "pytest>=8"
+            test: python -m pytest extensions/plm/tests -q
+    defaults:
+      run:
+        working-directory: ${{ matrix.working-directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          # Same version as the backend and gateway container images.
+          python-version: "3.12"
+      - name: Install dependencies
+        run: ${{ matrix.install }}
+      - name: Run tests
+        run: ${{ matrix.test }}
+
+  frontend:
+    name: Tests and build (frontend)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Type-check and build
+        run: npm run build
+
+  links:
+    name: Link check (offline)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      LYCHEE_VERSION: "0.24.2"
+      LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install lychee
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/lychee.tar.gz" \
+            "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${LYCHEE_SHA256}  $RUNNER_TEMP/lychee.tar.gz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP" --strip-components=1 \
+            lychee-x86_64-unknown-linux-gnu/lychee
+      - name: Check relative links in Markdown files
+        # --offline checks only links to files in the repository; external URLs are skipped.
+        # --include-fragments also checks links to headings (#anchor).
+        run: |
+          "$RUNNER_TEMP/lychee" --offline --include-fragments --no-progress './**/*.md'
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan the git history
+        # .github/gitleaks.toml extends the default rules with allowlists for known false positives.
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --config .github/gitleaks.toml --redact --no-banner --exit-code 1 .

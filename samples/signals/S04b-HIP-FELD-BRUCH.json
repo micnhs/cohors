@@ -1,0 +1,31 @@
+{
+  "sampleId": "S04b-HIP-FELD-BRUCH",
+  "scenario": "hip-fracture",
+  "conceptRef": "Konzept Kap. 12 Nr. 4",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "note": "Korrelation zu S04a (gleiches Lot)"
+  },
+  "awarenessDaysAgo": 2,
+  "eventDaysAgo": 5,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "AT",
+    "reporter": "Orthopädie, Klinik Musterberg (fiktiv)",
+    "title": "Schaftbruch Gelvaro Pro – Revision",
+    "narrative": "59-jähriger Patient, Gelvaro Pro Lot GLVR-2025-015 vor 11 Monaten. Plötzlicher Leistenschmerz, Röntgen: Fraktur des Hüftschafts. Revision operativ mit Schaftwechsel.",
+    "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-015"
+    },
+    "patient": {
+      "ageYears": 59,
+      "sex": "M"
+    },
+    "externalRef": "S04b-HIP-FELD-BRUCH"
+  }
+}

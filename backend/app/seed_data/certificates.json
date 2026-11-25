@@ -1,0 +1,71 @@
+[
+  {
+    "certificate_number": "NB9901-QMS-2024-0001",
+    "nb_number": "9901",
+    "nb_name": "Fictional Notified Body Europe",
+    "certificate_type": "EU quality management system certificate (Annex IX Ch. I)",
+    "valid_from": "2024-03-01",
+    "valid_until": "2029-02-28",
+    "status": "VALID",
+    "basic_udi_dis": [
+      "B-UDI-IEMF-AVTX",
+      "B-UDI-IEMF-JLDES",
+      "B-UDI-IEMF-GLVR",
+      "B-UDI-IEMF-LRV",
+      "B-UDI-IEMF-SDC",
+      "B-UDI-IEMF-DVLICD"
+    ]
+  },
+  {
+    "certificate_number": "NB9901-TD-2024-0101",
+    "nb_number": "9901",
+    "nb_name": "Fictional Notified Body Europe",
+    "certificate_type": "EU technical documentation assessment certificate (Annex IX Ch. II)",
+    "valid_from": "2024-03-01",
+    "valid_until": "2029-02-28",
+    "status": "VALID",
+    "basic_udi_dis": [
+      "B-UDI-IEMF-AVTX",
+      "B-UDI-IEMF-JLDES",
+      "B-UDI-IEMF-DVLICD"
+    ]
+  },
+  {
+    "certificate_number": "NB9901-TD-2024-0102",
+    "nb_number": "9901",
+    "nb_name": "Fictional Notified Body Europe",
+    "certificate_type": "EU technical documentation assessment certificate (Annex IX Ch. II)",
+    "valid_from": "2024-06-01",
+    "valid_until": "2029-05-31",
+    "status": "VALID",
+    "basic_udi_dis": [
+      "B-UDI-IEMF-GLVR",
+      "B-UDI-IEMF-LRV"
+    ]
+  },
+  {
+    "certificate_number": "NB9901-TE-2021-0077",
+    "nb_number": "9901",
+    "nb_name": "Fictional Notified Body Europe",
+    "certificate_type": "EU type-examination certificate (Annex X)",
+    "valid_from": "2021-11-01",
+    "valid_until": null,
+    "valid_until_days_from_today": 45,
+    "status": "VALID",
+    "basic_udi_dis": [
+      "B-UDI-IEMF-SDC"
+    ]
+  },
+  {
+    "certificate_number": "NB9901-MDD-2019-0042",
+    "nb_number": "9901",
+    "nb_name": "Fictional Notified Body Europe",
+    "certificate_type": "MDD 93/42/EEC Annex II.3 (legacy)",
+    "valid_from": "2019-05-01",
+    "valid_until": "2024-05-26",
+    "status": "EXPIRED",
+    "basic_udi_dis": [
+      "B-UDI-IEMF-DVLICD-MDD"
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "5b1d7c1e-3c55-4f0e-9a0e-0c1a7d2e1001",
+    "allowedMemberTypes": ["User"],
+    "displayName": "Medical Reviewer",
+    "description": "Medizinische Bewertung von Fällen (Kausalität, Schweregrad, Outcome).",
+    "value": "MedicalReviewer",
+    "isEnabled": true
+  },
+  {
+    "id": "5b1d7c1e-3c55-4f0e-9a0e-0c1a7d2e1002",
+    "allowedMemberTypes": ["User"],
+    "displayName": "Regulatory Affairs Reviewer",
+    "description": "Regulatorische Bewertung, Meldepflicht (Art. 87/88 MDR), MIR/FSCA-Entwürfe.",
+    "value": "RAReviewer",
+    "isEnabled": true
+  },
+  {
+    "id": "5b1d7c1e-3c55-4f0e-9a0e-0c1a7d2e1003",
+    "allowedMemberTypes": ["User"],
+    "displayName": "PRRC (Art. 15 MDR)",
+    "description": "Person responsible for regulatory compliance – Freigabe und Einreichung von Meldungen.",
+    "value": "PRRC",
+    "isEnabled": true
+  },
+  {
+    "id": "5b1d7c1e-3c55-4f0e-9a0e-0c1a7d2e1004",
+    "allowedMemberTypes": ["User"],
+    "displayName": "Auditor",
+    "description": "Lesender Zugriff auf Fälle, Entscheidungen und Ledger-Audit-Trail.",
+    "value": "Auditor",
+    "isEnabled": true
+  },
+  {
+    "id": "5b1d7c1e-3c55-4f0e-9a0e-0c1a7d2e1006",
+    "allowedMemberTypes": ["User"],
+    "displayName": "Quality Assurance (Lernkreislauf)",
+    "description": "Kuratiert Präzedenzfälle und Gold-Set, prüft/gibt Regel- und Prompt-Änderungsvorschläge frei (Change Control).",
+    "value": "QA",
+    "isEnabled": true
+  },
+  {
+    "id": "5b1d7c1e-3c55-4f0e-9a0e-0c1a7d2e1005",
+    "allowedMemberTypes": ["User", "Application"],
+    "displayName": "Administrator",
+    "description": "Administration (Stammdaten, Simulator, Konfiguration).",
+    "value": "Admin",
+    "isEnabled": true
+  }
+]

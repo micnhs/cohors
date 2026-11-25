@@ -1,0 +1,59 @@
+%% Cohors – safeguards against under-reporting. Embedded in docs/evaluation/limitations.md
+flowchart LR
+    IN[/Signal/]
+
+    subgraph PROP[Agents propose]
+        direction TB
+        MED[Medical agent]
+        VER[Blinded verifier<br/>assesses independently]
+        RISK[Risk agent<br/>and rule engine]
+    end
+
+    subgraph AUTO[Automatic checks]
+        direction TB
+        RES[Stricter category wins<br/>verifier not a candidate]
+        DIS{Dissent in a<br/>decision field?}
+        SP[SPHT from an agent alone<br/>is only a proposal]
+        FS[Fail-safe<br/>no AI category]
+    end
+
+    subgraph DL[Deadline protection]
+        direction TB
+        GRD[Shortest protective deadline<br/>never relaxed automatically]
+        CLK[[Deadline watch<br/>escalates to the PRRC]]
+    end
+
+    subgraph HUM[Humans decide]
+        direction TB
+        DR[Medical reviewer resolves<br/>the dissent, with a reason]
+        MR[Medical review<br/>decision]
+        AC[Awareness clarification<br/>before not reportable]
+        RA[RA review and PRRC<br/>approval, four-eyes]
+    end
+
+    REP[/Report/]
+
+    IN --> PROP
+    MED --> RES
+    RISK --> RES
+    MED --> DIS
+    VER --> DIS
+    VER -->|stricter deadline| GRD
+    RES -->|proposed deadline| GRD
+    RES -->|agent-only SPHT| SP
+    SP --> GRD
+    SP -->|confirm or reject| MR
+    PROP -->|failure or conflict| FS
+    FS --> GRD
+    FS -->|manual assessment| MR
+    GRD --> CLK
+    DIS -->|yes| DR
+    DIS -->|no| MR
+    DR --> MR
+    MR --> RA
+    MR -->|vague source or<br/>insufficient information| AC
+    AC --> RA
+    RA --> REP
+
+    classDef added stroke-dasharray: 5 5
+    class SP,GRD,DR,AC added

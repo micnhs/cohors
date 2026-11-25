@@ -1,0 +1,35 @@
+%% Cohors – agent pipeline of one incident case, as run by services/pipeline.py assess_case (English).
+%% Shapes: stadium = agent proposes, rectangle = deterministic core decides, hexagon = person decides,
+%% parallelogram = outside Cohors. Boundary, protective deadline and SPHT check: added 22–23 Nov 2026, mock-tested.
+flowchart TD
+  SIG[/"Field signal<br/>awareness date set"/]
+  subgraph BND["Agent boundary: allowlisted read-only tools, schema check, deterministic post-processing"]
+    INT(["Intake<br/>fields, duplicates, device"])
+    MED(["Medical assessment<br/>stage 1"])
+    IMD["IMDRF binding<br/>catalogue codes only"]
+    REC(["Reconciliation<br/>stage 2, QA-approved precedents"])
+    VER(["Medical verifier<br/>blinded"])
+    COR(["Correlation<br/>similar signals, series"])
+    RSK(["Risk and criticality<br/>may only tighten"])
+  end
+  STA["Shared statistics snapshot<br/>same numbers for both agents"]
+  RES["Rule pack and conservative resolution<br/>strictest category, shortest deadline"]
+  SPHT["SPHT check<br/>agent-only SPHT is a proposal"]
+  DLG["Deadline guard<br/>protect, never relax"]
+  MR{{"Medical review"}}
+  FS["Fail-safe<br/>AI_FAILED, 10 days or shorter"]
+
+  SIG --> INT --> MED --> IMD --> REC --> STA --> COR --> RSK --> RES --> SPHT --> DLG --> MR
+  INT -. "stage-1 input without history or statistics" .-> VER
+  VER -. "dissent: protective deadline" .-> DLG
+  BND -. "core agent failure, unreadable scan, device conflict" .-> FS
+  FS --> MR
+
+  classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#0b1f4d
+  classDef core fill:#e5e7eb,stroke:#374151,color:#111827
+  classDef human fill:#fde68a,stroke:#b45309,color:#422006
+  classDef ext fill:#ffffff,stroke:#6b7280,color:#111827,stroke-dasharray:4 3
+  class INT,MED,REC,VER,COR,RSK agent
+  class IMD,STA,RES,SPHT,DLG,FS core
+  class MR human
+  class SIG ext

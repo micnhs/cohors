@@ -1,0 +1,25 @@
+%% Cohors – optionaler Fabric-/Ontologie-Datenfluss (fabric/, backend/app/fabric_analytics.py). Quelle für fabric-datenfluss.svg/.png
+flowchart LR
+    BE[Backend<br/>einziger Schreibpfad] -->|schreibt| SQL[(Azure SQL<br/>Schema pms · Ledger<br/>führende Quelle)]
+    SQL -->|kontinuierliches Mirroring<br/>über VNet Data Gateway| MDB[(Mirrored DB<br/>Delta in OneLake<br/>read-only Kopie)]
+    MDB --> VA[SQL-Endpoint-Views<br/>pms_analytics<br/>Raten · KPIs · Watermarks]
+    MDB --> VO[SQL-Endpoint-Views<br/>pms_ontology<br/>Records · Beziehungen]
+    MDB -->|Direct Lake| SM[Semantic Model<br/>PmsAnalytics]
+    VA -->|DirectQuery-Fallback| SM
+    VO -->|DirectQuery-Fallback| ONT[Ontologie PmsOntology<br/>virtuell, kein<br/>materialisierter Graph]
+    SM --> DA[Fabric Data Agent]
+    VO --> DA
+    ONT -.->|manueller<br/>Portal-Schritt| DA
+    DA -->|Tool nur für Correlation<br/>und Risk, per Flag| AG[Foundry-Agenten]
+    VA --> FA{Frische-Check<br/>Watermark SQL = Mirror?}
+    FA -->|ja| OK[Backend-Statistik<br/>calc_source = fabric]
+    FA -->|nein oder Fehler| FB[SQL-Fallback<br/>calc_source = sql_fallback]
+    SQL --> FB
+    VER[Medical Verifier<br/>Soll: ohne Fabric-Kontext<br/>Durchsetzung offen]
+
+    classDef opt fill:#f5f5f5,stroke:#888,stroke-dasharray: 5 5;
+    classDef data fill:#e8f1fb,stroke:#0078d4;
+    classDef blind fill:#fde7e9,stroke:#d13438;
+    class MDB,VA,VO,SM,ONT,DA opt;
+    class SQL data;
+    class VER blind;

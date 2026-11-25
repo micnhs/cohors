@@ -1,0 +1,75 @@
+{
+  "keyColumns": [
+    "parameter_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "parameter_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "revision_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "operation_step",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "parameter_name",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "nominal",
+        "DataType": "Double",
+        "IsNullable": true
+      },
+      {
+        "Name": "lower_limit",
+        "DataType": "Double",
+        "IsNullable": true
+      },
+      {
+        "Name": "upper_limit",
+        "DataType": "Double",
+        "IsNullable": true
+      },
+      {
+        "Name": "unit",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "linked_part_id",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

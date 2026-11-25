@@ -1,0 +1,9 @@
+/// SQL analytics endpoint of the mirrored database mdb_pms_sql (continuous mirroring of Azure SQL, schema pms).
+/// Mirrored tables (pms.*) are read in Direct Lake; the pms_analytics views fall back to DirectQuery automatically
+/// (directLakeBehavior: automatic). Placeholders are replaced by fabric/scripts/setup_fabric.py.
+expression DatabaseQuery =
+		let
+			database = Sql.Database("{{MIRROR_SQL_ENDPOINT}}", "{{MIRROR_SQL_ENDPOINT_ID}}")
+		in
+			database
+	lineageTag: e8ecb2cf-70e9-40e6-9e8c-9b51a9f60d70

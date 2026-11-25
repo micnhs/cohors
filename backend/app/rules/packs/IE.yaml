@@ -1,0 +1,14 @@
+# Rule pack IE – Ireland: EU MDR applies; competent authority HPRA.
+# Until EUDAMED VGL is live, vigilance reports go to HPRA (interim national route).
+extends: EU
+jurisdiction: IE
+version: IE-HPRA-2026.11.2
+effective_from: 2026-05-01
+regulation: "Regulation (EU) 2017/745 (MDR) – Ireland"
+competent_authority: "Health Products Regulatory Authority (HPRA)"
+reporting:
+  channel: HPRA
+  form: MIR_7_3_1
+  form_label: "MIR 7.3.1 package to HPRA (pilot: simulated)"
+  eudamed_vigilance_live: false
+  interim_note: "HPRA interim route until EUDAMED VGL is functional (+6 months transition)."

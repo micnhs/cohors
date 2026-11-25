@@ -1,0 +1,20 @@
+%% How a configuration value reaches a Cohors container, per deployment profile.
+%% Embedded in docs/implementation/configuration-reference.md
+flowchart LR
+  subgraph L["Profile L: local stack"]
+    envfile[".env file"] --> subst["Compose substitution"]
+    shell["Shell variables"] --> subst
+    subst --> compose["docker-compose.yml"]
+    compose --> lenv["Container env"]
+  end
+  subgraph CF["Profiles C and F: Azure"]
+    hooks["azd hooks"] --> azdenv["azd env"]
+    fabric["setup_fabric.py output"] -. "manual, after gate" .-> azdenv
+    azdenv --> params["main.parameters.json"]
+    params --> bicep["main.bicep"]
+    bicep --> aenv["Container App env"]
+  end
+  lenv --> code["Code default if unset"]
+  aenv --> code
+  lenv --> fe["Frontend config.js"]
+  aenv --> fe

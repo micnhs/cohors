@@ -1,0 +1,53 @@
+/// Submission turnaround per channel (EUDAMED / NCA): acknowledged submissions and time to acknowledgement
+table kpi_submission_timing
+	lineageTag: 27eb34f8-dc98-4527-a12f-629d1d86c83b
+
+	measure 'Submissions per Channel' = SUM ( kpi_submission_timing[submissions] )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: 534100b1-849f-4327-9a8b-652a00341fc1
+
+	measure 'Acknowledged Submissions' = SUM ( kpi_submission_timing[acknowledged] )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: 5f185674-1ece-443c-8cd1-4745bc83ad71
+
+	/// Mean hours from submission to acknowledgement (acknowledged submissions only)
+	measure 'Avg Ack Time (h)' = DIVIDE ( SUM ( kpi_submission_timing[ack_seconds] ), SUM ( kpi_submission_timing[acknowledged] ) * 3600 )
+		formatString: 0.0
+		displayFolder: 4 Reporting
+		lineageTag: 5c2686b1-98b1-4127-b71f-f712c198dcb4
+
+	column channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel
+		lineageTag: 3d00c24f-db22-47cb-a8ff-bb3d1100c285
+
+	column submissions
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: submissions
+		lineageTag: 14079328-2df8-45b6-9c35-604bb6e83a2f
+
+	column acknowledged
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: acknowledged
+		lineageTag: c6aae9a8-6388-46ca-a263-dfed2b802dd4
+
+	column ack_seconds
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ack_seconds
+		lineageTag: 6c84fa78-c3ea-4a2e-843a-cfaacaed8e02
+
+	partition kpi_submission_timing = entity
+		mode: directLake
+		source
+			entityName: v_kpi_submission_timing
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

@@ -1,0 +1,227 @@
+[
+  {
+    "trade_name": "AortaValve TX",
+    "model": "AVTX-26",
+    "device_family": "Heart Valve",
+    "basic_udi_di": "B-UDI-IEMF-AVTX",
+    "udi_di": "05391234500017",
+    "emdn_code": "P070201",
+    "certificate": "NB9901-TD-2024-0101",
+    "psr_agreements": [],
+    "quarterly_implants": 600,
+    "keywords": [
+      "aortavalve",
+      "aorta valve",
+      "avtx",
+      "tavi",
+      "transkatheter",
+      "aortenklappe",
+      "heart valve",
+      "herzklappe"
+    ],
+    "lots": [
+      {
+        "lot_number": "AVTX-2025-031",
+        "manufacturing_date": "2025-02-10"
+      },
+      {
+        "lot_number": "AVTX-2025-047",
+        "manufacturing_date": "2025-06-02"
+      },
+      {
+        "lot_number": "AVTX-2025-058",
+        "manufacturing_date": "2025-10-15"
+      }
+    ]
+  },
+  {
+    "trade_name": "Jelmoran DES",
+    "model": "JL-DES-3.0x18",
+    "device_family": "Stent",
+    "basic_udi_di": "B-UDI-IEMF-JLDES",
+    "udi_di": "05391234500024",
+    "emdn_code": "P0704030102",
+    "certificate": "NB9901-TD-2024-0101",
+    "psr_agreements": [
+      "IE"
+    ],
+    "quarterly_implants": 5000,
+    "keywords": [
+      "jelmoran",
+      "des",
+      "stent",
+      "koronarstent",
+      "drug-eluting"
+    ],
+    "lots": [
+      {
+        "lot_number": "JLD-2025-112",
+        "manufacturing_date": "2025-03-20"
+      },
+      {
+        "lot_number": "JLD-2025-139",
+        "manufacturing_date": "2025-07-11"
+      },
+      {
+        "lot_number": "JLD-2025-161",
+        "manufacturing_date": "2025-11-04"
+      }
+    ]
+  },
+  {
+    "trade_name": "Gelvaro Pro",
+    "model": "GLVR-STEM-12",
+    "device_family": "Hip",
+    "basic_udi_di": "B-UDI-IEMF-GLVR",
+    "udi_di": "05391234500031",
+    "emdn_code": "P0908010101",
+    "certificate": "NB9901-TD-2024-0102",
+    "psr_agreements": [],
+    "quarterly_implants": 4000,
+    "keywords": [
+      "gelvaro",
+      "hüftschaft",
+      "hueftschaft",
+      "hip stem",
+      "hüft",
+      "hip",
+      "hüfte",
+      "tep",
+      "hüftendoprothese"
+    ],
+    "lots": [
+      {
+        "lot_number": "GLVR-2024-077",
+        "manufacturing_date": "2024-11-05"
+      },
+      {
+        "lot_number": "GLVR-2025-015",
+        "manufacturing_date": "2025-04-22"
+      },
+      {
+        "lot_number": "GLVR-2025-033",
+        "manufacturing_date": "2025-09-09"
+      }
+    ]
+  },
+  {
+    "trade_name": "Lorvinta",
+    "model": "LRV-CR-4",
+    "device_family": "Knee",
+    "basic_udi_di": "B-UDI-IEMF-LRV",
+    "udi_di": "05391234500048",
+    "emdn_code": "P0909010101",
+    "certificate": "NB9901-TD-2024-0102",
+    "psr_agreements": [
+      "EU"
+    ],
+    "quarterly_implants": 3500,
+    "keywords": [
+      "lorvinta",
+      "knie",
+      "knee",
+      "tka",
+      "knieendoprothese",
+      "knie-tep"
+    ],
+    "lots": [
+      {
+        "lot_number": "LRV-2025-014",
+        "manufacturing_date": "2025-01-28"
+      },
+      {
+        "lot_number": "LRV-2025-029",
+        "manufacturing_date": "2025-06-17"
+      },
+      {
+        "lot_number": "LRV-2025-044",
+        "manufacturing_date": "2025-10-30"
+      }
+    ]
+  },
+  {
+    "trade_name": "SpinaDisc C",
+    "model": "SDC-6",
+    "device_family": "Spine",
+    "basic_udi_di": "B-UDI-IEMF-SDC",
+    "udi_di": "05391234500055",
+    "emdn_code": "P0912010201",
+    "certificate": "NB9901-TE-2021-0077",
+    "psr_agreements": [],
+    "quarterly_implants": 800,
+    "keywords": [
+      "spinadisc",
+      "bandscheibenprothese",
+      "cervical disc",
+      "disc prosthesis",
+      "wirbelsäule",
+      "spine",
+      "hws"
+    ],
+    "lots": [
+      {
+        "lot_number": "SDC-2025-005",
+        "manufacturing_date": "2025-02-14"
+      },
+      {
+        "lot_number": "SDC-2025-012",
+        "manufacturing_date": "2025-08-01"
+      }
+    ]
+  },
+  {
+    "trade_name": "Dunvoral ICD",
+    "model": "DVL-ICD-VR",
+    "device_family": "ICD",
+    "basic_udi_di": "B-UDI-IEMF-DVLICD",
+    "udi_di": "05391234500062",
+    "emdn_code": "J0105010101",
+    "certificate": "NB9901-TD-2024-0101",
+    "psr_agreements": [],
+    "quarterly_implants": 900,
+    "keywords": [
+      "dunvoral",
+      "icd",
+      "defibrillator",
+      "defibrillator",
+      "kardioverter",
+      "aggregat"
+    ],
+    "lots": [
+      {
+        "lot_number": "DVL-2504-012",
+        "manufacturing_date": "2025-04-12"
+      },
+      {
+        "lot_number": "DVL-2505-033",
+        "manufacturing_date": "2025-05-30"
+      },
+      {
+        "lot_number": "DVL-2507-018",
+        "manufacturing_date": "2025-07-18"
+      }
+    ]
+  },
+  {
+    "trade_name": "Dunvoral ICD (MDD legacy)",
+    "model": "DVL-ICD-VR-L",
+    "device_family": "ICD",
+    "basic_udi_di": "B-UDI-IEMF-DVLICD-MDD",
+    "udi_di": "05391234500079",
+    "emdn_code": "J0105010101",
+    "certificate": "NB9901-MDD-2019-0042",
+    "psr_agreements": [],
+    "quarterly_implants": 0,
+    "legacy": true,
+    "keywords": [
+      "dunvoral legacy",
+      "dvl-icd-vr-l"
+    ],
+    "lots": [
+      {
+        "lot_number": "DVL-1910-005",
+        "manufacturing_date": "2019-10-05"
+      }
+    ]
+  }
+]

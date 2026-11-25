@@ -1,0 +1,47 @@
+table dim_certificate
+	lineageTag: 07167ab2-fc88-b906-c33e-73ee26c2f013
+	sourceLineageTag: [pms_ontology].[dim_certificate]
+
+	column certificate_id
+		dataType: string
+		lineageTag: c04a163e-d965-3e78-7a09-2385eac4dd3d
+		sourceColumn: certificate_id
+		sourceLineageTag: certificate_id
+
+	column nb_number
+		dataType: string
+		lineageTag: 24f43b43-5f83-d077-0adc-4f2ce60540dc
+		sourceColumn: nb_number
+		sourceLineageTag: nb_number
+
+	column certificate_number
+		dataType: string
+		lineageTag: d02995dd-6e70-a953-7f4a-a9aa560050b8
+		sourceColumn: certificate_number
+		sourceLineageTag: certificate_number
+
+	column certificate_type
+		dataType: string
+		lineageTag: 7ed7d509-c76c-67b2-aadf-7e0fefe06386
+		sourceColumn: certificate_type
+		sourceLineageTag: certificate_type
+
+	column valid_until
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d82cead6-a15b-3e18-99c7-1c5bb33e5348
+		sourceColumn: valid_until
+		sourceLineageTag: valid_until
+
+	column actor_id
+		dataType: string
+		lineageTag: 18811e74-b3e9-5885-4ce8-11df3a568dd4
+		sourceColumn: actor_id
+		sourceLineageTag: actor_id
+
+	partition dim_certificate = entity
+		mode: directLake
+		source
+			entityName: dim_certificate
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

@@ -1,0 +1,33 @@
+/// Submissions per acknowledgement code ('(pending)' = no ACK yet)
+table kpi_submissions
+	lineageTag: ae945338-00ba-4930-b4f7-2f4b97600e36
+
+	measure 'Submission Count' = SUM ( kpi_submissions[submissions] )
+		formatString: #,0
+		displayFolder: 3 Operations
+		lineageTag: 2beeeded-a2dc-45d6-9fd7-14f211322f60
+
+	measure 'Submissions Acknowledged' = CALCULATE ( [Submission Count], kpi_submissions[ack_code] <> "(pending)" )
+		formatString: #,0
+		displayFolder: 3 Operations
+		lineageTag: 5e060eaf-5fbb-45b9-8748-b83e6b1b38db
+
+	column ack_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ack_code
+		lineageTag: 52ccb63a-6e14-45b6-b9ae-3f9257ab3659
+
+	column submissions
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: submissions
+		lineageTag: d9572561-d8c4-4a24-a5f3-685af3397dbc
+
+	partition kpi_submissions = entity
+		mode: directLake
+		source
+			entityName: v_kpi_submissions_by_ack
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

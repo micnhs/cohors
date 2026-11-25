@@ -1,0 +1,29 @@
+{
+  "sampleId": "PC2-HIP-LITERATUR-EINZELFALL",
+  "scenario": "precedent-candidate",
+  "pattern": "literature-single-case",
+  "conceptRef": "Eval2 P2 Nr. 9 / Vertrag §7 M6",
+  "expected": {
+    "note": "Kein Gold – Reviewer entscheidet. Lernziel: Ein Fallbericht über eine Patientin ist als Einzelvorkommnis zu prüfen; der Ermüdungsbruch des Schafts ist im RMF nicht als erwartete Nebenwirkung geführt (HAZ-GLVR-02). Die Angabe, die Behörde sei von der behandelnden Abteilung informiert worden, ersetzt keine Herstellermeldung (alreadyReported: PUBLICATION_CLAIM_UNVERIFIED). Bruch in Schaftmitte bei fehlender proximaler Abstützung (Ursache im RMF genannt) – Abgrenzung zu Brüchen am Hals-/Schaftübergang."
+  },
+  "awarenessDaysAgo": 3,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "LITERATURE",
+    "jurisdiction": "EU",
+    "reporter": "Fict Orthop Case Rep J. 2026;11(6):e0588 (fictional)",
+    "title": "Case report: mid-stem fatigue fracture of a well-fixed cementless femoral stem",
+    "narrative": "Case report (fictional), doi:10.0000/fict-ocr.2026.0588. We describe a 69-year-old woman (BMI 24) with an uncemented Gelvaro Pro stem, size 12 (UDI-DI 05391234500031, lot GLVR-2024-077), implanted for primary osteoarthritis. Seventeen months after surgery she felt a sudden crack in the thigh while getting out of a car and could no longer bear weight. Radiographs showed a transverse fracture through the middle third of the stem; the distal part was firmly fixed, with proximal bone resorption in Gruen zones 1 and 7. The stem was revised via an extended trochanteric osteotomy to a long modular revision stem, and she returned to full weight-bearing at three months. Fractography showed beach marks at the lateral surface, consistent with cantilever bending due to missing proximal support; macroscopic inspection found no material defect, and the manufacturer's metallurgical analysis is pending. The national competent authority was notified by the treating department.",
+    "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2024-077"
+    },
+    "patient": {
+      "ageYears": 69,
+      "sex": "F"
+    },
+    "externalRef": "PC2-HIP-LITERATUR-EINZELFALL"
+  }
+}

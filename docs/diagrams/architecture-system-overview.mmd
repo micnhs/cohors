@@ -1,0 +1,59 @@
+%% Cohors – System overview (English).
+%% Shapes: stadium = agent proposes, rectangle = deterministic core decides,
+%% hexagon = person decides, parallelogram = outside Cohors, cylinder = ledger.
+flowchart TB
+  USR{{"PMS team, six roles<br/>sign-in with Entra ID"}}
+  SRC[/"Signal sources<br/>reporters, literature, FSN publishers"/]
+  AGW["Application Gateway with WAF<br/>only public entry point"]
+
+  subgraph ACA["Azure Container Apps environment, internal"]
+    FE["Frontend<br/>React single-page app"]
+    API["Backend API with deterministic core<br/>state machine, deadline clock,<br/>rule packs, ledger writer"]
+    GW["EUDAMED gateway<br/>pre-check, XML, AS4, simulator"]
+    JOB["Scheduled jobs<br/>deadline watch, connectors, SQL setup"]
+  end
+
+  AG(["Agents in Microsoft Foundry<br/>propose, JSON output"])
+
+  subgraph DATA["Azure data and platform services"]
+    SQL[("Azure SQL Database<br/>ledger tables, hash chain")]
+    BLOB[("Blob Storage<br/>documents, ledger digests")]
+    AIS[("AI Search<br/>knowledge bases, similar cases")]
+    KV["Key Vault<br/>secrets, certificates"]
+    MON["Azure Monitor<br/>traces, logs, alerts"]
+  end
+
+  AUTH[/"EUDAMED or national authority<br/>simulated in the pilot"/]
+
+  subgraph OPT["Optional add-on, profile F"]
+    FAB[("Microsoft Fabric<br/>mirror, semantic model, data agent")]
+  end
+
+  USR -- "HTTPS" --> AGW
+  SRC -- "upload or API" --> AGW
+  AGW -- "/" --> FE
+  AGW -- "/api" --> API
+  AGW -- "/gateway, /sim" --> GW
+  SRC -. "FSN, literature, master data,<br/>pulled on a schedule" .-> JOB
+  API -- "agent runs" --> AG
+  API <-- "report out,<br/>acknowledgement back" --> GW
+  GW -- "AS4 message" --> AUTH
+  API --> SQL
+  API --> BLOB
+  API -- "retrieval" --> AIS
+  API -. "secrets" .-> KV
+  API -. "telemetry" .-> MON
+  JOB -- "deadline checks" --> SQL
+  SQL -. "mirroring, read-only" .-> FAB
+  API -. "analytics,<br/>SQL fallback" .-> FAB
+
+  classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#0b1f4d
+  classDef core fill:#e5e7eb,stroke:#374151,color:#111827
+  classDef human fill:#fde68a,stroke:#b45309,color:#422006
+  classDef ext fill:#ffffff,stroke:#6b7280,color:#111827,stroke-dasharray:4 3
+  classDef ledger fill:#dcfce7,stroke:#15803d,color:#052e16
+  class AG agent
+  class AGW,FE,API,GW,JOB,AIS,KV,MON,FAB core
+  class USR human
+  class SRC,AUTH ext
+  class SQL,BLOB ledger

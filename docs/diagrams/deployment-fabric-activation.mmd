@@ -1,0 +1,18 @@
+%% Profile F: exit codes of setup_fabric.py and the three activation blocks, each behind its gate.
+%% Embedded in docs/implementation/deployment-guide.md
+flowchart TD
+  cap["azd provision with<br/>Fabric capacity"] --> portal["Portal: VNet data gateway,<br/>SQL connection"]
+  portal --> setup["Run setup_fabric.py"]
+  setup --> exit{"Exit code?"}
+  exit -- "3: gate open" --> manual["Do the manual action<br/>named in gate, rerun"]
+  manual --> setup
+  exit -- "1: error" --> fix["Fix failedStep, rerun"]
+  fix --> setup
+  exit -- "0: all 12 steps done" --> b1["Block 1: activation<br/>IDs only"]
+  b1 --> g2{"App identity SELECT on<br/>SQL endpoint proven?"}
+  g2 -- "yes" --> b2["Block 2:<br/>analyticsActivation"]
+  b2 --> g3{"Data agent test with<br/>app registration passed?"}
+  g3 -- "yes" --> b3["Block 3:<br/>dataAgentActivation"]
+  b3 --> dep["azd deploy backend,<br/>update Foundry agents"]
+  g2 -- "not yet" --> sql["Stay: backend<br/>computes on Azure SQL"]
+  g3 -- "not yet" --> views["Stay: trends from<br/>the Fabric views"]

@@ -1,0 +1,39 @@
+%% Cohors – case state machine of services/workflow.py (15 states), English.
+%% Edge labels name the trigger or the deciding role. Colour shows who acts next.
+%% Omitted for readability: re-run edges to TRIAGED from MEDICAL_REVIEW, DEFERRED, INFO_REQUESTED and RA_REVIEW.
+stateDiagram-v2
+  direction TB
+  [*] --> RECEIVED
+  RECEIVED --> TRIAGED: intake
+  RECEIVED --> AI_FAILED: fail-safe
+  TRIAGED --> AI_ASSESSED: agents done
+  TRIAGED --> AI_FAILED: fail-safe
+  AI_ASSESSED --> MEDICAL_REVIEW: proposal and deadline
+  AI_ASSESSED --> AI_FAILED: fail-safe
+  AI_FAILED --> TRIAGED: re-run
+  AI_FAILED --> MEDICAL_REVIEW: manual assessment
+  MEDICAL_REVIEW --> INFO_REQUESTED: request information
+  INFO_REQUESTED --> MEDICAL_REVIEW: information received
+  MEDICAL_REVIEW --> DEFERRED: defer
+  DEFERRED --> MEDICAL_REVIEW: new trend
+  MEDICAL_REVIEW --> RA_REVIEW: medical reviewer
+  RA_REVIEW --> CLOSED_NOT_REPORTABLE: not reportable, second person
+  RA_REVIEW --> REPORT_DRAFTED: reportable
+  REPORT_DRAFTED --> SUBMISSION_APPROVED: PRRC, not the author
+  SUBMISSION_APPROVED --> SUBMITTED: gateway
+  SUBMITTED --> ACKNOWLEDGED: ACK
+  SUBMITTED --> SUBMISSION_FAILED: NACK or error
+  SUBMISSION_FAILED --> REPORT_DRAFTED: correct
+  ACKNOWLEDGED --> REPORT_DRAFTED: linked follow-up
+  ACKNOWLEDGED --> CLOSED: final
+  CLOSED --> [*]
+  CLOSED_NOT_REPORTABLE --> [*]
+
+  classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#0b1f4d
+  classDef core fill:#e5e7eb,stroke:#374151,color:#111827
+  classDef human fill:#fde68a,stroke:#b45309,color:#422006
+  classDef ext fill:#ffffff,stroke:#6b7280,color:#111827,stroke-dasharray:4 3
+  class TRIAGED agent
+  class RECEIVED, AI_ASSESSED, CLOSED, CLOSED_NOT_REPORTABLE core
+  class AI_FAILED, MEDICAL_REVIEW, DEFERRED, RA_REVIEW, REPORT_DRAFTED, SUBMISSION_APPROVED, SUBMISSION_FAILED, ACKNOWLEDGED human
+  class INFO_REQUESTED, SUBMITTED ext

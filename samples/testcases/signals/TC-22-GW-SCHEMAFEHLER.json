@@ -1,0 +1,36 @@
+{
+  "sampleId": "TC-22-GW-SCHEMAFEHLER",
+  "scenario": "testcase",
+  "testCase": "TC-22",
+  "flow": "gateway:schemaError",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 2,
+    "channel": "EUDAMED",
+    "gatewayFault": "schemaError",
+    "gateway": "Schema validation error: submission FAILED (ackCode ERROR), case SUBMISSION_FAILED; after edit, re-approve and resend ACKNOWLEDGED.",
+    "sphtCheck": "REVIEW_REQUIRED (RISK_AGENT rate signal) -> CONFIRM",
+    "deadlineNote": "Order-dependent: after the baseline and TC-15...TC-19 the quarterly rate of the device family exceeds its baseline (p < 0.05); the risk agent proposes SPHT, the 2-day deadline is protected until the medical reviewer decides; the driver confirms. Injected alone: 15 days."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Klinikum Beispielhausen, Orthopädie (fiktiv)",
+    "title": "Klinikmeldung: Lockerung des Schafts",
+    "narrative": "76-jährige Patientin, Gelvaro Pro (Lot GLVR-2024-077). Lockerung des Schafts, Revision.",
+    "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2024-077"
+    },
+    "patient": {
+      "ageYears": 76,
+      "sex": "F"
+    },
+    "externalRef": "TC-22-GW-SCHEMAFEHLER"
+  }
+}

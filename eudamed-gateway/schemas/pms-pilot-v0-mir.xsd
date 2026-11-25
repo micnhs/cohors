@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PMS pilot schema "pms-pilot-v0" - Manufacturer Incident Report (MIR).
+  Sections aligned to MIR form 7.3.1 (EU, formVariant EU_7.3.1) and the GB MIR 7.2.1 schema set
+  used in MHRA MORE (formVariant GB_7.2.1: no EUDAMED fields, GMDN, UKRP, IMDRF Annex A-G).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pms="urn:eu:pms-pilot:v0"
+           targetNamespace="urn:eu:pms-pilot:v0"
+           elementFormDefault="qualified"
+           version="pms-pilot-v0">
+
+  <xs:include schemaLocation="pms-pilot-v0-common.xsd"/>
+
+  <xs:simpleType name="MirReportType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="INITIAL"/>
+      <xs:enumeration value="FOLLOWUP"/>
+      <xs:enumeration value="COMBINED_INITIAL_FINAL"/>
+      <xs:enumeration value="FINAL"/>
+      <xs:enumeration value="FINAL_NON_REPORTABLE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FormVariant">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="EU_7.3.1"/>
+      <xs:enumeration value="GB_7.2.1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Seriousness">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="DEATH"/>
+      <xs:enumeration value="SERIOUS_DETERIORATION"/>
+      <xs:enumeration value="SERIOUS_PUBLIC_HEALTH_THREAT"/>
+      <xs:enumeration value="OTHER_SERIOUS"/>
+      <xs:enumeration value="NON_SERIOUS"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Causality">
+    <xs:annotation><xs:documentation>MDCG 2023-3 causality categories</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NOT_RELATED"/>
+      <xs:enumeration value="POSSIBLE"/>
+      <xs:enumeration value="PROBABLE"/>
+      <xs:enumeration value="CAUSAL_RELATIONSHIP"/>
+      <xs:enumeration value="UNDER_INVESTIGATION"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="PatientType">
+    <xs:sequence>
+      <xs:element name="pseudonym" type="xs:string" minOccurs="0"/>
+      <xs:element name="ageYears" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="sex" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="M"/>
+            <xs:enumeration value="F"/>
+            <xs:enumeration value="U"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="weightKg" type="xs:decimal" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="IncidentInformationType">
+    <xs:annotation><xs:documentation>MIR 7.3.1 section 3</xs:documentation></xs:annotation>
+    <xs:sequence>
+      <xs:element name="awarenessDate" type="xs:date"/>
+      <xs:element name="incidentDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="countryOfIncident" type="pms:CountryCode"/>
+      <xs:element name="seriousness" type="pms:Seriousness"/>
+      <xs:element name="reportingTimelineDays" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:positiveInteger">
+            <xs:enumeration value="2"/>
+            <xs:enumeration value="10"/>
+            <xs:enumeration value="15"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="eventDescription" type="pms:LongText"/>
+      <xs:element name="patientOutcome" type="xs:string" minOccurs="0"/>
+      <xs:element name="numberOfPatientsAffected" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="patient" type="pms:PatientType" minOccurs="0"/>
+      <xs:element name="healthcareFacilityCountry" type="pms:CountryCode" minOccurs="0"/>
+      <xs:element name="imdrfCodes" type="pms:ImdrfCodesType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ManufacturerInvestigationType">
+    <xs:annotation><xs:documentation>MIR 7.3.1 section 4 (manufacturer's analysis)</xs:documentation></xs:annotation>
+    <xs:sequence>
+      <xs:element name="investigationStatus" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="ONGOING"/>
+            <xs:enumeration value="COMPLETED"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="preliminaryResults" type="xs:string" minOccurs="0"/>
+      <xs:element name="rootCause" type="xs:string" minOccurs="0"/>
+      <xs:element name="causality" type="pms:Causality" minOccurs="0"/>
+      <xs:element name="similarIncidentsCount" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="correctiveAction" type="xs:string" minOccurs="0"/>
+      <xs:element name="fscaReference" type="xs:string" minOccurs="0"/>
+      <xs:element name="expectedFinalReportDate" type="xs:date" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="ManufacturerIncidentReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="administrativeInformation" type="pms:AdministrativeInformationType"/>
+        <xs:element name="manufacturer" type="pms:ActorRefType"/>
+        <xs:element name="authorisedRepresentative" type="pms:ActorRefType" minOccurs="0"/>
+        <xs:element name="ukResponsiblePerson" type="pms:ActorRefType" minOccurs="0"/>
+        <xs:element name="contact" type="pms:ContactType" minOccurs="0"/>
+        <xs:element name="deviceInformation" type="pms:DeviceRefType"/>
+        <xs:element name="incidentInformation" type="pms:IncidentInformationType"/>
+        <xs:element name="manufacturerInvestigation" type="pms:ManufacturerInvestigationType" minOccurs="0"/>
+        <xs:element name="generalComments" type="xs:string" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute ref="pms:schemaVersion" use="required"/>
+      <xs:attribute name="reportType" type="pms:MirReportType" use="required"/>
+      <xs:attribute name="formVariant" type="pms:FormVariant" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,12 @@
+flowchart LR
+  AI["AI proposal"] --> MED{"Medical reviewer"}
+  FAIL["AI failed"] -->|manual assessment| MED
+  MED -->|defer| DEF["Deferred, trend watch"]
+  MED -->|request information| INFO["Information requested,<br/>deadline keeps running"]
+  MED -->|forward| RA{"RA reviewer or PRRC"}
+  REL["Relaxing a running deadline"] -.->|second person confirms| RA
+  RA -->|"not reportable,<br/>second person"| CNR["Closed not reportable"]
+  RA -->|reportable| DRAFT["Report drafted"]
+  DRAFT --> PRRC{"PRRC approval,<br/>not author or last editor"}
+  PRRC --> SUB["Submitted"]
+  QA{"QA, second person"} --> LEARN["Precedent, gold case<br/>or rule change released"]

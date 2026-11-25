@@ -1,0 +1,38 @@
+{
+  "sampleId": "TC-16-TAVI-UNBEKANNTE-CHARGE",
+  "scenario": "testcase",
+  "testCase": "TC-16",
+  "flow": "submit",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "channel": "EUDAMED",
+    "lotResolved": false,
+    "missingFields": [
+      "device.lotNumber"
+    ],
+    "precheck": [],
+    "note": "Lot not in seed: lot field empty, device matched by UDI-DI; MIR approved as incomplete and acknowledged without a pre-check finding."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Herzzentrum Musterau, Kardiologie (fiktiv)",
+    "title": "Klinikmeldung: Klappenthrombose nach TAVI, Charge unbekannt",
+    "narrative": "78-jähriger Patient, TAVI mit          AortaValve TX (Lot AVTX-2025-099 laut OP-Bericht). Subklinische Klappenthrombose mit Gradientenanstieg am dritten Tag, Herzinsuffizienz, stationär verlängert, Reintervention mit Valve-in-Valve.",
+    "device": {
+      "tradeName": "AortaValve TX",
+      "udiDi": "05391234500017",
+      "lot": "AVTX-2025-099"
+    },
+    "patient": {
+      "ageYears": 78,
+      "sex": "M"
+    },
+    "externalRef": "TC-16-TAVI-UNBEKANNTE-CHARGE"
+  }
+}

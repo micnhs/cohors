@@ -1,0 +1,70 @@
+table dim_device
+	lineageTag: 6054a6d5-1993-c77e-bfe5-9da1a049e5fb
+	sourceLineageTag: [pms_ontology].[dim_device]
+
+	column device_id
+		dataType: string
+		lineageTag: 7496c08d-5c12-8350-0a23-2e76e16c452c
+		sourceColumn: device_id
+		sourceLineageTag: device_id
+
+	column basic_udi_di
+		dataType: string
+		lineageTag: 86647ef8-dd78-5e43-aec5-75fd6b08f3f4
+		sourceColumn: basic_udi_di
+		sourceLineageTag: basic_udi_di
+
+	column udi_di
+		dataType: string
+		lineageTag: f938c5a9-1675-74b5-551b-e10bb75ee08d
+		sourceColumn: udi_di
+		sourceLineageTag: udi_di
+
+	column trade_name
+		dataType: string
+		lineageTag: 30273a85-2f8a-cd19-54b5-0bf856374372
+		sourceColumn: trade_name
+		sourceLineageTag: trade_name
+
+	column device_family
+		dataType: string
+		lineageTag: 9b96e507-def0-224d-3b9e-84f4feee7e44
+		sourceColumn: device_family
+		sourceLineageTag: device_family
+
+	column risk_class
+		dataType: string
+		lineageTag: 0aa2e290-0b98-c23c-1301-3dfc0fda9724
+		sourceColumn: risk_class
+		sourceLineageTag: risk_class
+
+	column emdn_code
+		dataType: string
+		lineageTag: 37149b05-9530-5ec4-4b19-c14c13262899
+		sourceColumn: emdn_code
+		sourceLineageTag: emdn_code
+
+	column legacy_flag
+		dataType: boolean
+		lineageTag: a0ed4dcf-1e77-4588-3c44-d519b08457c3
+		sourceColumn: legacy_flag
+		sourceLineageTag: legacy_flag
+
+	column actor_id
+		dataType: string
+		lineageTag: e7ab1fae-6a1b-f652-38ae-6fc08b801cef
+		sourceColumn: actor_id
+		sourceLineageTag: actor_id
+
+	column certificate_id
+		dataType: string
+		lineageTag: 2d166984-adc9-0f78-ff1c-3704bc063c06
+		sourceColumn: certificate_id
+		sourceLineageTag: certificate_id
+
+	partition dim_device = entity
+		mode: directLake
+		source
+			entityName: dim_device
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

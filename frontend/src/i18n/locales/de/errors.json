@@ -1,0 +1,35 @@
+{
+  "known": {
+    "manualAssessmentRequired": "Keine KI-Bewertung vorhanden – bitte Kategorie manuell festlegen (Ändern + Annehmen).",
+    "fourEyes": "Vier-Augen-Prinzip: Der Autor darf die eigene Meldung nicht freigeben.",
+    "justificationRequired": "Begründung ist ein Pflichtfeld.",
+    "deadlineConfirm": "Die Änderung verschiebt eine offene Meldefrist – bitte bestätigen.",
+    "invalidTransition": "Diese Aktion ist im aktuellen Fallstatus nicht zulässig (ungültiger Statusübergang).",
+    "lotMismatch": "Das Los passt nicht zum gewählten Produkt (Stammdaten).",
+    "unknownMasterData": "Produkt bzw. Los ist in den Stammdaten nicht bekannt.",
+    "forbidden": "Keine Berechtigung für diese Aktion (erforderliche Rolle fehlt).",
+    "unauthenticated": "Nicht angemeldet oder Sitzung abgelaufen – bitte erneut anmelden.",
+    "alreadyExists": "Der Eintrag bzw. die Verknüpfung existiert bereits.",
+    "aiRunning": "Die KI-Analyse läuft bereits – bitte warten.",
+    "simAdminDisabled": "Die Admin-API des EUDAMED-Simulators ist ausgeschaltet (Standard). Für Demos mit SIM_ADMIN_ENABLED=true einschalten: lokal in .env, in Azure mit azd env set SIM_ADMIN_ENABLED true und azd provision.",
+    "notFound": "Nicht gefunden – der Eintrag existiert nicht (mehr).",
+    "validation": "Eingabe unvollständig oder ungültig.",
+    "network": "Netzwerkfehler – Server nicht erreichbar."
+  },
+  "status": {
+    "400": "Ungültige Anfrage.",
+    "401": "Nicht angemeldet oder Sitzung abgelaufen – bitte erneut anmelden.",
+    "403": "Keine Berechtigung für diese Aktion (erforderliche Rolle fehlt).",
+    "404": "Nicht gefunden – der Eintrag existiert nicht (mehr).",
+    "409": "Konflikt mit dem aktuellen Bearbeitungsstand (z. B. ungültiger Statusübergang). Bitte Seite aktualisieren.",
+    "413": "Datei zu groß.",
+    "415": "Dateiformat wird nicht unterstützt.",
+    "422": "Eingabe unvollständig oder ungültig.",
+    "429": "Zu viele Anfragen – bitte kurz warten.",
+    "500": "Interner Serverfehler.",
+    "502": "Dienst vorübergehend nicht erreichbar.",
+    "503": "Dienst vorübergehend nicht erreichbar.",
+    "504": "Zeitüberschreitung beim Server."
+  },
+  "unknown": "Unbekannter Fehler (HTTP {{status}})."
+}

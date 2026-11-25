@@ -1,0 +1,26 @@
+{
+  "sampleId": "S04a-HIP-QS-ERMUEDUNG",
+  "scenario": "hip-fracture",
+  "conceptRef": "Konzept Kap. 12 Nr. 4",
+  "expected": {
+    "criticality": "NOT_AN_INCIDENT",
+    "note": "Interner QS-Befund, Korrelation mit S04b"
+  },
+  "awarenessDaysAgo": 5,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "QUALITY_TEST",
+    "jurisdiction": "EU",
+    "country": "IE",
+    "reporter": "QS-Labor Example Cardio-Ortho (fiktiv)",
+    "title": "QS-Labortest: Ermüdungsbruch Hüftschaft, Lot GLVR-2025-015",
+    "narrative": "Dauerschwingversuch nach ISO 7206-4 mit Rückstellmustern Gelvaro Pro Lot GLVR-2025-015: Ermüdungsbruch im Halsbereich nach 4,1 Mio. Zyklen (Spezifikation 5 Mio.). Kein Patientenbezug. Ursachenanalyse (CAPA) eröffnet.",
+    "device": {
+      "tradeName": "Gelvaro Pro",
+      "udiDi": "05391234500031",
+      "lot": "GLVR-2025-015"
+    },
+    "externalRef": "S04a-HIP-QS-ERMUEDUNG"
+  }
+}

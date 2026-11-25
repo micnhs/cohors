@@ -1,0 +1,34 @@
+{
+  "sampleId": "TC-21-GW-TIMEOUT-RETRY",
+  "scenario": "testcase",
+  "testCase": "TC-21",
+  "flow": "gateway:timeout_once",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "channel": "EUDAMED",
+    "gatewayFault": "timeout_once",
+    "gateway": "Transport timeout on the first push is absorbed by the client retry: ACKNOWLEDGED on the first submit, no SUBMISSION_ERROR audit event."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Zentrum für Gelenkersatz Beispielsee (fiktiv)",
+    "title": "Klinikmeldung: Instabilität der Prothese",
+    "narrative": "67-jähriger Patient, Lorvinta (Lot LRV-2025-014). Instabilität der Prothese, Revision mit Inlaywechsel.",
+    "device": {
+      "tradeName": "Lorvinta",
+      "udiDi": "05391234500048",
+      "lot": "LRV-2025-014"
+    },
+    "patient": {
+      "ageYears": 67,
+      "sex": "M"
+    },
+    "externalRef": "TC-21-GW-TIMEOUT-RETRY"
+  }
+}

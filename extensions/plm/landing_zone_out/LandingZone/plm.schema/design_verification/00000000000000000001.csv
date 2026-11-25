@@ -1,0 +1,6 @@
+dv_result_id,test_id,revision_id,title,standard,criterion,measured,result,specimen_source,lot_number,report_ref,data_origin,source_modified_at
+DV-001,DV-GLVR-01,P-GLVR-1.1/B,Schaftermüdung (distal eingebettet),ISO 7206-4:2010+A1,6/6 ohne Bruch,6/6 (beide Größen),PASS,DESIGN,,TD-GLVR-02,SYNTHETIC,2025-11-14T16:32:00
+DV-002,DV-GLVR-01,P-GLVR-1.1/B,Schaftermüdung – Sicherheitsfaktor,ISO 7206-4:2010+A1,">= 1,3 (Design-Input)","1,48",PASS,DESIGN,,TD-GLVR-02,SYNTHETIC,2025-11-14T14:59:00
+DV-003,DV-GLVR-02,P-GLVR-1.1/B,Ermüdung Halsbereich,ISO 7206-6:2013,6/6 ohne Bruch,6/6,PASS,DESIGN,,TD-GLVR-02,SYNTHETIC,2025-11-14T14:30:00
+DV-004,DV-GLVR-02,P-GLVR-1.1/B,Ermüdung Halsbereich – Worst Case,ISO 7206-6:2013,">= 1,15 (Worst Case)","1,19",PASS_MARGINAL,DESIGN,,TD-GLVR-02,SYNTHETIC,2025-11-14T16:49:00
+DV-005,DV-GLVR-01,P-GLVR-1.1/B,Rückstellmuster-Ermüdung Los GLVR-2025-015,ISO 7206-4:2010+A1,Durchläufer 5 Mio. Zyklen,"Bruch bei 4,1 Mio. Zyklen",FAIL,RETAINED_SAMPLE,GLVR-2025-015,CAPA-2025-0117,SYNTHETIC,2025-11-14T16:36:00

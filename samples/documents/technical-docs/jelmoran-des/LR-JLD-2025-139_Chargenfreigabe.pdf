@@ -1,0 +1,428 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 12700 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 455.2 812 Td (LR-JLD-2025-139 Rev. A) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 2) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Chargenprotokoll und Freigabezertifikat – Los JLD-2025-139) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (Jelmoran DES \(JL-DES-3.0x18\) – Device History Record, Auszug Prüfergebnisse) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 731.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 736.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 704.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 709.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 704.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 709.4 Td (LR-JLD-2025-139 / Rev. A) Tj ET
+0.5 w 0.55 G 50.0 687.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 692.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 687.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 692.4 Td (Freigegeben / 2025-07-23) Tj ET
+0.5 w 0.55 G 50.0 670.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 675.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 670.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 675.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 653.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 658.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 653.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 658.4 Td (Jelmoran DES / JL-DES-3.0x18) Tj ET
+0.5 w 0.55 G 50.0 636.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 641.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 636.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 641.4 Td (B-UDI-IEMF-JLDES / 05391234500024) Tj ET
+0.5 w 0.55 G 50.0 619.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 624.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 619.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 624.4 Td (P0704030102 / Stent) Tj ET
+0.5 w 0.55 G 50.0 591.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 607.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 596.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 591.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 607.4 Td (NB9901-TD-2024-0101 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 596.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 574.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 579.4 Td (Los / Menge) Tj ET
+0.5 w 0.55 G 198.5 574.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 579.4 Td (JLD-2025-139 / 5900 Stück) Tj ET
+0.5 w 0.55 G 50.0 557.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 562.4 Td (Herstelldatum / Freigabedatum) Tj ET
+0.5 w 0.55 G 198.5 557.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 562.4 Td (2025-07-11 / 2025-07-23) Tj ET
+0.5 w 0.55 G 50.0 540.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 545.4 Td (Verfallsdatum) Tj ET
+0.5 w 0.55 G 198.5 540.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 545.4 Td (2027-07-01) Tj ET
+0.5 w 0.55 G 50.0 512.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 528.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 512.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 528.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 517.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 478.0 Td (1 Eingesetzte Material- und Komponentenchargen) Tj ET 0 0 0 rg
+0.86 g 50 447.0 495 26.0 re f 0 g
+0.5 w 0.55 G 50.0 447.0 133.7 26.0 re S 0 G
+BT /F2 7.6 Tf 53.0 462.4 Td (Eintrag DHR) Tj ET
+0.5 w 0.55 G 183.7 447.0 69.3 26.0 re S 0 G
+BT /F2 7.6 Tf 186.7 462.4 Td (Komponentenlos) Tj ET
+0.5 w 0.55 G 253.0 447.0 39.6 26.0 re S 0 G
+BT /F2 7.6 Tf 256.0 462.4 Td (BOM-Po) Tj ET
+BT /F2 7.6 Tf 256.0 452.4 Td (s.) Tj ET
+0.5 w 0.55 G 292.6 447.0 128.7 26.0 re S 0 G
+BT /F2 7.6 Tf 295.6 462.4 Td (Komponente) Tj ET
+0.5 w 0.55 G 421.2 447.0 123.8 26.0 re S 0 G
+BT /F2 7.6 Tf 424.2 462.4 Td (Lieferant \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 421.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 436.4 Td (Stentrohr L-605 CC-2505-02) Tj ET
+0.5 w 0.55 G 183.7 421.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 436.4 Td (CC-2505-02) Tj ET
+0.5 w 0.55 G 253.0 421.0 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 256.0 436.4 Td (1.1) Tj ET
+0.5 w 0.55 G 292.6 421.0 128.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 436.4 Td (Stentplattform) Tj ET
+0.5 w 0.55 G 421.2 421.0 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 436.4 Td (Example Stent Tubing Inc., US) Tj ET
+BT /F1 7.6 Tf 424.2 426.4 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 395.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 410.4 Td (Sirolimus API SIR-25-031) Tj ET
+0.5 w 0.55 G 183.7 395.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 410.4 Td (SIR-25-031) Tj ET
+0.5 w 0.55 G 253.0 395.0 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 256.0 410.4 Td (1.3) Tj ET
+0.5 w 0.55 G 292.6 395.0 128.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 410.4 Td (Wirkstoff Sirolimus) Tj ET
+0.5 w 0.55 G 421.2 395.0 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 410.4 Td (Example Pharma Ingredients, IT) Tj ET
+BT /F1 7.6 Tf 424.2 400.4 Td (\(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 369.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 384.4 Td (PLGA PG-2505-01) Tj ET
+0.5 w 0.55 G 183.7 369.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 384.4 Td (PG-2505-01) Tj ET
+0.5 w 0.55 G 253.0 369.0 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 256.0 384.4 Td (1.2) Tj ET
+0.5 w 0.55 G 292.6 369.0 128.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 384.4 Td (Polymerbeschichtung abluminal) Tj ET
+0.5 w 0.55 G 421.2 369.0 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 384.4 Td (Example Resorbable Polymers) Tj ET
+BT /F1 7.6 Tf 424.2 374.4 Td (AG, CH \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 343.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 358.4 Td (Ballon BN-2506-09) Tj ET
+0.5 w 0.55 G 183.7 343.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 358.4 Td (BN-2506-09) Tj ET
+0.5 w 0.55 G 253.0 343.0 39.6 26.0 re S 0 G
+BT /F1 7.6 Tf 256.0 358.4 Td (2.1) Tj ET
+0.5 w 0.55 G 292.6 343.0 128.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 358.4 Td (Ballon) Tj ET
+0.5 w 0.55 G 421.2 343.0 123.8 26.0 re S 0 G
+BT /F1 7.6 Tf 424.2 358.4 Td (Example Catheter Extrusion Ltd,) Tj ET
+BT /F1 7.6 Tf 424.2 348.4 Td (IE \(fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 309.0 Td (2 Prüfergebnisse \(Freigabeprüfung\)) Tj ET 0 0 0 rg
+0.86 g 50 288.0 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 288.0 133.7 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 293.4 Td (Prüfmerkmal) Tj ET
+0.5 w 0.55 G 183.7 288.0 108.9 16.0 re S 0 G
+BT /F2 7.6 Tf 186.7 293.4 Td (Methode / Umfang) Tj ET
+0.5 w 0.55 G 292.6 288.0 34.7 16.0 re S 0 G
+BT /F2 7.6 Tf 295.6 293.4 Td (n) Tj ET
+0.5 w 0.55 G 327.2 288.0 84.2 16.0 re S 0 G
+BT /F2 7.6 Tf 330.2 293.4 Td (Spezifikation) Tj ET
+0.5 w 0.55 G 411.4 288.0 69.3 16.0 re S 0 G
+BT /F2 7.6 Tf 414.4 293.4 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 480.7 288.0 64.4 16.0 re S 0 G
+BT /F2 7.6 Tf 483.7 293.4 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 272.0 133.7 16.0 re S 0 G
+BT /F1 7.6 Tf 53.0 277.4 Td (Strebendicke) Tj ET
+0.5 w 0.55 G 183.7 272.0 108.9 16.0 re S 0 G
+BT /F1 7.6 Tf 186.7 277.4 Td (Lasermikrometer, Stichprobe) Tj ET
+0.5 w 0.55 G 292.6 272.0 34.7 16.0 re S 0 G
+BT /F1 7.6 Tf 295.6 277.4 Td (10) Tj ET
+0.5 w 0.55 G 327.2 272.0 84.2 16.0 re S 0 G
+BT /F1 7.6 Tf 330.2 277.4 Td (76,0 – 86,0 µm) Tj ET
+0.5 w 0.55 G 411.4 272.0 69.3 16.0 re S 0 G
+BT /F1 7.6 Tf 414.4 277.4 Td (81,2 µm) Tj ET
+0.5 w 0.55 G 480.7 272.0 64.4 16.0 re S 0 G
+BT /F1 7.6 Tf 483.7 277.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 246.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 261.4 Td (Beschichtungsdicke abluminal) Tj ET
+0.5 w 0.55 G 183.7 246.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 261.4 Td (Konfokalmikroskopie,) Tj ET
+BT /F1 7.6 Tf 186.7 251.4 Td (Stichprobe) Tj ET
+0.5 w 0.55 G 292.6 246.0 34.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 261.4 Td (10) Tj ET
+0.5 w 0.55 G 327.2 246.0 84.2 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 261.4 Td (5,0 – 9,0 µm) Tj ET
+0.5 w 0.55 G 411.4 246.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 414.4 261.4 Td (5,3 µm) Tj ET
+0.5 w 0.55 G 480.7 246.0 64.4 26.0 re S 0 G
+0.8 0.4 0.0 rg BT /F1 7.6 Tf 483.7 261.4 Td (i.O.) Tj ET 0 0 0 rg
+0.8 0.4 0.0 rg BT /F1 7.6 Tf 483.7 251.4 Td (\(grenzwertnah\)) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 220.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 235.4 Td (Sirolimus-Gehalt) Tj ET
+0.5 w 0.55 G 183.7 220.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 235.4 Td (HPLC AM-JLD-07) Tj ET
+0.5 w 0.55 G 292.6 220.0 34.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 235.4 Td (10) Tj ET
+0.5 w 0.55 G 327.2 220.0 84.2 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 235.4 Td (90,0 – 110,0 % LC) Tj ET
+0.5 w 0.55 G 411.4 220.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 414.4 235.4 Td (91,4 % LC) Tj ET
+0.5 w 0.55 G 480.7 220.0 64.4 26.0 re S 0 G
+0.8 0.4 0.0 rg BT /F1 7.6 Tf 483.7 235.4 Td (i.O.) Tj ET 0 0 0 rg
+0.8 0.4 0.0 rg BT /F1 7.6 Tf 483.7 225.4 Td (\(grenzwertnah\)) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 194.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 209.4 Td (Gleichförmigkeit des Gehalts) Tj ET
+BT /F1 7.6 Tf 53.0 199.4 Td (\(Akzeptanzwert\)) Tj ET
+0.5 w 0.55 G 183.7 194.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 209.4 Td (Ph. Eur. 2.9.40) Tj ET
+0.5 w 0.55 G 292.6 194.0 34.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 209.4 Td (10) Tj ET
+0.5 w 0.55 G 327.2 194.0 84.2 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 209.4 Td (<= 15,0 AV) Tj ET
+0.5 w 0.55 G 411.4 194.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 414.4 209.4 Td (13,9 AV) Tj ET
+0.5 w 0.55 G 480.7 194.0 64.4 26.0 re S 0 G
+0.8 0.4 0.0 rg BT /F1 7.6 Tf 483.7 209.4 Td (i.O.) Tj ET 0 0 0 rg
+0.8 0.4 0.0 rg BT /F1 7.6 Tf 483.7 199.4 Td (\(grenzwertnah\)) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 168.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 183.4 Td (Wirkstofffreisetzung Tag 7 \(in vitro\)) Tj ET
+0.5 w 0.55 G 183.7 168.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 183.4 Td (Freisetzung PBS/Tween 37) Tj ET
+BT /F1 7.6 Tf 186.7 173.4 Td (°C) Tj ET
+0.5 w 0.55 G 292.6 168.0 34.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 183.4 Td (6) Tj ET
+0.5 w 0.55 G 327.2 168.0 84.2 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 183.4 Td (35,0 – 65,0 %) Tj ET
+0.5 w 0.55 G 411.4 168.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 414.4 183.4 Td (50,4 %) Tj ET
+0.5 w 0.55 G 480.7 168.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 183.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 142.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 157.4 Td (Beschichtungsdefekte Kategorie >= B) Tj ET
+BT /F1 7.6 Tf 53.0 147.4 Td (nach Expansion) Tj ET
+0.5 w 0.55 G 183.7 142.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 157.4 Td (REM, Stichprobe) Tj ET
+0.5 w 0.55 G 292.6 142.0 34.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 157.4 Td (5) Tj ET
+0.5 w 0.55 G 327.2 142.0 84.2 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 157.4 Td (<= 3,0 je Stent \(Mittel\)) Tj ET
+0.5 w 0.55 G 411.4 142.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 414.4 157.4 Td (2,8 je Stent) Tj ET
+BT /F1 7.6 Tf 414.4 147.4 Td (\(Mittel\)) Tj ET
+0.5 w 0.55 G 480.7 142.0 64.4 26.0 re S 0 G
+0.8 0.4 0.0 rg BT /F1 7.6 Tf 483.7 157.4 Td (i.O.) Tj ET 0 0 0 rg
+0.8 0.4 0.0 rg BT /F1 7.6 Tf 483.7 147.4 Td (\(grenzwertnah\)) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 126.0 133.7 16.0 re S 0 G
+BT /F1 7.6 Tf 53.0 131.4 Td (Stent-Haltekraft auf Ballon) Tj ET
+0.5 w 0.55 G 183.7 126.0 108.9 16.0 re S 0 G
+BT /F1 7.6 Tf 186.7 131.4 Td (ASTM F2394) Tj ET
+0.5 w 0.55 G 292.6 126.0 34.7 16.0 re S 0 G
+BT /F1 7.6 Tf 295.6 131.4 Td (10) Tj ET
+0.5 w 0.55 G 327.2 126.0 84.2 16.0 re S 0 G
+BT /F1 7.6 Tf 330.2 131.4 Td (>= 1,50 N) Tj ET
+0.5 w 0.55 G 411.4 126.0 69.3 16.0 re S 0 G
+BT /F1 7.6 Tf 414.4 131.4 Td (3,35 N) Tj ET
+0.5 w 0.55 G 480.7 126.0 64.4 16.0 re S 0 G
+BT /F1 7.6 Tf 483.7 131.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 100.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 115.4 Td (Berstdruck Ballon \(kleinster) Tj ET
+BT /F1 7.6 Tf 53.0 105.4 Td (Einzelwert\)) Tj ET
+0.5 w 0.55 G 183.7 100.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 115.4 Td (ISO 10555-4, Stichprobe) Tj ET
+0.5 w 0.55 G 292.6 100.0 34.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 115.4 Td (10) Tj ET
+0.5 w 0.55 G 327.2 100.0 84.2 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 115.4 Td (>= 18,0 atm) Tj ET
+0.5 w 0.55 G 411.4 100.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 414.4 115.4 Td (22,6 atm) Tj ET
+0.5 w 0.55 G 480.7 100.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 115.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 84.0 133.7 16.0 re S 0 G
+BT /F1 7.6 Tf 53.0 89.4 Td (Ballondurchmesser bei NP 9 atm) Tj ET
+0.5 w 0.55 G 183.7 84.0 108.9 16.0 re S 0 G
+BT /F1 7.6 Tf 186.7 89.4 Td (Lasermikrometer) Tj ET
+0.5 w 0.55 G 292.6 84.0 34.7 16.0 re S 0 G
+BT /F1 7.6 Tf 295.6 89.4 Td (10) Tj ET
+0.5 w 0.55 G 327.2 84.0 84.2 16.0 re S 0 G
+BT /F1 7.6 Tf 330.2 89.4 Td (2,90 – 3,10 mm) Tj ET
+0.5 w 0.55 G 411.4 84.0 69.3 16.0 re S 0 G
+BT /F1 7.6 Tf 414.4 89.4 Td (3,01 mm) Tj ET
+0.5 w 0.55 G 480.7 84.0 64.4 16.0 re S 0 G
+BT /F1 7.6 Tf 483.7 89.4 Td (i.O.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 7361 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 455.2 812 Td (LR-JLD-2025-139 Rev. A) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 2) Tj ET
+0.86 g 50 774.0 495 16.0 re f 0 g
+0.5 w 0.55 G 50.0 774.0 133.7 16.0 re S 0 G
+BT /F2 7.6 Tf 53.0 779.4 Td (Prüfmerkmal) Tj ET
+0.5 w 0.55 G 183.7 774.0 108.9 16.0 re S 0 G
+BT /F2 7.6 Tf 186.7 779.4 Td (Methode / Umfang) Tj ET
+0.5 w 0.55 G 292.6 774.0 34.7 16.0 re S 0 G
+BT /F2 7.6 Tf 295.6 779.4 Td (n) Tj ET
+0.5 w 0.55 G 327.2 774.0 84.2 16.0 re S 0 G
+BT /F2 7.6 Tf 330.2 779.4 Td (Spezifikation) Tj ET
+0.5 w 0.55 G 411.4 774.0 69.3 16.0 re S 0 G
+BT /F2 7.6 Tf 414.4 779.4 Td (Ergebnis) Tj ET
+0.5 w 0.55 G 480.7 774.0 64.4 16.0 re S 0 G
+BT /F2 7.6 Tf 483.7 779.4 Td (Bewertung) Tj ET
+0.5 w 0.55 G 50.0 748.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 763.4 Td (Partikel >= 10 µm nach Simulated) Tj ET
+BT /F1 7.6 Tf 53.0 753.4 Td (Use) Tj ET
+0.5 w 0.55 G 183.7 748.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 763.4 Td (USP <788>) Tj ET
+0.5 w 0.55 G 292.6 748.0 34.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 763.4 Td (5) Tj ET
+0.5 w 0.55 G 327.2 748.0 84.2 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 763.4 Td (<= 6.000 je Produkt) Tj ET
+0.5 w 0.55 G 411.4 748.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 414.4 763.4 Td (1.490 je Produkt) Tj ET
+0.5 w 0.55 G 480.7 748.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 763.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 732.0 133.7 16.0 re S 0 G
+BT /F1 7.6 Tf 53.0 737.4 Td (EO-Restgehalt \(erste 24 h\)) Tj ET
+0.5 w 0.55 G 183.7 732.0 108.9 16.0 re S 0 G
+BT /F1 7.6 Tf 186.7 737.4 Td (ISO 10993-7, GC) Tj ET
+0.5 w 0.55 G 292.6 732.0 34.7 16.0 re S 0 G
+BT /F1 7.6 Tf 295.6 737.4 Td (3) Tj ET
+0.5 w 0.55 G 327.2 732.0 84.2 16.0 re S 0 G
+BT /F1 7.6 Tf 330.2 737.4 Td (<= 4,00 mg/Produkt) Tj ET
+0.5 w 0.55 G 411.4 732.0 69.3 16.0 re S 0 G
+BT /F1 7.6 Tf 414.4 737.4 Td (0,64 mg/Produkt) Tj ET
+0.5 w 0.55 G 480.7 732.0 64.4 16.0 re S 0 G
+BT /F1 7.6 Tf 483.7 737.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 716.0 133.7 16.0 re S 0 G
+BT /F1 7.6 Tf 53.0 721.4 Td (Bakterielle Endotoxine) Tj ET
+0.5 w 0.55 G 183.7 716.0 108.9 16.0 re S 0 G
+BT /F1 7.6 Tf 186.7 721.4 Td (LAL, USP <85>) Tj ET
+0.5 w 0.55 G 292.6 716.0 34.7 16.0 re S 0 G
+BT /F1 7.6 Tf 295.6 721.4 Td (3) Tj ET
+0.5 w 0.55 G 327.2 716.0 84.2 16.0 re S 0 G
+BT /F1 7.6 Tf 330.2 721.4 Td (<= 20,0 EU/Produkt) Tj ET
+0.5 w 0.55 G 411.4 716.0 69.3 16.0 re S 0 G
+BT /F1 7.6 Tf 414.4 721.4 Td (1,2 EU/Produkt) Tj ET
+0.5 w 0.55 G 480.7 716.0 64.4 16.0 re S 0 G
+BT /F1 7.6 Tf 483.7 721.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 670.0 133.7 46.0 re S 0 G
+BT /F1 7.6 Tf 53.0 705.4 Td (Sichtprüfung montierter Stent) Tj ET
+0.5 w 0.55 G 183.7 670.0 108.9 46.0 re S 0 G
+BT /F1 7.6 Tf 186.7 705.4 Td (100 %, 30x) Tj ET
+0.5 w 0.55 G 292.6 670.0 34.7 46.0 re S 0 G
+BT /F1 7.6 Tf 295.6 705.4 Td (-) Tj ET
+0.5 w 0.55 G 327.2 670.0 84.2 46.0 re S 0 G
+BT /F1 7.6 Tf 330.2 705.4 Td (-) Tj ET
+0.5 w 0.55 G 411.4 670.0 69.3 46.0 re S 0 G
+BT /F1 7.6 Tf 414.4 705.4 Td (keine) Tj ET
+BT /F1 7.6 Tf 414.4 695.4 Td (Beschichtungsabl) Tj ET
+BT /F1 7.6 Tf 414.4 685.4 Td (ösung, Stent) Tj ET
+BT /F1 7.6 Tf 414.4 675.4 Td (zentriert) Tj ET
+0.5 w 0.55 G 480.7 670.0 64.4 46.0 re S 0 G
+BT /F1 7.6 Tf 483.7 705.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 644.0 133.7 26.0 re S 0 G
+BT /F1 7.6 Tf 53.0 659.4 Td (Sterilisation EO) Tj ET
+0.5 w 0.55 G 183.7 644.0 108.9 26.0 re S 0 G
+BT /F1 7.6 Tf 186.7 659.4 Td (Zyklusparameter, BI,) Tj ET
+BT /F1 7.6 Tf 186.7 649.4 Td (Bioburden) Tj ET
+0.5 w 0.55 G 292.6 644.0 34.7 26.0 re S 0 G
+BT /F1 7.6 Tf 295.6 659.4 Td (-) Tj ET
+0.5 w 0.55 G 327.2 644.0 84.2 26.0 re S 0 G
+BT /F1 7.6 Tf 330.2 659.4 Td (-) Tj ET
+0.5 w 0.55 G 411.4 644.0 69.3 26.0 re S 0 G
+BT /F1 7.6 Tf 414.4 659.4 Td (validierter Zyklus,) Tj ET
+BT /F1 7.6 Tf 414.4 649.4 Td (BI negativ) Tj ET
+0.5 w 0.55 G 480.7 644.0 64.4 26.0 re S 0 G
+BT /F1 7.6 Tf 483.7 659.4 Td (i.O.) Tj ET
+0.5 w 0.55 G 50.0 608.0 133.7 36.0 re S 0 G
+BT /F1 7.6 Tf 53.0 633.4 Td (Etikett / UDI) Tj ET
+0.5 w 0.55 G 183.7 608.0 108.9 36.0 re S 0 G
+BT /F1 7.6 Tf 186.7 633.4 Td (100 %, Scanner) Tj ET
+0.5 w 0.55 G 292.6 608.0 34.7 36.0 re S 0 G
+BT /F1 7.6 Tf 295.6 633.4 Td (-) Tj ET
+0.5 w 0.55 G 327.2 608.0 84.2 36.0 re S 0 G
+BT /F1 7.6 Tf 330.2 633.4 Td (-) Tj ET
+0.5 w 0.55 G 411.4 608.0 69.3 36.0 re S 0 G
+BT /F1 7.6 Tf 414.4 633.4 Td (UDI-DI) Tj ET
+BT /F1 7.6 Tf 414.4 623.4 Td (05391234500024) Tj ET
+BT /F1 7.6 Tf 414.4 613.4 Td (lesbar, Los korrekt) Tj ET
+0.5 w 0.55 G 480.7 608.0 64.4 36.0 re S 0 G
+BT /F1 7.6 Tf 483.7 633.4 Td (i.O.) Tj ET
+BT /F1 8 Tf 50.0 588.5 Td (Legende: i.O. = in Ordnung; i.O. \(grenzwertnah\) = innerhalb der Spezifikation, Abstand zur Grenze < 12 % der Toleranzbreite bzw. < 25 %) Tj ET
+BT /F1 8 Tf 50.0 577.0 Td (des Abstands Nennwert-Grenzwert \(Trendmerkmal\); n.i.O. = nicht in Ordnung.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 547.0 Td (3 Bemerkungen / Abweichungen) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 531.0 Td (Grenzwertnahe Merkmale: Beschichtungsdicke abluminal; Sirolimus-Gehalt; Gleichförmigkeit des Gehalts) Tj ET
+BT /F1 9.5 Tf 50.0 518.0 Td (\(Akzeptanzwert\); Beschichtungsdefekte Kategorie >= B nach Expansion.) Tj ET
+BT /F1 9.5 Tf 52.0 501.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 501.0 Td (Sirolimus-Gehalt \(91,4 % LC\), Gleichförmigkeit \(AV 13,9\), Beschichtungsdicke \(5,3 µm\) und Beschichtungsdefekte) Tj ET
+BT /F1 9.5 Tf 64.0 488.0 Td (\(Mittel 2,8; max. 3 je Stent\) innerhalb der Spezifikation, jedoch am Toleranzrand.) Tj ET
+BT /F1 9.5 Tf 52.0 475.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 475.0 Td (Ursache: Düsenwechsel an der Sprühbeschichtungsanlage SB-2 während der Charge \(Change Record) Tj ET
+BT /F1 9.5 Tf 64.0 462.0 Td (CR-JLD-2025-031\); Sprühprofil nach Wechsel nachjustiert.) Tj ET
+BT /F1 9.5 Tf 52.0 449.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 449.0 Td (Bewertung: Werte konform, kein NCR. Gemäß DV-JLD-03 steigen Beschichtungsdefekte bei Dicke < 5,5 µm an;) Tj ET
+BT /F1 9.5 Tf 64.0 436.0 Td (Bezug Risikomanagement HAZ-JLD-02 / HAZ-JLD-01 \(Stentthrombose\). Trendvermerk TR-JLD-2025-04.) Tj ET
+BT /F1 9.5 Tf 52.0 423.0 Td (-) Tj ET
+BT /F1 9.5 Tf 64.0 423.0 Td (Freigabe gemäß Spezifikation. Empfehlung QA: Rückstellmuster für eventuelle Reklamationsuntersuchung) Tj ET
+BT /F1 9.5 Tf 64.0 410.0 Td (reservieren.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 380.0 Td (4 Freigabeentscheidung) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 358.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 363.4 Td (Entscheidung) Tj ET
+0.5 w 0.55 G 198.5 358.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 363.4 Td (FREIGEGEBEN) Tj ET
+0.5 w 0.55 G 50.0 341.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 346.4 Td (Freigabe durch) Tj ET
+0.5 w 0.55 G 198.5 341.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 346.4 Td (Qualified Person / Head of Quality \(fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 324.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 329.4 Td (Datum) Tj ET
+0.5 w 0.55 G 198.5 324.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 329.4 Td (2025-07-23) Tj ET
+0.5 w 0.55 G 50.0 307.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 312.4 Td (Regulatorischer Rahmen) Tj ET
+0.5 w 0.55 G 198.5 307.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 312.4 Td (MDR \(EU\) 2017/745, ISO 13485:2016) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Title (LR-JLD-2025-139 Chargenfreigabe) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000013209 00000 n 
+0000013345 00000 n 
+0000020758 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+20911
+%%EOF

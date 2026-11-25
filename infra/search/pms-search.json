@@ -1,0 +1,92 @@
+{
+  "$comment": "Azure AI Search / Foundry IQ setup for the PMS pilot (Konzept §2.3 / §6). Consumed by infra/scripts/setup_search.py. Placeholders {{AZURE_OPENAI_ENDPOINT}} / {{EMBEDDING_DEPLOYMENT}} are substituted at runtime.",
+  "indexApiVersion": "2026-10-01",
+  "knowledgeApiVersion": "2026-10-01",
+  "commonFields": [
+    { "name": "id", "type": "Edm.String", "key": true, "filterable": true, "retrievable": true },
+    { "name": "title", "type": "Edm.String", "searchable": true, "retrievable": true, "analyzer": "standard.lucene" },
+    { "name": "content", "type": "Edm.String", "searchable": true, "retrievable": true, "analyzer": "standard.lucene" },
+    { "name": "source", "type": "Edm.String", "filterable": true, "retrievable": true },
+    { "name": "url", "type": "Edm.String", "retrievable": true },
+    { "name": "language", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+    { "name": "markets", "type": "Collection(Edm.String)", "filterable": true, "facetable": true, "retrievable": true },
+    { "name": "lastUpdated", "type": "Edm.DateTimeOffset", "filterable": true, "sortable": true, "retrievable": true },
+    {
+      "name": "contentVector",
+      "type": "Collection(Edm.Single)",
+      "searchable": true,
+      "retrievable": false,
+      "stored": false,
+      "dimensions": 3072,
+      "vectorSearchProfile": "pms-hnsw-aoai"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "regulatory-corpus",
+      "description": "MDR 2017/745 (Art. 2, 10, 15, 83-92), MDCG-Leitlinien (u. a. MDCG 2023-3, 2022-21), UK MDR 2002 / MHRA PMS (SI 2024/1368), IMDRF-Terminologie, EUDAMED-Vigilance-Dokumentation.",
+      "extraFields": [
+        { "name": "regulation", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "article", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "jurisdiction", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true }
+      ]
+    },
+    {
+      "name": "product-knowledge",
+      "description": "Produktwissen: IFU, Risikomanagementakte (ISO 14971 Gefährdungen/Harms), PMS-Plan, SSCP, frühere FSCA/FSN.",
+      "extraFields": [
+        { "name": "deviceFamily", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "basicUdiDi", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "documentType", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true }
+      ]
+    },
+    {
+      "name": "literature",
+      "description": "Literatur- und Registerauswertungen (PubMed-Abstracts, Endoprothesenregister) – Signalquelle 'Literatur' (Konzept §4).",
+      "extraFields": [
+        { "name": "doi", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "publicationYear", "type": "Edm.Int32", "filterable": true, "sortable": true, "facetable": true, "retrievable": true },
+        { "name": "deviceFamily", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true }
+      ]
+    },
+    {
+      "name": "historical-signals",
+      "description": "Historische, pseudonymisierte Signale/Fälle mit IMDRF-Codes – aggregierte Seed-Profile (docType PROFILE) plus live aus Azure SQL gepushte Signale (docType SIGNAL, ohne Meldeentscheidung). Ähnlichkeitssuche für Triage/Duplikaterkennung und Bewertungskonsistenz.",
+      "extraFields": [
+        { "name": "docType", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "signalId", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "lotId", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "historical", "type": "Edm.Boolean", "filterable": true, "retrievable": true },
+        { "name": "contentHash", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "caseId", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "deviceFamily", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "udiDi", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "lotNumber", "type": "Edm.String", "filterable": true, "retrievable": true },
+        { "name": "imdrfCodes", "type": "Collection(Edm.String)", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "seriousness", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "reportable", "type": "Edm.Boolean", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "reportType", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "market", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+        { "name": "eventDate", "type": "Edm.DateTimeOffset", "filterable": true, "sortable": true, "retrievable": true }
+      ]
+    }
+  ],
+  "knowledgeSources": [
+    { "name": "ks-regulatory-corpus", "index": "regulatory-corpus", "description": "Regulatorischer Korpus MDR/MDCG/UK MDR/IMDRF.", "sourceDataFields": ["title", "url", "regulation", "article", "jurisdiction"] },
+    { "name": "ks-product-knowledge", "index": "product-knowledge", "description": "Produktwissen (IFU, Risikomanagement, PMS-Plan, FSCA).", "sourceDataFields": ["title", "url", "deviceFamily", "documentType"] },
+    { "name": "ks-literature", "index": "literature", "description": "Literatur und Registerdaten.", "sourceDataFields": ["title", "url", "doi", "publicationYear"] },
+    { "name": "ks-historical-signals", "index": "historical-signals", "description": "Historische Signale/Fälle inkl. IMDRF-Codes und Meldeentscheidungen.", "sourceDataFields": ["caseId", "deviceFamily", "imdrfCodes", "seriousness", "reportable", "reportType", "market"] }
+  ],
+  "knowledgeBases": [
+    {
+      "name": "kb-pms-regulatory",
+      "description": "Foundry IQ Knowledge Base für Meldepflicht-/Reportability-Agent und Report-Drafting-Agent (Rechtsgrundlagen + Präzedenzfälle).",
+      "knowledgeSources": ["ks-regulatory-corpus", "ks-historical-signals"]
+    },
+    {
+      "name": "kb-pms-product",
+      "description": "Foundry IQ Knowledge Base für Triage-, Kodierungs- und Trend-Agent (Produktwissen, Literatur, historische Signale).",
+      "knowledgeSources": ["ks-product-knowledge", "ks-literature", "ks-historical-signals"]
+    }
+  ]
+}

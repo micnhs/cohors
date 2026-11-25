@@ -1,0 +1,19 @@
+%% EUDAMED gateway: components and the two message paths (EUDAMED via AS4, national interim channels).
+%% Embedded in docs/implementation/eudamed-gateway.md
+flowchart LR
+  be["Backend<br/>(case, ledger)"] -- "POST /gateway/submissions<br/>X-API-Key" --> api["Gateway API<br/>/gateway"]
+  api --> pre["Pre-check<br/>actor, device, certificate"]
+  api --> map["Mapper<br/>canonical JSON to XML"]
+  map --> xsd["XSD validation<br/>pms-pilot-v0"]
+  xsd --> as4["AS4 client<br/>retry, backoff"]
+  xsd --> nat["Interim channels<br/>HPRA, MHRA MORE"]
+  as4 -- "SIMULATOR" --> msh["Simulator MSH<br/>/sim/as4/msh"]
+  as4 -- "PLAYGROUND,<br/>PRODUCTION" --> ap["Own access point<br/>(e.g. Domibus)"]
+  ap --> eu["EUDAMED<br/>access point"]
+  msh -- "Acknowledge" --> inb["AS4 inbound<br/>/gateway/as4/inbound"]
+  ap -- "Acknowledge" --> inb
+  adm["Simulator admin<br/>/sim/admin"] -. "faults" .-> msh
+  inb -- "signed callback" --> be
+  api --> ev[("Evidence store<br/>WORM, SHA-256")]
+  api --> db[("Submission store<br/>SQLite")]
+  api -.-> otel["OpenTelemetry<br/>gateway_ack_total"]

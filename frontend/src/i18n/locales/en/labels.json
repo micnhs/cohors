@@ -1,0 +1,408 @@
+{
+  "statusLabel": {
+    "RECEIVED": "Received",
+    "TRIAGED": "AI analysis running",
+    "AI_ASSESSED": "AI analysis running",
+    "AI_FAILED": "AI analysis failed",
+    "MEDICAL_REVIEW": "Medical Review",
+    "DEFERRED": "Deferred",
+    "INFO_REQUESTED": "Information requested",
+    "RA_REVIEW": "RA Review",
+    "CLOSED_NOT_REPORTABLE": "Closed – not reportable",
+    "REPORT_DRAFTED": "Report drafted",
+    "SUBMISSION_APPROVED": "Approved",
+    "SUBMITTED": "Submitted",
+    "ACKNOWLEDGED": "Acknowledged (ackCode)",
+    "SUBMISSION_FAILED": "Submission failed",
+    "CLOSED": "Closed"
+  },
+  "sourceLabel": {
+    "HOSPITAL": "Hospital / physician letter",
+    "LITERATURE": "Literature",
+    "AUTHORITY": "Authority / FSN",
+    "EUDAMED": "EUDAMED",
+    "QUALITY_TEST": "Internal QA test",
+    "PATIENT": "Patient report",
+    "SOCIAL_MEDIA": "Social media"
+  },
+  "jurisdictionLabel": {
+    "EU": "EU (MDR)",
+    "IE": "Ireland (HPRA)",
+    "GB": "Great Britain (UK MDR)",
+    "NI": "Northern Ireland (EU MDR / MHRA)"
+  },
+  "familyLabel": {
+    "HEART_VALVE": "Heart valve",
+    "STENT": "Stent",
+    "HIP": "Hip",
+    "KNEE": "Knee",
+    "SPINE": "Spine",
+    "ICD": "ICD"
+  },
+  "criticalityLabel": {
+    "SPHT": "Serious public health threat (2 days)",
+    "DEATH_OR_SERIOUS_DETERIORATION": "Death / unanticipated serious deterioration (10 days)",
+    "SERIOUS_INCIDENT": "Serious incident (15 days)",
+    "NON_SERIOUS": "Non-serious (trend input)",
+    "NOT_AN_INCIDENT": "Not an incident"
+  },
+  "criticalityShort": {
+    "SPHT": "SPHT · 2 d",
+    "DEATH_OR_SERIOUS_DETERIORATION": "Death/deter. · 10 d",
+    "SERIOUS_INCIDENT": "Serious · 15 d",
+    "NON_SERIOUS": "Non-serious",
+    "NOT_AN_INCIDENT": "Not an incident"
+  },
+  "harmLabel": {
+    "DEATH": "Death",
+    "SERIOUS_DETERIORATION": "Serious deterioration",
+    "INTERVENTION_REQUIRED": "Intervention required",
+    "NON_SERIOUS": "Non-serious",
+    "NONE": "No harm",
+    "UNKNOWN": "Unknown"
+  },
+  "causalityLabel": {
+    "NOT_RELATED": "Not related",
+    "POSSIBLE": "Possible",
+    "PROBABLE": "Probable",
+    "CAUSAL_RELATIONSHIP": "Causal relationship"
+  },
+  "reportTypeLabel": {
+    "MIR_INITIAL": "MIR initial report",
+    "MIR_FOLLOWUP": "MIR follow-up report",
+    "MIR_FINAL": "MIR final report",
+    "FSCA": "FSCA / FSN",
+    "TREND": "Trend report (MTR)",
+    "PSR": "PSR",
+    "PSUR": "PSUR"
+  },
+  "channelLabel": {
+    "EUDAMED": "EUDAMED (M2M/AS4)",
+    "HPRA": "HPRA (IE)",
+    "MHRA_MORE": "MHRA MORE (GB/NI)"
+  },
+  "roleLabel": {
+    "MedicalReviewer": "Medical Reviewer",
+    "RAReviewer": "RA Reviewer",
+    "PRRC": "PRRC",
+    "Auditor": "Auditor",
+    "QA": "QA",
+    "Admin": "Admin"
+  },
+  "medicalActionLabel": {
+    "ACCEPT": "Accept",
+    "ACCEPT_WITH_CHANGES": "Modify + accept",
+    "DEFER": "Defer (not directly relevant)",
+    "REQUEST_INFO": "Request information",
+    "REACTIVATE": "Resumed"
+  },
+  "deadlineTypeLabel": {
+    "VIGILANCE_REPORT": "Vigilance report",
+    "FOLLOW_UP": "Follow-up report",
+    "FSN_COMMENT": "FSN comment (48 h)",
+    "PSUR_CYCLE": "PSUR cycle",
+    "MASTERDATA_UPDATE": "Master data update (30 d)",
+    "TREND_REPORT": "Trend report"
+  },
+  "correlationKindLabel": {
+    "SIMILAR_CASE": "Similar historical case",
+    "SAME_LOT": "Same lot",
+    "SAME_IMDRF_CODE": "Same IMDRF code",
+    "LITERATURE": "Literature",
+    "AUTHORITY_NOTICE": "Authority notice / FSN"
+  },
+  "pipelineStepLabel": {
+    "EXTRACTION": "Extraction",
+    "INTAKE": "Signal intake",
+    "MEDICAL": "Medical assessment",
+    "VERIFIER": "Verifier (second opinion)",
+    "CORRELATION": "Correlation",
+    "RISK": "Risk & deadline"
+  },
+  "pipelineStatusLabel": {
+    "OK": "OK",
+    "FAILED": "Failed",
+    "SKIPPED": "Skipped",
+    "NOT_RUN": "Not run",
+    "RUNNING": "Running",
+    "MANUAL": "Manual"
+  },
+  "pipelineErrorTypeLabel": {
+    "SCHEMA_VALIDATION": "Schema validation",
+    "TIMEOUT": "Timeout",
+    "CONTENT_FILTER": "Content filter",
+    "RATE_LIMIT": "Rate limit",
+    "AUTH": "Authentication",
+    "NO_TEXT_LAYER": "No text layer",
+    "NO_SIGNAL": "No signal",
+    "JOB_LOST": "Job lost",
+    "SERVICE_ERROR": "Service error",
+    "UPSTREAM_FAILED": "Previous step failed",
+    "UNKNOWN": "Unknown error"
+  },
+  "extractionMethodLabel": {
+    "llm": "LLM",
+    "cu": "Content Understanding",
+    "text": "Text layer",
+    "manual": "Manual"
+  },
+  "aiRunKindLabel": {
+    "INITIAL": "Initial run",
+    "AI_RERUN": "AI re-assessment",
+    "PARTIAL_RERUN": "Partial re-assessment",
+    "EXTRACTION_RERUN": "Re-extraction"
+  },
+  "aiRunStatusLabel": {
+    "COMPLETED": "completed",
+    "FAILED": "failed",
+    "RUNNING": "running"
+  },
+  "rerunFromStepLabel": {
+    "INTAKE": "from signal intake",
+    "MEDICAL": "from medical assessment",
+    "CORRELATION": "from correlation",
+    "RISK": "from risk & deadline"
+  },
+  "signalLinkTypeLabel": {
+    "PRIMARY": "Initial report",
+    "FOLLOW_UP": "Follow-up information",
+    "DUPLICATE": "Duplicate"
+  },
+  "reportSection": {
+    "general": "General information",
+    "manufacturer": "Manufacturer",
+    "authorisedRepresentative": "Authorised representative",
+    "device": "Medical device",
+    "devices": "Medical devices",
+    "incident": "Incident",
+    "investigation": "Manufacturer investigation",
+    "fsca": "Field safety corrective action (FSCA / FSN)",
+    "trend": "Trend analysis",
+    "psr": "Periodic summary report",
+    "psur": "Periodic safety update report"
+  },
+  "reportField": {
+    "schemaVersion": "Schema version",
+    "reportType": "Report type",
+    "reportVersion": "Report version",
+    "previousReference": "EUDAMED reference of the initial report",
+    "reportId": "Report ID",
+    "caseNumber": "Manufacturer reference number",
+    "jurisdiction": "Jurisdiction",
+    "form": "Reporting form",
+    "generalComments": "General comments",
+    "name": "Name",
+    "country": "Country",
+    "srn": "Single Registration Number (SRN)",
+    "basicUdiDi": "Basic UDI-DI",
+    "udiDi": "UDI-DI",
+    "tradeName": "Trade name",
+    "model": "Model / catalogue number",
+    "deviceFamily": "Device family",
+    "riskClass": "Risk class",
+    "emdnCode": "EMDN code",
+    "legacyDevice": "Legacy device (MDD/AIMDD)",
+    "lotNumber": "Lot / batch number",
+    "notifiedBodyNumber": "Notified body number",
+    "certificateNumber": "Certificate number",
+    "awarenessDate": "Date of manufacturer awareness",
+    "incidentDate": "Date of incident",
+    "countryOfIncident": "Country of incident",
+    "seriousness": "Type of reportable incident",
+    "reportingTimelineDays": "Reporting timeline (days)",
+    "eventDescription": "Description of the incident",
+    "patientOutcome": "Health impact (patient outcome)",
+    "numberOfPatientsAffected": "Number of patients affected",
+    "patient": "Patient information",
+    "pseudonym": "Patient pseudonym",
+    "ageYears": "Age (years)",
+    "sex": "Sex",
+    "imdrfCodes": "IMDRF codes (Annex A/E/F)",
+    "A": "Annex A – Medical device problem",
+    "E": "Annex E – Health effect (clinical signs)",
+    "F": "Annex F – Health effect (impact)",
+    "preliminaryResults": "Manufacturer's preliminary results",
+    "causality": "Causal relationship (MDCG 2023-3)",
+    "similarIncidentsCount": "Number of similar incidents",
+    "correctiveAction": "Initial corrective / preventive actions",
+    "medicalTechnicalRationale": "Medical and technical rationale",
+    "actionType": "Type of action",
+    "reasonForFsca": "Reason for the FSCA",
+    "actionDescription": "Description of the action",
+    "countriesAffected": "Countries affected",
+    "lots": "Affected lots",
+    "fsn": "Field safety notice (FSN)",
+    "summary": "Summary",
+    "language": "Language",
+    "indicators": "Trend indicators (PMS plan)",
+    "indicatorId": "Indicator",
+    "imdrfCode": "IMDRF code",
+    "method": "Statistical method",
+    "threshold": "Threshold",
+    "observationWindow": "Observation window",
+    "start": "From",
+    "end": "To",
+    "baselineRate": "Baseline rate (per 1,000)",
+    "observedRate": "Observed rate (per 1,000)",
+    "eventCount": "Number of events",
+    "exposure": "Exposure (devices)",
+    "pValue": "p-value",
+    "confidenceIntervalLower": "95% confidence interval – lower",
+    "confidenceIntervalUpper": "95% confidence interval – upper",
+    "breach": "Statistically significant increase",
+    "pmsPlanVersion": "PMS plan version",
+    "series": "Time series",
+    "period": "Period",
+    "trendDescription": "Description of the trend",
+    "riskAssessment": "Risk assessment",
+    "actionsTaken": "Actions taken",
+    "countriesConcerned": "Countries concerned",
+    "lineageTag": "Data lineage",
+    "dataAsOf": "Data as of",
+    "statsVersion": "Statistics version",
+    "rulesetVersion": "Rule set version",
+    "kbSnapshot": "Knowledge base snapshot",
+    "agreementReference": "PSR agreement reference",
+    "coordinatingAuthority": "Coordinating competent authority",
+    "participatingCountries": "Participating countries",
+    "reportingPeriod": "Reporting period",
+    "numberOfEvents": "Number of events",
+    "cases": "Individual cases",
+    "caseReference": "Case reference",
+    "eventDate": "Event date",
+    "analysis": "Analysis",
+    "notifiedBody": "Notified body",
+    "number": "Number",
+    "leadingBasicUdiDi": "Leading Basic UDI-DI",
+    "salesVolume": "Sales volume by market (sect. 4)",
+    "populationEstimate": "Estimated patient population",
+    "incidentSummary": "Incidents by IMDRF code (sect. 5)",
+    "term": "Term",
+    "serious": "Serious",
+    "count": "Count",
+    "seriousIncidents": "Serious incidents (sect. 5)",
+    "nonSeriousIncidents": "Non-serious incidents",
+    "trendSummary": "Trend reports (sect. 6)",
+    "fscaSummary": "Field safety corrective actions (sect. 7)",
+    "capaSummary": "Corrective and preventive actions (sect. 8)",
+    "literatureSummary": "Literature review (sect. 9)",
+    "pmcfSummary": "Post-market clinical follow-up (sect. 10)",
+    "benefitRiskConclusion": "Benefit-risk conclusion (sect. 11)",
+    "approvedBy": "Approved by",
+    "role": "Role",
+    "at": "Date",
+    "userId": "User"
+  },
+  "reportEnum": {
+    "seriousness": {
+      "SERIOUS_PUBLIC_HEALTH_THREAT": "Serious public health threat",
+      "DEATH": "Death",
+      "SERIOUS_DETERIORATION": "Unanticipated serious deterioration in state of health",
+      "OTHER_SERIOUS": "Other serious incident",
+      "NON_SERIOUS": "Non-serious incident"
+    },
+    "causality": {
+      "NOT_RELATED": "Not related",
+      "POSSIBLE": "Possible",
+      "PROBABLE": "Probable",
+      "CAUSAL_RELATIONSHIP": "Causal relationship",
+      "UNDER_INVESTIGATION": "Under investigation"
+    },
+    "patientOutcome": {
+      "DEATH": "Death",
+      "LIFE_THREATENING": "Life-threatening illness or injury",
+      "PERMANENT_IMPAIRMENT": "Permanent impairment of a body structure or function",
+      "SURGICAL_INTERVENTION": "Medical or surgical intervention",
+      "HOSPITALISATION": "Hospitalisation or prolongation of hospitalisation",
+      "MEDICAL_INTERVENTION_TO_PREVENT": "Intervention to prevent serious deterioration",
+      "SERIOUS": "Serious deterioration of health",
+      "NON_SERIOUS": "Non-serious",
+      "NONE": "No health impact"
+    },
+    "sex": {
+      "M": "Male",
+      "F": "Female",
+      "MALE": "Male",
+      "FEMALE": "Female",
+      "D": "Diverse",
+      "U": "Unknown",
+      "UNKNOWN": "Unknown"
+    },
+    "jurisdiction": {
+      "EU": "EU (EUDAMED)",
+      "IE": "Ireland (HPRA)",
+      "GB": "Great Britain (MHRA)",
+      "NI": "Northern Ireland (MHRA)"
+    },
+    "reportStatus": {
+      "DRAFT": "Draft",
+      "APPROVED": "Approved (PRRC)",
+      "SUBMITTED": "Submitted – awaiting acknowledgement",
+      "ACKNOWLEDGED": "Acknowledged",
+      "FAILED": "Failed"
+    },
+    "reportType": {
+      "MIR_INITIAL": "MIR – initial report",
+      "MIR_FOLLOWUP": "MIR – follow-up report",
+      "MIR_FINAL": "MIR – final report",
+      "FSCA": "FSCA report",
+      "TREND": "Trend report (MTR)",
+      "PSR": "Periodic summary report (PSR)",
+      "PSUR": "Periodic safety update report (PSUR)"
+    },
+    "form": {
+      "MIR_7_3_1": "EU MIR form 7.3.1",
+      "MHRA_GB_MIR": "MHRA MIR form (GB)"
+    },
+    "actionType": {
+      "RECALL": "Recall",
+      "MODIFICATION": "Device modification",
+      "ADVICE": "Advice on use",
+      "EXCHANGE": "Exchange",
+      "DESTRUCTION": "Destruction",
+      "RETROFIT": "Retrofit"
+    },
+    "method": {
+      "POISSON_EXACT": "Poisson exact test",
+      "POISSON": "Poisson exact test",
+      "CUSUM": "CUSUM",
+      "THRESHOLD": "Fixed threshold",
+      "PRR": "Proportional reporting ratio (PRR)"
+    },
+    "riskClass": {
+      "III": "Class III",
+      "IIb": "Class IIb",
+      "IIa": "Class IIa",
+      "I": "Class I"
+    }
+  },
+  "ruleDeadlineLabel": {
+    "SPHT": "SPHT (2 days)",
+    "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION": "Death / unanticipated serious deterioration (10 days)",
+    "OTHER_SERIOUS_INCIDENT": "Other serious incident (15 days)",
+    "TREND": "Trend report",
+    "FSCA": "FSCA",
+    "FOLLOW_UP": "Follow-up report",
+    "FSN_COMMENT": "FSN comment (48 h)",
+    "PSUR_CYCLE": "PSUR cycle",
+    "MASTERDATA_UPDATE": "Master data update (30 d)"
+  },
+  "ruleCategoryLabel": {
+    "SPHT": "Serious public health threat",
+    "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION": "Death / unanticipated serious deterioration",
+    "OTHER_SERIOUS_INCIDENT": "Other serious incident",
+    "NON_SERIOUS_INCIDENT": "Non-serious incident",
+    "EXPECTED_SIDE_EFFECT": "Expected side effect",
+    "TREND": "Trend",
+    "INSUFFICIENT_INFORMATION": "Insufficient information",
+    "NOT_DEVICE_RELATED": "Not device-related",
+    "NO_INDIVIDUAL_INCIDENT": "No individual incident"
+  },
+  "reportabilityTendencyLabel": {
+    "REPORTABLE": "Reportable",
+    "TREND_ONLY": "Trend only",
+    "NOT_REPORTABLE": "Not reportable",
+    "UNCLEAR": "Unclear",
+    "NO_INDIVIDUAL_INCIDENT": "No individual incident"
+  }
+}

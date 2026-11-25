@@ -1,0 +1,29 @@
+{
+  "sampleId": "S07-PATIENT-SCHMERZ",
+  "scenario": "patient",
+  "conceptRef": "Konzept Kap. 12 Nr. 7",
+  "expected": {
+    "criticality": "NON_SERIOUS",
+    "note": "Trend-Input"
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "PATIENT",
+    "jurisdiction": "IE",
+    "country": "IE",
+    "reporter": "Patientenportal",
+    "title": "Patientenmeldung: Schmerzen seit Knie-OP",
+    "narrative": "Ich habe seit der Knie-Operation (Lorvinta) vor einem Jahr immer wieder leichte Schmerzen beim Treppensteigen. Kein Krankenhausaufenthalt, Physiotherapie hilft etwas.",
+    "device": {
+      "tradeName": "Lorvinta",
+      "udiDi": "05391234500048"
+    },
+    "patient": {
+      "ageYears": 66,
+      "sex": "F"
+    },
+    "externalRef": "S07-PATIENT-SCHMERZ"
+  }
+}

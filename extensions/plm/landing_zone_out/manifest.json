@@ -1,0 +1,90 @@
+{
+  "generator": "extensions/plm/generate_plm_testdata.py",
+  "version": "0.1.0",
+  "seed": 20251114,
+  "dataOrigin": "SYNTHETIC",
+  "schema": "plm",
+  "asOf": {
+    "initial": "2025-11-14T18:00:00",
+    "incremental": "2025-11-17T09:30:00"
+  },
+  "rowCounts": {
+    "supplier": {
+      "initial": 4,
+      "incremental": 0
+    },
+    "material": {
+      "initial": 5,
+      "incremental": 0
+    },
+    "part": {
+      "initial": 11,
+      "incremental": 0
+    },
+    "part_revision": {
+      "initial": 12,
+      "incremental": 2
+    },
+    "bom_line": {
+      "initial": 13,
+      "incremental": 0
+    },
+    "process_parameter": {
+      "initial": 8,
+      "incremental": 0
+    },
+    "change_item": {
+      "initial": 4,
+      "incremental": 1
+    },
+    "change_effectivity": {
+      "initial": 3,
+      "incremental": 0
+    },
+    "change_affected_item": {
+      "initial": 3,
+      "incremental": 0
+    },
+    "design_verification": {
+      "initial": 5,
+      "incremental": 0
+    },
+    "document_ref": {
+      "initial": 7,
+      "incremental": 0
+    },
+    "risk_ref": {
+      "initial": 7,
+      "incremental": 0
+    }
+  },
+  "files": {
+    "LandingZone/_partnerEvents.json": "255efc423b0368d0fd536401cd376b7bc3f44bb276305f6488b690bb2083d7c7",
+    "LandingZone/plm.schema/bom_line/00000000000000000001.csv": "5887f5e8f19188ccce50fabfcbb8fd725f9039a1559c7d9ff32a61b56a6edaa2",
+    "LandingZone/plm.schema/bom_line/_metadata.json": "c7cfde04f367e7df2140aa8e81a9eba86d10ceaf886bc2c2c0a8e55c2b5c11de",
+    "LandingZone/plm.schema/change_affected_item/00000000000000000001.csv": "185dfea79efe7f3d2217b80dd3838fb6b2e36ec97ad9c7867dccb568338d96d5",
+    "LandingZone/plm.schema/change_affected_item/_metadata.json": "269e29acaad00d70b8b9a3a215b6e3a4c3f074a77be0fbf94b8ed75bae14fc40",
+    "LandingZone/plm.schema/change_effectivity/00000000000000000001.csv": "c99a8150d9147bb6722f8389e04cc81eca5d1fa184e3025220f0e63f64261696",
+    "LandingZone/plm.schema/change_effectivity/_metadata.json": "5c697e9afb78d0a2d4682fc9a79d26c2fac11d5aba26e070bbec54e2b82a8c95",
+    "LandingZone/plm.schema/change_item/00000000000000000001.csv": "077537acb60eb1c67c1ae5ecf1c0c4edce912a04536096304a61157cca4f0fe6",
+    "LandingZone/plm.schema/change_item/00000000000000000002.csv": "ec4b441a583ebf927ecb49548c8a573279af09635762d9806e8404379053419f",
+    "LandingZone/plm.schema/change_item/_metadata.json": "577b8f22473fc3b6a3272033829f7e850d63f6ec9becfd168b84be4121b9baf7",
+    "LandingZone/plm.schema/design_verification/00000000000000000001.csv": "20b4a69f45c8f07b36581299426a6f400bd0dc551d0120c2569631bb609774b5",
+    "LandingZone/plm.schema/design_verification/_metadata.json": "5fe420818821d07139cc8a32beecb3fbaf90899a0a7def7ff3a452d881ea38c4",
+    "LandingZone/plm.schema/document_ref/00000000000000000001.csv": "0dad626efad3bceb6ea2c127d2afc825f56974872bfa1a3b99de693460980943",
+    "LandingZone/plm.schema/document_ref/_metadata.json": "9e8f37f4f9f8639499ce607d6c32a40a7930d09a51502ad9c0a2057be29896cd",
+    "LandingZone/plm.schema/material/00000000000000000001.csv": "0785a0d98382f7daa745e44d0c56b1686feada49e69321d1114d1f488975cdae",
+    "LandingZone/plm.schema/material/_metadata.json": "8f15cd5f4e867500adbfae5c6b7401716b6c1c370b6b92ad79406fbebeab8419",
+    "LandingZone/plm.schema/part/00000000000000000001.csv": "da6b6a8a4e1b2aa3a0865fb824ef114e927ee2f07154c12229341673b4658413",
+    "LandingZone/plm.schema/part/_metadata.json": "e296a6eda3a61d592f85add4414b3d783991101c87fd7cc600c00bb8975a1620",
+    "LandingZone/plm.schema/part_revision/00000000000000000001.csv": "2fdc962349d6c6798f31dac17839abdd9fef05d7db6a8439ef6b6758831ae373",
+    "LandingZone/plm.schema/part_revision/00000000000000000002.csv": "6d2f33acb266d40509916cc5c597db834fc24f09d0a6e69a28807234b4e3181f",
+    "LandingZone/plm.schema/part_revision/_metadata.json": "af13f54c8e43a7c402e69dc1de685921b8ef83f947e0e1191700c39403f56d61",
+    "LandingZone/plm.schema/process_parameter/00000000000000000001.csv": "2f29a2f1ac3ba3aaf464b4a1dc71d17c6a6e0cc5343c070d80a0c42314e9fbc9",
+    "LandingZone/plm.schema/process_parameter/_metadata.json": "f99c6b37da6368f28e304e0bb2948b0006487bbc1ecdebef436f3e8c9df467e8",
+    "LandingZone/plm.schema/risk_ref/00000000000000000001.csv": "c50c79ce82132501e65d5e8147be9d0bf8c10dda16a67b3b59ab27a4e1d6a0ba",
+    "LandingZone/plm.schema/risk_ref/_metadata.json": "4ad39694e55f3310330e05fb515d338dccee1589d5181391edea7b1106a15b19",
+    "LandingZone/plm.schema/supplier/00000000000000000001.csv": "3023438b5f7b83d1963e32c827c24bd187e404d0168445fb2687eb9f1ecd9024",
+    "LandingZone/plm.schema/supplier/_metadata.json": "dd5c0062f2cae5acbb4152d62f51f1baa7233ce1e5dd93e7a68994b5ec2be72d"
+  }
+}

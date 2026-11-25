@@ -1,0 +1,47 @@
+table dim_lot
+	lineageTag: b0cfd407-3dba-93f4-c605-917db77748c6
+	sourceLineageTag: [pms_ontology].[dim_lot]
+
+	column lot_id
+		dataType: string
+		lineageTag: 078df4c8-64a2-dc84-c50d-9c4ea7259f85
+		sourceColumn: lot_id
+		sourceLineageTag: lot_id
+
+	column device_id
+		dataType: string
+		lineageTag: 483374d8-abd9-f397-0787-3351645a6063
+		sourceColumn: device_id
+		sourceLineageTag: device_id
+
+	column lot_number
+		dataType: string
+		lineageTag: 8d0c0ad5-54bc-df7d-4e2f-8eb071a2e1a9
+		sourceColumn: lot_number
+		sourceLineageTag: lot_number
+
+	column udi_pi
+		dataType: string
+		lineageTag: 6bdd745d-9526-addc-2304-2aeaf639d28c
+		sourceColumn: udi_pi
+		sourceLineageTag: udi_pi
+
+	column manufacturing_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6ae9dfa6-487b-8783-4d07-d1dc98c2f953
+		sourceColumn: manufacturing_date
+		sourceLineageTag: manufacturing_date
+
+	column device_family
+		dataType: string
+		lineageTag: 52a9e2c3-8f21-6be6-2cd8-db84d0cd7ca9
+		sourceColumn: device_family
+		sourceLineageTag: device_family
+
+	partition dim_lot = entity
+		mode: directLake
+		source
+			entityName: dim_lot
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

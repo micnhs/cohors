@@ -1,0 +1,5 @@
+supplier_id,name,country,qualification_status,data_origin,source_modified_at
+SUP-EXCO-GAL,"Example Cardio-Ortho Ltd, Werk Galway",IE,INTERNAL,SYNTHETIC,2025-11-14T16:48:00
+SUP-EXAMPLE-TIFORGE,Example Titanium Forgings Ltd,GB,QUALIFIED,SYNTHETIC,2025-11-14T14:51:00
+SUP-EXAMPLE-COAT,Example Surface Coatings GmbH,DE,QUALIFIED,SYNTHETIC,2025-11-14T16:01:00
+SUP-EXAMPLE-BEARING,Example Bearing Inserts BV,NL,QUALIFIED,SYNTHETIC,2025-11-14T14:23:00

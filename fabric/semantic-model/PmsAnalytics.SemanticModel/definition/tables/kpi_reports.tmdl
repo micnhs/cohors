@@ -1,0 +1,71 @@
+/// Regulatory reports per type and status (MIR, FSCA, MTR, PSR, PSUR); evaluation cases excluded
+table kpi_reports
+	lineageTag: 68c6e5f5-33e9-4a41-ab53-4c3007a9c7da
+
+	measure 'Report Count' = SUM ( kpi_reports[reports] )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: ab16c050-254e-4c78-a93c-84f83b5c7a51
+
+	measure 'Approved Reports' = SUM ( kpi_reports[approved] )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: 4f5a2003-9e16-4dd8-a088-23d5218aebb0
+
+	measure 'MIR Reports' = CALCULATE ( [Report Count], LEFT ( kpi_reports[report_type], 3 ) = "MIR" )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: 5f3d85c3-d3c2-4cf1-a73e-129e9ae2f447
+
+	measure 'FSCA Reports' = CALCULATE ( [Report Count], kpi_reports[report_type] = "FSCA" )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: 1a4abf4c-efde-4e68-93a8-f9b59cb1d062
+
+	measure 'Trend Reports (MTR)' = CALCULATE ( [Report Count], kpi_reports[report_type] = "TREND" )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: 174e80b4-1d1c-453f-b463-171439e61bed
+
+	measure 'PSR Reports' = CALCULATE ( [Report Count], kpi_reports[report_type] = "PSR" )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: c9533735-f0d6-4c99-ab71-32c77f693ec1
+
+	measure 'PSUR Reports' = CALCULATE ( [Report Count], kpi_reports[report_type] = "PSUR" )
+		formatString: #,0
+		displayFolder: 4 Reporting
+		lineageTag: 5d64dd06-c823-4ff4-9303-fcc03eccc1d5
+
+	column report_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: report_type
+		lineageTag: e373decf-dc12-45b1-90ca-68ec6ac0fd6c
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+		lineageTag: 0b2edc80-fbdb-47d9-bd50-6a8e6c1b8157
+
+	column reports
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: reports
+		lineageTag: db62c948-7e02-41ab-94f7-cf2bc8b0c1f1
+
+	column approved
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: approved
+		lineageTag: ce40a34d-dd33-4207-8bb9-1b4deb5c392c
+
+	partition kpi_reports = entity
+		mode: directLake
+		source
+			entityName: v_kpi_reports
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

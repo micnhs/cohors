@@ -1,0 +1,17 @@
+flowchart LR
+  PRF["Model profile per agent<br/>model and reasoning effort,<br/>code default or configuration"] -. "not gated" .-> AGT["Agents"]
+  REV["Reviewer corrects a proposal<br/>with a reason"] --> JOB["Pattern job<br/>at least 3 cases by default"]
+  JOB -- "reviewer stricter on<br/>category or deadline" --> RUL["Proposal: rule<br/>may only tighten"]
+  JOB -- "other fields,<br/>or reviewer laxer" --> HNT["Proposal: prompt hint<br/>never a rule"]
+  RUL --> RVW["Review started with a note<br/>QA, RA reviewer or administrator"]
+  HNT --> RVW
+  RVW --> APR{"Four-eyes approval<br/>QA or RA reviewer, not who<br/>ran the job or started the review"}
+  RVW -. "optional,<br/>until release" .-> SHD["Shadow mode<br/>recent cases, fields compared"]
+  APR --> GATE{"Evaluation gate<br/>candidate vs production,<br/>same isolation boundary"}
+  GOLD[("Gold set<br/>versioned, with twin cases")] --> GATE
+  GATE -- "FAILED" --> BLK["Release blocked"]
+  GATE -- "PASSED" --> REL["Release<br/>QA or RA reviewer"]
+  REL --> OVL["Overlay<br/>released rules and hints"]
+  OVL --> AGT
+  AGT -- "model, effort, prompt hash,<br/>rule-set version per run" --> LED[("Ledger<br/>ADR-004")]
+  REL -- "every step with justification" --> LED

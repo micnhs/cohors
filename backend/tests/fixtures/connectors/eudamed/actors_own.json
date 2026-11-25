@@ -1,0 +1,26 @@
+{
+ "_comment": "FICTIONAL actor in the schema of the EUDAMED public data API (/actors); contains FAKE personal fields to test PII stripping.",
+ "value": [
+  {
+   "ACTOR_ID": "IE-MF-000012345",
+   "NAME": "Example Cardio-Ortho Limited",
+   "ABBREVIATED_NAME": null,
+   "STATUS": "Active",
+   "ACTOR_TYPE": "Manufacturer",
+   "VERSION": 3.0,
+   "ACT_COUNTRY_NAME": "Ireland",
+   "ACT_COUNTRY_ISO2_CODE": "IE",
+   "ACT_COUNTRY_TYPE": "EU_MEMBER_STATE",
+   "ACT_EMAIL": "vigilance@example.invalid",
+   "ACT_TELEPHONE": "+353 1 000 0000",
+   "ACT_WEBSITE": null,
+   "ACT_ADDR_STREET_NAME": "Fictional Road",
+   "ACT_ADDR_POSTAL_ZONE": "D00",
+   "ACT_ADDR_CITY_NAME": "Dublin",
+   "ACT_ADDR_COUNTRY_CODE": "IE",
+   "PRRC_FIRST_NAME": "Erika (fiktiv)",
+   "PRRC_FAMILY_NAME": "Muster (fiktiv)",
+   "EUROPEAN_VAT_NUMBER": "IE0000000X"
+  }
+ ]
+}

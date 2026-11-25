@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Synthetischer Testfeed: Kundeninformationen von Herstellern zu Medizinprodukten</title>
+    <link>https://www.bfarm.de</link>
+    <description>Synthetische Testdaten im Aufbau eines BfArM-RSS-Feeds zu Kundeninformationen; Inhalte fiktiv</description>
+    <language>de-de</language>
+    <copyright>Synthetische Testdaten (PMS-Pilot), keine Übernahme von BfArM-Inhalten</copyright>
+   <managingEditor>pms-test@example.org (PMS-Pilot Testdaten)</managingEditor>
+    <webMaster>pms-test@example.org (PMS-Pilot Testdaten)</webMaster>
+    <category>Newspapers</category>
+    <generator>PMS-Pilot fixture</generator>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <ttl>60</ttl>
+<item>
+   <title>Dringende Sicherheitsinformation zu Laborzentrifuge LZ-12 (fiktiv) von Muster Labortechnik M&#252;nchen GmbH (fiktiv)</title>
+   <link>https://www.bfarm.de/SharedDocs/Kundeninfos/DE/10/2026/99901-26_kundeninfo_de.html</link>
+   <pubDate>Thu, 19 Nov 2026 09:00:00 +0100</pubDate>
+   <description>Fiktive Testmeldung; Einzelheiten im verlinkten Herstellerschreiben.</description>
+</item>
+<item>
+   <title>Dringende Sicherheitsinformation zu N&#228;hrmedium NM-11, 11 ml, 10 St&#252;ck (fiktiv) von Beispiel N&#228;hrmedien AG (fiktiv)</title>
+   <link>https://www.bfarm.de/SharedDocs/Kundeninfos/DE/08/2026/99902-26_kundeninfo_de.html</link>
+   <pubDate>Thu, 19 Nov 2026 09:00:00 +0100</pubDate>
+   <description>Fiktive Testmeldung; Einzelheiten im verlinkten Herstellerschreiben.</description>
+</item>
+<item>
+   <title>Dringende Sicherheitsinformation zu Urin-Teststreifen UT-5 (fiktiv) von Probe Teststreifen Inc. (fiktiv)</title>
+   <link>https://www.bfarm.de/SharedDocs/Kundeninfos/DE/08/2026/99903-26_kundeninfo_de.html</link>
+   <pubDate>Wed, 18 Nov 2026 09:00:00 +0100</pubDate>
+   <description>Fiktive Testmeldung; Einzelheiten im verlinkten Herstellerschreiben.</description>
+</item>
+<item>
+   <title>Dringende Sicherheitsinformation zu Beispielstent TBY (fiktiv) von Beispiel Stenttechnik GmbH (fiktiv)</title>
+   <link>https://www.bfarm.de/SharedDocs/Kundeninfos/DE/11/2026/99904-26_kundeninfo_de.html</link>
+   <pubDate>Mon, 26 Oct 2026 09:00:00 +0100</pubDate>
+   <description>Fiktive Testmeldung nach Vorbild einer öffentlichen Kundeninformation; Einzelheiten im verlinkten Herstellerschreiben.</description>
+</item>
+</channel>
+</rss>

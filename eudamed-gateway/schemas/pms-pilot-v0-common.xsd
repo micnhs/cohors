@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PMS pilot schema "pms-pilot-v0" - shared types.
+  Authored for the PMS pilot. NOT an official EUDAMED DTX XSD: the vigilance XSDs are not yet published
+  (RefArch OI-EUD-02). Structure follows MIR form 7.3.1 sections and the EUDAMED DTX conventions
+  (explicit schema version in every XML file).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pms="urn:eu:pms-pilot:v0"
+           targetNamespace="urn:eu:pms-pilot:v0"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified"
+           version="pms-pilot-v0">
+
+  <xs:attribute name="schemaVersion">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="pms-pilot-v0"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+
+  <xs:simpleType name="NonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="4000"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LongText">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="20000"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SrnType">
+    <xs:annotation><xs:documentation>Single Registration Number, e.g. IE-MF-000012345</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{2}-(MF|AR|IM|PR|SP)-[0-9]{9}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CountryCode">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="JurisdictionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="EU"/>
+      <xs:enumeration value="IE"/>
+      <xs:enumeration value="GB"/>
+      <xs:enumeration value="NI"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ActorRole">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MF"/>
+      <xs:enumeration value="AR"/>
+      <xs:enumeration value="IM"/>
+      <xs:enumeration value="PR"/>
+      <xs:enumeration value="NB"/>
+      <xs:enumeration value="UKRP"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SubmitterRole">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MANUFACTURER"/>
+      <xs:enumeration value="AUTHORISED_REPRESENTATIVE"/>
+      <xs:enumeration value="UK_RESPONSIBLE_PERSON"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RiskClass">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="I"/>
+      <xs:enumeration value="IIa"/>
+      <xs:enumeration value="IIb"/>
+      <xs:enumeration value="III"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ImdrfAnnex">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-G]"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ImdrfCodeValue">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-G][0-9]{2,6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="ImdrfCodeType">
+    <xs:simpleContent>
+      <xs:extension base="pms:ImdrfCodeValue">
+        <xs:attribute name="annex" type="pms:ImdrfAnnex" use="required"/>
+        <xs:attribute name="term" type="xs:string" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="ImdrfCodesType">
+    <xs:sequence>
+      <xs:element name="imdrfCode" type="pms:ImdrfCodeType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AddressType">
+    <xs:sequence>
+      <xs:element name="street" type="xs:string" minOccurs="0"/>
+      <xs:element name="city" type="xs:string" minOccurs="0"/>
+      <xs:element name="postalCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="country" type="pms:CountryCode"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ActorRefType">
+    <xs:sequence>
+      <xs:element name="srn" type="pms:SrnType" minOccurs="0"/>
+      <xs:element name="actorCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="role" type="pms:ActorRole"/>
+      <xs:element name="name" type="pms:NonEmptyString"/>
+      <xs:element name="address" type="pms:AddressType" minOccurs="0"/>
+      <xs:element name="email" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DeviceRefType">
+    <xs:annotation><xs:documentation>MIR 7.3.1 section 2: (Master) UDI-DI, Basic UDI-DI or EUDAMED DI/ID, legacy flag</xs:documentation></xs:annotation>
+    <xs:sequence>
+      <xs:element name="basicUdiDi" type="xs:string" minOccurs="0"/>
+      <xs:element name="udiDi" type="xs:string" minOccurs="0"/>
+      <xs:element name="eudamedDi" type="xs:string" minOccurs="0"/>
+      <xs:element name="udiIssuingEntity" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="GS1"/>
+            <xs:enumeration value="HIBCC"/>
+            <xs:enumeration value="ICCBBA"/>
+            <xs:enumeration value="IFA"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="tradeName" type="pms:NonEmptyString" minOccurs="0">
+        <xs:annotation><xs:documentation>Required by the mapper; may only be absent in an incomplete initial/follow-up MIR (Art. 87(6) MDR, see IncompleteReportType)</xs:documentation></xs:annotation>
+      </xs:element>
+      <xs:element name="model" type="xs:string" minOccurs="0"/>
+      <xs:element name="deviceFamily" type="xs:string" minOccurs="0"/>
+      <xs:element name="riskClass" type="pms:RiskClass" minOccurs="0"/>
+      <xs:element name="emdnCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="gmdnCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="legacyDevice" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="lotNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="serialNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="udiPi" type="xs:string" minOccurs="0"/>
+      <xs:element name="manufactureDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="implantDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="explantDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="notifiedBodyNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="certificateNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="ukApprovedBodyNumber" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DeviceListType">
+    <xs:sequence>
+      <xs:element name="device" type="pms:DeviceRefType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PeriodType">
+    <xs:sequence>
+      <xs:element name="start" type="xs:date"/>
+      <xs:element name="end" type="xs:date"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CountryListType">
+    <xs:sequence>
+      <xs:element name="country" type="pms:CountryCode" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AdministrativeInformationType">
+    <xs:annotation><xs:documentation>MIR 7.3.1 section 1 (administrative information); reused by all report types</xs:documentation></xs:annotation>
+    <xs:sequence>
+      <xs:element name="reportId" type="pms:NonEmptyString"/>
+      <xs:element name="reportVersion" type="xs:positiveInteger"/>
+      <xs:element name="manufacturerReference" type="xs:string" minOccurs="0"/>
+      <xs:element name="previousReference" type="xs:string" minOccurs="0"/>
+      <xs:element name="jurisdiction" type="pms:JurisdictionType"/>
+      <xs:element name="recipientAuthority" type="xs:string" minOccurs="0"/>
+      <xs:element name="dateOfReport" type="xs:date"/>
+      <xs:element name="submitterRole" type="pms:SubmitterRole"/>
+      <xs:element name="correlationId" type="xs:string" minOccurs="0"/>
+      <xs:element name="incompleteReport" type="pms:IncompleteReportType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="IncompleteReportType">
+    <xs:annotation><xs:documentation>Incomplete initial report approved by the PRRC (Art. 87(6) MDR); the complete report follows</xs:documentation></xs:annotation>
+    <xs:sequence>
+      <xs:element name="missingField" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ContactType">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="role" type="xs:string" minOccurs="0"/>
+      <xs:element name="email" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

@@ -1,0 +1,649 @@
+[
+  {
+    "key": "general",
+    "title": "General information",
+    "fields": [
+      {
+        "key": "caseNumber",
+        "label": "Manufacturer reference number",
+        "value": "PMS-2026-00001",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": true
+      },
+      {
+        "key": "form",
+        "label": "Reporting form",
+        "value": "MIR_7_3_1",
+        "multiline": false,
+        "type": "enum",
+        "group": null,
+        "readOnly": false,
+        "enum": "form",
+        "options": [
+          {
+            "value": "MIR_7_3_1",
+            "label": "EU MIR form 7.3.1"
+          },
+          {
+            "value": "MHRA_GB_MIR",
+            "label": "MHRA MIR form (GB)"
+          }
+        ],
+        "display": "EU MIR form 7.3.1"
+      },
+      {
+        "key": "generalComments",
+        "label": "General comments",
+        "value": "",
+        "multiline": true,
+        "type": "multiline",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "jurisdiction",
+        "label": "Jurisdiction",
+        "value": "IE",
+        "multiline": false,
+        "type": "enum",
+        "group": null,
+        "readOnly": false,
+        "enum": "jurisdiction",
+        "options": [
+          {
+            "value": "EU",
+            "label": "EU (EUDAMED)"
+          },
+          {
+            "value": "IE",
+            "label": "Ireland (HPRA)"
+          },
+          {
+            "value": "GB",
+            "label": "Great Britain (MHRA)"
+          },
+          {
+            "value": "NI",
+            "label": "Northern Ireland (MHRA)"
+          }
+        ],
+        "display": "Ireland (HPRA)"
+      },
+      {
+        "key": "reportId",
+        "label": "Report ID",
+        "value": "cda72c6f-2617-4781-a879-dbf26ec6f176",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": true
+      },
+      {
+        "key": "reportType",
+        "label": "Report type",
+        "value": "MIR_INITIAL",
+        "multiline": false,
+        "type": "enum",
+        "group": null,
+        "readOnly": true,
+        "enum": "reportType",
+        "options": [
+          {
+            "value": "MIR_INITIAL",
+            "label": "MIR – initial report"
+          },
+          {
+            "value": "MIR_FOLLOWUP",
+            "label": "MIR – follow-up report"
+          },
+          {
+            "value": "MIR_FINAL",
+            "label": "MIR – final report"
+          },
+          {
+            "value": "FSCA",
+            "label": "FSCA report"
+          },
+          {
+            "value": "TREND",
+            "label": "Trend report (MTR)"
+          },
+          {
+            "value": "PSR",
+            "label": "Periodic summary report (PSR)"
+          },
+          {
+            "value": "PSUR",
+            "label": "Periodic safety update report (PSUR)"
+          }
+        ],
+        "display": "MIR – initial report"
+      },
+      {
+        "key": "reportVersion",
+        "label": "Report version",
+        "value": "1",
+        "multiline": false,
+        "type": "number",
+        "group": null,
+        "readOnly": true
+      },
+      {
+        "key": "schemaVersion",
+        "label": "Schema version",
+        "value": "pms-pilot-v0",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": true
+      }
+    ]
+  },
+  {
+    "key": "authorisedRepresentative",
+    "title": "Authorised representative",
+    "fields": [
+      {
+        "key": "authorisedRepresentative.country",
+        "label": "Country",
+        "value": "DE",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "authorisedRepresentative.name",
+        "label": "Name",
+        "value": "Aurelis EU Representative GmbH (fiktiv)",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "authorisedRepresentative.srn",
+        "label": "Single Registration Number (SRN)",
+        "value": "DE-AR-000098765",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      }
+    ]
+  },
+  {
+    "key": "device",
+    "title": "Medical device",
+    "fields": [
+      {
+        "key": "device.basicUdiDi",
+        "label": "Basic UDI-DI",
+        "value": "B-UDI-IEMF-AVTX",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "device.certificateNumber",
+        "label": "Certificate number",
+        "value": "NB9901-TD-2024-0101",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "device.deviceFamily",
+        "label": "Device family",
+        "value": "Heart Valve",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "device.emdnCode",
+        "label": "EMDN code",
+        "value": "P070201",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "device.legacyDevice",
+        "label": "Legacy device (MDD/AIMDD)",
+        "value": "false",
+        "multiline": false,
+        "type": "boolean",
+        "group": null,
+        "readOnly": false,
+        "display": "No"
+      },
+      {
+        "key": "device.lotNumber",
+        "label": "Lot / batch number",
+        "value": "AVTX-2025-031",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "device.model",
+        "label": "Model / catalogue number",
+        "value": "AVTX-26",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "device.notifiedBodyNumber",
+        "label": "Notified body number",
+        "value": "9901",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "device.riskClass",
+        "label": "Risk class",
+        "value": "III",
+        "multiline": false,
+        "type": "enum",
+        "group": null,
+        "readOnly": false,
+        "enum": "riskClass",
+        "options": [
+          {
+            "value": "III",
+            "label": "Class III"
+          },
+          {
+            "value": "IIb",
+            "label": "Class IIb"
+          },
+          {
+            "value": "IIa",
+            "label": "Class IIa"
+          },
+          {
+            "value": "I",
+            "label": "Class I"
+          }
+        ],
+        "display": "Class III"
+      },
+      {
+        "key": "device.tradeName",
+        "label": "Trade name",
+        "value": "AortaValve TX",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "device.udiDi",
+        "label": "UDI-DI",
+        "value": "05391234500017",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      }
+    ]
+  },
+  {
+    "key": "incident",
+    "title": "Incident",
+    "fields": [
+      {
+        "key": "incident.awarenessDate",
+        "label": "Date of manufacturer awareness",
+        "value": "2026-11-18",
+        "multiline": false,
+        "type": "date",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "incident.countryOfIncident",
+        "label": "Country of incident",
+        "value": "IE",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "incident.eventDescription",
+        "label": "Description of the incident",
+        "value": "Arztbrief: Klappenthrombose 6 Monate nach TAVI – Re-Operation\nEntlassungsbrief Kardiologie. 74-jährige Patientin, TAVI mit AortaValve TX (Lot AVTX-2025-031) vor sechs Monaten. Aufnahme mit Belastungsdyspnoe, TEE: Klappenthrombose mit erhöhtem Gradienten. Stationäre Aufnahme, Re-Operation mit chirurgischem Klappenersatz. Verlauf stabil. Zusammenhang mit dem Implantat möglich.\nOutcome: Re-Operation, stabil",
+        "multiline": true,
+        "type": "multiline",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "incident.imdrfCodes.A",
+        "label": "Annex A – Medical device problem",
+        "value": "A24",
+        "multiline": false,
+        "type": "imdrf",
+        "group": "IMDRF codes (Annex A/E/F)",
+        "readOnly": false,
+        "terms": {
+          "A24": "No Apparent Device Problem"
+        }
+      },
+      {
+        "key": "incident.imdrfCodes.E",
+        "label": "Annex E – Health effect (clinical signs)",
+        "value": "E0514",
+        "multiline": false,
+        "type": "imdrf",
+        "group": "IMDRF codes (Annex A/E/F)",
+        "readOnly": false,
+        "terms": {
+          "E0514": "Thrombosis/Thrombus"
+        }
+      },
+      {
+        "key": "incident.imdrfCodes.F",
+        "label": "Annex F – Health effect (impact)",
+        "value": "F19, F08",
+        "multiline": false,
+        "type": "imdrf",
+        "group": "IMDRF codes (Annex A/E/F)",
+        "readOnly": false,
+        "terms": {
+          "F19": "Surgical Intervention",
+          "F08": "Hospitalization or Prolonged Hospitalization"
+        }
+      },
+      {
+        "key": "incident.incidentDate",
+        "label": "Date of incident",
+        "value": "2026-11-15",
+        "multiline": false,
+        "type": "date",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "incident.numberOfPatientsAffected",
+        "label": "Number of patients affected",
+        "value": "1",
+        "multiline": false,
+        "type": "number",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "incident.patient.ageYears",
+        "label": "Age (years)",
+        "value": "74",
+        "multiline": false,
+        "type": "number",
+        "group": "Patient information",
+        "readOnly": false
+      },
+      {
+        "key": "incident.patient.pseudonym",
+        "label": "Patient pseudonym",
+        "value": "PSN-EB8062C41D",
+        "multiline": false,
+        "type": "text",
+        "group": "Patient information",
+        "readOnly": false
+      },
+      {
+        "key": "incident.patient.sex",
+        "label": "Sex",
+        "value": "F",
+        "multiline": false,
+        "type": "enum",
+        "group": "Patient information",
+        "readOnly": false,
+        "enum": "sex",
+        "options": [
+          {
+            "value": "M",
+            "label": "Male"
+          },
+          {
+            "value": "F",
+            "label": "Female"
+          },
+          {
+            "value": "MALE",
+            "label": "Male"
+          },
+          {
+            "value": "FEMALE",
+            "label": "Female"
+          },
+          {
+            "value": "D",
+            "label": "Diverse"
+          },
+          {
+            "value": "U",
+            "label": "Unknown"
+          },
+          {
+            "value": "UNKNOWN",
+            "label": "Unknown"
+          }
+        ],
+        "display": "Female"
+      },
+      {
+        "key": "incident.patientOutcome",
+        "label": "Health impact (patient outcome)",
+        "value": "SURGICAL_INTERVENTION, HOSPITALISATION",
+        "multiline": false,
+        "type": "enumList",
+        "group": null,
+        "readOnly": false,
+        "enum": "patientOutcome",
+        "options": [
+          {
+            "value": "DEATH",
+            "label": "Death"
+          },
+          {
+            "value": "LIFE_THREATENING",
+            "label": "Life-threatening illness or injury"
+          },
+          {
+            "value": "PERMANENT_IMPAIRMENT",
+            "label": "Permanent impairment of a body structure or function"
+          },
+          {
+            "value": "SURGICAL_INTERVENTION",
+            "label": "Medical or surgical intervention"
+          },
+          {
+            "value": "HOSPITALISATION",
+            "label": "Hospitalisation or prolongation of hospitalisation"
+          },
+          {
+            "value": "MEDICAL_INTERVENTION_TO_PREVENT",
+            "label": "Intervention to prevent serious deterioration"
+          },
+          {
+            "value": "SERIOUS",
+            "label": "Serious deterioration of health"
+          },
+          {
+            "value": "NON_SERIOUS",
+            "label": "Non-serious"
+          },
+          {
+            "value": "NONE",
+            "label": "No health impact"
+          }
+        ],
+        "display": "Medical or surgical intervention, Hospitalisation or prolongation of hospitalisation"
+      },
+      {
+        "key": "incident.reportingTimelineDays",
+        "label": "Reporting timeline (days)",
+        "value": "15",
+        "multiline": false,
+        "type": "number",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "incident.seriousness",
+        "label": "Type of reportable incident",
+        "value": "OTHER_SERIOUS",
+        "multiline": false,
+        "type": "enum",
+        "group": null,
+        "readOnly": false,
+        "enum": "seriousness",
+        "options": [
+          {
+            "value": "SERIOUS_PUBLIC_HEALTH_THREAT",
+            "label": "Serious public health threat"
+          },
+          {
+            "value": "DEATH",
+            "label": "Death"
+          },
+          {
+            "value": "SERIOUS_DETERIORATION",
+            "label": "Unanticipated serious deterioration in state of health"
+          },
+          {
+            "value": "OTHER_SERIOUS",
+            "label": "Other serious incident"
+          },
+          {
+            "value": "NON_SERIOUS",
+            "label": "Non-serious incident"
+          }
+        ],
+        "display": "Other serious incident"
+      }
+    ]
+  },
+  {
+    "key": "investigation",
+    "title": "Manufacturer investigation",
+    "fields": [
+      {
+        "key": "investigation.causality",
+        "label": "Causal relationship (MDCG 2023-3)",
+        "value": "POSSIBLE",
+        "multiline": false,
+        "type": "enum",
+        "group": null,
+        "readOnly": false,
+        "enum": "causality",
+        "options": [
+          {
+            "value": "NOT_RELATED",
+            "label": "Not related"
+          },
+          {
+            "value": "POSSIBLE",
+            "label": "Possible"
+          },
+          {
+            "value": "PROBABLE",
+            "label": "Probable"
+          },
+          {
+            "value": "CAUSAL_RELATIONSHIP",
+            "label": "Causal relationship"
+          },
+          {
+            "value": "UNDER_INVESTIGATION",
+            "label": "Under investigation"
+          }
+        ],
+        "display": "Possible"
+      },
+      {
+        "key": "investigation.correctiveAction",
+        "label": "Initial corrective / preventive actions",
+        "value": "Investigation initiated; review of lot history and complaint data; assessment of FSCA need.",
+        "multiline": true,
+        "type": "multiline",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "investigation.medicalTechnicalRationale",
+        "label": "Medical and technical rationale",
+        "value": "## Medical-technical rationale\n\n### 1. Case summary and sources\n\nSource: **Hospital report / physician letter** (individual patient incident). Jurisdiction: IE; awareness date: 2026-11-18; event date: 2026-11-15; patient: 74 years, female.\n\nSummary: Serious event (SURGICAL_INTERVENTION, HOSPITALISATION); causality POSSIBLE (MDCG 2023-3); IMDRF A=['A24'] E=['E0514'] F=['F19', 'F08'].\n\n> Arztbrief: Klappenthrombose 6 Monate nach TAVI – Re-Operation\nEntlassungsbrief Kardiologie. 74-jährige Patientin, TAVI mit AortaValve TX (Lot AVTX-2025-031) vor sechs Monaten. Aufnahme mit Belastungsdyspnoe, TEE: Klappenthrombose mit erhöhtem Gradienten. Stationäre Aufnahme, Re-Operation mit chirurgischem Klappenersatz. Verlauf stabil. Zusammenhang mit dem Implantat möglich.\nOutcome: Re-Operation, stabil\n\n### 2. Device and lot context\n\nDevice: **AortaValve TX** (family Heart Valve, class III); UDI-DI 05391234500017, Basic UDI-DI B-UDI-IEMF-AVTX; lot: AVTX-2025-031; matched by lot_number.\n\n### 3. Clinical course\n\nClinically relevant information extracted from the report:\n- medical/surgical intervention to prevent harm: „: Klappenthrombose 6 Monate nach TAVI – Re-Operation Entlassungsbrief Kardiologie. 74-jährig“\n- hospitalisation or prolongation of hospitalisation: „appenthrombose mit erhöhtem Gradienten. Stationäre Aufnahme, Re-Operation mit chirurgisch“\n\n### 4. Harm assessment and severity (MDR)\n\nSeverity: **serious**. Criteria for serious deterioration in state of health (Art. 2(65)(b) MDR in conjunction with MDCG 2023-3): medical/surgical intervention to prevent harm, hospitalisation or prolongation of hospitalisation. Classified as **serious incident (Art. 2(65) MDR)**. SPHT review notes (no positive evidence, do not trigger SPHT): No indication of multiple patients or a lot cluster in the signal; check for clustering in lot AVTX-2025-031 via the correlation agent..\n\nThe final criticality and reporting deadline (2/10/15 days, Art. 87 MDR) are determined deterministically by the Risk & Criticality Agent via the rule pack; the decision is made by a human.\n\n### 5. Rationale for the IMDRF coding (Annexes A, E, F)\n\n- Annex A – device problem: **A24** No Apparent Device Problem\n- Annex E – health effect: **E0514** Thrombosis/Thrombus\n- Annex F – health effect (impact): **F19** Surgical Intervention\n- Annex F – health effect (impact): **F08** Hospitalization or Prolonged Hospitalization\n\nCodes were derived from the device problems and clinical consequences described in the narrative; general codes (A24/A26, E2401) indicate missing specificity and should be refined during review.\n\n### 6. Causality assessment (MDCG 2023-3)\n\nCategory: **possible**. Temporal relationship plausible; device involvement cannot be excluded. \n\nAlternative explanations to consider:\n- Progression of the underlying cardiac disease\n- Comorbidities (e.g. diabetes, renal insufficiency)\n- Anticoagulation / antiplatelet compliance\n- Implantation technique / procedural factors\n\n### 7. Comparison with IFU and risk management file\n\n**Known risk** per risk management file: **HAZ-AVTX-03 – Klappenthrombose** (RMF AVTX 5.1); documented rate 1.0 per 1000 implants/quarter. Not listed as an expected side effect → compare the observed frequency with the documented rate; if exceeded, re-evaluate the benefit-risk ratio (Annex I sections 1–9 MDR).\n\n### 8. Supporting evidence\n\nComparable signals (Foundry IQ / AI Search, index historical-signals):\n- HIST-HEA-E0514-2024-Q4-1: [Historisch] AortaValve TX: Subklinische Klappenthrombose, Antikoagulation eingeleitet. (similarity 0.774; same lot, same device family, same IMDRF ['E0514'])\n- HIST-HEA-E0514-2025-Q3-1: [Historisch] AortaValve TX: Subklinische Klappenthrombose, Antikoagulation eingeleitet. (similarity 0.774; same lot, same device family, same IMDRF ['E0514'])\n- HIST-HEA-E0514-2026-Q2-1: [Historisch] AortaValve TX: Subklinische Klappenthrombose, Antikoagulation eingeleitet. (similarity 0.774; same lot, same device family, same IMDRF ['E0514'])\n\n### 9. Missing information and uncertainties\n\nNo material information gaps identified.\n\nInformation sufficient for a conclusive assessment. The reporting deadline runs regardless of missing information (Art. 87 MDR; the initial report may be incomplete).",
+        "multiline": true,
+        "type": "markdown",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "investigation.preliminaryResults",
+        "label": "Manufacturer's preliminary results",
+        "value": "Manufacturer's preliminary analysis: the event (Arztbrief: Klappenthrombose 6 Monate nach TAVI – Re-Operation\nEntlassungsbrief Kardiologie. 74-jährige Patientin, TAVI mit AortaValve TX (Lot AVTX-2025-031) vor) is under investigation. Device AortaValve TX, lot AVTX-2025-031. Retained samples and DHR are being reviewed; results in the follow-up/final report.",
+        "multiline": true,
+        "type": "multiline",
+        "group": null,
+        "readOnly": false
+      },
+      {
+        "key": "investigation.similarIncidentsCount",
+        "label": "Number of similar incidents",
+        "value": "10",
+        "multiline": false,
+        "type": "number",
+        "group": null,
+        "readOnly": false
+      }
+    ]
+  },
+  {
+    "key": "manufacturer",
+    "title": "Manufacturer",
+    "fields": [
+      {
+        "key": "manufacturer.country",
+        "label": "Country",
+        "value": "IE",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": true
+      },
+      {
+        "key": "manufacturer.name",
+        "label": "Name",
+        "value": "Example Cardio-Ortho Ltd",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": true
+      },
+      {
+        "key": "manufacturer.srn",
+        "label": "Single Registration Number (SRN)",
+        "value": "IE-MF-000012345",
+        "multiline": false,
+        "type": "text",
+        "group": null,
+        "readOnly": true
+      }
+    ]
+  }
+]

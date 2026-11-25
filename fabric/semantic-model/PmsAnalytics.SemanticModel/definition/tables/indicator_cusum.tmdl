@@ -1,0 +1,135 @@
+/// Expected events (baseline rate x implants) and CUSUM path per indicator and quarter
+table indicator_cusum
+	lineageTag: b466b1b6-ac93-4c77-a285-309098d64895
+
+	/// CUSUM statistic at the last quarter in context (per indicator)
+	measure 'CUSUM S' = ```
+			/* Upper CUSUM (k = 0.5) with reset at 0 up to the last quarter in context, Lindley closed form:
+			   S_t = C_t - MIN ( 0, MIN_{j<=t} C_j ),  C_t = SUM_{i<=t} ( z_i - k ),  z = (o - e) / SQRT(e) */
+			VAR _k = 0.5
+			VAR _last = MAX ( indicator_cusum[quarter_key] )
+			VAR _rows =
+			    ADDCOLUMNS (
+			        CALCULATETABLE (
+			            SUMMARIZE ( indicator_cusum, indicator_cusum[quarter_key] ),
+			            REMOVEFILTERS ( indicator_cusum[quarter_key], indicator_cusum[period] ),
+			            indicator_cusum[quarter_key] <= _last
+			        ),
+			        "@z",
+			            VAR _o = CALCULATE ( SUM ( indicator_cusum[events] ) )
+			            VAR _e = CALCULATE ( SUM ( indicator_cusum[expected] ) )
+			            RETURN IF ( _e > 0, ( _o - _e ) / SQRT ( _e ), _o )
+			    )
+			VAR _cum =
+			    ADDCOLUMNS ( _rows, "@c",
+			        VAR _q = indicator_cusum[quarter_key]
+			        RETURN SUMX ( FILTER ( _rows, indicator_cusum[quarter_key] <= _q ), [@z] - _k ) )
+			VAR _cLast = MAXX ( FILTER ( _cum, indicator_cusum[quarter_key] = _last ), [@c] )
+			RETURN
+			    IF ( ISBLANK ( _last ), BLANK (), _cLast - MIN ( 0, MINX ( _cum, [@c] ) ) )
+			```
+		formatString: 0.0000
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: ffd9aa06-b028-45a5-af3d-0628d471dd10
+
+	/// Highest CUSUM value before the last quarter in context (Trend Flag: alarm only if it is first reached in the current quarter)
+	measure 'CUSUM Earlier Max' = ```
+			/* Same Lindley closed form as CUSUM S, evaluated for every earlier quarter t:
+			   S_t = C_t - MIN ( 0, MIN_{j<=t} C_j ); result = MAX_{t<last} S_t (blank with a single quarter) */
+			VAR _k = 0.5
+			VAR _last = MAX ( indicator_cusum[quarter_key] )
+			VAR _rows =
+			    ADDCOLUMNS (
+			        CALCULATETABLE (
+			            SUMMARIZE ( indicator_cusum, indicator_cusum[quarter_key] ),
+			            REMOVEFILTERS ( indicator_cusum[quarter_key], indicator_cusum[period] ),
+			            indicator_cusum[quarter_key] <= _last
+			        ),
+			        "@z",
+			            VAR _o = CALCULATE ( SUM ( indicator_cusum[events] ) )
+			            VAR _e = CALCULATE ( SUM ( indicator_cusum[expected] ) )
+			            RETURN IF ( _e > 0, ( _o - _e ) / SQRT ( _e ), _o )
+			    )
+			VAR _cum =
+			    ADDCOLUMNS ( _rows, "@c",
+			        VAR _q = indicator_cusum[quarter_key]
+			        RETURN SUMX ( FILTER ( _rows, indicator_cusum[quarter_key] <= _q ), [@z] - _k ) )
+			VAR _s =
+			    ADDCOLUMNS ( _cum, "@s",
+			        VAR _q = indicator_cusum[quarter_key]
+			        RETURN [@c] - MIN ( 0, MINX ( FILTER ( _cum, indicator_cusum[quarter_key] <= _q ), [@c] ) ) )
+			RETURN
+			    MAXX ( FILTER ( _s, indicator_cusum[quarter_key] < _last ), [@s] )
+			```
+		formatString: 0.0000
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: 0c48a66d-8f3c-46bf-9504-45f8a3488945
+
+	column indicator_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: indicator_id
+		lineageTag: 50d46a0c-e16c-4514-8c24-c1dfe137d3ed
+
+	column indicator
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: indicator
+		lineageTag: 1301ea30-1281-4c45-b221-760b08a9430d
+
+	column quarter_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quarter_key
+		lineageTag: a7a34a48-0938-4d74-96cf-8df5bbd8195e
+
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+		lineageTag: ae13cbc9-839b-4170-ab69-c05d0633cfcb
+
+	column events
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: events
+		lineageTag: b71c2e73-a63e-4dfa-8a7c-10684f005e83
+
+	column exposure
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: exposure
+		lineageTag: 62cc8fac-5f96-4cfa-bcb2-2640c27d43ce
+
+	column expected
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: expected
+		lineageTag: 454cedf2-26e3-4b71-8494-998db5dc343a
+
+	column z_score
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: z_score
+		lineageTag: 1b5940ca-089e-433f-b832-6897220cd3e2
+
+	column cusum_s
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: cusum_s
+		lineageTag: 0277e7a1-2123-479d-9745-91339401cc7c
+
+	partition indicator_cusum = entity
+		mode: directLake
+		source
+			entityName: v_indicator_cusum
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

@@ -1,0 +1,31 @@
+{
+  "sampleId": "S10a-GB-SPINE",
+  "scenario": "gb-ni",
+  "conceptRef": "Konzept Kap. 12 Nr. 10",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 15,
+    "channel": "MHRA_MORE"
+  },
+  "awarenessDaysAgo": 2,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "GB",
+    "country": "GB",
+    "reporter": "Spinal Unit, Example Hospital (fiktiv)",
+    "title": "GB: Migration SpinaDisc C mit Revision",
+    "narrative": "52-year-old male patient, SpinaDisc C (Lot SDC-2025-012) implanted 8 months ago. Anterior migration of the prosthesis with dysphagia, admitted for revision surgery. Device explanted.",
+    "device": {
+      "tradeName": "SpinaDisc C",
+      "udiDi": "05391234500055",
+      "lot": "SDC-2025-012"
+    },
+    "patient": {
+      "ageYears": 52,
+      "sex": "M"
+    },
+    "externalRef": "S10a-GB-SPINE"
+  }
+}

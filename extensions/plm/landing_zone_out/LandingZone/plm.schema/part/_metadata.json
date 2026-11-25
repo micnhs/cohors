@@ -1,0 +1,80 @@
+{
+  "keyColumns": [
+    "part_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "part_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "part_number",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "part_name",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "part_type",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "device_model",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "basic_udi_di",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "bom_item",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "material_id",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "supplier_id",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "drawing_ref",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

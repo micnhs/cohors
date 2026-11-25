@@ -1,0 +1,69 @@
+/// Data state of the mirror (review B5): last replicated backend heartbeat with its tolerance; one row
+table data_freshness
+	lineageTag: 0b31ebd4-feab-4e45-89ac-d0aef86b4506
+
+	/// Time (UTC) of the last backend heartbeat that reached the mirror: changes in Azure SQL up to about this time are included
+	measure 'Data As Of' = MAX ( data_freshness[heartbeat_at] )
+		formatString: General Date
+		displayFolder: 0 Data State
+		lineageTag: dfee33df-1c10-4712-bbcb-f713329c054c
+
+	/// Seconds since the last replicated heartbeat (blank when no heartbeat has been replicated)
+	measure 'Data Lag Seconds' = ```
+			VAR _hb = MAX ( data_freshness[heartbeat_at] )
+			RETURN IF ( ISBLANK ( _hb ), BLANK (), DATEDIFF ( _hb, UTCNOW (), SECOND ) )
+			```
+		formatString: #,0
+		displayFolder: 0 Data State
+		lineageTag: 33d6825f-b5b8-4b14-88b2-4f8a051f1eb3
+
+	/// current = heartbeat within its tolerance (interval + FABRIC_REPORT_STALE_SECONDS); delayed = older, figures show the last mirrored state; unverified = no heartbeat replicated, currency not provable
+	measure 'Data Freshness' = ```
+			VAR _lag = [Data Lag Seconds]
+			VAR _tol = MAX ( data_freshness[stale_after_seconds] )
+			RETURN SWITCH ( TRUE (), ISBLANK ( _lag ), "unverified", _lag <= _tol, "current", "delayed" )
+			```
+		displayFolder: 0 Data State
+		lineageTag: b9a731d9-50af-4877-a81f-c457b114fb90
+
+	/// Latest replicated business change (signal intake, case/report update, submission); informational only, no freshness proof
+	measure 'Last Change Replicated' = MAX ( data_freshness[last_change_at] )
+		formatString: General Date
+		displayFolder: 0 Data State
+		lineageTag: c6d79846-4214-4aaf-8b52-190cb6858d02
+
+	column heartbeat_at
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: heartbeat_at
+		lineageTag: d55f07bf-2651-4ca1-b01c-1085d502674e
+
+	column heartbeat_interval_seconds
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: heartbeat_interval_seconds
+		lineageTag: 787764dd-4c70-4723-bf77-3e71c997caef
+
+	column stale_after_seconds
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: stale_after_seconds
+		lineageTag: 5ed386d4-83d8-4448-bf81-726c9008315c
+
+	column last_change_at
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: last_change_at
+		lineageTag: ba624803-fe29-417d-bc70-f8568d8b7403
+
+	partition data_freshness = entity
+		mode: directLake
+		source
+			entityName: v_data_freshness
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery
+

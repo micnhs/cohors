@@ -1,0 +1,128 @@
+table fact_case
+	lineageTag: faf8acda-40c0-aedd-7d07-6b0675d59557
+	sourceLineageTag: [pms_ontology].[fact_case]
+
+	column case_id
+		dataType: string
+		lineageTag: 391ef66a-32de-689c-6a20-cf709da46313
+		sourceColumn: case_id
+		sourceLineageTag: case_id
+
+	column status
+		dataType: string
+		lineageTag: 505ab506-72f6-1d14-1265-e093701efb9e
+		sourceColumn: status
+		sourceLineageTag: status
+
+	column device_id
+		dataType: string
+		lineageTag: 5c8dd1cc-0643-fe97-4c4c-cb43ec67abfe
+		sourceColumn: device_id
+		sourceLineageTag: device_id
+
+	column lot_id
+		dataType: string
+		lineageTag: 03e67de8-dd09-f83e-77e1-e95428451dd3
+		sourceColumn: lot_id
+		sourceLineageTag: lot_id
+
+	column device_family
+		dataType: string
+		lineageTag: 77263ae5-2c8d-d0e1-4057-b8002eb71b35
+		sourceColumn: device_family
+		sourceLineageTag: device_family
+
+	column market
+		dataType: string
+		lineageTag: e1906015-9a70-4432-5ff3-8dfb63a03cfb
+		sourceColumn: market
+		sourceLineageTag: market
+
+	column is_serious
+		dataType: boolean
+		lineageTag: 6bb6ff2e-6af2-3736-6d47-4094e7d35baa
+		sourceColumn: is_serious
+		sourceLineageTag: is_serious
+
+	column event_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50faf1d0-8c6b-6aec-efed-c718d4f8bb7a
+		sourceColumn: event_date
+		sourceLineageTag: event_date
+
+	column awareness_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 813e6fb4-0a60-81f2-7f7c-fdbdefd93314
+		sourceColumn: awareness_date
+		sourceLineageTag: awareness_date
+
+	column closed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5430bf71-0956-c44a-21a2-e51161b78ff4
+		sourceColumn: closed_at
+		sourceLineageTag: closed_at
+
+	column final_category
+		dataType: string
+		lineageTag: 0d89dd0e-db23-067f-f013-6c01a64f058b
+		sourceColumn: final_category
+		sourceLineageTag: final_category
+
+	column is_reportable
+		dataType: int64
+		lineageTag: 3a703bf5-6d56-4dca-e3e4-0e26c872ea90
+		sourceColumn: is_reportable
+		sourceLineageTag: is_reportable
+
+	column ai_overridden
+		dataType: int64
+		lineageTag: 8d3c786e-e8d8-cf13-5267-1f1ce3926e76
+		sourceColumn: ai_overridden
+		sourceLineageTag: ai_overridden
+
+	column signal_to_decision_hours
+		dataType: double
+		lineageTag: 88086e8f-3a70-713e-1bd7-44575cee5a9a
+		sourceColumn: signal_to_decision_hours
+		sourceLineageTag: signal_to_decision_hours
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: a0a4eeb2-41ec-c565-17a5-fc375eeffa9c
+		sourceColumn: fiscal_quarter
+		sourceLineageTag: fiscal_quarter
+
+	column current_decision_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8208baae-4e31-48c5-b4e5-e73fe1aa5e5b
+		sourceColumn: current_decision_at
+		sourceLineageTag: current_decision_at
+
+	column ever_reportable
+		dataType: int64
+		lineageTag: 71931661-9282-4e3c-a433-4a2a4a31f34f
+		sourceColumn: ever_reportable
+		sourceLineageTag: ever_reportable
+
+	column ever_ai_overridden
+		dataType: int64
+		lineageTag: c38a4adf-30f5-47a0-a02a-0131583822af
+		sourceColumn: ever_ai_overridden
+		sourceLineageTag: ever_ai_overridden
+
+	column case_number
+		dataType: string
+		lineageTag: 550d366e-9b1e-495c-b5c9-e303ac459e78
+		sourceColumn: case_number
+		sourceLineageTag: case_number
+
+	partition fact_case = entity
+		mode: directLake
+		source
+			entityName: fact_case
+			schemaName: pms_ontology
+			expressionSource: DatabaseQuery

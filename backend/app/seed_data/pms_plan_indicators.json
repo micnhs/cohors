@@ -1,0 +1,62 @@
+[
+  {
+    "code": "HIP-LOOSENING-NS",
+    "name": "Rate nicht-schwerwiegender aseptischer Lockerungen Gelvaro Pro je 1000 Implantate/Quartal",
+    "method": "POISSON",
+    "threshold": 0.05,
+    "alpha": 0.05,
+    "device_family": "Hip",
+    "imdrf_code": "A0103",
+    "serious_only": false
+  },
+  {
+    "code": "KNEE-PAIN-NS",
+    "name": "Rate nicht-schwerwiegender Schmerz-/Instabilitätsmeldungen Lorvinta je 1000 Implantate/Quartal",
+    "method": "THRESHOLD",
+    "threshold": 1.5,
+    "alpha": 0.05,
+    "device_family": "Knee",
+    "imdrf_code": null,
+    "serious_only": false
+  },
+  {
+    "code": "ICD-BATTERY-ALL",
+    "name": "CUSUM Batterie-Frühentladung Dunvoral ICD",
+    "method": "CUSUM",
+    "threshold": 4.0,
+    "alpha": 0.05,
+    "device_family": "ICD",
+    "imdrf_code": "A070504",
+    "serious_only": null
+  },
+  {
+    "code": "STENT-THROMBOSIS-NS",
+    "name": "Rate nicht-schwerwiegender Restenose-/Thrombosehinweise Jelmoran DES",
+    "method": "POISSON",
+    "threshold": 0.05,
+    "alpha": 0.05,
+    "device_family": "Stent",
+    "imdrf_code": null,
+    "serious_only": false
+  },
+  {
+    "code": "VALVE-DYSFUNCTION-NS",
+    "name": "Rate nicht-schwerwiegender Klappendysfunktionen AortaValve TX",
+    "method": "THRESHOLD",
+    "threshold": 8.0,
+    "alpha": 0.05,
+    "device_family": "Heart Valve",
+    "imdrf_code": null,
+    "serious_only": false
+  },
+  {
+    "code": "SPINE-MIGRATION-NS",
+    "name": "Rate nicht-schwerwiegender Migrationen SpinaDisc C",
+    "method": "POISSON",
+    "threshold": 0.05,
+    "alpha": 0.05,
+    "device_family": "Spine",
+    "imdrf_code": null,
+    "serious_only": false
+  }
+]

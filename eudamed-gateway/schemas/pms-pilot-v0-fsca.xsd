@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PMS pilot schema "pms-pilot-v0" - Field Safety Corrective Action report incl. Field Safety Notice (FSN). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pms="urn:eu:pms-pilot:v0"
+           targetNamespace="urn:eu:pms-pilot:v0"
+           elementFormDefault="qualified"
+           version="pms-pilot-v0">
+
+  <xs:include schemaLocation="pms-pilot-v0-common.xsd"/>
+
+  <xs:simpleType name="FscaReportType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="INITIAL"/>
+      <xs:enumeration value="FOLLOWUP"/>
+      <xs:enumeration value="FINAL"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FscaActionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="RECALL"/>
+      <xs:enumeration value="DEVICE_MODIFICATION"/>
+      <xs:enumeration value="DEVICE_EXCHANGE"/>
+      <xs:enumeration value="DEVICE_DESTRUCTION"/>
+      <xs:enumeration value="RETROFIT"/>
+      <xs:enumeration value="ADVICE_ON_USE"/>
+      <xs:enumeration value="PATIENT_FOLLOW_UP"/>
+      <xs:enumeration value="OTHER"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="FieldSafetyNoticeType">
+    <xs:sequence>
+      <xs:element name="fsnReference" type="xs:string" minOccurs="0"/>
+      <xs:element name="title" type="pms:NonEmptyString"/>
+      <xs:element name="dateOfIssue" type="xs:date" minOccurs="0"/>
+      <xs:element name="summary" type="pms:LongText"/>
+      <xs:element name="actionsForUsers" type="xs:string" minOccurs="0"/>
+      <xs:element name="draft" type="xs:boolean" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="FieldSafetyCorrectiveActionReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="administrativeInformation" type="pms:AdministrativeInformationType"/>
+        <xs:element name="manufacturer" type="pms:ActorRefType"/>
+        <xs:element name="authorisedRepresentative" type="pms:ActorRefType" minOccurs="0"/>
+        <xs:element name="ukResponsiblePerson" type="pms:ActorRefType" minOccurs="0"/>
+        <xs:element name="devices" type="pms:DeviceListType"/>
+        <xs:element name="fscaReference" type="xs:string" minOccurs="0"/>
+        <xs:element name="actionType" type="pms:FscaActionType"/>
+        <xs:element name="startDate" type="xs:date" minOccurs="0"/>
+        <xs:element name="reasonForFsca" type="pms:LongText"/>
+        <xs:element name="riskDescription" type="xs:string" minOccurs="0"/>
+        <xs:element name="actionDescription" type="pms:LongText"/>
+        <xs:element name="relatedIncidentReferences" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="reference" type="xs:string" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="imdrfCodes" type="pms:ImdrfCodesType" minOccurs="0"/>
+        <xs:element name="countriesAffected" type="pms:CountryListType"/>
+        <xs:element name="numberOfDevicesAffected" type="xs:nonNegativeInteger" minOccurs="0"/>
+        <xs:element name="estimatedUsersAffected" type="xs:nonNegativeInteger" minOccurs="0"/>
+        <xs:element name="fieldSafetyNotice" type="pms:FieldSafetyNoticeType" minOccurs="0"/>
+        <xs:element name="generalComments" type="xs:string" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute ref="pms:schemaVersion" use="required"/>
+      <xs:attribute name="reportType" type="pms:FscaReportType" use="required"/>
+      <xs:attribute name="formVariant" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="EU_FSCA"/>
+            <xs:enumeration value="GB_FSCA_2.8"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,744 @@
+{
+  "description": "Measured run of the generated test cases (fictional data, mock provider).",
+  "runner": "samples/testcases/run_testcases.py",
+  "dateBasis": "relative to run day",
+  "results": [
+    {
+      "id": "TC-15",
+      "flow": "vague",
+      "expected": {
+        "criticality": "DEATH_OR_SERIOUS_DETERIORATION",
+        "deadlineDays": 10,
+        "deadlineNote": "Serious outcome on an unidentified device: no anticipated hazard can be matched, so the stricter 10-day deadline applies (conservative); it stays after the device is identified.",
+        "channel": "EUDAMED",
+        "sourceReliability": "VAGUE",
+        "awarenessClarification": "PENDING -> IN_DOUBT",
+        "notReportableBlocked": "422 AWARENESS_IN_DOUBT_REPORT_REQUIRED",
+        "informationRequest": [
+          "UDI_DI",
+          "LOT_NUMBER",
+          "EVENT_DATE",
+          "CLINICAL_DOCUMENTATION"
+        ],
+        "reports": [
+          "MIR_INITIAL (incomplete, acknowledgeIncomplete)",
+          "MIR_FOLLOWUP"
+        ],
+        "deadlineInvariant": "Due date of the initial report unchanged by the information request and the follow-up",
+        "initialSubmitPrecondition": "Device identification (UDI-DI) known; without it the submit pre-check fails with MASTER_DATA_PRECHECK_FAILED.",
+        "imdrf": [
+          "A26",
+          "E2401",
+          "F19"
+        ],
+        "note": "Missing at receipt: device, lot, facility, event date, clinical documentation."
+      },
+      "measured": {
+        "atIntake": {
+          "status": "MEDICAL_REVIEW",
+          "criticality": "DEATH_OR_SERIOUS_DETERIORATION",
+          "serious": true,
+          "deadlineType": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+          "deadlineDays": 10,
+          "channel": "EUDAMED",
+          "reportType": "MIR_INITIAL",
+          "udiDi": null,
+          "lot": null,
+          "device": null,
+          "imdrf": [
+            "A26",
+            "E2401",
+            "F19"
+          ],
+          "sourceReliability": "VAGUE",
+          "informationStatus": "OPEN",
+          "awarenessClarification": "PENDING",
+          "similarCases": [],
+          "technicalCorrelation": false,
+          "spht": false,
+          "dueInDays": 7
+        },
+        "flow": {
+          "receipt": "day 0 (injection)",
+          "awarenessDaysAgo": 3,
+          "dueInitial": 7,
+          "clarificationAtReceipt": "PENDING",
+          "missingAtReceipt": [
+            "PATIENT_IDENTIFIER",
+            "DEVICE_IDENTIFICATION",
+            "UDI_DI",
+            "LOT_NUMBER",
+            "EVENT_DATE",
+            "IMPLANT_DATE",
+            "CLINICAL_DOCUMENTATION",
+            "AI_1"
+          ],
+          "clarification": "IN_DOUBT",
+          "afterRequestInfo": {
+            "status": "INFO_REQUESTED",
+            "informationStatus": "REQUESTED",
+            "dueUnchanged": true
+          },
+          "variant": "gateway-fix",
+          "afterFollowup1": {
+            "status": "MEDICAL_REVIEW",
+            "udiDi": null,
+            "device": null,
+            "dueUnchanged": true
+          },
+          "notReportableBlocked": "422 AWARENESS_IN_DOUBT_REPORT_REQUIRED: Awareness in doubt: a (possibly incomplete) initial report is required.",
+          "initialIncomplete": true,
+          "initialPrecheck": [
+            "WARNING:DEVICE"
+          ],
+          "initialReport": "ACKNOWLEDGED",
+          "initialAck": [
+            "WARNING"
+          ],
+          "afterInitial": {
+            "status": "ACKNOWLEDGED",
+            "dueOriginal": 7,
+            "openDeadlines": [
+              "FOLLOW_UP"
+            ]
+          },
+          "followup2Upload": 409,
+          "followupIncomplete": true,
+          "followupReport": "ACKNOWLEDGED",
+          "final": {
+            "status": "ACKNOWLEDGED",
+            "dueOriginalUnchanged": true,
+            "metAt": true
+          }
+        }
+      },
+      "steps": [
+        {
+          "step": "inject",
+          "http": 201,
+          "signalStatus": "PROCESSED",
+          "duplicate": false
+        },
+        {
+          "step": "awareness-clarification:IN_DOUBT",
+          "http": 200
+        },
+        {
+          "step": "medical:REQUEST_INFO",
+          "http": 200
+        },
+        {
+          "step": "document:followup1",
+          "http": 201
+        },
+        {
+          "step": "medical:ACCEPT",
+          "http": 200
+        },
+        {
+          "step": "ra:NOT_REPORTABLE(in doubt)",
+          "http": 422,
+          "error": "AWARENESS_IN_DOUBT_REPORT_REQUIRED: Awareness in doubt: a (possibly incomplete) initial report is required."
+        },
+        {
+          "step": "ra:REPORTABLE:MIR_INITIAL",
+          "http": 200
+        },
+        {
+          "step": "approve(incomplete)",
+          "http": 200,
+          "missingFields": [
+            "device.udiDi",
+            "device.tradeName",
+            "device.lotNumber",
+            "incident.incidentDate",
+            "incident.patient.ageYears"
+          ]
+        },
+        {
+          "step": "submit:MIR_INITIAL",
+          "http": 200,
+          "reportStatus": "SUBMITTED",
+          "precheck": [
+            "WARNING:None"
+          ]
+        },
+        {
+          "step": "ack",
+          "http": 200,
+          "reportStatus": "ACKNOWLEDGED",
+          "ackCode": "WARNING",
+          "submissionStatus": "ACKNOWLEDGED",
+          "caseStatus": "ACKNOWLEDGED"
+        },
+        {
+          "step": "document:followup2",
+          "http": 409,
+          "error": "CONFLICT: Documents cannot be added in status ACKNOWLEDGED."
+        },
+        {
+          "step": "follow-up:MIR_FOLLOWUP",
+          "http": 201
+        },
+        {
+          "step": "report-edit:lot",
+          "http": 200
+        },
+        {
+          "step": "approve(incomplete)",
+          "http": 200,
+          "missingFields": [
+            "incident.incidentDate",
+            "incident.patient.ageYears"
+          ]
+        },
+        {
+          "step": "submit:MIR_FOLLOWUP",
+          "http": 200,
+          "reportStatus": "SUBMITTED",
+          "precheck": null
+        },
+        {
+          "step": "ack",
+          "http": 200,
+          "reportStatus": "ACKNOWLEDGED",
+          "ackCode": "SUCCESS",
+          "submissionStatus": "ACKNOWLEDGED",
+          "caseStatus": "ACKNOWLEDGED"
+        }
+      ]
+    },
+    {
+      "id": "TC-20",
+      "flow": "gateway:reject",
+      "expected": {
+        "criticality": "SERIOUS_INCIDENT",
+        "deadlineDays": 2,
+        "channel": "EUDAMED",
+        "gatewayFault": "reject",
+        "gateway": "NACK: submission FAILED (ackCode ERROR), case SUBMISSION_FAILED. Edit the report (reportVersion + 1, case REPORT_DRAFTED), re-approve and resend: ACKNOWLEDGED. A plain re-approve reuses the gateway idempotency key and replays the FAILED result.",
+        "sphtCheck": "REVIEW_REQUIRED (RISK_AGENT rate signal) -> CONFIRM",
+        "deadlineNote": "Order-dependent: after the baseline and TC-15...TC-19 the quarterly rate of the device family exceeds its baseline (p < 0.05); the risk agent proposes SPHT, the 2-day deadline is protected until the medical reviewer decides; the driver confirms. Injected alone: 15 days."
+      },
+      "measured": {
+        "atIntake": {
+          "status": "MEDICAL_REVIEW",
+          "criticality": "SERIOUS_INCIDENT",
+          "serious": true,
+          "deadlineType": "OTHER_SERIOUS_INCIDENT",
+          "deadlineDays": 15,
+          "channel": "EUDAMED",
+          "reportType": "MIR_INITIAL",
+          "udiDi": "05391234500055",
+          "lot": "SDC-2025-012",
+          "device": "SpinaDisc C",
+          "imdrf": [
+            "A010402",
+            "E2401",
+            "F19"
+          ],
+          "sourceReliability": "CREDIBLE",
+          "informationStatus": "OPEN",
+          "awarenessClarification": "NOT_REQUIRED",
+          "similarCases": [
+            {
+              "title": "GB: Migration SpinaDisc C mit Revision",
+              "similarity": 0.88
+            },
+            {
+              "title": "[Historisch] SpinaDisc C: Geringe Migration der Bandscheibenprothese radiologisc",
+              "similarity": 0.804
+            },
+            {
+              "title": "[Historisch] SpinaDisc C: Geringe Migration der Bandscheibenprothese radiologisc",
+              "similarity": 0.804
+            }
+          ],
+          "technicalCorrelation": true,
+          "spht": false,
+          "dueInDays": 14
+        },
+        "flow": {
+          "fault": "reject",
+          "submit1": {
+            "http": 200,
+            "error": null
+          },
+          "afterFirst": {
+            "report": "FAILED",
+            "case": "SUBMISSION_FAILED",
+            "submissions": [
+              {
+                "status": "FAILED",
+                "ackCode": "ERROR"
+              }
+            ]
+          },
+          "reapproveUnchanged": {
+            "http": 200,
+            "error": null
+          },
+          "submit2": {
+            "http": 200,
+            "error": null
+          },
+          "final": {
+            "report": "ACKNOWLEDGED",
+            "case": "ACKNOWLEDGED",
+            "submissions": [
+              {
+                "status": "FAILED",
+                "ackCode": "ERROR"
+              },
+              {
+                "status": "ACKNOWLEDGED",
+                "ackCode": "WARNING"
+              }
+            ]
+          },
+          "gatewayAttempts": [
+            {
+              "attempt": 2,
+              "status": "ACKNOWLEDGED",
+              "ackCode": "WARNING",
+              "linksPrevious": true,
+              "replay": null
+            },
+            {
+              "attempt": 1,
+              "status": "FAILED",
+              "ackCode": "ERROR",
+              "linksPrevious": false,
+              "replay": null
+            }
+          ],
+          "auditEvents": [
+            "SUBMISSION_PRECHECK",
+            "SUBMITTED",
+            "GATEWAY_ACK",
+            "GATEWAY_ACK",
+            "SUBMISSION_PRECHECK",
+            "SUBMITTED",
+            "GATEWAY_ACK",
+            "GATEWAY_ACK"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "step": "inject",
+          "http": 201,
+          "signalStatus": "PROCESSED",
+          "duplicate": false
+        },
+        {
+          "step": "medical:ACCEPT",
+          "http": 200
+        },
+        {
+          "step": "ra:REPORTABLE:MIR_INITIAL",
+          "http": 200
+        },
+        {
+          "step": "approve",
+          "http": 200
+        },
+        {
+          "step": "sim:faults:reject",
+          "http": 200,
+          "active": true,
+          "remaining": 1
+        },
+        {
+          "step": "submit#1",
+          "http": 200,
+          "reportStatus": "SUBMITTED",
+          "precheck": [
+            "WARNING:None"
+          ]
+        },
+        {
+          "step": "ack",
+          "http": 200,
+          "reportStatus": "FAILED",
+          "ackCode": "ERROR",
+          "submissionStatus": "FAILED",
+          "caseStatus": "SUBMISSION_FAILED"
+        },
+        {
+          "step": "sim:faults:clear",
+          "http": 200,
+          "active": false,
+          "remaining": null
+        },
+        {
+          "step": "approve",
+          "http": 200
+        },
+        {
+          "step": "submit#2(retry)",
+          "http": 200,
+          "reportStatus": "SUBMITTED",
+          "precheck": [
+            "WARNING:None"
+          ]
+        },
+        {
+          "step": "ack",
+          "http": 200,
+          "reportStatus": "ACKNOWLEDGED",
+          "ackCode": "WARNING",
+          "submissionStatus": "ACKNOWLEDGED",
+          "caseStatus": "ACKNOWLEDGED"
+        }
+      ]
+    },
+    {
+      "id": "TC-22",
+      "flow": "gateway:schemaError",
+      "expected": {
+        "criticality": "SERIOUS_INCIDENT",
+        "deadlineDays": 2,
+        "channel": "EUDAMED",
+        "gatewayFault": "schemaError",
+        "gateway": "Schema validation error: submission FAILED (ackCode ERROR), case SUBMISSION_FAILED; after edit, re-approve and resend ACKNOWLEDGED.",
+        "sphtCheck": "REVIEW_REQUIRED (RISK_AGENT rate signal) -> CONFIRM",
+        "deadlineNote": "Order-dependent: after the baseline and TC-15...TC-19 the quarterly rate of the device family exceeds its baseline (p < 0.05); the risk agent proposes SPHT, the 2-day deadline is protected until the medical reviewer decides; the driver confirms. Injected alone: 15 days."
+      },
+      "measured": {
+        "atIntake": {
+          "status": "MEDICAL_REVIEW",
+          "criticality": "SERIOUS_INCIDENT",
+          "serious": true,
+          "deadlineType": "SPHT",
+          "deadlineDays": 2,
+          "channel": "EUDAMED",
+          "reportType": "MIR_INITIAL",
+          "udiDi": "05391234500031",
+          "lot": "GLVR-2024-077",
+          "device": "Gelvaro Pro",
+          "imdrf": [
+            "A0103",
+            "E2401",
+            "F19"
+          ],
+          "sourceReliability": "CREDIBLE",
+          "informationStatus": "OPEN",
+          "awarenessClarification": "NOT_REQUIRED",
+          "similarCases": [
+            {
+              "title": "[Historisch] Gelvaro Pro: Aseptische Lockerung des Hüftschafts in Verlaufskontr",
+              "similarity": 0.812
+            },
+            {
+              "title": "[Historisch] Gelvaro Pro: Aseptische Lockerung des Hüftschafts in Verlaufskontr",
+              "similarity": 0.812
+            },
+            {
+              "title": "[Historisch] Gelvaro Pro: Aseptische Lockerung des Hüftschafts in Verlaufskontr",
+              "similarity": 0.812
+            }
+          ],
+          "technicalCorrelation": true,
+          "spht": true,
+          "dueInDays": 1
+        },
+        "flow": {
+          "fault": "schemaError",
+          "submit1": {
+            "http": 200,
+            "error": null
+          },
+          "afterFirst": {
+            "report": "FAILED",
+            "case": "SUBMISSION_FAILED",
+            "submissions": [
+              {
+                "status": "FAILED",
+                "ackCode": "ERROR"
+              }
+            ]
+          },
+          "reapproveUnchanged": {
+            "http": 200,
+            "error": null
+          },
+          "submit2": {
+            "http": 200,
+            "error": null
+          },
+          "final": {
+            "report": "ACKNOWLEDGED",
+            "case": "ACKNOWLEDGED",
+            "submissions": [
+              {
+                "status": "FAILED",
+                "ackCode": "ERROR"
+              },
+              {
+                "status": "ACKNOWLEDGED",
+                "ackCode": "SUCCESS"
+              }
+            ]
+          },
+          "gatewayAttempts": [
+            {
+              "attempt": 2,
+              "status": "ACKNOWLEDGED",
+              "ackCode": "SUCCESS",
+              "linksPrevious": true,
+              "replay": null
+            },
+            {
+              "attempt": 1,
+              "status": "FAILED",
+              "ackCode": "ERROR",
+              "linksPrevious": false,
+              "replay": null
+            }
+          ],
+          "auditEvents": [
+            "SUBMISSION_PRECHECK",
+            "SUBMITTED",
+            "GATEWAY_ACK",
+            "SUBMISSION_PRECHECK",
+            "SUBMITTED",
+            "GATEWAY_ACK"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "step": "inject",
+          "http": 201,
+          "signalStatus": "PROCESSED",
+          "duplicate": false
+        },
+        {
+          "step": "medical:ACCEPT",
+          "http": 200
+        },
+        {
+          "step": "ra:REPORTABLE:MIR_INITIAL",
+          "http": 200
+        },
+        {
+          "step": "approve",
+          "http": 200
+        },
+        {
+          "step": "sim:faults:custom",
+          "http": 200,
+          "active": true,
+          "remaining": 1
+        },
+        {
+          "step": "submit#1",
+          "http": 200,
+          "reportStatus": "SUBMITTED",
+          "precheck": null
+        },
+        {
+          "step": "ack",
+          "http": 200,
+          "reportStatus": "FAILED",
+          "ackCode": "ERROR",
+          "submissionStatus": "FAILED",
+          "caseStatus": "SUBMISSION_FAILED"
+        },
+        {
+          "step": "sim:faults:clear",
+          "http": 200,
+          "active": false,
+          "remaining": null
+        },
+        {
+          "step": "approve",
+          "http": 200
+        },
+        {
+          "step": "submit#2(retry)",
+          "http": 200,
+          "reportStatus": "SUBMITTED",
+          "precheck": null
+        },
+        {
+          "step": "ack",
+          "http": 200,
+          "reportStatus": "ACKNOWLEDGED",
+          "ackCode": "SUCCESS",
+          "submissionStatus": "ACKNOWLEDGED",
+          "caseStatus": "ACKNOWLEDGED"
+        }
+      ]
+    },
+    {
+      "id": "TC-24",
+      "flow": "gateway:expired_token",
+      "expected": {
+        "criticality": "SERIOUS_INCIDENT",
+        "deadlineDays": 2,
+        "channel": "EUDAMED",
+        "gatewayFault": "expired_token",
+        "gateway": "Expired EUDAMED token: submission FAILED (ackCode ERROR), case SUBMISSION_FAILED; after edit, re-approve and resend ACKNOWLEDGED.",
+        "sphtCheck": "REVIEW_REQUIRED (RISK_AGENT rate signal) -> CONFIRM",
+        "deadlineNote": "Order-dependent: after the baseline and TC-15...TC-19 the quarterly rate of the device family exceeds its baseline (p < 0.05); the risk agent proposes SPHT, the 2-day deadline is protected until the medical reviewer decides; the driver confirms. Injected alone: 15 days."
+      },
+      "measured": {
+        "atIntake": {
+          "status": "MEDICAL_REVIEW",
+          "criticality": "SERIOUS_INCIDENT",
+          "serious": true,
+          "deadlineType": "OTHER_SERIOUS_INCIDENT",
+          "deadlineDays": 15,
+          "channel": "EUDAMED",
+          "reportType": "MIR_INITIAL",
+          "udiDi": "05391234500017",
+          "lot": "AVTX-2025-047",
+          "device": "AortaValve TX",
+          "imdrf": [
+            "A24",
+            "E0514",
+            "F19"
+          ],
+          "sourceReliability": "CREDIBLE",
+          "informationStatus": "OPEN",
+          "awarenessClarification": "NOT_REQUIRED",
+          "similarCases": [],
+          "technicalCorrelation": true,
+          "spht": false,
+          "dueInDays": 14
+        },
+        "flow": {
+          "fault": "expired_token",
+          "submit1": {
+            "http": 200,
+            "error": null
+          },
+          "afterFirst": {
+            "report": "FAILED",
+            "case": "SUBMISSION_FAILED",
+            "submissions": [
+              {
+                "status": "FAILED",
+                "ackCode": "ERROR"
+              }
+            ]
+          },
+          "reapproveUnchanged": {
+            "http": 200,
+            "error": null
+          },
+          "submit2": {
+            "http": 200,
+            "error": null
+          },
+          "final": {
+            "report": "ACKNOWLEDGED",
+            "case": "ACKNOWLEDGED",
+            "submissions": [
+              {
+                "status": "FAILED",
+                "ackCode": "ERROR"
+              },
+              {
+                "status": "ACKNOWLEDGED",
+                "ackCode": "SUCCESS"
+              }
+            ]
+          },
+          "gatewayAttempts": [
+            {
+              "attempt": 2,
+              "status": "ACKNOWLEDGED",
+              "ackCode": "SUCCESS",
+              "linksPrevious": true,
+              "replay": null
+            },
+            {
+              "attempt": 1,
+              "status": "FAILED",
+              "ackCode": "ERROR",
+              "linksPrevious": false,
+              "replay": null
+            }
+          ],
+          "auditEvents": [
+            "SUBMISSION_PRECHECK",
+            "SUBMITTED",
+            "GATEWAY_ACK",
+            "GATEWAY_ACK",
+            "SUBMISSION_PRECHECK",
+            "SUBMITTED",
+            "GATEWAY_ACK",
+            "GATEWAY_ACK"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "step": "inject",
+          "http": 201,
+          "signalStatus": "PROCESSED",
+          "duplicate": false
+        },
+        {
+          "step": "medical:ACCEPT",
+          "http": 200
+        },
+        {
+          "step": "ra:REPORTABLE:MIR_INITIAL",
+          "http": 200
+        },
+        {
+          "step": "approve",
+          "http": 200
+        },
+        {
+          "step": "sim:faults:expired_token",
+          "http": 200,
+          "active": true,
+          "remaining": 1
+        },
+        {
+          "step": "submit#1",
+          "http": 200,
+          "reportStatus": "SUBMITTED",
+          "precheck": null
+        },
+        {
+          "step": "ack",
+          "http": 200,
+          "reportStatus": "FAILED",
+          "ackCode": "ERROR",
+          "submissionStatus": "FAILED",
+          "caseStatus": "SUBMISSION_FAILED"
+        },
+        {
+          "step": "sim:faults:clear",
+          "http": 200,
+          "active": false,
+          "remaining": null
+        },
+        {
+          "step": "approve",
+          "http": 200
+        },
+        {
+          "step": "submit#2(retry)",
+          "http": 200,
+          "reportStatus": "SUBMITTED",
+          "precheck": null
+        },
+        {
+          "step": "ack",
+          "http": 200,
+          "reportStatus": "ACKNOWLEDGED",
+          "ackCode": "SUCCESS",
+          "submissionStatus": "ACKNOWLEDGED",
+          "caseStatus": "ACKNOWLEDGED"
+        }
+      ]
+    }
+  ]
+}

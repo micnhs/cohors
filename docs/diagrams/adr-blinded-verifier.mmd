@@ -1,0 +1,16 @@
+flowchart LR
+  IN["Case input<br/>narrative, device, awareness date"] --> S1["Medical agent, stage 1<br/>first assessment"]
+  S1 --> S2["Precedent reconciliation<br/>stage 2, QA-approved precedents"]
+  IN --> ISO{"Isolation boundary<br/>tool allowlist, blind context"}
+  OUT[("History, precedents,<br/>statistics, literature")] -.-x ISO
+  ISO --> VER["Blinded verifier<br/>own agent, own model"]
+  KB[("Normative knowledge<br/>regulatory, product")] --> VER
+  S2 --> CMP{"Field comparison<br/>direction per field"}
+  VER --> CMP
+  CMP -- "codes or wording only" --> CM["Code mismatch<br/>recorded, no escalation"]
+  CMP -- "decision fields" --> DIS["Directed dissent<br/>under-reporting risk flag"]
+  DIS -- "verifier stricter" --> GRD["Deadline guard<br/>protective deadline, ADR-007"]
+  DIS --> MR{"Medical reviewer<br/>adopt, keep or own, justified"}
+  MR -- "keep primary, relax" --> RA["RA confirms relaxation<br/>second person"]
+  CM --> LED[("Audit chain<br/>ADR-004")]
+  MR --> LED

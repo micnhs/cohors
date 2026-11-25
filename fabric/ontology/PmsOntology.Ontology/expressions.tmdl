@@ -1,0 +1,8 @@
+/// Live binding: SQL analytics endpoint of the mirrored database mdb_pms_sql, views pms_ontology.* (continuous
+/// mirroring). Views are read via automatic DirectQuery fallback. Placeholders are set by setup_fabric.py.
+expression DatabaseQuery =
+		let
+			database = Sql.Database("{{MIRROR_SQL_ENDPOINT}}", "{{MIRROR_SQL_ENDPOINT_ID}}")
+		in
+			database
+	lineageTag: b47940be-1201-3ba1-b401-885b16c07759

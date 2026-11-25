@@ -1,0 +1,29 @@
+/// Open cases per workflow status
+table kpi_open_cases
+	lineageTag: 37a089de-b77f-4765-bf2f-244d710cc8a2
+
+	/// Open cases (not CLOSED/DEFERRED)
+	measure 'Open Cases' = SUM ( kpi_open_cases[cases] )
+		formatString: #,0
+		displayFolder: 3 Operations
+		lineageTag: e1429f28-fc07-4631-a0b1-91a80b512bb1
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+		lineageTag: 5b6bf04a-e789-415e-9ce0-0bd3a554e32e
+
+	column cases
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: cases
+		lineageTag: 182c7d8a-e193-448d-ab55-e1e0965031ec
+
+	partition kpi_open_cases = entity
+		mode: directLake
+		source
+			entityName: v_kpi_open_cases_by_status
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

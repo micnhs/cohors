@@ -1,0 +1,24 @@
+{
+  "sampleId": "S14-STENT-INFO-FEHLT",
+  "scenario": "misc",
+  "conceptRef": "Konzept Kap. 12 Nr. 2",
+  "expected": {
+    "note": "Unvollständige Meldung → Medical Review: REQUEST_INFO"
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "NL",
+    "reporter": "Telefonnotiz Außendienst",
+    "title": "Telefonnotiz: Problem mit Stent?",
+    "narrative": "Außendienst berichtet nach Telefonat: Bei einem Patienten mit Jelmoran DES sei es zu 'Problemen' gekommen. Keine weiteren Angaben, Klinik meldet sich.",
+    "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024"
+    },
+    "externalRef": "S14-STENT-INFO-FEHLT"
+  }
+}

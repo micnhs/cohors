@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PmsAnalytics",
+    "description": "PMS analytics (Art. 88 trend indicators, rates per 1,000 implants, KPIs) - Direct Lake on the mirrored Azure SQL (pms_analytics views)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "792425aa-47b9-41e3-a7eb-d1fe1f8427af"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "keyColumns": [
+    "supplier_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "supplier_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "name",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "country",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "qualification_status",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

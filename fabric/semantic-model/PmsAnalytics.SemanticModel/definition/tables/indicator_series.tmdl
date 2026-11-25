@@ -1,0 +1,159 @@
+/// Countable events and implants per indicator and quarter (current quarter + baseline window; cleansing in the view)
+table indicator_series
+	lineageTag: d1b12a13-981f-4ee9-beef-3b046d62d979
+
+	/// Countable events of the current quarter
+	measure 'Current Events' = CALCULATE ( SUM ( indicator_series[events] ), indicator_series[quarter_offset] = 0 )
+		formatString: #,0
+		displayFolder: 1 Rates
+		lineageTag: 56be587d-5b61-403c-9855-817dce95cf2e
+
+	/// Implants of the current quarter (period_start in the quarter, not cumulative)
+	measure 'Current Implants' = CALCULATE ( SUM ( indicator_series[exposure] ), indicator_series[quarter_offset] = 0 )
+		formatString: #,0
+		displayFolder: 1 Rates
+		lineageTag: 9392149f-dfd1-4f0c-be31-e88d259f2645
+
+	measure 'Baseline Events' = CALCULATE ( SUM ( indicator_series[events] ), indicator_series[quarter_offset] > 0 )
+		formatString: #,0
+		displayFolder: 1 Rates
+		lineageTag: f1715cac-ddf4-4666-aac1-0b6f8b2905e9
+
+	measure 'Baseline Implants' = CALCULATE ( SUM ( indicator_series[exposure] ), indicator_series[quarter_offset] > 0 )
+		formatString: #,0
+		displayFolder: 1 Rates
+		lineageTag: c523e0cf-df68-4d19-a108-be9eebbcc6f7
+
+	/// Events per 1,000 implants, current quarter
+	measure 'Rate per 1000' = DIVIDE ( [Current Events] * 1000, [Current Implants] )
+		formatString: 0.0000
+		displayFolder: 1 Rates
+		lineageTag: d8fa0830-6ec9-406b-ac19-6eec2d7f029c
+
+	/// Previous baseline_quarters quarters (default 8)
+	measure 'Baseline Rate per 1000' = DIVIDE ( [Baseline Events] * 1000, [Baseline Implants] )
+		formatString: 0.0000
+		displayFolder: 1 Rates
+		lineageTag: 6a813fcd-9562-41ae-82e4-f864fb4bc72e
+
+	/// Poisson lambda = baseline rate x current implants
+	measure 'Expected Events' = IF ( [Baseline Rate per 1000] > 0, [Baseline Rate per 1000] * [Current Implants] / 1000 )
+		formatString: 0.0000
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: c79ea6a3-18cf-4479-851d-59d64f104093
+
+	/// Observed / expected events, 3 decimals (backend stats.poisson_exact_test ratio_observed_expected)
+	measure 'Observed to Expected Ratio' = IF ( [Expected Events] > 0, ROUND ( DIVIDE ( [Current Events], [Expected Events] ), 3 ) )
+		formatString: 0.000
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: b24e919a-3f74-4aa4-b821-8df7d97efc24
+
+	/// Exact one-sided Poisson test P(X >= n | lambda)
+	measure 'Poisson p-Value' = ```
+			VAR _n = [Current Events]
+			VAR _lam = [Expected Events]
+			RETURN
+			    IF (
+			        ISBLANK ( _lam ), BLANK (),
+			        IF ( _n <= 0, 1,
+			            IF ( _lam <= 0, 0,
+			                MAX ( 0, MIN ( 1, 1 - POISSON.DIST ( _n - 1, _lam, TRUE () ) ) ) ) )
+			    )
+			```
+		formatString: 0.000000
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: 6c98dcae-8ba7-456d-b5d1-de066a4e1db3
+
+	/// THRESHOLD: rate per 1,000; POISSON: alpha if < 1; CUSUM: h
+	measure 'Plan Threshold' = SELECTEDVALUE ( indicator[threshold] )
+		formatString: 0.0000
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: bee5b085-4ac4-4fc8-83a6-e68015ffb3ff
+
+	/// Breach per PMS plan - same rule and rounding points as backend stats.evaluate_indicator and the SQL view
+	/// v_trend_indicator_result: rate 4 dp, p 6 dp, CUSUM first alarm in the current quarter or ROUND(S, 4) > h
+	measure 'Trend Flag' = ```
+			VAR _m = UPPER ( SELECTEDVALUE ( indicator[method] ) )
+			VAR _thr = [Plan Threshold]
+			VAR _alpha = SELECTEDVALUE ( indicator[alpha] )
+			VAR _rateRaw = [Rate per 1000]
+			VAR _rate = IF ( ISBLANK ( _rateRaw ), BLANK (), ROUND ( _rateRaw, 4 ) )
+			VAR _pRaw = [Poisson p-Value]
+			VAR _p = IF ( ISBLANK ( _pRaw ), BLANK (), ROUND ( _pRaw, 6 ) )
+			VAR _h = IF ( ISBLANK ( _thr ) || _thr = 0, 4, _thr )
+			VAR _s = [CUSUM S]
+			VAR _sEarlier = [CUSUM Earlier Max]
+			RETURN
+			    IF ( SWITCH (
+			        _m,
+			        "THRESHOLD", NOT ISBLANK ( _rate ) && _rate > _thr,
+			        "POISSON", NOT ISBLANK ( _p ) && _p < IF ( _thr < 1, _thr, _alpha ),
+			        "CUSUM", NOT ISBLANK ( _s )
+			            && ( ( _s > _h && ( ISBLANK ( _sEarlier ) || _sEarlier <= _h ) ) || ROUND ( _s, 4 ) > _h ),
+			        FALSE ()
+			    ), 1, 0 )
+			```
+		formatString: """Breach"";""Breach"";""OK"""
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: 92d80d66-72df-4521-b983-cb31db8b7503
+
+	column indicator_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: indicator_id
+		lineageTag: 9a0e4263-8f21-4e82-8c5c-a2c5d4da7ab6
+
+	column indicator
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: indicator
+		lineageTag: 77ac467d-eb76-4c1e-a18e-d98e141a0b89
+
+	column quarter_offset
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_offset
+		lineageTag: 1c11bc5c-e262-4968-92cb-d4e59d84f01b
+
+	column quarter_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quarter_key
+		lineageTag: 4fa40391-9c6f-4608-bee4-30ba858c0ed6
+
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+		lineageTag: 0f95bc4b-e7c7-4112-872e-76599870ad09
+
+	column events
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: events
+		lineageTag: 4cd2c250-41f8-46bd-bf99-ef157ded55c6
+
+	column exposure
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: exposure
+		lineageTag: 3cc44196-f38a-43f8-b187-0025136265f5
+
+	column rate_per_1000
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: rate_per_1000
+		lineageTag: b73383b1-6a79-40e5-a22b-21ce983043b7
+
+	partition indicator_series = entity
+		mode: directLake
+		source
+			entityName: v_indicator_series
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

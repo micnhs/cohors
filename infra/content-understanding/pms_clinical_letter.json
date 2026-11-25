@@ -1,0 +1,51 @@
+{
+  "description": "PMS Pilot – Arztbrief / klinischer Brief (DE/EN): extrahiert Vorkommnisdaten zu Klasse-III-Implantaten für die Fallerfassung (Konzept §6, Intake-Agent).",
+  "baseAnalyzerId": "prebuilt-document",
+  "models": {
+    "completion": "gpt-6.1-sol",
+    "embedding": "text-embedding-3-large"
+  },
+  "config": {
+    "returnDetails": true,
+    "enableOcr": true,
+    "enableLayout": true,
+    "estimateFieldSourceAndConfidence": true
+  },
+  "fieldSchema": {
+    "name": "PmsClinicalLetter",
+    "description": "Strukturierte Felder eines klinischen Briefes mit Bezug zu einem implantierten Medizinprodukt.",
+    "fields": {
+      "DeviceName": { "type": "string", "method": "extract", "description": "Handelsname / Bezeichnung des Implantats" },
+      "Manufacturer": { "type": "string", "method": "extract", "description": "Hersteller des Implantats" },
+      "UdiDi": { "type": "string", "method": "extract", "description": "UDI-DI (Basic UDI-DI oder UDI-DI, GS1/HIBCC), falls im Dokument vorhanden" },
+      "UdiPi": { "type": "string", "method": "extract", "description": "UDI-PI (Produktionskennung) bzw. vollständiger UDI-Barcode-String" },
+      "ReferenceNumber": { "type": "string", "method": "extract", "description": "REF / Katalognummer / Artikelnummer" },
+      "LotNumber": { "type": "string", "method": "extract", "description": "Los-/Chargennummer (LOT) oder Seriennummer (SN)" },
+      "ImplantDate": { "type": "date", "method": "extract", "description": "Datum der Implantation" },
+      "ExplantDate": { "type": "date", "method": "extract", "description": "Datum der Explantation / Revision, falls erfolgt" },
+      "EventDate": { "type": "date", "method": "extract", "description": "Datum des Vorkommnisses bzw. Symptombeginn" },
+      "AwarenessDate": { "type": "date", "method": "extract", "description": "Datum des Briefes / Kenntnisnahme" },
+      "EventDescription": { "type": "string", "method": "generate", "description": "Sachliche Zusammenfassung des Vorkommnisses in 2-4 Sätzen (Befund, Symptome, Maßnahmen), ohne Patientenidentifikatoren" },
+      "ClinicalOutcome": {
+        "type": "string",
+        "method": "classify",
+        "description": "Klinisches Ergebnis für den Patienten",
+        "enum": ["death", "serious_deterioration", "revision_surgery", "hospitalisation", "temporary_impairment", "no_harm", "unknown"]
+      },
+      "SeriousPublicHealthThreat": { "type": "boolean", "method": "generate", "description": "Hinweis auf eine schwerwiegende Gefahr für die öffentliche Gesundheit (mehrere Patienten, systematischer Fehler)" },
+      "SuspectedDeviceRelation": {
+        "type": "string",
+        "method": "classify",
+        "description": "Vermuteter Zusammenhang Produkt – Vorkommnis laut Brief",
+        "enum": ["causal", "probable", "possible", "unlikely", "not_related", "unknown"]
+      },
+      "ProblemTerms": { "type": "array", "method": "generate", "description": "Stichworte zu Produktproblem und klinischer Wirkung (Grundlage für IMDRF-Kodierung Annex A/E)", "items": { "type": "string" } },
+      "PatientAge": { "type": "number", "method": "extract", "description": "Alter des Patienten in Jahren (kein Geburtsdatum übernehmen)" },
+      "PatientSex": { "type": "string", "method": "classify", "description": "Geschlecht des Patienten", "enum": ["female", "male", "diverse", "unknown"] },
+      "ReporterName": { "type": "string", "method": "extract", "description": "Name des berichtenden Arztes / Absenders" },
+      "ReporterInstitution": { "type": "string", "method": "extract", "description": "Klinik / Einrichtung des Berichtenden" },
+      "ReporterCountry": { "type": "string", "method": "extract", "description": "Land der Einrichtung (ISO 3166-1 alpha-2, z. B. DE, IE, GB)" },
+      "DocumentDate": { "type": "date", "method": "extract", "description": "Datum des Dokuments" }
+    }
+  }
+}

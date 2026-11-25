@@ -1,0 +1,32 @@
+{
+  "sampleId": "S02-STENT-TOD",
+  "scenario": "stent",
+  "conceptRef": "Konzept Kap. 12 Nr. 2",
+  "expected": {
+    "criticality": "DEATH_OR_SERIOUS_DETERIORATION",
+    "deadlineDays": 10,
+    "channel": "EUDAMED"
+  },
+  "awarenessDaysAgo": 2,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Klinikum Musterstadt, Kardiologie (fiktiv)",
+    "title": "Klinikmeldung: Tod nach Stent-Thrombose",
+    "narrative": "68-jähriger Patient, Implantation Jelmoran DES (Lot JLD-2025-139). Akute Stent-Thrombose am Folgetag mit STEMI, Notfall-PCI erfolglos, Patient verstorben. Antiplättchentherapie laut Akte leitliniengerecht.",
+    "device": {
+      "tradeName": "Jelmoran DES",
+      "udiDi": "05391234500024",
+      "lot": "JLD-2025-139"
+    },
+    "patient": {
+      "ageYears": 68,
+      "sex": "M"
+    },
+    "outcome": "Tod",
+    "externalRef": "S02-STENT-TOD"
+  }
+}

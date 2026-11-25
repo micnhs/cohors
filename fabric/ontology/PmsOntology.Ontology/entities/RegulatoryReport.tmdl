@@ -1,0 +1,64 @@
+/// Regulatorischer Bericht (MIR, FSCA, Trend/MTR, PSR, PSUR) – RefArch E-08.
+entity RegulatoryReport
+	lineageTag: 3dd67425-cb12-3110-f484-cb187dcac1d3
+	backingTable: fact_report
+	keyProperty: report_id
+	synonym Bericht
+	synonym Report
+	synonym MIR
+	synonym PSUR
+
+	property report_id
+		dataType: string
+		lineageTag: 9bf347a4-2c96-863a-ecfd-7b7df3ed7eb6
+		backingConfiguration
+			valueColumn: fact_report.report_id
+
+	property case_id
+		dataType: string
+		lineageTag: cb3bf757-7ff7-8f22-da91-577cf527dfc5
+		backingConfiguration
+			valueColumn: fact_report.case_id
+
+	property report_type
+		dataType: string
+		lineageTag: 5a445d32-a110-8256-05fd-915b0249ab31
+		backingConfiguration
+			valueColumn: fact_report.report_type
+
+	property version
+		dataType: string
+		lineageTag: 16b58023-976d-67fc-f03e-0325d60a442b
+		backingConfiguration
+			valueColumn: fact_report.version
+
+	property channel
+		dataType: string
+		lineageTag: 116a54bc-e4a3-2e0b-9c7f-8b50ffd5c0d8
+		backingConfiguration
+			valueColumn: fact_report.channel
+
+	property status
+		dataType: string
+		lineageTag: 4b25f382-02ed-103d-69fe-e89384a0d3ec
+		backingConfiguration
+			valueColumn: fact_report.status
+
+	property device_family
+		dataType: string
+		lineageTag: e9821947-8c8a-8f3d-b7c1-f89d759a0ed1
+		backingConfiguration
+			valueColumn: fact_report.device_family
+
+	property created_at
+		dataType: dateTime
+		lineageTag: 4fc51bdd-94be-d9ed-cb39-6521848f288d
+		backingConfiguration
+			valueColumn: fact_report.created_at
+
+	property approved_at
+		dataType: dateTime
+		lineageTag: 83be22c2-eb2e-0635-bfad-a70233c40889
+		backingConfiguration
+			valueColumn: fact_report.approved_at
+

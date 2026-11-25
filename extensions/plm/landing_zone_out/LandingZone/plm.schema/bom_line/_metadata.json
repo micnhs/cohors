@@ -1,0 +1,70 @@
+{
+  "keyColumns": [
+    "bom_line_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "bom_line_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "bom_type",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "parent_revision_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "child_part_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "find_number",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "quantity",
+        "DataType": "Double",
+        "IsNullable": false
+      },
+      {
+        "Name": "uom",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "operation_step",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "testCase": "TC-20",
+  "fictional": true,
+  "manufacturer": {
+    "name": "Example Cardio-Ortho Ltd",
+    "srn": "IE-MF-000012345"
+  },
+  "product": {
+    "tradeName": "SpinaDisc C",
+    "model": "SDC-6",
+    "deviceFamily": "Spine",
+    "basicUdiDi": "B-UDI-IEMF-SDC",
+    "udiDi": "05391234500055",
+    "emdnCode": "P0912010201",
+    "legacyMddDevice": false,
+    "quarterlyImplants": 800
+  },
+  "lot": {
+    "lotNumber": "SDC-2025-012",
+    "manufacturingDate": "2025-08-01",
+    "inSeed": true
+  },
+  "certificate": {
+    "certificateNumber": "NB9901-TE-2021-0077",
+    "type": "EU type-examination certificate (Annex X)",
+    "notifiedBody": "Fictional Notified Body Europe (NB 9901)",
+    "validFrom": "2021-11-01",
+    "validUntil": "today + 45 days",
+    "status": "VALID"
+  },
+  "exposure": {
+    "implantsPerQuarterTotal": 800,
+    "marketShare": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "SDC-2025-005",
+      "SDC-2025-012"
+    ]
+  },
+  "psrAgreements": [],
+  "technicalDocumentation": [
+    "samples/documents/technical-docs/spinadisc-c/TD-SDC-01_Technische_Spezifikation.pdf",
+    "samples/documents/technical-docs/spinadisc-c/TD-SDC-02_Design-Verifizierungsbericht.pdf",
+    "samples/documents/technical-docs/spinadisc-c/TD-SDC-03_Risikomanagement-Auszug.pdf",
+    "samples/documents/technical-docs/spinadisc-c/TD-SDC-04_PMS-PMCF-Plan-Auszug.pdf",
+    "samples/documents/technical-docs/spinadisc-c/TD-SDC-05_IFU-Auszug.pdf",
+    "samples/documents/technical-docs/spinadisc-c/TD-SDC-06_Konstruktion-Stueckliste.pdf",
+    "samples/documents/technical-docs/spinadisc-c/LR-SDC-2025-012_Chargenfreigabe.pdf"
+  ]
+}

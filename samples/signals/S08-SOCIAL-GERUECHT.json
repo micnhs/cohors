@@ -1,0 +1,21 @@
+{
+  "sampleId": "S08-SOCIAL-GERUECHT",
+  "scenario": "social",
+  "conceptRef": "Konzept Kap. 12 Nr. 8",
+  "expected": {
+    "criticality": "NON_SERIOUS",
+    "ruleCategory": "INSUFFICIENT_INFORMATION",
+    "note": "Keine Gerätedaten → Zurückstellen (DEFER)"
+  },
+  "awarenessDaysAgo": 0,
+  "eventDaysAgo": null,
+  "document": null,
+  "signal": {
+    "sourceType": "SOCIAL_MEDIA",
+    "jurisdiction": "EU",
+    "reporter": "Social Listening",
+    "title": "Social-Media-Post: Gerücht über 'gefährliche Herzklappen'",
+    "narrative": "#herzklappe #warnung Hab gehört, die neuen Herzklappen gehen alle kaputt?! Kennt jemand jemanden? Teilen!!",
+    "externalRef": "S08-SOCIAL-GERUECHT"
+  }
+}

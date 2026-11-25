@@ -1,0 +1,377 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 10940 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 478.8 812 Td (TD-DVL-03 Rev. F) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 2) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Auszug Risikomanagementakte \(ISO 14971:2019\) – Dunvoral ICD) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 757.0 Td (Gefährdungsanalyse, Risikobewertung, Risikobeherrschung, Restrisiko \(MDR Anhang I Abschn. 3, Anhang II) Tj ET 0 0 0 rg
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 743.0 Td (Abschn. 5\)) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 717.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 722.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 690.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 695.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 690.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 695.4 Td (TD-DVL-03 / Rev. F) Tj ET
+0.5 w 0.55 G 50.0 673.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 678.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 673.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 678.4 Td (Freigegeben / 2025-10-30) Tj ET
+0.5 w 0.55 G 50.0 656.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 661.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 656.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 661.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 639.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 644.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 639.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 644.4 Td (Dunvoral ICD / DVL-ICD-VR) Tj ET
+0.5 w 0.55 G 50.0 622.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 627.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 622.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 627.4 Td (B-UDI-IEMF-DVLICD / 05391234500062) Tj ET
+0.5 w 0.55 G 50.0 605.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 610.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 605.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 610.4 Td (J0105010101 / ICD) Tj ET
+0.5 w 0.55 G 50.0 577.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 593.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 582.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 577.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 593.4 Td (NB9901-TD-2024-0101 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 582.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 549.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 565.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 549.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 565.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 554.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 515.0 Td (A Geltungsbereich und Bewertungsschema) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 499.0 Td (Schweregrad S: 1 vernachlässigbar, 2 gering, 3 ernst, 4 kritisch, 5 katastrophal. Wahrscheinlichkeit P: 1) Tj ET
+BT /F1 9.5 Tf 50.0 486.0 Td (unwahrscheinlich \(< 10^-6\) bis 5 häufig \(> 10^-2\) je Implantat und Jahr. Risikoindex R = S x P; R <= 4 akzeptabel,) Tj ET
+BT /F1 9.5 Tf 50.0 473.0 Td (5-12 ALARP \(Nutzen-Risiko-Bewertung erforderlich\), >= 15 nicht akzeptabel. Die dokumentierte Rate je 1000) Tj ET
+BT /F1 9.5 Tf 50.0 460.0 Td (Implantate und Quartal ist die Referenz für die Trendbewertung im PMS \(Art. 88 MDR\) und für die Bewertung neuer) Tj ET
+BT /F1 9.5 Tf 50.0 447.0 Td (Vigilanzfälle.) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 417.0 Td (B Gefährdungsübersicht) Tj ET 0 0 0 rg
+0.86 g 50 386.4 495 25.6 re f 0 g
+0.5 w 0.55 G 50.0 386.4 61.9 25.6 re S 0 G
+BT /F2 7.4 Tf 53.0 401.6 Td (ID) Tj ET
+0.5 w 0.55 G 111.9 386.4 128.9 25.6 re S 0 G
+BT /F2 7.4 Tf 114.9 401.6 Td (Gefährdung) Tj ET
+0.5 w 0.55 G 240.8 386.4 46.4 25.6 re S 0 G
+BT /F2 7.4 Tf 243.8 401.6 Td (IMDRF) Tj ET
+0.5 w 0.55 G 287.2 386.4 20.6 25.6 re S 0 G
+BT /F2 7.4 Tf 290.2 401.6 Td (S) Tj ET
+0.5 w 0.55 G 307.8 386.4 25.8 25.6 re S 0 G
+BT /F2 7.4 Tf 310.8 401.6 Td (P vor) Tj ET
+0.5 w 0.55 G 333.6 386.4 30.9 25.6 re S 0 G
+BT /F2 7.4 Tf 336.6 401.6 Td (P nach) Tj ET
+0.5 w 0.55 G 364.5 386.4 30.9 25.6 re S 0 G
+BT /F2 7.4 Tf 367.5 401.6 Td (R) Tj ET
+BT /F2 7.4 Tf 367.5 391.8 Td (nach) Tj ET
+0.5 w 0.55 G 395.5 386.4 51.6 25.6 re S 0 G
+BT /F2 7.4 Tf 398.5 401.6 Td (Erwartete) Tj ET
+BT /F2 7.4 Tf 398.5 391.8 Td (NW \(IFU\)) Tj ET
+0.5 w 0.55 G 447.0 386.4 61.9 25.6 re S 0 G
+BT /F2 7.4 Tf 450.0 401.6 Td (Rate /1000) Tj ET
+BT /F2 7.4 Tf 450.0 391.8 Td (/Quartal) Tj ET
+0.5 w 0.55 G 508.9 386.4 36.1 25.6 re S 0 G
+BT /F2 7.4 Tf 511.9 401.6 Td (Abschn.) Tj ET
+0.5 w 0.55 G 50.0 360.8 61.9 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 376.0 Td (HAZ-DVL-01) Tj ET
+0.5 w 0.55 G 111.9 360.8 128.9 25.6 re S 0 G
+BT /F1 7.4 Tf 114.9 376.0 Td (Vorzeitige Batterieerschöpfung -) Tj ET
+BT /F1 7.4 Tf 114.9 366.2 Td (Therapieverlust) Tj ET
+0.5 w 0.55 G 240.8 360.8 46.4 25.6 re S 0 G
+BT /F1 7.4 Tf 243.8 376.0 Td (A070504 /) Tj ET
+BT /F1 7.4 Tf 243.8 366.2 Td (A071301) Tj ET
+0.5 w 0.55 G 287.2 360.8 20.6 25.6 re S 0 G
+BT /F1 7.4 Tf 290.2 376.0 Td (5) Tj ET
+0.5 w 0.55 G 307.8 360.8 25.8 25.6 re S 0 G
+BT /F1 7.4 Tf 310.8 376.0 Td (3) Tj ET
+0.5 w 0.55 G 333.6 360.8 30.9 25.6 re S 0 G
+BT /F1 7.4 Tf 336.6 376.0 Td (1) Tj ET
+0.5 w 0.55 G 364.5 360.8 30.9 25.6 re S 0 G
+BT /F1 7.4 Tf 367.5 376.0 Td (5) Tj ET
+0.5 w 0.55 G 395.5 360.8 51.6 25.6 re S 0 G
+BT /F1 7.4 Tf 398.5 376.0 Td (nein) Tj ET
+0.5 w 0.55 G 447.0 360.8 61.9 25.6 re S 0 G
+BT /F1 7.4 Tf 450.0 376.0 Td (0,50) Tj ET
+0.5 w 0.55 G 508.9 360.8 36.1 25.6 re S 0 G
+BT /F1 7.4 Tf 511.9 376.0 Td (3.1) Tj ET
+0.5 w 0.55 G 50.0 335.2 61.9 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 350.4 Td (HAZ-DVL-03) Tj ET
+0.5 w 0.55 G 111.9 335.2 128.9 25.6 re S 0 G
+BT /F1 7.4 Tf 114.9 350.4 Td (Niederohmiger Strompfad in der) Tj ET
+BT /F1 7.4 Tf 114.9 340.6 Td (Hybridschaltung) Tj ET
+0.5 w 0.55 G 240.8 335.2 46.4 25.6 re S 0 G
+BT /F1 7.4 Tf 243.8 350.4 Td (A07) Tj ET
+0.5 w 0.55 G 287.2 335.2 20.6 25.6 re S 0 G
+BT /F1 7.4 Tf 290.2 350.4 Td (5) Tj ET
+0.5 w 0.55 G 307.8 335.2 25.8 25.6 re S 0 G
+BT /F1 7.4 Tf 310.8 350.4 Td (2) Tj ET
+0.5 w 0.55 G 333.6 335.2 30.9 25.6 re S 0 G
+BT /F1 7.4 Tf 336.6 350.4 Td (1) Tj ET
+0.5 w 0.55 G 364.5 335.2 30.9 25.6 re S 0 G
+BT /F1 7.4 Tf 367.5 350.4 Td (5) Tj ET
+0.5 w 0.55 G 395.5 335.2 51.6 25.6 re S 0 G
+BT /F1 7.4 Tf 398.5 350.4 Td (nein) Tj ET
+0.5 w 0.55 G 447.0 335.2 61.9 25.6 re S 0 G
+BT /F1 7.4 Tf 450.0 350.4 Td (0,05) Tj ET
+0.5 w 0.55 G 508.9 335.2 36.1 25.6 re S 0 G
+BT /F1 7.4 Tf 511.9 350.4 Td (3.2) Tj ET
+0.5 w 0.55 G 50.0 319.4 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 324.8 Td (HAZ-DVL-05) Tj ET
+0.5 w 0.55 G 111.9 319.4 128.9 15.8 re S 0 G
+BT /F1 7.4 Tf 114.9 324.8 Td (Oversensing \(inadäquate Schocks\)) Tj ET
+0.5 w 0.55 G 240.8 319.4 46.4 15.8 re S 0 G
+BT /F1 7.4 Tf 243.8 324.8 Td (A070909) Tj ET
+0.5 w 0.55 G 287.2 319.4 20.6 15.8 re S 0 G
+BT /F1 7.4 Tf 290.2 324.8 Td (3) Tj ET
+0.5 w 0.55 G 307.8 319.4 25.8 15.8 re S 0 G
+BT /F1 7.4 Tf 310.8 324.8 Td (3) Tj ET
+0.5 w 0.55 G 333.6 319.4 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 336.6 324.8 Td (3) Tj ET
+0.5 w 0.55 G 364.5 319.4 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 367.5 324.8 Td (9) Tj ET
+0.5 w 0.55 G 395.5 319.4 51.6 15.8 re S 0 G
+BT /F1 7.4 Tf 398.5 324.8 Td (ja) Tj ET
+0.5 w 0.55 G 447.0 319.4 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 450.0 324.8 Td (0,90) Tj ET
+0.5 w 0.55 G 508.9 319.4 36.1 15.8 re S 0 G
+BT /F1 7.4 Tf 511.9 324.8 Td (7.4) Tj ET
+0.5 w 0.55 G 50.0 303.6 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 309.0 Td (HAZ-DVL-07) Tj ET
+0.5 w 0.55 G 111.9 303.6 128.9 15.8 re S 0 G
+BT /F1 7.4 Tf 114.9 309.0 Td (Tascheninfektion) Tj ET
+0.5 w 0.55 G 240.8 303.6 46.4 15.8 re S 0 G
+BT /F1 7.4 Tf 243.8 309.0 Td (A18) Tj ET
+0.5 w 0.55 G 287.2 303.6 20.6 15.8 re S 0 G
+BT /F1 7.4 Tf 290.2 309.0 Td (4) Tj ET
+0.5 w 0.55 G 307.8 303.6 25.8 15.8 re S 0 G
+BT /F1 7.4 Tf 310.8 309.0 Td (3) Tj ET
+0.5 w 0.55 G 333.6 303.6 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 336.6 309.0 Td (3) Tj ET
+0.5 w 0.55 G 364.5 303.6 30.9 15.8 re S 0 G
+BT /F1 7.4 Tf 367.5 309.0 Td (12) Tj ET
+0.5 w 0.55 G 395.5 303.6 51.6 15.8 re S 0 G
+BT /F1 7.4 Tf 398.5 309.0 Td (ja) Tj ET
+0.5 w 0.55 G 447.0 303.6 61.9 15.8 re S 0 G
+BT /F1 7.4 Tf 450.0 309.0 Td (1,00) Tj ET
+0.5 w 0.55 G 508.9 303.6 36.1 15.8 re S 0 G
+BT /F1 7.4 Tf 511.9 309.0 Td (7.5) Tj ET
+BT /F2 10.5 Tf 50.0 275.1 Td (3.1 HAZ-DVL-01 – Vorzeitige Batterieerschöpfung - Therapieverlust) Tj ET
+0.5 w 0.55 G 50.0 242.1 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 258.5 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 242.1 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 258.5 Td (Interner Kurzschluss der Zelle \(Lithium-Cluster, Separatordefekt\), erhöhter Ruhestrom) Tj ET
+BT /F1 8.6 Tf 201.5 247.5 Td (oder Kapazitätsmangel -> rasche Entladung, ERI-EOS < 24 h) Tj ET
+0.5 w 0.55 G 50.0 225.1 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 230.5 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 225.1 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 230.5 Td (Keine Schockabgabe bei VF, Synkope, Tod) Tj ET
+0.5 w 0.55 G 50.0 208.1 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 213.5 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 208.1 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 213.5 Td (A070504 / A071301) Tj ET
+0.5 w 0.55 G 50.0 180.1 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 196.5 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 180.1 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 196.5 Td (1 ICD-Aggregat Dunvoral VR \(DVL-ICD-VR\); 1.3 Batteriezelle Li/SVO-CFx-Hybrid; 1.3.1) Tj ET
+BT /F1 8.6 Tf 201.5 185.5 Td (Separator; 1.4 Hochvolt-Kondensatoren \(2x\)) Tj ET
+0.5 w 0.55 G 50.0 130.1 148.5 50.0 re S 0 G
+BT /F2 8.6 Tf 53.0 168.5 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 130.1 346.5 50.0 re S 0 G
+BT /F1 8.6 Tf 201.5 168.5 Td (Design: Kapazität >= 1,800 Ah, ERI-EOS >= 90 d \(DV-DVL-01/-02\). Produktion:) Tj ET
+BT /F1 8.6 Tf 201.5 157.5 Td (Kapazität je Zellenlos, Innenwiderstand, Ruhestrom <= 10 µA, Ladezeit je Aggregat.) Tj ET
+BT /F1 8.6 Tf 201.5 146.5 Td (Lieferantenmanagement: Änderungsmitteilungen -> Requalifikation. Information:) Tj ET
+BT /F1 8.6 Tf 201.5 135.5 Td (Fernnachsorge-Batteriealarm \(IFU 7.2\)) Tj ET
+0.5 w 0.55 G 50.0 113.1 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 118.5 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 113.1 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 118.5 Td (DV-DVL-01, DV-DVL-02; Chargenprüfung) Tj ET
+0.5 w 0.55 G 50.0 96.1 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 101.5 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 96.1 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 101.5 Td (nein – Häufung ist als Signal zu bewerten) Tj ET
+0.5 w 0.55 G 50.0 79.1 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 84.5 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 79.1 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 84.5 Td (0,50 je 1000 Implantate und Quartal) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 7560 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 478.8 812 Td (TD-DVL-03 Rev. F) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 2) Tj ET
+0.5 w 0.55 G 50.0 762.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 778.4 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 762.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 778.4 Td (akzeptabel unter Auflage; Restrisiko interner Kurzschluss durch Eingangsprüfung nicht) Tj ET
+BT /F1 8.6 Tf 201.5 767.4 Td (detektierbar) Tj ET
+BT /F2 10.5 Tf 50.0 733.5 Td (3.2 HAZ-DVL-03 – Niederohmiger Strompfad in der Hybridschaltung) Tj ET
+0.5 w 0.55 G 50.0 711.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 716.9 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 711.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 716.9 Td (Isolationsdegradation -> Leckstrom -> rasche Entladung, Taschenerwärmung) Tj ET
+0.5 w 0.55 G 50.0 694.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 699.9 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 694.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 699.9 Td (Therapieverlust, Verbrennung der Tasche, vorzeitiger Wechsel) Tj ET
+0.5 w 0.55 G 50.0 677.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 682.9 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 677.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 682.9 Td (A07) Tj ET
+0.5 w 0.55 G 50.0 649.5 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 665.9 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 649.5 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 665.9 Td (1 ICD-Aggregat Dunvoral VR \(DVL-ICD-VR\); 1.1 Gehäuse \(2 Halbschalen\); 1.5) Tj ET
+BT /F1 8.6 Tf 201.5 654.9 Td (Hybridschaltung; 1.6 Durchführungen \(6x\)) Tj ET
+0.5 w 0.55 G 50.0 621.5 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 637.9 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 621.5 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 637.9 Td (Isolationswiderstand >= 150 MOhm \(aktuelle Generation; Legacy >= 80 MOhm\),) Tj ET
+BT /F1 8.6 Tf 201.5 626.9 Td (DV-DVL-04) Tj ET
+0.5 w 0.55 G 50.0 604.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 609.9 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 604.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 609.9 Td (DV-DVL-04; Chargenprüfung) Tj ET
+0.5 w 0.55 G 50.0 587.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 592.9 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 587.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 592.9 Td (nein – Häufung ist als Signal zu bewerten) Tj ET
+0.5 w 0.55 G 50.0 570.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 575.9 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 570.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 575.9 Td (0,05 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 553.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 558.9 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 553.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 558.9 Td (akzeptabel) Tj ET
+BT /F2 10.5 Tf 50.0 525.0 Td (7.4 HAZ-DVL-05 – Oversensing \(inadäquate Schocks\)) Tj ET
+0.5 w 0.55 G 50.0 503.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 508.4 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 503.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 508.4 Td (T-Wellen-/Myopotenzial-Oversensing) Tj ET
+0.5 w 0.55 G 50.0 486.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 491.4 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 486.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 491.4 Td (Inadäquater Schock, Angst) Tj ET
+0.5 w 0.55 G 50.0 469.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 474.4 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 469.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 474.4 Td (A070909) Tj ET
+0.5 w 0.55 G 50.0 441.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 457.4 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 441.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 457.4 Td (1 ICD-Aggregat Dunvoral VR \(DVL-ICD-VR\); 1.2 Header mit DF-4-Anschluss; 1.5) Tj ET
+BT /F1 8.6 Tf 201.5 446.4 Td (Hybridschaltung; 1.5.1 Firmware 3.4.x) Tj ET
+0.5 w 0.55 G 50.0 413.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 429.4 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 413.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 429.4 Td (Detektionsalgorithmus \(DV-DVL-03\), IFU 7.4 \(erwartete Nebenwirkung,) Tj ET
+BT /F1 8.6 Tf 201.5 418.4 Td (Programmierempfehlung\)) Tj ET
+0.5 w 0.55 G 50.0 396.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 401.4 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 396.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 401.4 Td (DV-DVL-03) Tj ET
+0.5 w 0.55 G 50.0 379.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 384.4 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 379.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 384.4 Td (ja) Tj ET
+0.5 w 0.55 G 50.0 362.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 367.4 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 362.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 367.4 Td (0,90 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 345.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 350.4 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 345.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 350.4 Td (akzeptabel) Tj ET
+BT /F2 10.5 Tf 50.0 316.5 Td (7.5 HAZ-DVL-07 – Tascheninfektion) Tj ET
+0.5 w 0.55 G 50.0 294.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 299.9 Td (Abfolge von Ereignissen) Tj ET
+0.5 w 0.55 G 198.5 294.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 299.9 Td (Perioperative Kontamination) Tj ET
+0.5 w 0.55 G 50.0 277.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 282.9 Td (Schaden) Tj ET
+0.5 w 0.55 G 198.5 277.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 282.9 Td (Explantation, Antibiose) Tj ET
+0.5 w 0.55 G 50.0 260.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 265.9 Td (IMDRF-Code \(Anhang A/E\)) Tj ET
+0.5 w 0.55 G 198.5 260.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 265.9 Td (A18) Tj ET
+0.5 w 0.55 G 50.0 243.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 248.9 Td (Betroffene Komponenten \(TD-06\)) Tj ET
+0.5 w 0.55 G 198.5 243.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 248.9 Td (1.1 Gehäuse \(2 Halbschalen\)) Tj ET
+0.5 w 0.55 G 50.0 226.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 231.9 Td (Risikobeherrschung) Tj ET
+0.5 w 0.55 G 198.5 226.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 231.9 Td (Sterilisation validiert; IFU 7.5) Tj ET
+0.5 w 0.55 G 50.0 209.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 214.9 Td (Verifizierung der Wirksamkeit) Tj ET
+0.5 w 0.55 G 198.5 209.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 214.9 Td (Sterilisationsvalidierung) Tj ET
+0.5 w 0.55 G 50.0 192.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 197.9 Td (Erwartete Nebenwirkung laut IFU) Tj ET
+0.5 w 0.55 G 198.5 192.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 197.9 Td (ja) Tj ET
+0.5 w 0.55 G 50.0 175.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 180.9 Td (Dokumentierte Rate) Tj ET
+0.5 w 0.55 G 198.5 175.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 180.9 Td (1,00 je 1000 Implantate und Quartal) Tj ET
+0.5 w 0.55 G 50.0 158.5 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 163.9 Td (Restrisiko) Tj ET
+0.5 w 0.55 G 198.5 158.5 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 163.9 Td (akzeptabel) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 124.5 Td (C Gesamtrestrisiko) Tj ET 0 0 0 rg
+BT /F1 9.5 Tf 50.0 108.5 Td (Das Gesamtrestrisiko ist unter Berücksichtigung des klinischen Nutzens akzeptabel. Die Risikomanagementakte wird) Tj ET
+BT /F1 9.5 Tf 50.0 95.5 Td (bei neuen PMS-Daten, Vigilanzfällen, Trendmeldungen und relevanten Änderungen von Lieferanten/Prozessen \(siehe) Tj ET
+BT /F1 9.5 Tf 50.0 82.5 Td (Chargenfreigaben\) aktualisiert.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Title (TD-DVL-03 Risikomanagement-Auszug) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000011449 00000 n 
+0000011585 00000 n 
+0000019197 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+19352
+%%EOF

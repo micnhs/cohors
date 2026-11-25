@@ -1,0 +1,45 @@
+{
+  "keyColumns": [
+    "material_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "material_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "name",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "standard",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

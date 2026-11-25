@@ -1,0 +1,1418 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PMS Pilot – EUDAMED Gateway",
+    "description": "\nSubmission gateway of the PMS pilot (Class III implants, EU/IE/GB/NI).\n\n* **/gateway** – canonical JSON → EUDAMED XML (pilot schema `pms-pilot-v0`), AS4/M2M Push, asynchronous Acknowledge,\n  master-data PullRequest/PullResponse, pre-submission check (MDR Art. 123(3)(ec)), national interim channels (HPRA, MHRA MORE),\n  evidence with SHA-256 for the backend ledger. Machine-to-machine API: every route, including the AS4 inbound endpoint\n  `/gateway/as4/inbound`, requires the header `X-API-Key` (`GATEWAY_API_KEY`). Callbacks to the backend are signed\n  (HMAC-SHA256, `GATEWAY_ACK_SECRET`).\n* **/sim** – simulated EUDAMED access point (`/sim/as4/msh`, also `X-API-Key`) and admin API (`/sim/admin`, called by the\n  web app, no key) for fault injection. The admin API is off by default (404); demos switch it on with\n  `SIM_ADMIN_ENABLED=true`. Not mounted when `EUDAMED_MODE=PRODUCTION`.\n",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gateway/submissions": {
+      "post": {
+        "tags": [
+          "gateway"
+        ],
+        "summary": "Create Submission",
+        "operationId": "create_submission_gateway_submissions_post",
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmissionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionAccepted"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent replay"
+          },
+          "422": {
+            "description": "Validation / mapping / pre-check error"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "gateway"
+        ],
+        "summary": "List Submissions",
+        "operationId": "list_submissions_gateway_submissions_get",
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          {
+            "name": "reportType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reporttype"
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "correlationId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Correlationid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Submissions Gateway Submissions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gateway/submissions/{submission_id}": {
+      "get": {
+        "tags": [
+          "gateway"
+        ],
+        "summary": "Get Submission",
+        "operationId": "get_submission_gateway_submissions__submission_id__get",
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Submission Gateway Submissions  Submission Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gateway/submissions/{submission_id}/resend": {
+      "post": {
+        "tags": [
+          "gateway"
+        ],
+        "summary": "Resend Submission",
+        "operationId": "resend_submission_gateway_submissions__submission_id__resend_post",
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gateway/submissions/{submission_id}/evidence/{name}": {
+      "get": {
+        "tags": [
+          "gateway"
+        ],
+        "summary": "Get Evidence",
+        "operationId": "get_evidence_gateway_submissions__submission_id__evidence__name__get",
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gateway/precheck": {
+      "post": {
+        "tags": [
+          "gateway"
+        ],
+        "summary": "Precheck",
+        "operationId": "precheck_gateway_precheck_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrecheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Precheck Gateway Precheck Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ]
+      }
+    },
+    "/gateway/masterdata/pull": {
+      "post": {
+        "tags": [
+          "gateway"
+        ],
+        "summary": "Masterdata Pull",
+        "operationId": "masterdata_pull_gateway_masterdata_pull_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MasterDataPullRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ]
+      }
+    },
+    "/gateway/as4/inbound": {
+      "post": {
+        "tags": [
+          "gateway"
+        ],
+        "summary": "Inbound AS4 endpoint (Acknowledge from the access point)",
+        "operationId": "as4_inbound_gateway_as4_inbound_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ]
+      }
+    },
+    "/sim/as4/msh": {
+      "post": {
+        "tags": [
+          "simulator"
+        ],
+        "summary": "Simulated EUDAMED access point (SOAP 1.2 / ebMS3 AS4)",
+        "operationId": "msh_sim_as4_msh_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "GatewayApiKey": []
+          }
+        ]
+      }
+    },
+    "/sim/admin/faults": {
+      "get": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Get Faults",
+        "operationId": "get_faults_sim_admin_faults_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Faults Sim Admin Faults Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Put Faults",
+        "operationId": "put_faults_sim_admin_faults_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaultConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Put Faults Sim Admin Faults Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Clear Faults",
+        "operationId": "clear_faults_sim_admin_faults_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Clear Faults Sim Admin Faults Delete"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sim/admin/faults/scenario": {
+      "post": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Apply Scenario",
+        "operationId": "apply_scenario_sim_admin_faults_scenario_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scenario"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Apply Scenario Sim Admin Faults Scenario Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sim/admin/inbox": {
+      "get": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Inbox",
+        "operationId": "inbox_sim_admin_inbox_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Inbox Sim Admin Inbox Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sim/admin/inbox/{message_id}": {
+      "get": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Inbox Item",
+        "operationId": "inbox_item_sim_admin_inbox__message_id__get",
+        "parameters": [
+          {
+            "name": "message_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Message Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Inbox Item Sim Admin Inbox  Message Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sim/admin/messages": {
+      "get": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Messages",
+        "operationId": "messages_sim_admin_messages_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Messages Sim Admin Messages Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sim/admin/masterdata/{entity}": {
+      "get": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Masterdata",
+        "operationId": "masterdata_sim_admin_masterdata__entity__get",
+        "parameters": [
+          {
+            "name": "entity",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "ACTOR",
+                "DEVICE",
+                "CERTIFICATE"
+              ],
+              "type": "string",
+              "title": "Entity"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Masterdata Sim Admin Masterdata  Entity  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sim/admin/status": {
+      "get": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Status",
+        "operationId": "status_sim_admin_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Status Sim Admin Status Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sim/admin/reset": {
+      "post": {
+        "tags": [
+          "simulator-admin"
+        ],
+        "summary": "Reset",
+        "operationId": "reset_sim_admin_reset_post",
+        "parameters": [
+          {
+            "name": "includeGateway",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also delete gateway submissions (not evidence)",
+              "default": false,
+              "title": "Includegateway"
+            },
+            "description": "Also delete gateway submissions (not evidence)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Reset Sim Admin Reset Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FaultConfig": {
+        "properties": {
+          "ackDelaySeconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 600.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ackdelayseconds",
+            "description": "Delay before the asynchronous Acknowledge"
+          },
+          "latencyMs": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 120000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latencyms",
+            "description": "Added latency per AS4 request"
+          },
+          "reject": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reject",
+            "description": "Business rejection: Acknowledge with ackCode ERROR"
+          },
+          "rejectReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejectreason"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeout",
+            "description": "Hold the request for SIM_TIMEOUT_SECONDS (client times out and retries)"
+          },
+          "unavailable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable",
+            "description": "Answer HTTP 503 (retryable transport error)"
+          },
+          "expiredToken": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiredtoken",
+            "description": "serviceAccessToken treated as expired"
+          },
+          "deviceNotRegistered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Devicenotregistered",
+            "description": "Every non-legacy device reported as not registered"
+          },
+          "forceWarning": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forcewarning",
+            "description": "Acknowledge with ackCode WARNING"
+          },
+          "schemaError": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schemaerror",
+            "description": "Every pushed entity fails schema validation (ackCode ERROR)"
+          },
+          "tokenExpired": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tokenexpired",
+            "description": "Alias of expiredToken (frontend SimFaults)"
+          },
+          "rejectAll": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejectall",
+            "description": "Alias of reject"
+          },
+          "remaining": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining",
+            "description": "Number of AS4 requests affected; null = until cleared"
+          },
+          "includePull": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Includepull",
+            "description": "Also apply to PullRequests (default: Push only)"
+          }
+        },
+        "type": "object",
+        "title": "FaultConfig"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MasterDataPullRequest": {
+        "properties": {
+          "entity": {
+            "type": "string",
+            "enum": [
+              "ACTOR",
+              "DEVICE",
+              "CERTIFICATE"
+            ],
+            "title": "Entity"
+          },
+          "criteria": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Criteria",
+            "description": "e.g. {\"actorCode\": \"IE-MF-000012345\"} or {\"tradeName\": {\"operator\": \"CONTAINS\", \"value\": \"knee\"}}"
+          },
+          "pageNumber": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pagenumber",
+            "default": 0
+          },
+          "pageSize": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Pagesize",
+            "default": 25
+          },
+          "allPages": {
+            "type": "boolean",
+            "title": "Allpages",
+            "description": "Follow pagination and return all pages",
+            "default": false
+          },
+          "correlationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlationid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity"
+        ],
+        "title": "MasterDataPullRequest"
+      },
+      "PrecheckRequest": {
+        "properties": {
+          "reportType": {
+            "type": "string",
+            "enum": [
+              "MIR_INITIAL",
+              "MIR_FOLLOWUP",
+              "MIR_FINAL",
+              "FSCA",
+              "TREND",
+              "PSR",
+              "PSUR"
+            ],
+            "title": "Reporttype"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "EU",
+              "IE",
+              "GB",
+              "NI"
+            ],
+            "title": "Jurisdiction"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EUDAMED",
+                  "HPRA",
+                  "MHRA_MORE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          },
+          "correlationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlationid"
+          },
+          "today": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Today",
+            "description": "Reference date for certificate validity (default: today)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reportType",
+          "jurisdiction",
+          "payload"
+        ],
+        "title": "PrecheckRequest"
+      },
+      "Scenario": {
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "reject",
+              "timeout_once",
+              "timeout",
+              "expired_token",
+              "device_not_registered",
+              "latency",
+              "warning",
+              "unavailable_once"
+            ],
+            "title": "Scenario"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario"
+        ],
+        "title": "Scenario"
+      },
+      "SubmissionAccepted": {
+        "properties": {
+          "submissionId": {
+            "type": "string",
+            "title": "Submissionid"
+          },
+          "messageId": {
+            "type": "string",
+            "title": "Messageid"
+          },
+          "correlationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlationid"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "channel": {
+            "type": "string",
+            "title": "Channel"
+          },
+          "idempotentReplay": {
+            "type": "boolean",
+            "title": "Idempotentreplay",
+            "default": false
+          },
+          "attempt": {
+            "type": "integer",
+            "title": "Attempt",
+            "description": "Attempt number for this idempotency key (a NACK/FAILED attempt is followed by a new one)",
+            "default": 1
+          },
+          "previousSubmissionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previoussubmissionid",
+            "description": "Failed attempt this submission replaces (audit link)"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "submissionId",
+          "messageId",
+          "status",
+          "channel"
+        ],
+        "title": "SubmissionAccepted"
+      },
+      "SubmissionRequest": {
+        "properties": {
+          "reportType": {
+            "type": "string",
+            "enum": [
+              "MIR_INITIAL",
+              "MIR_FOLLOWUP",
+              "MIR_FINAL",
+              "FSCA",
+              "TREND",
+              "PSR",
+              "PSUR"
+            ],
+            "title": "Reporttype"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "EU",
+              "IE",
+              "GB",
+              "NI"
+            ],
+            "title": "Jurisdiction"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EUDAMED",
+                  "HPRA",
+                  "MHRA_MORE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel",
+            "description": "Default: EU->EUDAMED, IE->HPRA, GB/NI->MHRA_MORE, PSUR->EUDAMED"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload",
+            "description": "Canonical JSON (concept section 5); camelCase or snake_case"
+          },
+          "correlationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlationid",
+            "description": "Case/workflow correlation id (UUID); part of the idempotency key"
+          },
+          "skipPrecheck": {
+            "type": "boolean",
+            "title": "Skipprecheck",
+            "description": "Pilot/test only: skip the Art. 123(3)(ec) master-data pre-check",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "reportType",
+          "jurisdiction",
+          "payload"
+        ],
+        "title": "SubmissionRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "GatewayApiKey": {
+        "type": "apiKey",
+        "description": "Shared machine-to-machine key (GATEWAY_API_KEY) of the backend and the access point",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PMS pilot schema "pms-pilot-v0" - Periodic Summary Report (PSR, Art. 87(9) MDR; requires agreement with the authority). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pms="urn:eu:pms-pilot:v0"
+           targetNamespace="urn:eu:pms-pilot:v0"
+           elementFormDefault="qualified"
+           version="pms-pilot-v0">
+
+  <xs:include schemaLocation="pms-pilot-v0-common.xsd"/>
+
+  <xs:complexType name="PsrCaseType">
+    <xs:sequence>
+      <xs:element name="caseReference" type="xs:string"/>
+      <xs:element name="eventDate" type="xs:date" minOccurs="0"/>
+      <xs:element name="countryOfIncident" type="pms:CountryCode" minOccurs="0"/>
+      <xs:element name="lotNumber" type="xs:string" minOccurs="0"/>
+      <xs:element name="imdrfCodes" type="pms:ImdrfCodesType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="PeriodicSummaryReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="administrativeInformation" type="pms:AdministrativeInformationType"/>
+        <xs:element name="manufacturer" type="pms:ActorRefType"/>
+        <xs:element name="authorisedRepresentative" type="pms:ActorRefType" minOccurs="0"/>
+        <xs:element name="devices" type="pms:DeviceListType"/>
+        <xs:element name="psrReference" type="xs:string" minOccurs="0"/>
+        <xs:element name="agreementReference" type="pms:NonEmptyString"/>
+        <xs:element name="coordinatingAuthority" type="xs:string" minOccurs="0"/>
+        <xs:element name="participatingCountries" type="pms:CountryListType" minOccurs="0"/>
+        <xs:element name="reportingPeriod" type="pms:PeriodType"/>
+        <xs:element name="eventDescription" type="pms:LongText"/>
+        <xs:element name="imdrfCodes" type="pms:ImdrfCodesType" minOccurs="0"/>
+        <xs:element name="numberOfEvents" type="xs:nonNegativeInteger"/>
+        <xs:element name="cases" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="case" type="pms:PsrCaseType" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="analysis" type="xs:string" minOccurs="0"/>
+        <xs:element name="generalComments" type="xs:string" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute ref="pms:schemaVersion" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

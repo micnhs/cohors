@@ -1,0 +1,33 @@
+# Concept working copies (not versioned; the approved concept lives in docs/)
+.concept/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local data
+*.db
+*.db-journal
+backend/data/
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+
+# Azure / azd
+.azure/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 2618 >>
+stream
+BT /F2 13 Tf 50 782 Td (St. Example's University Hospital Dublin \(fictional\) - Department of Cardiology) Tj ET
+BT /F1 10 Tf 50 767 Td () Tj ET
+BT /F1 10 Tf 50 752 Td (To: Example Cardio-Ortho Ltd, Vigilance Unit             Date: 20 November 2026) Tj ET
+BT /F1 10 Tf 50 737 Td () Tj ET
+BT /F2 11 Tf 50 721 Td (Discharge Summary / Adverse Incident Notification) Tj ET
+BT /F1 10 Tf 50 706 Td (Patient: P-[pseudonymised], 79 years, female       MRN: [redacted]) Tj ET
+BT /F1 10 Tf 50 691 Td (Admission: 14 November 2026       Discharge: 19 November 2026) Tj ET
+BT /F1 10 Tf 50 676 Td () Tj ET
+BT /F2 11 Tf 50 660 Td (Device) Tj ET
+BT /F1 10 Tf 50 645 Td (- AortaValve TX transcatheter aortic valve, model AVTX-26) Tj ET
+BT /F1 10 Tf 50 630 Td (- UDI-DI 05391234500017, Lot AVTX-2025-047, implanted 4 months ago \(transfemoral TAVI\)) Tj ET
+BT /F1 10 Tf 50 615 Td () Tj ET
+BT /F2 11 Tf 50 599 Td (Clinical course) Tj ET
+BT /F1 10 Tf 50 584 Td (Presented on 14 November 2026 with progressive exertional dyspnoea \(NYHA III\). Transthoracic and) Tj ET
+BT /F1 10 Tf 50 569 Td (transoesophageal echocardiography showed hypoattenuated leaflet thickening with reduced leaflet) Tj ET
+BT /F1 10 Tf 50 554 Td (motion and a mean transvalvular gradient of 38 mmHg \(post-implant baseline 9 mmHg\), consistent with) Tj ET
+BT /F1 10 Tf 50 539 Td (clinical valve thrombosis. CT confirmed leaflet thrombus on two cusps. She was on single) Tj ET
+BT /F1 10 Tf 50 524 Td (antiplatelet therapy \(aspirin\) per protocol. Admitted for anticoagulation \(IV heparin, then) Tj ET
+BT /F1 10 Tf 50 509 Td (apixaban\). Gradient fell to 16 mmHg after 5 days; symptoms improved. No embolic event. No surgical) Tj ET
+BT /F1 10 Tf 50 494 Td (reintervention required.) Tj ET
+BT /F1 10 Tf 50 479 Td () Tj ET
+BT /F2 11 Tf 50 463 Td (Assessment) Tj ET
+BT /F1 10 Tf 50 448 Td (Clinical leaflet thrombosis of AortaValve TX requiring hospitalisation and medical intervention to) Tj ET
+BT /F1 10 Tf 50 433 Td (prevent permanent impairment. Relationship to the device: possible. Valve thrombosis is listed in) Tj ET
+BT /F1 10 Tf 50 418 Td (the IFU; the time course and severity are being reviewed. Incident reported to the manufacturer;) Tj ET
+BT /F1 10 Tf 50 403 Td (reporter informed HPRA.) Tj ET
+BT /F1 10 Tf 50 388 Td () Tj ET
+BT /F1 10 Tf 50 373 Td (Outcome: recovering, discharged home on apixaban) Tj ET
+BT /F1 10 Tf 50 358 Td () Tj ET
+BT /F1 10 Tf 50 343 Td (Dr. A. Example \(fictional\), Consultant Cardiologist) Tj ET
+BT /F1 8 Tf 50 30 Td (FIKTIVES TESTDOKUMENT / FICTIONAL TEST DOCUMENT - 03_Discharge_Letter_TAVI_Valve_Thrombosis_IE_EN - 1/1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (03_Discharge_Letter_TAVI_Valve_Thrombosis_IE_EN) /Producer (PMS-Pilot upload-test generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+0000003120 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+3242
+%%EOF

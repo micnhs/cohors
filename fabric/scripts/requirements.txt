@@ -1,0 +1,3 @@
+azure-identity>=1.17
+requests>=2.32
+pyodbc>=5.1  # deploy_sql_views.py (ODBC Driver 18 for SQL Server)

@@ -1,0 +1,111 @@
+entityRelationship 'Certificate Issued To Actor'
+	lineageTag: 4c33a24e-a822-cc78-079d-573aad29469d
+	fromEntity: Certificate
+	toEntity: Actor
+	backingConfiguration
+		relationship: rel_certificate_actor
+
+entityRelationship 'Device Manufactured By'
+	lineageTag: c3c199ef-9e46-671c-fc21-aa594c482bdc
+	fromEntity: DeviceMaster
+	toEntity: Actor
+	backingConfiguration
+		relationship: rel_device_actor
+
+entityRelationship 'Device Covered By Certificate'
+	lineageTag: d9502c05-6234-9091-7820-43a94db13449
+	fromEntity: DeviceMaster
+	toEntity: Certificate
+	backingConfiguration
+		relationship: rel_device_certificate
+
+entityRelationship 'Lot Of Device'
+	lineageTag: 9d3a1ba9-0203-da4d-1829-ece98e78bf23
+	fromEntity: Lot
+	toEntity: DeviceMaster
+	backingConfiguration
+		relationship: rel_lot_device
+
+entityRelationship 'Signal About Device'
+	lineageTag: 1ef01806-2ff7-e87f-9f34-3d2d8080a5b9
+	fromEntity: Signal
+	toEntity: DeviceMaster
+	backingConfiguration
+		relationship: rel_signal_device
+
+entityRelationship 'Signal About Lot'
+	lineageTag: 8a0444fd-3f8b-a86c-fa13-4c35ba8158fb
+	fromEntity: Signal
+	toEntity: Lot
+	backingConfiguration
+		relationship: rel_signal_lot
+
+entityRelationship 'Case Concerns Device'
+	lineageTag: 214d80d4-3f1b-19ce-e1c1-2a03533687c4
+	fromEntity: Case
+	toEntity: DeviceMaster
+	backingConfiguration
+		relationship: rel_case_device
+
+entityRelationship 'Case Concerns Lot'
+	lineageTag: 97f7dadb-f9d9-5def-c715-d38774734bdb
+	fromEntity: Case
+	toEntity: Lot
+	backingConfiguration
+		relationship: rel_case_lot
+
+entityRelationship 'Case Based On Signal'
+	lineageTag: 4997d9cb-ae2c-3ea1-ee02-77509655bf6a
+	fromEntity: Case
+	toEntity: Signal
+	backingConfiguration
+		type: table
+		table: fact_case_signal
+		fromRelationship: rel_casesignal_case
+		toRelationship: rel_casesignal_signal
+
+entityRelationship 'Case Coded As'
+	lineageTag: ed192f76-a460-9ed0-b8a0-c158717ded42
+	fromEntity: Case
+	toEntity: ImdrfCode
+	backingConfiguration
+		type: table
+		table: fact_case_imdrf
+		fromRelationship: rel_caseimdrf_case
+		toRelationship: rel_caseimdrf_code
+
+entityRelationship 'Report For Case'
+	lineageTag: 1f3a3afa-c16d-9620-a306-7234056da472
+	fromEntity: RegulatoryReport
+	toEntity: Case
+	backingConfiguration
+		relationship: rel_report_case
+
+entityRelationship 'Submission Of Report'
+	lineageTag: 943e378c-f981-6534-ecf2-007b2d45f010
+	fromEntity: Submission
+	toEntity: RegulatoryReport
+	backingConfiguration
+		relationship: rel_submission_report
+
+entityRelationship 'Trend Signal For Indicator'
+	lineageTag: 6ec5b121-1664-08d4-ed99-d0db808ffa12
+	fromEntity: TrendSignal
+	toEntity: PmsPlanIndicator
+	backingConfiguration
+		relationship: rel_trend_indicator
+
+entityRelationship 'Trend Signal For Code'
+	lineageTag: 314e9823-c379-cd8b-396b-9b11bc80d68f
+	fromEntity: TrendSignal
+	toEntity: ImdrfCode
+	backingConfiguration
+		relationship: rel_trend_imdrf
+
+entityRelationship 'Trend Signal Raised Case'
+	lineageTag: 4e7aeedd-87e1-7263-3b5e-1ead5911fa7e
+	fromEntity: TrendSignal
+	toEntity: Case
+	backingConfiguration
+		relationship: rel_trend_case
+

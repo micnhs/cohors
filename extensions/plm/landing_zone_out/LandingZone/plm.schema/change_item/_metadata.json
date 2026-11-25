@@ -1,0 +1,75 @@
+{
+  "keyColumns": [
+    "change_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "change_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "change_type",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "title",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "reason",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "status",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "created_on",
+        "DataType": "IDate",
+        "IsNullable": false
+      },
+      {
+        "Name": "approved_on",
+        "DataType": "IDate",
+        "IsNullable": true
+      },
+      {
+        "Name": "parent_change_id",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "capa_ref",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

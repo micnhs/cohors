@@ -1,0 +1,51 @@
+{
+  "description": "PMS Pilot – Vorkommnis-/Krankenhausmeldung (formularartig, z. B. Meldebogen einer Klinik / eines Distributors): extrahiert Vorkommnisdaten für die Fallerfassung (Konzept §6).",
+  "baseAnalyzerId": "prebuilt-document",
+  "models": {
+    "completion": "gpt-6.1-sol",
+    "embedding": "text-embedding-3-large"
+  },
+  "config": {
+    "returnDetails": true,
+    "enableOcr": true,
+    "enableLayout": true,
+    "enableFormula": false,
+    "estimateFieldSourceAndConfidence": true,
+    "tableFormat": "html"
+  },
+  "fieldSchema": {
+    "name": "PmsHospitalReport",
+    "description": "Felder eines Vorkommnisberichts einer Gesundheitseinrichtung zu einem implantierten Medizinprodukt.",
+    "fields": {
+      "ReportReference": { "type": "string", "method": "extract", "description": "Referenz-/Vorgangsnummer der meldenden Stelle" },
+      "DeviceName": { "type": "string", "method": "extract", "description": "Produktbezeichnung" },
+      "Manufacturer": { "type": "string", "method": "extract", "description": "Hersteller" },
+      "UdiDi": { "type": "string", "method": "extract", "description": "UDI-DI / Basic UDI-DI" },
+      "UdiPi": { "type": "string", "method": "extract", "description": "UDI-PI bzw. kompletter UDI-String" },
+      "ReferenceNumber": { "type": "string", "method": "extract", "description": "REF / Katalognummer" },
+      "LotNumber": { "type": "string", "method": "extract", "description": "Los-/Chargennummer oder Seriennummer" },
+      "ExpiryDate": { "type": "date", "method": "extract", "description": "Verfallsdatum des Produkts" },
+      "ImplantDate": { "type": "date", "method": "extract", "description": "Implantationsdatum" },
+      "EventDate": { "type": "date", "method": "extract", "description": "Datum des Vorkommnisses" },
+      "ReportDate": { "type": "date", "method": "extract", "description": "Datum der Meldung" },
+      "EventDescription": { "type": "string", "method": "generate", "description": "Sachliche Zusammenfassung des Vorkommnisses (2-4 Sätze), ohne Patientenidentifikatoren" },
+      "ClinicalOutcome": {
+        "type": "string",
+        "method": "classify",
+        "description": "Ergebnis für den Patienten",
+        "enum": ["death", "serious_deterioration", "revision_surgery", "hospitalisation", "temporary_impairment", "no_harm", "unknown"]
+      },
+      "DeviceAvailableForInvestigation": { "type": "boolean", "method": "extract", "description": "Produkt (Explantat) zur Untersuchung verfügbar / zurückgesendet" },
+      "ProblemTerms": { "type": "array", "method": "generate", "description": "Stichworte zu Produktproblem und klinischer Wirkung (für IMDRF-Kodierung)", "items": { "type": "string" } },
+      "NumberOfPatientsAffected": { "type": "integer", "method": "extract", "description": "Anzahl betroffener Patienten" },
+      "PatientAge": { "type": "number", "method": "extract", "description": "Alter des Patienten in Jahren" },
+      "PatientSex": { "type": "string", "method": "classify", "description": "Geschlecht des Patienten", "enum": ["female", "male", "diverse", "unknown"] },
+      "PatientWeightKg": { "type": "number", "method": "extract", "description": "Körpergewicht in kg, falls angegeben" },
+      "ReporterName": { "type": "string", "method": "extract", "description": "Name der meldenden Person" },
+      "ReporterRole": { "type": "string", "method": "classify", "description": "Rolle der meldenden Person", "enum": ["physician", "nurse", "pharmacist", "biomedical_engineer", "distributor", "patient", "other"] },
+      "ReporterInstitution": { "type": "string", "method": "extract", "description": "Meldende Einrichtung" },
+      "ReporterCountry": { "type": "string", "method": "extract", "description": "Land (ISO 3166-1 alpha-2)" },
+      "ReporterEmail": { "type": "string", "method": "extract", "description": "Kontakt-E-Mail der meldenden Person" }
+    }
+  }
+}

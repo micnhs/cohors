@@ -1,0 +1,41 @@
+%% Cohors – four layers of evidence for PMS triage quality. Embedded in docs/evaluation/methodology.md
+flowchart LR
+    D[(Synthetic PMS data)]
+    G[(Gold set<br/>expected answers)]
+
+    subgraph AT[Automated tests, mock agents]
+        direction TB
+        T1[Unit and rule tests]
+        T2[Contract tests]
+        T3[Consistency tests]
+        T4[End-to-end tests]
+    end
+
+    H[Regression harness<br/>evals.py]
+    EG[Eval gate<br/>in the product]
+    REL{{Go or no-go for a<br/>prompt or rule change}}
+
+    subgraph ER[Evaluation rounds, deployed models]
+        direction TB
+        R1[Inject via public API]
+        R2[Agents propose,<br/>stop at medical review]
+        R3[Score against gold<br/>with error direction]
+        R4[Citation check<br/>and LLM judge]
+    end
+
+    P[/Test results page/]
+
+    D --> AT
+    D --> H
+    D --> R1
+    G --> H
+    G --> EG
+    G --> R3
+    H -->|exit code| REL
+    EG -->|no regression| REL
+    R1 --> R2
+    R2 --> R3
+    R2 --> R4
+    AT --> P
+    R3 --> P
+    R4 --> P

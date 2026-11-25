@@ -1,0 +1,200 @@
+/// PMS-plan indicator with the current-quarter result of the views (one row per indicator; reference for the consistency measures)
+table indicator
+	lineageTag: f1bd845c-4052-4d1b-b361-b8e43c3b732d
+
+	measure Indicators = COUNTROWS ( indicator )
+		formatString: #,0
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: b177432f-0dbe-4334-8d12-0ff2cbe09c74
+
+	/// Indicators whose DAX trend flag is set
+	measure 'Indicators in Breach' = SUMX ( VALUES ( indicator[indicator_id] ), [Trend Flag] )
+		formatString: #,0
+		displayFolder: 2 Trend (Art. 88)
+		lineageTag: bfdc3c2d-febc-45cf-804d-8db7a52599d1
+
+	/// Number of indicators where DAX and the SQL views disagree (expected 0)
+	measure 'Consistency Deviations' = ```
+			/* DAX (POISSON.DIST, CUSUM closed form, plan rule) vs. the pms_analytics result view; must be 0 */
+			SUMX (
+			    VALUES ( indicator[indicator_id] ),
+			    VAR _pv = CALCULATE ( SELECTEDVALUE ( indicator[p_value] ) )
+			    VAR _pd = [Poisson p-Value]
+			    VAR _cv = CALCULATE ( SELECTEDVALUE ( indicator[cusum_last] ) )
+			    VAR _cd = [CUSUM S]
+			    VAR _bv = CALCULATE ( SELECTEDVALUE ( indicator[breach] ) )
+			    RETURN
+			        IF (
+			            ISBLANK ( _pv ) <> ISBLANK ( _pd ) || ABS ( _pv - _pd ) > 0.000001
+			                || ABS ( _cv - _cd ) > 0.0001 || _bv <> [Trend Flag],
+			            1, 0
+			        )
+			)
+			```
+		formatString: #,0
+		displayFolder: 9 Consistency
+		lineageTag: fbd3e61e-a9ee-4125-b322-dda69f058592
+
+	column indicator_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: indicator_id
+		lineageTag: 06466096-7995-483c-a6e8-e61f50f208e2
+
+	column indicator
+		dataType: string
+		summarizeBy: none
+		sourceColumn: indicator
+		lineageTag: 66f603bd-d011-4909-939f-b12842db35e2
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+		lineageTag: 376bfd46-3293-4a50-aa8c-c4def5586cb3
+
+	column method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+		lineageTag: 96cc9ffa-0c67-4e82-8939-b9de94e24b29
+
+	column threshold
+		dataType: double
+		summarizeBy: none
+		sourceColumn: threshold
+		lineageTag: 11046fc3-a055-4635-b7b7-0e0f36831fdf
+
+	column alpha
+		dataType: double
+		summarizeBy: none
+		sourceColumn: alpha
+		lineageTag: ebcc3602-2b56-4bde-b436-eb65f6bf577f
+
+	column baseline_quarters
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: baseline_quarters
+		lineageTag: b1c1f16b-0ed8-486f-ad00-7c5e9d52713b
+
+	column plan_version
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plan_version
+		lineageTag: 77d96978-21b8-4d45-a1ae-bf854e2611d4
+
+	column device_family
+		dataType: string
+		summarizeBy: none
+		sourceColumn: device_family
+		lineageTag: 1f6ed7ec-37b6-4e83-bd4d-a50e45c1b079
+
+	column imdrf_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: imdrf_code
+		lineageTag: 13306a41-f9c4-4490-ae1e-eedce7f249d9
+
+	column market
+		dataType: string
+		summarizeBy: none
+		sourceColumn: market
+		lineageTag: cb4d4a24-5bc9-43a2-b0b0-5797b3a3327c
+
+	column serious_only
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: serious_only
+		lineageTag: 602f3f47-5fdd-4ab2-88a6-ae1ffa1147e8
+
+	column current_period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: current_period
+		lineageTag: 4779e269-bcd8-42f4-989c-7c8337a57949
+
+	column current_events
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: current_events
+		lineageTag: 7975e8be-d5f3-4530-8c2d-96d24edf7bcc
+
+	column current_exposure
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: current_exposure
+		lineageTag: 4b87762c-3865-4386-afe3-b369b40dc143
+
+	column current_rate_per_1000
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: current_rate_per_1000
+		lineageTag: ce8d1f89-be80-462f-aba9-5aec18b32503
+
+	column baseline_events
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: baseline_events
+		lineageTag: 1d4273ef-ad7d-4a93-961e-eae1bb034eb5
+
+	column baseline_exposure
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: baseline_exposure
+		lineageTag: 98dfd212-4d8d-4dbd-82c3-be07d6725fb3
+
+	column baseline_rate_per_1000
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: baseline_rate_per_1000
+		lineageTag: df4519d6-babb-4a1e-a8d3-11589c4be958
+
+	column expected
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: expected
+		lineageTag: 6b565839-f88f-41d8-992f-876a5be9334d
+
+	column p_value
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: p_value
+		lineageTag: a57a0973-2689-42ca-89bd-951e6b46e3bd
+
+	column cusum_last
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: cusum_last
+		lineageTag: 1ed780f6-7522-4c41-bf83-f0cc003846d4
+
+	column cusum_max
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: cusum_max
+		lineageTag: 08cd23b3-1e3b-4461-9c02-21065ce1d31a
+
+	column breach
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: breach
+		lineageTag: b7457730-6746-4bc6-9588-c4facde80d8e
+
+	partition indicator = entity
+		mode: directLake
+		source
+			entityName: v_trend_indicator_result
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

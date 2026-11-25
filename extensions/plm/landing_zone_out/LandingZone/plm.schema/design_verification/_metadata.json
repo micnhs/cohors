@@ -1,0 +1,85 @@
+{
+  "keyColumns": [
+    "dv_result_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "dv_result_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "test_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "revision_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "title",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "standard",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "criterion",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "measured",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "result",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "specimen_source",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "lot_number",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "report_ref",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

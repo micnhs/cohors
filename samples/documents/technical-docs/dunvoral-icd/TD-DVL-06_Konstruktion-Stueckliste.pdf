@@ -1,0 +1,667 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 10944 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.9 812 Td (TD-DVL-06 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 1 von 3) Tj ET
+BT /F2 15 Tf 50.0 771.0 Td (Konstruktions- und Aufbaubeschreibung – Dunvoral ICD) Tj ET
+BT /F2 15 Tf 50.0 752.0 Td (\(DVL-ICD-VR\)) Tj ET
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 738.0 Td (MDR Anhang II Abschn. 1.1 \(Produktbeschreibung\) und 3 \(Auslegung und Herstellung\); Struktur angelehnt an) Tj ET 0 0 0 rg
+0.3 0.3 0.3 rg BT /F1 10 Tf 50.0 724.0 Td (FDA SSED Abschn. IV) Tj ET 0 0 0 rg
+0.99 0.92 0.80 rg 50 698.0 495 18 re f 0 0 0 rg
+0.65 0.25 0.0 rg BT /F2 9.5 Tf 56.0 703.0 Td (FIKTIV – NUR FÜR DEMO/TEST. Keine realen Hersteller-, Produkt- oder Patientendaten.) Tj ET 0 0 0 rg
+0.5 w 0.55 G 50.0 671.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 676.4 Td (Dokument-Nr. / Revision) Tj ET
+0.5 w 0.55 G 198.5 671.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 676.4 Td (TD-DVL-06 / Rev. C) Tj ET
+0.5 w 0.55 G 50.0 654.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 659.4 Td (Status / Datum) Tj ET
+0.5 w 0.55 G 198.5 654.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 659.4 Td (Freigegeben / 2025-01-20) Tj ET
+0.5 w 0.55 G 50.0 637.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 642.4 Td (Hersteller) Tj ET
+0.5 w 0.55 G 198.5 637.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 642.4 Td (Example Cardio-Ortho Ltd \(SRN IE-MF-000012345, fiktiv\)) Tj ET
+0.5 w 0.55 G 50.0 620.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 625.4 Td (Produkt / Modell) Tj ET
+0.5 w 0.55 G 198.5 620.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 625.4 Td (Dunvoral ICD / DVL-ICD-VR) Tj ET
+0.5 w 0.55 G 50.0 603.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 608.4 Td (Basic UDI-DI / UDI-DI) Tj ET
+0.5 w 0.55 G 198.5 603.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 608.4 Td (B-UDI-IEMF-DVLICD / 05391234500062) Tj ET
+0.5 w 0.55 G 50.0 586.0 148.5 17.0 re S 0 G
+BT /F2 8.6 Tf 53.0 591.4 Td (EMDN / Produktfamilie) Tj ET
+0.5 w 0.55 G 198.5 586.0 346.5 17.0 re S 0 G
+BT /F1 8.6 Tf 201.5 591.4 Td (J0105010101 / ICD) Tj ET
+0.5 w 0.55 G 50.0 558.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 574.4 Td (Zertifikat \(Benannte Stelle 9901,) Tj ET
+BT /F2 8.6 Tf 53.0 563.4 Td (fiktiv\)) Tj ET
+0.5 w 0.55 G 198.5 558.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 574.4 Td (NB9901-TD-2024-0101 – EU technical documentation assessment certificate \(Annex IX) Tj ET
+BT /F1 8.6 Tf 201.5 563.4 Td (Ch. II\) – Status VALID) Tj ET
+0.5 w 0.55 G 50.0 530.0 148.5 28.0 re S 0 G
+BT /F2 8.6 Tf 53.0 546.4 Td (Freigabe) Tj ET
+0.5 w 0.55 G 198.5 530.0 346.5 28.0 re S 0 G
+BT /F1 8.6 Tf 201.5 546.4 Td (Erstellt: R&D Engineering | Geprüft: Regulatory Affairs | Freigegeben: Head of Quality) Tj ET
+BT /F1 8.6 Tf 201.5 535.4 Td (\(alle Rollen fiktiv\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 496.0 Td (1 Schematische Zeichnung \(nicht maßstäblich\)) Tj ET 0 0 0 rg
+0.6 0.6 0.6 RG 0.6 w 50 286.0 495 207.0 re S
+0 0 0 RG 0.9 w 100.0 324.0 m 100.0 424.0 l 120.0 444.0 l 250.0 444.0 l 270.0 424.0 l 270.0 324.0 l 250.0 308.0 l 120.0 308.0 l 100.0 324.0 l S
+0 0 0 RG 0.9 w 0.92 g 130.0 444.0 110.0 34.0 re B 0 g
+0 0 0 RG 0.9 w 217.0 461.0 m 217.0 464.9 213.9 468.0 210.0 468.0 c 206.1 468.0 203.0 464.9 203.0 461.0 c 203.0 457.1 206.1 454.0 210.0 454.0 c 213.9 454.0 217.0 457.1 217.0 461.0 c S
+0 0 0 RG 0.9 w 216.0 458.0 24.0 6.0 re S 0 g
+0 0 0 RG 0.9 w 0.82 g 112.0 322.0 82.0 60.0 re B 0 g
+0 0 0 RG 0.9 w 0.7 g 200.0 322.0 30.0 60.0 re B 0 g
+0 0 0 RG 0.9 w 0.7 g 234.0 322.0 28.0 60.0 re B 0 g
+0 0 0 RG 0.9 w 0.94 g 112.0 390.0 150.0 40.0 re B 0 g
+0 0 0 RG 0.9 w 0.5 g 156.0 432.0 8.0 12.0 re B 0 g
+0 0 0 RG 0.9 w 0.5 g 200.0 432.0 8.0 12.0 re B 0 g
+BT /F1 7.2 Tf 120.0 350.0 Td (1.3 Zelle) Tj ET
+BT /F1 7.2 Tf 201.0 350.0 Td (1.4a) Tj ET
+BT /F1 7.2 Tf 235.0 350.0 Td (1.4b) Tj ET
+BT /F1 7.2 Tf 120.0 408.0 Td (1.5 Hybridschaltung / ASIC) Tj ET
+0.75 0.1 0.1 RG 0.6 w 100.0 298.0 m 270.0 298.0 l S
+100.0 298.0 m 104.5 300.1 l S
+100.0 298.0 m 104.5 295.9 l S
+270.0 298.0 m 265.5 295.9 l S
+270.0 298.0 m 265.5 300.1 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 187.0 300.0 Td (64 mm) Tj ET 0 0 0 rg
+0.75 0.1 0.1 RG 0.6 w 282.0 308.0 m 282.0 444.0 l S
+282.0 308.0 m 279.9 312.5 l S
+282.0 308.0 m 284.1 312.5 l S
+282.0 444.0 m 284.1 439.5 l S
+282.0 444.0 m 279.9 439.5 l S
+0 0 0 RG
+0.75 0.1 0.1 rg BT /F1 7 Tf 284.0 378.0 Td (51 mm) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 360.0 472.0 m 240.0 461.0 l S
+240.0 461.0 m 244.3 463.5 l S
+240.0 461.0 m 244.7 459.3 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 362.0 473.0 Td (1.2 Header Epoxid, DF-4-Port, Silikondichtungen) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 360.0 444.0 m 208.0 438.0 l S
+208.0 438.0 m 212.5 440.3 l S
+208.0 438.0 m 212.6 436.1 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 362.0 445.0 Td (1.6 Durchführungen \(Pt/Al2O3, hermetisch\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 360.0 414.0 m 262.0 410.0 l S
+262.0 410.0 m 266.4 412.3 l S
+262.0 410.0 m 266.6 408.1 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 362.0 415.0 Td (1.5 Hybrid: HV-Schalter, Ladeschaltung, Telemetrie) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 360.0 380.0 m 262.0 364.0 l S
+262.0 364.0 m 266.1 366.8 l S
+262.0 364.0 m 266.8 362.7 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 362.0 381.0 Td (1.4 HV-Kondensatoren 2 x 180 µF) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 360.0 344.0 m 194.0 344.0 l S
+194.0 344.0 m 198.5 346.1 l S
+194.0 344.0 m 198.5 341.9 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 362.0 345.0 Td (1.3 Zelle 1,86 Ah \(Example Battery Industries, fiktiv\)) Tj ET 0 0 0 rg
+0.1 0.25 0.55 RG 0.6 w 360.0 314.0 m 270.0 316.0 l S
+270.0 316.0 m 274.6 318.0 l S
+270.0 316.0 m 274.5 313.8 l S
+0 0 0 RG
+0.1 0.25 0.55 rg BT /F1 7 Tf 362.0 315.0 Td (1.1 Gehäuse Ti Grade 1, lasergeschweißt \(aktive Elektrode\)) Tj ET 0 0 0 rg
+0.3 0.3 0.3 rg BT /F2 7.6 Tf 56.0 291.0 Td (Abb. 1 Dunvoral ICD VR – Innenaufbau \(schematisch, Gehäusehälfte entfernt, Maße in mm\)) Tj ET 0 0 0 rg
+BT /F1 8 Tf 50.0 266.5 Td (Maße in mm, sofern nicht anders angegeben. Positionsnummern entsprechen der Stückliste \(Abschnitt 2\).) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 236.5 Td (2 Stückliste / Komponentenbaum) Tj ET 0 0 0 rg
+0.86 g 50 206.3 495 25.2 re f 0 g
+0.5 w 0.55 G 50.0 206.3 29.7 25.2 re S 0 G
+BT /F2 7.2 Tf 53.0 221.3 Td (Pos.) Tj ET
+0.5 w 0.55 G 79.7 206.3 34.7 25.2 re S 0 G
+BT /F2 7.2 Tf 82.7 221.3 Td (Über-Po) Tj ET
+BT /F2 7.2 Tf 82.7 211.7 Td (s.) Tj ET
+0.5 w 0.55 G 114.4 206.3 99.0 25.2 re S 0 G
+BT /F2 7.2 Tf 117.4 221.3 Td (Komponente) Tj ET
+0.5 w 0.55 G 213.4 206.3 123.8 25.2 re S 0 G
+BT /F2 7.2 Tf 216.4 221.3 Td (Werkstoff) Tj ET
+0.5 w 0.55 G 337.1 206.3 84.2 25.2 re S 0 G
+BT /F2 7.2 Tf 340.1 221.3 Td (Norm) Tj ET
+0.5 w 0.55 G 421.2 206.3 123.8 25.2 re S 0 G
+BT /F2 7.2 Tf 424.2 221.3 Td (Abmessungen / Toleranzen) Tj ET
+0.5 w 0.55 G 50.0 181.1 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 196.1 Td (1) Tj ET
+0.5 w 0.55 G 79.7 181.1 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 196.1 Td (-) Tj ET
+0.5 w 0.55 G 114.4 181.1 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 196.1 Td (ICD-Aggregat Dunvoral VR) Tj ET
+BT /F1 7.2 Tf 117.4 186.5 Td (\(DVL-ICD-VR\)) Tj ET
+0.5 w 0.55 G 213.4 181.1 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 196.1 Td (Baugruppe) Tj ET
+0.5 w 0.55 G 337.1 181.1 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 196.1 Td (ISO 14708-1/-6; ISO) Tj ET
+BT /F1 7.2 Tf 340.1 186.5 Td (27186) Tj ET
+0.5 w 0.55 G 421.2 181.1 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 196.1 Td (64 x 51 x 10 mm; 31 cm³; 70 g) Tj ET
+0.5 w 0.55 G 50.0 165.5 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 170.9 Td (1.1) Tj ET
+0.5 w 0.55 G 79.7 165.5 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 170.9 Td (1) Tj ET
+0.5 w 0.55 G 114.4 165.5 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 117.4 170.9 Td (Gehäuse \(2 Halbschalen\)) Tj ET
+0.5 w 0.55 G 213.4 165.5 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 216.4 170.9 Td (Titan Grade 1) Tj ET
+0.5 w 0.55 G 337.1 165.5 84.2 15.6 re S 0 G
+BT /F1 7.2 Tf 340.1 170.9 Td (ISO 5832-2; ASTM F67) Tj ET
+0.5 w 0.55 G 421.2 165.5 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 424.2 170.9 Td (Wandstärke 0,30 mm) Tj ET
+0.5 w 0.55 G 50.0 140.3 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 155.3 Td (1.2) Tj ET
+0.5 w 0.55 G 79.7 140.3 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 155.3 Td (1) Tj ET
+0.5 w 0.55 G 114.4 140.3 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 155.3 Td (Header mit DF-4-Anschluss) Tj ET
+0.5 w 0.55 G 213.4 140.3 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 155.3 Td (Epoxidharz \(Gießharz\),) Tj ET
+BT /F1 7.2 Tf 216.4 145.7 Td (Silikondichtungen, Kontakte MP35N) Tj ET
+0.5 w 0.55 G 337.1 140.3 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 155.3 Td (ISO 27186 \(DF-4\)) Tj ET
+0.5 w 0.55 G 421.2 140.3 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 155.3 Td (Steckerbohrung DF-4, Setscrew M2) Tj ET
+0.5 w 0.55 G 50.0 105.5 29.7 34.8 re S 0 G
+BT /F1 7.2 Tf 53.0 130.1 Td (1.3) Tj ET
+0.5 w 0.55 G 79.7 105.5 34.7 34.8 re S 0 G
+BT /F1 7.2 Tf 82.7 130.1 Td (1) Tj ET
+0.5 w 0.55 G 114.4 105.5 99.0 34.8 re S 0 G
+BT /F1 7.2 Tf 117.4 130.1 Td (Batteriezelle) Tj ET
+BT /F1 7.2 Tf 117.4 120.5 Td (Li/SVO-CFx-Hybrid) Tj ET
+0.5 w 0.55 G 213.4 105.5 123.8 34.8 re S 0 G
+BT /F1 7.2 Tf 216.4 130.1 Td (Lithium-Anode, SVO/CFx-Kathode,) Tj ET
+BT /F1 7.2 Tf 216.4 120.5 Td (Separator \(mikroporös PP\),) Tj ET
+BT /F1 7.2 Tf 216.4 110.9 Td (Elektrolyt LiAsF6/PC-DME) Tj ET
+0.5 w 0.55 G 337.1 105.5 84.2 34.8 re S 0 G
+BT /F1 7.2 Tf 340.1 130.1 Td (SP-DVL-BAT-03; IEC) Tj ET
+BT /F1 7.2 Tf 340.1 120.5 Td (60086-4 \(Sicherheit,) Tj ET
+BT /F1 7.2 Tf 340.1 110.9 Td (analog\)) Tj ET
+0.5 w 0.55 G 421.2 105.5 123.8 34.8 re S 0 G
+BT /F1 7.2 Tf 424.2 130.1 Td (1,86 Ah nominal \(>= 1,800 Ah\); OCV) Tj ET
+BT /F1 7.2 Tf 424.2 120.5 Td (3,15-3,25 V; Ri <= 0,80 Ohm) Tj ET
+0.5 w 0.55 G 50.0 89.9 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 95.3 Td (1.3.1) Tj ET
+0.5 w 0.55 G 79.7 89.9 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 95.3 Td (1.3) Tj ET
+0.5 w 0.55 G 114.4 89.9 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 117.4 95.3 Td (Separator) Tj ET
+0.5 w 0.55 G 213.4 89.9 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 216.4 95.3 Td (mikroporöses Polypropylen 25 µm) Tj ET
+0.5 w 0.55 G 337.1 89.9 84.2 15.6 re S 0 G
+BT /F1 7.2 Tf 340.1 95.3 Td (Lieferantenspezifikation) Tj ET
+0.5 w 0.55 G 421.2 89.9 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 424.2 95.3 Td (25 µm) Tj ET
+0.5 w 0.55 G 50.0 64.7 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 79.7 Td (1.4) Tj ET
+0.5 w 0.55 G 79.7 64.7 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 79.7 Td (1) Tj ET
+0.5 w 0.55 G 114.4 64.7 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 79.7 Td (Hochvolt-Kondensatoren) Tj ET
+BT /F1 7.2 Tf 117.4 70.1 Td (\(2x\)) Tj ET
+0.5 w 0.55 G 213.4 64.7 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 79.7 Td (Aluminium-Elektrolyt, flach) Tj ET
+0.5 w 0.55 G 337.1 64.7 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 79.7 Td (SP-DVL-CAP-01) Tj ET
+0.5 w 0.55 G 421.2 64.7 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 79.7 Td (2 x 180 µF, 370 V) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 15303 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.9 812 Td (TD-DVL-06 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 2 von 3) Tj ET
+0.86 g 50 764.8 495 25.2 re f 0 g
+0.5 w 0.55 G 50.0 764.8 29.7 25.2 re S 0 G
+BT /F2 7.2 Tf 53.0 779.8 Td (Pos.) Tj ET
+0.5 w 0.55 G 79.7 764.8 34.7 25.2 re S 0 G
+BT /F2 7.2 Tf 82.7 779.8 Td (Über-Po) Tj ET
+BT /F2 7.2 Tf 82.7 770.2 Td (s.) Tj ET
+0.5 w 0.55 G 114.4 764.8 99.0 25.2 re S 0 G
+BT /F2 7.2 Tf 117.4 779.8 Td (Komponente) Tj ET
+0.5 w 0.55 G 213.4 764.8 123.8 25.2 re S 0 G
+BT /F2 7.2 Tf 216.4 779.8 Td (Werkstoff) Tj ET
+0.5 w 0.55 G 337.1 764.8 84.2 25.2 re S 0 G
+BT /F2 7.2 Tf 340.1 779.8 Td (Norm) Tj ET
+0.5 w 0.55 G 421.2 764.8 123.8 25.2 re S 0 G
+BT /F2 7.2 Tf 424.2 779.8 Td (Abmessungen / Toleranzen) Tj ET
+0.5 w 0.55 G 50.0 739.6 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 754.6 Td (1.5) Tj ET
+0.5 w 0.55 G 79.7 739.6 34.7 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 754.6 Td (1) Tj ET
+0.5 w 0.55 G 114.4 739.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 117.4 754.6 Td (Hybridschaltung) Tj ET
+0.5 w 0.55 G 213.4 739.6 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 216.4 754.6 Td (Keramiksubstrat, ASIC, HV-Schalter,) Tj ET
+BT /F1 7.2 Tf 216.4 745.0 Td (Telemetrie 402 MHz) Tj ET
+0.5 w 0.55 G 337.1 739.6 84.2 25.2 re S 0 G
+BT /F1 7.2 Tf 340.1 754.6 Td (IEC 60601-1 \(analog\);) Tj ET
+BT /F1 7.2 Tf 340.1 745.0 Td (ISO 14708-1) Tj ET
+0.5 w 0.55 G 421.2 739.6 123.8 25.2 re S 0 G
+BT /F1 7.2 Tf 424.2 754.6 Td (Ruhestrom Aggregat <= 10 µA) Tj ET
+0.5 w 0.55 G 50.0 724.0 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 729.4 Td (1.5.1) Tj ET
+0.5 w 0.55 G 79.7 724.0 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 729.4 Td (1.5) Tj ET
+0.5 w 0.55 G 114.4 724.0 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 117.4 729.4 Td (Firmware 3.4.x) Tj ET
+0.5 w 0.55 G 213.4 724.0 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 216.4 729.4 Td (Software Klasse C) Tj ET
+0.5 w 0.55 G 337.1 724.0 84.2 15.6 re S 0 G
+BT /F1 7.2 Tf 340.1 729.4 Td (IEC 62304) Tj ET
+0.5 w 0.55 G 421.2 724.0 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 424.2 729.4 Td (Version 3.4.2) Tj ET
+0.5 w 0.55 G 50.0 708.4 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 713.8 Td (1.6) Tj ET
+0.5 w 0.55 G 79.7 708.4 34.7 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 713.8 Td (1) Tj ET
+0.5 w 0.55 G 114.4 708.4 99.0 15.6 re S 0 G
+BT /F1 7.2 Tf 117.4 713.8 Td (Durchführungen \(6x\)) Tj ET
+0.5 w 0.55 G 213.4 708.4 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 216.4 713.8 Td (Pt-Ir-Pins in Al2O3, Goldlot) Tj ET
+0.5 w 0.55 G 337.1 708.4 84.2 15.6 re S 0 G
+BT /F1 7.2 Tf 340.1 713.8 Td (ISO 14708-1) Tj ET
+0.5 w 0.55 G 421.2 708.4 123.8 15.6 re S 0 G
+BT /F1 7.2 Tf 424.2 713.8 Td (He-Leckrate <= 1e-9 mbar l/s) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 674.4 Td (3 Lieferanten und Herstellprozesse) Tj ET 0 0 0 rg
+0.86 g 50 653.8 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 653.8 29.7 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 659.2 Td (Pos.) Tj ET
+0.5 w 0.55 G 79.7 653.8 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 82.7 659.2 Td (Komponente) Tj ET
+0.5 w 0.55 G 178.7 653.8 99.0 15.6 re S 0 G
+BT /F2 7.2 Tf 181.7 659.2 Td (Lieferant \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 653.8 193.1 15.6 re S 0 G
+BT /F2 7.2 Tf 280.7 659.2 Td (Herstellprozess) Tj ET
+0.5 w 0.55 G 470.8 653.8 74.2 15.6 re S 0 G
+BT /F2 7.2 Tf 473.8 659.2 Td (Losbezug im DHR) Tj ET
+0.5 w 0.55 G 50.0 628.6 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 643.6 Td (1) Tj ET
+0.5 w 0.55 G 79.7 628.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 643.6 Td (ICD-Aggregat Dunvoral VR) Tj ET
+BT /F1 7.2 Tf 82.7 634.0 Td (\(DVL-ICD-VR\)) Tj ET
+0.5 w 0.55 G 178.7 628.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 643.6 Td (Example Cardio-Ortho Ltd,) Tj ET
+BT /F1 7.2 Tf 181.7 634.0 Td (Werk Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 628.6 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 643.6 Td (Montage Reinraum, Laserschweißen, He-Lecktest,) Tj ET
+BT /F1 7.2 Tf 280.7 634.0 Td (EO-Sterilisation) Tj ET
+0.5 w 0.55 G 470.8 628.6 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 643.6 Td (-) Tj ET
+0.5 w 0.55 G 50.0 603.4 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 618.4 Td (1.1) Tj ET
+0.5 w 0.55 G 79.7 603.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 618.4 Td (Gehäuse \(2 Halbschalen\)) Tj ET
+0.5 w 0.55 G 178.7 603.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 618.4 Td (Example Hermetic Housings,) Tj ET
+BT /F1 7.2 Tf 181.7 608.8 Td (CH \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 603.4 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 618.4 Td (Tiefziehen, Laserschweißen \(Nd:YAG\), Helium-Lecktest) Tj ET
+0.5 w 0.55 G 470.8 603.4 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 618.4 Td (-) Tj ET
+0.5 w 0.55 G 50.0 578.2 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 593.2 Td (1.2) Tj ET
+0.5 w 0.55 G 79.7 578.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 593.2 Td (Header mit DF-4-Anschluss) Tj ET
+0.5 w 0.55 G 178.7 578.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 593.2 Td (Example Header Connectors) Tj ET
+BT /F1 7.2 Tf 181.7 583.6 Td (Ltd, IE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 578.2 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 593.2 Td (Gießen, Aushärten, Kontaktschweißen an Durchführungen) Tj ET
+0.5 w 0.55 G 470.8 578.2 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 593.2 Td (-) Tj ET
+0.5 w 0.55 G 50.0 553.0 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 568.0 Td (1.3) Tj ET
+0.5 w 0.55 G 79.7 553.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 568.0 Td (Batteriezelle) Tj ET
+BT /F1 7.2 Tf 82.7 558.4 Td (Li/SVO-CFx-Hybrid) Tj ET
+0.5 w 0.55 G 178.7 553.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 568.0 Td (Example Battery Industries,) Tj ET
+BT /F1 7.2 Tf 181.7 558.4 Td (US \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 553.0 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 568.0 Td (Zellfertigung beim Lieferanten; Eingangsprüfung: OCV, Ri) Tj ET
+BT /F1 7.2 Tf 280.7 558.4 Td (100 %, Kapazität zerstörend n=3 je Zellenlos) Tj ET
+0.5 w 0.55 G 470.8 553.0 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 568.0 Td (Zellenlos) Tj ET
+0.5 w 0.55 G 50.0 527.8 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 542.8 Td (1.3.1) Tj ET
+0.5 w 0.55 G 79.7 527.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 542.8 Td (Separator) Tj ET
+0.5 w 0.55 G 178.7 527.8 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 542.8 Td (Example Battery Industries,) Tj ET
+BT /F1 7.2 Tf 181.7 533.2 Td (US \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 527.8 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 542.8 Td (Wickeln \(Lieferant\) – Prozessänderung CN-VC-2025-04) Tj ET
+BT /F1 7.2 Tf 280.7 533.2 Td (ab VC-2506-xx) Tj ET
+0.5 w 0.55 G 470.8 527.8 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 542.8 Td (Zellenlos) Tj ET
+0.5 w 0.55 G 50.0 502.6 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 517.6 Td (1.4) Tj ET
+0.5 w 0.55 G 79.7 502.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 517.6 Td (Hochvolt-Kondensatoren) Tj ET
+BT /F1 7.2 Tf 82.7 508.0 Td (\(2x\)) Tj ET
+0.5 w 0.55 G 178.7 502.6 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 517.6 Td (Example Capacitor) Tj ET
+BT /F1 7.2 Tf 181.7 508.0 Td (Components, JP \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 502.6 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 517.6 Td (Formierung beim Lieferanten; Reformierung im Aggregat) Tj ET
+0.5 w 0.55 G 470.8 502.6 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 517.6 Td (Kondensatorlos) Tj ET
+0.5 w 0.55 G 50.0 477.4 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 492.4 Td (1.5) Tj ET
+0.5 w 0.55 G 79.7 477.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 492.4 Td (Hybridschaltung) Tj ET
+0.5 w 0.55 G 178.7 477.4 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 492.4 Td (Example Electronic Modules) Tj ET
+BT /F1 7.2 Tf 181.7 482.8 Td (GmbH, DE \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 477.4 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 492.4 Td (SMT, Drahtbonden, Underfill, Burn-in 72 h) Tj ET
+0.5 w 0.55 G 470.8 477.4 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 492.4 Td (Hybridlos) Tj ET
+0.5 w 0.55 G 50.0 452.2 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 467.2 Td (1.5.1) Tj ET
+0.5 w 0.55 G 79.7 452.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 467.2 Td (Firmware 3.4.x) Tj ET
+0.5 w 0.55 G 178.7 452.2 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 467.2 Td (Example Cardio-Ortho Ltd,) Tj ET
+BT /F1 7.2 Tf 181.7 457.6 Td (Werk Galway \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 452.2 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 467.2 Td (SW-Entwicklung IEC 62304) Tj ET
+0.5 w 0.55 G 470.8 452.2 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 467.2 Td (-) Tj ET
+0.5 w 0.55 G 50.0 427.0 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 442.0 Td (1.6) Tj ET
+0.5 w 0.55 G 79.7 427.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 442.0 Td (Durchführungen \(6x\)) Tj ET
+0.5 w 0.55 G 178.7 427.0 99.0 25.2 re S 0 G
+BT /F1 7.2 Tf 181.7 442.0 Td (Example Hermetic Housings,) Tj ET
+BT /F1 7.2 Tf 181.7 432.4 Td (CH \(fiktiv\)) Tj ET
+0.5 w 0.55 G 277.7 427.0 193.1 25.2 re S 0 G
+BT /F1 7.2 Tf 280.7 442.0 Td (Hartlöten, Laserschweißen in Gehäuse) Tj ET
+0.5 w 0.55 G 470.8 427.0 74.2 25.2 re S 0 G
+BT /F1 7.2 Tf 473.8 442.0 Td (-) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 393.0 Td (4 Montage- und Fügefolge) Tj ET 0 0 0 rg
+0.86 g 50 372.2 495 15.8 re f 0 g
+0.5 w 0.55 G 50.0 372.2 39.6 15.8 re S 0 G
+BT /F2 7.4 Tf 53.0 377.6 Td (Schritt) Tj ET
+0.5 w 0.55 G 89.6 372.2 128.7 15.8 re S 0 G
+BT /F2 7.4 Tf 92.6 377.6 Td (Arbeitsgang) Tj ET
+0.5 w 0.55 G 218.3 372.2 178.2 15.8 re S 0 G
+BT /F2 7.4 Tf 221.3 377.6 Td (Parameter) Tj ET
+0.5 w 0.55 G 396.5 372.2 148.5 15.8 re S 0 G
+BT /F2 7.4 Tf 399.5 377.6 Td (Prüfung / Inspektion) Tj ET
+0.5 w 0.55 G 50.0 346.6 39.6 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 361.8 Td (M10) Tj ET
+0.5 w 0.55 G 89.6 346.6 128.7 25.6 re S 0 G
+BT /F1 7.4 Tf 92.6 361.8 Td (Eingangsprüfung Zelle) Tj ET
+0.5 w 0.55 G 218.3 346.6 178.2 25.6 re S 0 G
+BT /F1 7.4 Tf 221.3 361.8 Td (OCV, Ri 100 %; Kapazität zerstörend n=3 je) Tj ET
+BT /F1 7.4 Tf 221.3 352.0 Td (Zellenlos) Tj ET
+0.5 w 0.55 G 396.5 346.6 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 399.5 361.8 Td (cap, ri, ocv) Tj ET
+0.5 w 0.55 G 50.0 330.8 39.6 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 336.2 Td (M20) Tj ET
+0.5 w 0.55 G 89.6 330.8 128.7 15.8 re S 0 G
+BT /F1 7.4 Tf 92.6 336.2 Td (Hybrid-Burn-in) Tj ET
+0.5 w 0.55 G 218.3 330.8 178.2 15.8 re S 0 G
+BT /F1 7.4 Tf 221.3 336.2 Td (72 h, 60 °C) Tj ET
+0.5 w 0.55 G 396.5 330.8 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 399.5 336.2 Td (Ruhestrom, Funktion) Tj ET
+0.5 w 0.55 G 50.0 315.0 39.6 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 320.4 Td (M30) Tj ET
+0.5 w 0.55 G 89.6 315.0 128.7 15.8 re S 0 G
+BT /F1 7.4 Tf 92.6 320.4 Td (Integration Zelle/Kondensator/Hybrid) Tj ET
+0.5 w 0.55 G 218.3 315.0 178.2 15.8 re S 0 G
+BT /F1 7.4 Tf 221.3 320.4 Td (Isolationsfolien, Punktschweißen Zellableiter) Tj ET
+0.5 w 0.55 G 396.5 315.0 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 399.5 320.4 Td (Durchgang, Isolation) Tj ET
+0.5 w 0.55 G 50.0 299.2 39.6 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 304.6 Td (M40) Tj ET
+0.5 w 0.55 G 89.6 299.2 128.7 15.8 re S 0 G
+BT /F1 7.4 Tf 92.6 304.6 Td (Gehäuse schließen) Tj ET
+0.5 w 0.55 G 218.3 299.2 178.2 15.8 re S 0 G
+BT /F1 7.4 Tf 221.3 304.6 Td (Laserschweißen Halbschalen unter Argon) Tj ET
+0.5 w 0.55 G 396.5 299.2 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 399.5 304.6 Td (He-Lecktest \(he\) 100 %) Tj ET
+0.5 w 0.55 G 50.0 283.4 39.6 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 288.8 Td (M50) Tj ET
+0.5 w 0.55 G 89.6 283.4 128.7 15.8 re S 0 G
+BT /F1 7.4 Tf 92.6 288.8 Td (Header gießen und anbinden) Tj ET
+0.5 w 0.55 G 218.3 283.4 178.2 15.8 re S 0 G
+BT /F1 7.4 Tf 221.3 288.8 Td (Epoxid 2K, Aushärtung 80 °C) Tj ET
+0.5 w 0.55 G 396.5 283.4 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 399.5 288.8 Td (Isolationswiderstand \(iso\)) Tj ET
+0.5 w 0.55 G 50.0 257.8 39.6 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 273.0 Td (M60) Tj ET
+0.5 w 0.55 G 89.6 257.8 128.7 25.6 re S 0 G
+BT /F1 7.4 Tf 92.6 273.0 Td (Endprüfung) Tj ET
+0.5 w 0.55 G 218.3 257.8 178.2 25.6 re S 0 G
+BT /F1 7.4 Tf 221.3 273.0 Td (Ladezeit 40 J \(tch\), abgegebene Energie \(e40\),) Tj ET
+BT /F1 7.4 Tf 221.3 263.2 Td (Ruhestrom \(iq\)) Tj ET
+0.5 w 0.55 G 396.5 257.8 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 399.5 273.0 Td (100 % je Aggregat) Tj ET
+0.5 w 0.55 G 50.0 242.0 39.6 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 247.4 Td (M70) Tj ET
+0.5 w 0.55 G 89.6 242.0 128.7 15.8 re S 0 G
+BT /F1 7.4 Tf 92.6 247.4 Td (EO-Sterilisation) Tj ET
+0.5 w 0.55 G 218.3 242.0 178.2 15.8 re S 0 G
+BT /F1 7.4 Tf 221.3 247.4 Td (ISO 11135) Tj ET
+0.5 w 0.55 G 396.5 242.0 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 399.5 247.4 Td (EO-Rückstände \(eo\)) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 208.0 Td (5 Schnittstellen) Tj ET 0 0 0 rg
+0.86 g 50 187.2 495 15.8 re f 0 g
+0.5 w 0.55 G 50.0 187.2 99.0 15.8 re S 0 G
+BT /F2 7.4 Tf 53.0 192.6 Td (Schnittstelle) Tj ET
+0.5 w 0.55 G 149.0 187.2 123.8 15.8 re S 0 G
+BT /F2 7.4 Tf 152.0 192.6 Td (Beteiligte Teile) Tj ET
+0.5 w 0.55 G 272.8 187.2 148.5 15.8 re S 0 G
+BT /F2 7.4 Tf 275.8 192.6 Td (Spezifikation) Tj ET
+0.5 w 0.55 G 421.2 187.2 123.8 15.8 re S 0 G
+BT /F2 7.4 Tf 424.2 192.6 Td (Zugehörige Gefährdung) Tj ET
+0.5 w 0.55 G 50.0 161.6 99.0 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 176.8 Td (Header / Elektrode \(Patient\)) Tj ET
+0.5 w 0.55 G 149.0 161.6 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 152.0 176.8 Td (1.2 DF-4-Port - Elektrode DF-4) Tj ET
+BT /F1 7.4 Tf 152.0 167.0 Td (\(Fremd- oder Eigenprodukt\)) Tj ET
+0.5 w 0.55 G 272.8 161.6 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 275.8 176.8 Td (ISO 27186 Steckmaße, Setscrew 0,1 Nm) Tj ET
+0.5 w 0.55 G 421.2 161.6 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 424.2 176.8 Td (HAZ-DVL-05 Oversensing) Tj ET
+BT /F1 7.4 Tf 424.2 167.0 Td (\(Kontaktproblem\)) Tj ET
+0.5 w 0.55 G 50.0 136.0 99.0 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 151.2 Td (Zelle / Hybrid) Tj ET
+0.5 w 0.55 G 149.0 136.0 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 152.0 151.2 Td (1.3 - 1.5) Tj ET
+0.5 w 0.55 G 272.8 136.0 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 275.8 151.2 Td (Ruhestrom <= 10 µA; ERI-Detektion) Tj ET
+BT /F1 7.4 Tf 275.8 141.4 Td (Spannungs-/Impedanzbasiert) Tj ET
+0.5 w 0.55 G 421.2 136.0 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 424.2 151.2 Td (HAZ-DVL-01 Batterieerschöpfung) Tj ET
+0.5 w 0.55 G 50.0 110.4 99.0 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 125.6 Td (Zelle / HV-Kondensator) Tj ET
+0.5 w 0.55 G 149.0 110.4 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 152.0 125.6 Td (1.3 - 1.4 via 1.5 Ladeschaltung) Tj ET
+0.5 w 0.55 G 272.8 110.4 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 275.8 125.6 Td (Ladezeit 40 J <= 10 s \(BOL\)) Tj ET
+0.5 w 0.55 G 421.2 110.4 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 424.2 125.6 Td (HAZ-DVL-01 \(verlängerte Ladezeit) Tj ET
+BT /F1 7.4 Tf 424.2 115.8 Td (als Frühindikator\)) Tj ET
+0.5 w 0.55 G 50.0 84.8 99.0 25.6 re S 0 G
+BT /F1 7.4 Tf 53.0 100.0 Td (Hybrid / Durchführung /) Tj ET
+BT /F1 7.4 Tf 53.0 90.2 Td (Header) Tj ET
+0.5 w 0.55 G 149.0 84.8 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 152.0 100.0 Td (1.5 - 1.6 - 1.2) Tj ET
+0.5 w 0.55 G 272.8 84.8 148.5 25.6 re S 0 G
+BT /F1 7.4 Tf 275.8 100.0 Td (Isolation >= 100 MOhm \(MDR-Generation\),) Tj ET
+BT /F1 7.4 Tf 275.8 90.2 Td (>= 80 MOhm \(Gen. 1\)) Tj ET
+0.5 w 0.55 G 421.2 84.8 123.8 25.6 re S 0 G
+BT /F1 7.4 Tf 424.2 100.0 Td (HAZ-DVL-03 niederohmiger) Tj ET
+BT /F1 7.4 Tf 424.2 90.2 Td (Strompfad) Tj ET
+0.5 w 0.55 G 50.0 69.0 99.0 15.8 re S 0 G
+BT /F1 7.4 Tf 53.0 74.4 Td (Gehäuse / Tasche \(Patient\)) Tj ET
+0.5 w 0.55 G 149.0 69.0 123.8 15.8 re S 0 G
+BT /F1 7.4 Tf 152.0 74.4 Td (1.1) Tj ET
+0.5 w 0.55 G 272.8 69.0 148.5 15.8 re S 0 G
+BT /F1 7.4 Tf 275.8 74.4 Td (aktive Elektrode; glatte Oberfläche) Tj ET
+0.5 w 0.55 G 421.2 69.0 123.8 15.8 re S 0 G
+BT /F1 7.4 Tf 424.2 74.4 Td (HAZ-DVL-07 Tascheninfektion) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 5824 >>
+stream
+BT /F2 8 Tf 50 812 Td (Example Cardio-Ortho Ltd – Technische Dokumentation \(fiktiv\)) Tj ET
+BT /F1 8 Tf 477.9 812 Td (TD-DVL-06 Rev. C) Tj ET
+0.6 w 0.3 0.3 0.3 RG 50 806 m 545 806 l S 0 G
+0.6 w 0.3 0.3 0.3 RG 50 50 m 545 50 l S 0 G
+0.65 0.25 0 rg BT /F2 7.5 Tf 50 38 Td (FIKTIV – NUR FÜR DEMO/TEST | Example Cardio-Ortho Ltd \(fiktiv\) | Vertraulich \(Demo\)) Tj ET 0 0 0 rg
+BT /F1 7.5 Tf 501.2 38 Td (Seite 3 von 3) Tj ET
+0.05 0.2 0.4 rg BT /F2 12 Tf 50.0 764.0 Td (6 Rückverfolgbarkeit Komponente – Gefährdung – Prüfung) Tj ET 0 0 0 rg
+0.86 g 50 743.4 495 15.6 re f 0 g
+0.5 w 0.55 G 50.0 743.4 29.7 15.6 re S 0 G
+BT /F2 7.2 Tf 53.0 748.8 Td (Pos.) Tj ET
+0.5 w 0.55 G 79.7 743.4 118.8 15.6 re S 0 G
+BT /F2 7.2 Tf 82.7 748.8 Td (Komponente) Tj ET
+0.5 w 0.55 G 198.5 743.4 198.0 15.6 re S 0 G
+BT /F2 7.2 Tf 201.5 748.8 Td (Gefährdungen \(TD-03\)) Tj ET
+0.5 w 0.55 G 396.5 743.4 148.5 15.6 re S 0 G
+BT /F2 7.2 Tf 399.5 748.8 Td (Verifizierung \(TD-02\) / Losprüfung \(LR\)) Tj ET
+0.5 w 0.55 G 50.0 699.0 29.7 44.4 re S 0 G
+BT /F1 7.2 Tf 53.0 733.2 Td (1) Tj ET
+0.5 w 0.55 G 79.7 699.0 118.8 44.4 re S 0 G
+BT /F1 7.2 Tf 82.7 733.2 Td (ICD-Aggregat Dunvoral VR) Tj ET
+BT /F1 7.2 Tf 82.7 723.6 Td (\(DVL-ICD-VR\)) Tj ET
+0.5 w 0.55 G 198.5 699.0 198.0 44.4 re S 0 G
+BT /F1 7.2 Tf 201.5 733.2 Td (HAZ-DVL-01 Vorzeitige Batterieerschöpfung -) Tj ET
+BT /F1 7.2 Tf 201.5 723.6 Td (Therapieverlust; HAZ-DVL-03 Niederohmiger Strompfad in) Tj ET
+BT /F1 7.2 Tf 201.5 714.0 Td (der Hybridschaltung; HAZ-DVL-05 Oversensing \(inadäquate) Tj ET
+BT /F1 7.2 Tf 201.5 704.4 Td (Schocks\)) Tj ET
+0.5 w 0.55 G 396.5 699.0 148.5 44.4 re S 0 G
+BT /F1 7.2 Tf 399.5 733.2 Td (DV-DVL-02, DV-DVL-03, iq, tch, e40, eo) Tj ET
+0.5 w 0.55 G 50.0 673.8 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 688.8 Td (1.1) Tj ET
+0.5 w 0.55 G 79.7 673.8 118.8 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 688.8 Td (Gehäuse \(2 Halbschalen\)) Tj ET
+0.5 w 0.55 G 198.5 673.8 198.0 25.2 re S 0 G
+BT /F1 7.2 Tf 201.5 688.8 Td (HAZ-DVL-03 Niederohmiger Strompfad in der) Tj ET
+BT /F1 7.2 Tf 201.5 679.2 Td (Hybridschaltung; HAZ-DVL-07 Tascheninfektion) Tj ET
+0.5 w 0.55 G 396.5 673.8 148.5 25.2 re S 0 G
+BT /F1 7.2 Tf 399.5 688.8 Td (DV-DVL-04, he) Tj ET
+0.5 w 0.55 G 50.0 658.2 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 663.6 Td (1.2) Tj ET
+0.5 w 0.55 G 79.7 658.2 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 663.6 Td (Header mit DF-4-Anschluss) Tj ET
+0.5 w 0.55 G 198.5 658.2 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 663.6 Td (HAZ-DVL-05 Oversensing \(inadäquate Schocks\)) Tj ET
+0.5 w 0.55 G 396.5 658.2 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 663.6 Td (DV-DVL-04, iso) Tj ET
+0.5 w 0.55 G 50.0 633.0 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 648.0 Td (1.3) Tj ET
+0.5 w 0.55 G 79.7 633.0 118.8 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 648.0 Td (Batteriezelle Li/SVO-CFx-Hybrid) Tj ET
+0.5 w 0.55 G 198.5 633.0 198.0 25.2 re S 0 G
+BT /F1 7.2 Tf 201.5 648.0 Td (HAZ-DVL-01 Vorzeitige Batterieerschöpfung -) Tj ET
+BT /F1 7.2 Tf 201.5 638.4 Td (Therapieverlust) Tj ET
+0.5 w 0.55 G 396.5 633.0 148.5 25.2 re S 0 G
+BT /F1 7.2 Tf 399.5 648.0 Td (DV-DVL-01, DV-DVL-02, cap, ri, ocv) Tj ET
+0.5 w 0.55 G 50.0 607.8 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 622.8 Td (1.3.1) Tj ET
+0.5 w 0.55 G 79.7 607.8 118.8 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 622.8 Td (Separator) Tj ET
+0.5 w 0.55 G 198.5 607.8 198.0 25.2 re S 0 G
+BT /F1 7.2 Tf 201.5 622.8 Td (HAZ-DVL-01 Vorzeitige Batterieerschöpfung -) Tj ET
+BT /F1 7.2 Tf 201.5 613.2 Td (Therapieverlust) Tj ET
+0.5 w 0.55 G 396.5 607.8 148.5 25.2 re S 0 G
+BT /F1 7.2 Tf 399.5 622.8 Td (DV-DVL-01) Tj ET
+0.5 w 0.55 G 50.0 582.6 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 597.6 Td (1.4) Tj ET
+0.5 w 0.55 G 79.7 582.6 118.8 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 597.6 Td (Hochvolt-Kondensatoren \(2x\)) Tj ET
+0.5 w 0.55 G 198.5 582.6 198.0 25.2 re S 0 G
+BT /F1 7.2 Tf 201.5 597.6 Td (HAZ-DVL-01 Vorzeitige Batterieerschöpfung -) Tj ET
+BT /F1 7.2 Tf 201.5 588.0 Td (Therapieverlust) Tj ET
+0.5 w 0.55 G 396.5 582.6 148.5 25.2 re S 0 G
+BT /F1 7.2 Tf 399.5 597.6 Td (DV-DVL-03, tch, e40) Tj ET
+0.5 w 0.55 G 50.0 547.8 29.7 34.8 re S 0 G
+BT /F1 7.2 Tf 53.0 572.4 Td (1.5) Tj ET
+0.5 w 0.55 G 79.7 547.8 118.8 34.8 re S 0 G
+BT /F1 7.2 Tf 82.7 572.4 Td (Hybridschaltung) Tj ET
+0.5 w 0.55 G 198.5 547.8 198.0 34.8 re S 0 G
+BT /F1 7.2 Tf 201.5 572.4 Td (HAZ-DVL-03 Niederohmiger Strompfad in der) Tj ET
+BT /F1 7.2 Tf 201.5 562.8 Td (Hybridschaltung; HAZ-DVL-05 Oversensing \(inadäquate) Tj ET
+BT /F1 7.2 Tf 201.5 553.2 Td (Schocks\)) Tj ET
+0.5 w 0.55 G 396.5 547.8 148.5 34.8 re S 0 G
+BT /F1 7.2 Tf 399.5 572.4 Td (DV-DVL-03, DV-DVL-04, iq) Tj ET
+0.5 w 0.55 G 50.0 532.2 29.7 15.6 re S 0 G
+BT /F1 7.2 Tf 53.0 537.6 Td (1.5.1) Tj ET
+0.5 w 0.55 G 79.7 532.2 118.8 15.6 re S 0 G
+BT /F1 7.2 Tf 82.7 537.6 Td (Firmware 3.4.x) Tj ET
+0.5 w 0.55 G 198.5 532.2 198.0 15.6 re S 0 G
+BT /F1 7.2 Tf 201.5 537.6 Td (HAZ-DVL-05 Oversensing \(inadäquate Schocks\)) Tj ET
+0.5 w 0.55 G 396.5 532.2 148.5 15.6 re S 0 G
+BT /F1 7.2 Tf 399.5 537.6 Td (DV-DVL-05) Tj ET
+0.5 w 0.55 G 50.0 507.0 29.7 25.2 re S 0 G
+BT /F1 7.2 Tf 53.0 522.0 Td (1.6) Tj ET
+0.5 w 0.55 G 79.7 507.0 118.8 25.2 re S 0 G
+BT /F1 7.2 Tf 82.7 522.0 Td (Durchführungen \(6x\)) Tj ET
+0.5 w 0.55 G 198.5 507.0 198.0 25.2 re S 0 G
+BT /F1 7.2 Tf 201.5 522.0 Td (HAZ-DVL-03 Niederohmiger Strompfad in der) Tj ET
+BT /F1 7.2 Tf 201.5 512.4 Td (Hybridschaltung) Tj ET
+0.5 w 0.55 G 396.5 507.0 148.5 25.2 re S 0 G
+BT /F1 7.2 Tf 399.5 522.0 Td (DV-DVL-04, he, iso) Tj ET
+BT /F1 8 Tf 50.0 487.5 Td (Diese Matrix ist die Grundlage für die technische Korrelation eingehender Signale: Ein Vorkommnis wird über den IMDRF-Code der) Tj ET
+BT /F1 8 Tf 50.0 476.0 Td (Gefährdung zugeordnet, von dort auf die beteiligten Komponenten und deren Prüfungen sowie – über das Chargenprotokoll – auf die) Tj ET
+BT /F1 8 Tf 50.0 464.5 Td (eingesetzten Komponentenlose und Lieferanten.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Title (TD-DVL-06 Konstruktionsbeschreibung / Stückliste) /Author (Example Cardio-Ortho Ltd - fiktiv) /Producer (PMS-Pilot technical-docs generator) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000011459 00000 n 
+0000011595 00000 n 
+0000026951 00000 n 
+0000027088 00000 n 
+0000032965 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+33136
+%%EOF

@@ -1,0 +1,19 @@
+rule IncidentRateDenominator
+	lineageTag: 524ee3f0-b9e4-d636-26a6-51442a540417
+	statement: Die Inzidenzrate je 1.000 Implantate eines PMS-Plan-Indikators zählt zählbare Signale (Signal.is_countable = 1: keine Dublette, keine Evaluationsdaten, Quelle HOSPITAL, PATIENT oder EUDAMED, Ereignisdatum und Produkt bekannt) im Quartal des Ereignisdatums (event_quarter) je Produktfamilie, optional gefiltert nach IMDRF-Code, Markt (= jurisdiction) und serious_only (true = nur schwerwiegend, false = nur nicht schwerwiegend). Nenner sind die im selben Quartal implantierten Einheiten (lot_exposure.period_start im Quartal, nicht kumuliert; aus pms_analytics). Fälle sind keine Zähleinheit. Ausgewiesene Raten auf 4 Nachkommastellen; Baseline = die baseline_quarters vorangehenden Quartale, gepoolt (Summe Ereignisse / Summe Implantate).
+	ruleReferencedEntity Signal
+		propertyScope: specific
+		ruleReferencedProperty is_countable
+		ruleReferencedProperty event_quarter
+		ruleReferencedProperty device_family
+		ruleReferencedProperty imdrf_code
+		ruleReferencedProperty jurisdiction
+		ruleReferencedProperty is_serious
+	ruleReferencedEntity PmsPlanIndicator
+		propertyScope: specific
+		ruleReferencedProperty device_family
+		ruleReferencedProperty imdrf_code
+		ruleReferencedProperty market
+		ruleReferencedProperty serious_only
+		ruleReferencedProperty baseline_quarters
+	ruleReferencedRelationship 'Signal About Device'

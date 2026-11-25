@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 2272 >>
+stream
+BT /F2 13 Tf 50 782 Td (Universitäres Herzzentrum Beispielufer \(fiktiv\) - Device-Ambulanz) Tj ET
+BT /F1 10 Tf 50 767 Td (Rheinuferweg 7, 99998 Beispielstadt, Deutschland) Tj ET
+BT /F1 10 Tf 50 752 Td () Tj ET
+BT /F1 10 Tf 50 737 Td (An: Example Cardio-Ortho Ltd, Vigilanz             Datum: 20.11.2026) Tj ET
+BT /F1 10 Tf 50 722 Td () Tj ET
+BT /F2 11 Tf 50 706 Td (Meldung Vorkommnis: vorzeitige Batterieerschöpfung ICD) Tj ET
+BT /F1 10 Tf 50 691 Td (Patientin: P-[pseudonymisiert], 77 Jahre, weiblich, schrittmacherabhängig \(AV-Block III\)) Tj ET
+BT /F1 10 Tf 50 676 Td () Tj ET
+BT /F2 11 Tf 50 660 Td (Produkt) Tj ET
+BT /F1 10 Tf 50 645 Td (- Dunvoral ICD \(DVL-ICD-VR\), UDI-DI 05391234500062, Lot/Charge DVL-2507-018) Tj ET
+BT /F1 10 Tf 50 630 Td (- Implantation vor 9 Monaten) Tj ET
+BT /F1 10 Tf 50 615 Td () Tj ET
+BT /F2 11 Tf 50 599 Td (Verlauf) Tj ET
+BT /F1 10 Tf 50 584 Td (Am 07.11.2026 ERI-Alarm über Telemonitoring. Bei Vorstellung am Folgetag \(08.11.2026\) war das) Tj ET
+BT /F1 10 Tf 50 569 Td (Aggregat bereits vollständig erschöpft, keine effektive Stimulation mehr. Die Patientin war mit) Tj ET
+BT /F1 10 Tf 50 554 Td (Bradykardie \(28/min\) und Synkope zu Hause gestürzt \(Platzwunde Stirn\). Notfallmäßige temporäre) Tj ET
+BT /F1 10 Tf 50 539 Td (Schrittmacherstimulation, am selben Tag Aggregatwechsel. Im Vorbefund 4 Monate zuvor Restlaufzeit >) Tj ET
+BT /F1 10 Tf 50 524 Td (8 Jahre.) Tj ET
+BT /F1 10 Tf 50 509 Td () Tj ET
+BT /F2 11 Tf 50 493 Td (Beurteilung) Tj ET
+BT /F1 10 Tf 50 478 Td (Unerwartete, rasche Batterieerschöpfung ohne die übliche Vorwarnzeit von ca. 3 Monaten. Bei einer) Tj ET
+BT /F1 10 Tf 50 463 Td (schrittmacherabhängigen Patientin lebensbedrohlich. Uns ist ein weiterer Fall derselben Charge aus) Tj ET
+BT /F1 10 Tf 50 448 Td (einer irischen Klinik über den Außendienst bekannt geworden. Explantat wird zur Analyse eingesandt.) Tj ET
+BT /F1 10 Tf 50 433 Td () Tj ET
+BT /F1 10 Tf 50 418 Td (Outcome: Aggregatwechsel, Patientin stabil, stationäre Überwachung 2 Tage) Tj ET
+BT /F1 10 Tf 50 403 Td () Tj ET
+BT /F1 10 Tf 50 388 Td (PD Dr. med. F. Platzhalter \(fiktiv\), Leiter Device-Ambulanz) Tj ET
+BT /F1 8 Tf 50 30 Td (FIKTIVES TESTDOKUMENT / FICTIONAL TEST DOCUMENT - 02_Device_Ambulanz_ICD_Batterie_Cluster2_DE - 1/1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (02_Device_Ambulanz_ICD_Batterie_Cluster2_DE) /Producer (PMS-Pilot upload-test-2 generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+0000002774 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+2894
+%%EOF

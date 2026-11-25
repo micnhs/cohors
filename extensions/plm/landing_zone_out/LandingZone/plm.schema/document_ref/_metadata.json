@@ -1,0 +1,60 @@
+{
+  "keyColumns": [
+    "doc_ref_id"
+  ],
+  "SchemaDefinition": {
+    "Columns": [
+      {
+        "Name": "doc_ref_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "object_type",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "object_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "document_id",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "title",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "mdr_annex",
+        "DataType": "String",
+        "IsNullable": true
+      },
+      {
+        "Name": "data_origin",
+        "DataType": "String",
+        "IsNullable": false
+      },
+      {
+        "Name": "source_modified_at",
+        "DataType": "DateTime",
+        "IsNullable": false
+      }
+    ]
+  },
+  "FileFormat": "DelimitedText",
+  "FileExtension": "csv",
+  "FileFormatTypeProperties": {
+    "FirstRowAsHeader": true,
+    "RowSeparator": "\n",
+    "ColumnSeparator": ",",
+    "QuoteCharacter": "\"",
+    "EscapeCharacter": "\"",
+    "NullValue": "",
+    "Encoding": "UTF-8"
+  }
+}

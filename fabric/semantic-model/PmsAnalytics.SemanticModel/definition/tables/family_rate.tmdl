@@ -1,0 +1,72 @@
+/// All countable field reports per device family and quarter (9-quarter window)
+table family_rate
+	lineageTag: e22a085f-0eed-4deb-9c82-c04380a6450b
+
+	measure 'Family Events' = SUM ( family_rate[events] )
+		formatString: #,0
+		displayFolder: 1 Rates
+		lineageTag: 2d07947a-d52d-43ab-bf55-8b41020382bb
+
+	measure 'Family Implants' = SUM ( family_rate[exposure] )
+		formatString: #,0
+		displayFolder: 1 Rates
+		lineageTag: f3f2bf43-6df8-4c4d-acf2-5fb7cfdd05ea
+
+	/// Incident rate per 1,000 implants of the device family
+	measure 'Family Rate per 1000' = DIVIDE ( [Family Events] * 1000, [Family Implants] )
+		formatString: 0.0000
+		displayFolder: 1 Rates
+		lineageTag: 06203971-9e19-4458-bf78-c45d18e6712e
+
+	column device_family
+		dataType: string
+		summarizeBy: none
+		sourceColumn: device_family
+		lineageTag: 927595ff-8f4e-4c76-bc59-99c6714fe5c0
+
+	column quarter_offset
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_offset
+		lineageTag: 5dbaa252-feea-4a35-9922-8181b85ef9ad
+
+	column quarter_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quarter_key
+		lineageTag: f8650f3d-d24c-4370-ae1a-f4960462b4d5
+
+	column period
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+		lineageTag: 7246c001-1a00-4640-ace3-e1d7f3143369
+
+	column events
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: events
+		lineageTag: c3ba18c4-9dde-4e72-8dda-cb62696114db
+
+	column exposure
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: exposure
+		lineageTag: 39fa7ce2-5e54-4fb3-86ea-9844a1f5c56b
+
+	column rate_per_1000
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: rate_per_1000
+		lineageTag: b88ed900-350a-4d05-939b-e0c340af411f
+
+	partition family_rate = entity
+		mode: directLake
+		source
+			entityName: v_family_rate_quarter
+			schemaName: pms_analytics
+			expressionSource: DatabaseQuery

@@ -1,0 +1,21 @@
+# gitleaks configuration for the secret scan in .github/workflows/ci.yml.
+# It keeps all default rules and allowlists two known false positives of the
+# generic-api-key rule. Each allowlist needs both the file path and the value
+# pattern to match, so the rule still reports other values in these files.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Scenario identifiers of the demo signals in the frontend mock data"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)frontend/src/mock/sampleSignals\.ts$''']
+regexes = ['''^S[0-9]{2}[a-z]?-[a-z0-9-]+$''']
+
+[[allowlists]]
+description = "Role definition IDs of Azure built-in roles, which are public and the same in every tenant"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)infra/modules/role-assignments\.bicep$''']
+regexes = ['''^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$''']

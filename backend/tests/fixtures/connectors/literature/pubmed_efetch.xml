@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<!-- FICTIONAL test records in PubMed efetch format (PMIDs, PMC and preprint ids are unassigned, checked 24.11.2026; DOI prefix 10.0000 is not registered) -->
+<PubmedArticleSet>
+<PubmedArticle><MedlineCitation Status="MEDLINE"><PMID Version="1">99000001</PMID><Article PubModel="Electronic">
+<Journal><Title>Journal of Fictional Arthroplasty Case Reports</Title><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue></Journal>
+<ArticleTitle>Stem fracture of a Gelvaro Pro femoral component 4 years after primary total hip arthroplasty: a case report</ArticleTitle>
+<Abstract><AbstractText Label="BACKGROUND">Fatigue fracture of cementless femoral stems is rare.</AbstractText><AbstractText Label="CASE">We report a 67-year-old patient who presented with sudden thigh pain. Radiographs showed a stem fracture of a Gelvaro Pro femoral component (lot GLVR-2025-015) at the neck-taper junction. Revision surgery was performed.</AbstractText><AbstractText Label="CONCLUSION">Surgeons should be aware of this complication.</AbstractText></Abstract>
+<AuthorList><Author><LastName>Murphy</LastName><Initials>A</Initials></Author><Author><LastName>Byrne</LastName><Initials>C</Initials></Author></AuthorList>
+<PublicationTypeList><PublicationType>Case Reports</PublicationType><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+<ArticleDate DateType="Electronic"><Year>2026</Year><Month>11</Month><Day>12</Day></ArticleDate></Article></MedlineCitation>
+<PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000001</ArticleId><ArticleId IdType="doi">10.0000/jfacr.2026.1123</ArticleId><ArticleId IdType="pmc">PMC99000001</ArticleId></ArticleIdList></PubmedData></PubmedArticle>
+<PubmedArticle><MedlineCitation Status="MEDLINE"><PMID Version="1">99000002</PMID><Article PubModel="Print">
+<Journal><Title>Fictional Hip Journal</Title><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue></Journal>
+<ArticleTitle>Fatigue stem fracture of modular femoral stems in total hip arthroplasty: a multicentre series of 23 cases</ArticleTitle>
+<Abstract><AbstractText>Modular femoral stems allow intraoperative flexibility. We analysed 23 cases of stem fracture after total hip arthroplasty with modular titanium stems from three manufacturers. High body mass index and long offset necks were associated with fracture. Aseptic loosening was not observed.</AbstractText></Abstract>
+<AuthorList><Author><LastName>Schmidt</LastName><Initials>K</Initials></Author></AuthorList>
+<PublicationTypeList><PublicationType>Journal Article</PublicationType><PublicationType>Multicenter Study</PublicationType></PublicationTypeList>
+<ArticleDate DateType="Electronic"><Year>2026</Year><Month>11</Month><Day>3</Day></ArticleDate></Article></MedlineCitation>
+<PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000002</ArticleId><ArticleId IdType="doi">10.0000/fhj.2026.0412</ArticleId></ArticleIdList></PubmedData></PubmedArticle>
+<PubmedArticle><MedlineCitation Status="MEDLINE"><PMID Version="1">99000003</PMID><Article PubModel="Print">
+<Journal><Title>Fictional Reviews in Orthopaedics</Title><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue></Journal>
+<ArticleTitle>Long-term outcomes of cementless total hip arthroplasty: a systematic review and meta-analysis</ArticleTitle>
+<Abstract><AbstractText>We performed a systematic review of 41 cohort studies on cementless total hip arthroplasty with a minimum follow-up of 10 years. Pooled survival was 94.1%.</AbstractText></Abstract>
+<AuthorList><Author><LastName>Rossi</LastName><Initials>M</Initials></Author></AuthorList>
+<PublicationTypeList><PublicationType>Systematic Review</PublicationType><PublicationType>Meta-Analysis</PublicationType></PublicationTypeList>
+<ArticleDate DateType="Electronic"><Year>2026</Year><Month>10</Month><Day>28</Day></ArticleDate></Article></MedlineCitation>
+<PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000003</ArticleId><ArticleId IdType="doi">10.0000/fro.2026.0077</ArticleId></ArticleIdList></PubmedData></PubmedArticle>
+<PubmedArticle><MedlineCitation Status="MEDLINE"><PMID Version="1">99000004</PMID><Article PubModel="Print">
+<Journal><Title>Fictional Health Informatics</Title><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue></Journal>
+<ArticleTitle>Operating room scheduling with machine learning</ArticleTitle>
+<Abstract><AbstractText>We present a scheduling model for operating theatres that reduced idle time by 12%.</AbstractText></Abstract>
+<AuthorList><Author><LastName>Lee</LastName><Initials>J</Initials></Author></AuthorList>
+<PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+<ArticleDate DateType="Electronic"><Year>2026</Year><Month>11</Month><Day>1</Day></ArticleDate></Article></MedlineCitation>
+<PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000004</ArticleId></ArticleIdList></PubmedData></PubmedArticle>
+<PubmedArticle><MedlineCitation Status="MEDLINE"><PMID Version="1">99000005</PMID><Article PubModel="Print">
+<Journal><Title>Fictional Knee Journal</Title><JournalIssue><PubDate><Year>2026</Year></PubDate></JournalIssue></Journal>
+<ArticleTitle>Early results with the Lorvinta posterior-stabilised design</ArticleTitle>
+<Abstract><AbstractText>Single-centre experience with 112 Lorvinta implantations; functional scores improved at two years.</AbstractText></Abstract>
+<AuthorList><Author><LastName>Walsh</LastName><Initials>P</Initials></Author></AuthorList>
+<PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+<ArticleDate DateType="Electronic"><Year>2026</Year><Month>11</Month><Day>5</Day></ArticleDate></Article></MedlineCitation>
+<PubmedData><ArticleIdList><ArticleId IdType="pubmed">99000005</ArticleId><ArticleId IdType="doi">10.0000/fkj.2026.0005</ArticleId></ArticleIdList></PubmedData></PubmedArticle>
+</PubmedArticleSet>

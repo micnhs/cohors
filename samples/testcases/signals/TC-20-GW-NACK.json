@@ -1,0 +1,36 @@
+{
+  "sampleId": "TC-20-GW-NACK",
+  "scenario": "testcase",
+  "testCase": "TC-20",
+  "flow": "gateway:reject",
+  "expected": {
+    "criticality": "SERIOUS_INCIDENT",
+    "deadlineDays": 2,
+    "channel": "EUDAMED",
+    "gatewayFault": "reject",
+    "gateway": "NACK: submission FAILED (ackCode ERROR), case SUBMISSION_FAILED. Edit the report (reportVersion + 1, case REPORT_DRAFTED), re-approve and resend: ACKNOWLEDGED. A plain re-approve reuses the gateway idempotency key and replays the FAILED result.",
+    "sphtCheck": "REVIEW_REQUIRED (RISK_AGENT rate signal) -> CONFIRM",
+    "deadlineNote": "Order-dependent: after the baseline and TC-15...TC-19 the quarterly rate of the device family exceeds its baseline (p < 0.05); the risk agent proposes SPHT, the 2-day deadline is protected until the medical reviewer decides; the driver confirms. Injected alone: 15 days."
+  },
+  "awarenessDaysAgo": 1,
+  "eventDaysAgo": 4,
+  "document": null,
+  "signal": {
+    "sourceType": "HOSPITAL",
+    "jurisdiction": "EU",
+    "country": "DE",
+    "reporter": "Wirbelsäulenzentrum Beispielwald (fiktiv)",
+    "title": "Klinikmeldung: Anteriore Migration der Prothese",
+    "narrative": "71-jährige Patientin, SpinaDisc C (Lot SDC-2025-012). Anteriore Migration der Prothese mit Dysphagie, Revision.",
+    "device": {
+      "tradeName": "SpinaDisc C",
+      "udiDi": "05391234500055",
+      "lot": "SDC-2025-012"
+    },
+    "patient": {
+      "ageYears": 71,
+      "sex": "F"
+    },
+    "externalRef": "TC-20-GW-NACK"
+  }
+}

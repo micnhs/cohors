@@ -1,0 +1,24 @@
+flowchart TB
+    ORC{{Backend-Orchestrator}} -->|Fallkontext + Grounding| M1[medical_assessment<br/>Stufe 1 · astra · high]
+    GR[(Grounding vom Backend<br/>nur RMF-Auszug · Allowlist:<br/>keine Statistik/Technik)] --> M1
+    M1 --> N[[Normalizer<br/>IMDRF-Binding · Therapieverlust]]
+    N --> Q{Präzedenzfälle<br/>vorhanden?}
+    PI[(pms-precedents<br/>AI Search, Fallback SQL<br/>max. 3, QA-freigegeben)] --> M2
+    Q -->|ja| M2[medical_reconciliation<br/>Stufe 2 · astra · high]
+    M2 --> G[[Guard<br/>harte Regelfelder gesperrt]]
+    Q -->|nein| F[Finale med. Bewertung]
+    G --> F
+    F -->|danach: blinder Kontext<br/>isolate_ctx · Allowlist| V[medical_verifier 1.3.0<br/>blind · sol · high]
+    KB[(gehostet: product-knowledge<br/>regulatory-corpus nur per<br/>search_knowledge_base · Flag<br/>SQL: RMF · Stammdaten<br/>keine ähnl. Signale · live ab 24.11.)] --- V
+    F --> C[[consensus.compare_medical]]
+    V --> C
+    C -->|Dissens| L[(Ledger MEDICAL_DISSENT)]
+    C --> ORC2{{weiter: Korrelation}}
+    L --> HR[/Medical Review/]
+
+    classDef agent fill:#dbeafe,stroke:#1d4ed8;
+    classDef data fill:#fef3c7,stroke:#b45309;
+    classDef human fill:#dcfce7,stroke:#15803d;
+    class M1,M2,V agent;
+    class GR,PI,KB,L data;
+    class HR human;

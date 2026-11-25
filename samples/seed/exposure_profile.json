@@ -1,0 +1,104 @@
+{
+  "AortaValve TX": {
+    "device_family": "Heart Valve",
+    "implants_per_quarter_total": 600,
+    "market_share": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "AVTX-2025-031",
+      "AVTX-2025-047",
+      "AVTX-2025-058"
+    ]
+  },
+  "Jelmoran DES": {
+    "device_family": "Stent",
+    "implants_per_quarter_total": 5000,
+    "market_share": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "JLD-2025-112",
+      "JLD-2025-139",
+      "JLD-2025-161"
+    ]
+  },
+  "Gelvaro Pro": {
+    "device_family": "Hip",
+    "implants_per_quarter_total": 4000,
+    "market_share": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "GLVR-2024-077",
+      "GLVR-2025-015",
+      "GLVR-2025-033"
+    ]
+  },
+  "Lorvinta": {
+    "device_family": "Knee",
+    "implants_per_quarter_total": 3500,
+    "market_share": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "LRV-2025-014",
+      "LRV-2025-029",
+      "LRV-2025-044"
+    ]
+  },
+  "SpinaDisc C": {
+    "device_family": "Spine",
+    "implants_per_quarter_total": 800,
+    "market_share": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "SDC-2025-005",
+      "SDC-2025-012"
+    ]
+  },
+  "Dunvoral ICD": {
+    "device_family": "ICD",
+    "implants_per_quarter_total": 900,
+    "market_share": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "DVL-2504-012",
+      "DVL-2505-033",
+      "DVL-2507-018"
+    ]
+  },
+  "Dunvoral ICD (MDD legacy)": {
+    "device_family": "ICD",
+    "implants_per_quarter_total": 0,
+    "market_share": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "DVL-1910-005"
+    ]
+  }
+}

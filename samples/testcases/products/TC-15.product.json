@@ -1,0 +1,58 @@
+{
+  "testCase": "TC-15",
+  "fictional": true,
+  "manufacturer": {
+    "name": "Example Cardio-Ortho Ltd",
+    "srn": "IE-MF-000012345"
+  },
+  "product": {
+    "tradeName": "Lorvinta",
+    "model": "LRV-CR-4",
+    "deviceFamily": "Knee",
+    "basicUdiDi": "B-UDI-IEMF-LRV",
+    "udiDi": "05391234500048",
+    "emdnCode": "P0909010101",
+    "legacyMddDevice": false,
+    "quarterlyImplants": 3500
+  },
+  "lot": {
+    "lotNumber": "LRV-2025-044",
+    "manufacturingDate": "2025-10-30",
+    "inSeed": true
+  },
+  "certificate": {
+    "certificateNumber": "NB9901-TD-2024-0102",
+    "type": "EU technical documentation assessment certificate (Annex IX Ch. II)",
+    "notifiedBody": "Fictional Notified Body Europe (NB 9901)",
+    "validFrom": "2024-06-01",
+    "validUntil": "2029-05-31",
+    "status": "VALID"
+  },
+  "exposure": {
+    "implantsPerQuarterTotal": 3500,
+    "marketShare": {
+      "EU": 0.7,
+      "IE": 0.05,
+      "GB": 0.2,
+      "NI": 0.05
+    },
+    "lots": [
+      "LRV-2025-014",
+      "LRV-2025-029",
+      "LRV-2025-044"
+    ]
+  },
+  "psrAgreements": [
+    "EU"
+  ],
+  "technicalDocumentation": [
+    "samples/documents/technical-docs/lorvinta/TD-LRV-01_Technische_Spezifikation.pdf",
+    "samples/documents/technical-docs/lorvinta/TD-LRV-02_Design-Verifizierungsbericht.pdf",
+    "samples/documents/technical-docs/lorvinta/TD-LRV-03_Risikomanagement-Auszug.pdf",
+    "samples/documents/technical-docs/lorvinta/TD-LRV-04_PMS-PMCF-Plan-Auszug.pdf",
+    "samples/documents/technical-docs/lorvinta/TD-LRV-05_IFU-Auszug.pdf",
+    "samples/documents/technical-docs/lorvinta/TD-LRV-06_Konstruktion-Stueckliste.pdf",
+    "samples/documents/technical-docs/lorvinta/LR-LRV-2025-044_Chargenfreigabe.pdf"
+  ],
+  "note": "Device unknown at receipt. Identified from the implant card (UDI-DI) in follow-up 1 and the lot from the hospital letter in follow-up 2."
+}
