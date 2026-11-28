@@ -14,6 +14,7 @@ Cohors supports the post-market surveillance (PMS) of a medical device manufactu
 
 | Version | Supported |
 |---|---|
+| `v1.0.3` | Yes, on a best-effort basis without a fixed support period |
 | `v1.0.2` | Yes, on a best-effort basis without a fixed support period |
 | `v1.0.1` | Yes, on a best-effort basis without a fixed support period |
 | `v1.0.0-capstone` | Yes, on a best-effort basis without a fixed support period |
@@ -55,7 +56,7 @@ Do not include real patient or vigilance data in a report.
 | Edge | Application gateway with a web application firewall in prevention mode and redirect from HTTP to HTTPS. | `infra/modules/appgw.bicep` |
 | Authority submissions | By default the EUDAMED gateway runs as a simulator, and the national interim channels for HPRA and MHRA only simulate the send. In this configuration nothing reaches an authority. The EUDAMED playground and production modes are prepared but have not been demonstrated live. | `eudamed-gateway/` |
 | Service-to-service | The EUDAMED gateway accepts `/gateway/*` and the simulator's AS4 endpoint only with a shared API key (`X-API-Key`); the backend accepts submission callbacks only with an HMAC-SHA256 signature over timestamp and body, at most 5 minutes off. Both checks also apply in demo mode and refuse all requests when no secret is configured. | `eudamed-gateway/app/security.py`, `backend/app/gateway_auth.py` |
-The threat model and the security architecture are described in [Security and compliance](docs/architecture/security-and-compliance.md).
+The threat model and the security architecture are described in [Security and compliance](docs/pilot/architecture/security-and-compliance.md).
 
 ## Known gaps in the demo configuration
 
@@ -70,9 +71,9 @@ Close these gaps before a deployment holds anything other than synthetic data:
 
 ## Related
 
-- [Security and compliance architecture and threat model](docs/architecture/security-and-compliance.md)
-- [Regulatory requirements](docs/regulatory-requirements.md)
-- [Configuration reference](docs/implementation/configuration-reference.md)
+- [Security and compliance architecture and threat model](docs/pilot/architecture/security-and-compliance.md)
+- [Compliance traceability](docs/pilot/compliance-traceability.md)
+- [Configuration reference](docs/pilot/installation/configuration-reference.md)
 - [Limitations](docs/evaluation/limitations.md)
 - [Demo data overview](samples/README.md)
 - [License](LICENSE)

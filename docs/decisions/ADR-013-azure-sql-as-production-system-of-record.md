@@ -1,5 +1,7 @@
 # ADR-013: Azure SQL stays the system of record in production; Fabric serves analysis
 
+> **Phase:** Production · **Status:** Adopted, not implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Which variant of the production target architecture goes into production: Azure SQL as the system of record with
@@ -19,12 +21,14 @@ its intended use (ISO 13485 §4.2.5 and §4.1.6, paraphrased). Health data are a
 (DPIA) (Art. 35). Accountable roles: regulatory affairs (RA) and the person responsible for regulatory
 compliance (PRRC) decide on reports, and the PRRC ensures that the PMS and reporting obligations are met (MDR
 Art. 15(3)(c) and (d)); quality assurance (QA) owns the records and their validation; the agents only read.
-See [Post-market surveillance](../post-market-surveillance.md).
+See [Post-market surveillance](../case-study/README.md).
 
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-27 (not implemented before publication, *open*) |
+| Phase | Production; status per phase: [phase register](phase-register.md) |
+| Decided | 2026-11-27 |
+| Implemented | — (not implemented before publication, *open*) |
 | Last amended | not amended |
 | Priority | Should |
 | Decision owner | Project owner |
@@ -153,7 +157,7 @@ the pilot keeps its state as described in [ADR-004](ADR-004-ledger-architecture.
    `sp_verify_database_ledger_from_digest_storage`), the acceptance test of `sp_wait_for_database_copy_sync` for
    intake, approval, acknowledgement and send attempt, and the region pair (A3), which the architecture board decides
    ([section 6.9](../production-architecture/target-architecture.md#69-conditions-before-go-live-and-review)).
-5. **One target architecture.** The documentation of the production target architecture describes variant A only.
+5. **One production target architecture.** The documentation of the production target architecture describes variant A only.
    Variant B is kept separately as a [rejected design](../rejected-designs/fabric-only/README.md) and is no longer
    maintained.
 6. **ADR-005.** The planned switch to Fabric only, option 2 of [ADR-005](ADR-005-fabric-onelake-extension.md), is
@@ -209,7 +213,7 @@ flowchart LR
   [section 5.5](../production-architecture/sizing-and-costs.md#55-storage-and-retention)).
 - Fewer own building blocks to validate (ISO 13485 §4.1.6): no anchor job, check job, audit export, deadline mirror,
   event journal or base export as in B.
-- The documentation of the production target architecture describes one target architecture.
+- The documentation of the production target architecture describes variant A only.
 
 **Negative**
 
@@ -283,4 +287,4 @@ SQL database, the recovery of deleted databases, Workspace Monitoring and a Defe
   [ADR-007: Deadline clock](ADR-007-deadline-clock.md),
   [ADR-014: SQL Ledger for tamper evidence](ADR-014-sql-ledger-for-tamper-evidence.md)
 - [Production architecture concept](../production-architecture/README.md),
-  [Post-market surveillance](../post-market-surveillance.md)
+  [Post-market surveillance](../case-study/README.md)

@@ -6,10 +6,10 @@
 - How trust tiers T0 to T2 work per field, and how the contract changes.
 - What checks the contract today, and what is still open.
 
-The data contract is one versioned description of the data that the worker, the planned Data MCP, the semantic model and the agents may use. It applies the decision that the ontology is first a contract in the repository and not a runtime service (production change concept, decision items DI2, DI3, DI5 and DI6). It is derived from the pilot ontology and does not replace the system of record. The pilot ontology stays as it is; whether it is removed or regenerated from the contract on Gold is decided with the review of Fabric IQ (O85), see the [pilot change plan](../docs/pilot-change-plan-data-and-identity.md).
+The data contract is one versioned description of the data that the worker, the planned Data MCP, the semantic model and the agents may use. It applies the decision that the ontology is first a contract in the repository and not a runtime service (production change concept, decision items DI2, DI3, DI5 and DI6). It is derived from the pilot ontology and does not replace the system of record. The pilot ontology stays as it is; whether it is removed or regenerated from the contract on Gold is decided with the review of Fabric IQ (O85), see the [pilot change plan](../docs/pilot-target/change-plan-data-and-identity.md).
 
 > [!IMPORTANT]
-> **Status: draft, version 1.0.1 of 2026-11-27.** Nothing reads the contract at runtime in the pilot. Trust tiers, data owners and the six target entities are proposals until open items O81 (tool contract and sign-off of the contract) and O84 (trust tier per field) are closed. Open items O77 to O88 and O106, and decision items DI1 to DI8 and DI13, are defined in the [production change concept](../docs/production-architecture/data-and-identity-change-concept.md). Cases, people, the manufacturer and its products in the data are fictional.
+> **Status: draft, version 1.0.2 of 2026-11-28.** Nothing reads the contract at runtime in the pilot. Trust tiers, data owners and the six target entities are proposals until open items O81 (tool contract and sign-off of the contract) and O84 (trust tier per field) are closed. Open items O77 to O88 and O106, and decision items DI1 to DI8 and DI13, are defined in the [production change concept](../docs/production-architecture/data-and-identity-change-concept.md). Cases, people, the manufacturer and its products in the data are fictional.
 
 ## Structure
 
@@ -23,12 +23,12 @@ The data contract is one versioned description of the data that the worker, the 
 | `relationships` | 26 relationships: the 15 of the pilot ontology, 2 more pilot relationships, 8 target relationships and 1 derived relationship |
 | `dimensions` | IMDRF hierarchy, quarter, market, device family, lot and seriousness |
 | `metrics` | One metrics engine in Gold ([ADR-012](../docs/decisions/ADR-012-one-metrics-engine-in-gold.md)): metric table, columns, counting rule, rate, confidence interval, the three Art. 88 methods and the rate context of a case, which also feeds the rate criterion of the SPHT check; under DI13 the worker computes the rate context on the system of record, not in Gold |
-| `data_mcp` | Target Data MCP: 4 typed tools, case scope, budget and audit fields. Stage 1, through the worker, is the planned path. Stage 2, direct access with the agent's own agent identity, is not part of the [pilot change plan](../docs/pilot-change-plan-data-and-identity.md); the production change concept lists it as the target path, not released (O88) |
+| `data_mcp` | Target Data MCP: 4 typed tools, case scope, budget and audit fields. Stage 1, through the worker, is the planned path. Stage 2, direct access with the agent's own agent identity, is not part of the [pilot change plan](../docs/pilot-target/change-plan-data-and-identity.md); the production change concept lists it as the target path, not released (O88) |
 | `agent_roles` | The 9 agents with track, Data MCP tools, app role, Gold entities and free-text tiers |
 
 ## Trust tiers
 
-Trust belongs to the field, not to the system. Internal systems also hold text that third parties wrote, for example complaint texts, CRM notes or supplier messages. Data owners assign the tier per field (O84); a field with unknown provenance is T2. The pilot checks no text with Prompt Shields yet and does not delimit untrusted text in prompts ([Security and compliance](../docs/architecture/security-and-compliance.md#threat-model)); the [pilot change plan](../docs/pilot-change-plan-data-and-identity.md) adds both, by tier.
+Trust belongs to the field, not to the system. Internal systems also hold text that third parties wrote, for example complaint texts, CRM notes or supplier messages. Data owners assign the tier per field (O84); a field with unknown provenance is T2. The pilot checks no text with Prompt Shields yet and does not delimit untrusted text in prompts ([Security and compliance](../docs/pilot/architecture/security-and-compliance.md#threat-model)); the [pilot change plan](../docs/pilot-target/change-plan-data-and-identity.md) adds both, by tier.
 
 | Tier | Data | Check | On a hit |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Trust belongs to the field, not to the system. Internal systems also hold text t
 | T1 | Free text written internally, with documented provenance: PLM change description, LIMS comment | Prompt Shields and spotlighting, always; the evaluation gate measures the false-block rate on German text | Withhold the field, flag the case and assess it without the field |
 | T2 | Free text written externally or quoting third parties: incident report, attachment, literature, complaint description | Prompt Shields and spotlighting, as in the production concept | `AI_FAILED` and manual assessment |
 
-The Data MCP returns T1 fields only on explicit request, if the agent role allows it. No agent role receives T2 fields through the Data MCP in contract 1.0.1 (assumption). Free text of the pilot entities, such as signal narratives and case descriptions, stays out of Gold (`in_gold: false`), as in the pilot views today, and reaches agents only through the worker.
+The Data MCP returns T1 fields only on explicit request, if the agent role allows it. No agent role receives T2 fields through the Data MCP in contract 1.0.2 (assumption). Free text of the pilot entities, such as signal narratives and case descriptions, stays out of Gold (`in_gold: false`), as in the pilot views today, and reaches agents only through the worker.
 
 ## Mapping to the pilot
 
@@ -100,9 +100,9 @@ python -m pytest tests/test_data_contract.py -q
 ## Related
 
 - [ADR-012: one metrics engine in Gold](../docs/decisions/ADR-012-one-metrics-engine-in-gold.md)
-- [Pilot change plan for data and identity](../docs/pilot-change-plan-data-and-identity.md)
-- [Lessons learned](../docs/lessons-learned.md)
+- [Pilot change plan for data and identity](../docs/pilot-target/change-plan-data-and-identity.md)
+- [Lessons learned](../docs/pilot-target/lessons-learned.md)
 - [Production change concept for data and identity](../docs/production-architecture/data-and-identity-change-concept.md)
 - [Pilot ontology](../fabric/ontology/PmsOntology.Ontology/) and [Fabric layer](../fabric/README.md)
-- [Planned PLM and ERP extension](../docs/fabric-access-layer-plm-erp.md)
-- [Data architecture](../docs/architecture/data-architecture.md)
+- [Planned PLM and ERP extension](../docs/extensions/plm-erp-access-layer.md)
+- [Data architecture](../docs/pilot/architecture/data-architecture.md)

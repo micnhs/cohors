@@ -13,7 +13,7 @@
 
 ## How to run a scenario
 
-You need the local stack (Profile L) running; see [Deployment guide: Profile L](../docs/implementation/deployment-guide.md#profile-l-local-stack). Run the commands from the repository root. `inject.py` needs only the Python standard library. On macOS and Linux, use `python3` instead of `python`.
+You need the local stack (Profile L) running; see [Deployment guide: Profile L](../docs/pilot/installation/README.md#profile-l-local-stack). Run the commands from the repository root. `inject.py` needs only the Python standard library. On macOS and Linux, use `python3` instead of `python`.
 
 ```bash
 python samples/inject.py --list                       # samples, scenario keys, precedent candidates
@@ -43,7 +43,7 @@ python samples/inject.py --candidates                 # send the four precedent 
 
 ## Signals
 
-The table lists all 21 signals in the order of `--scenario all`. "Expected outcome" restates the sample's `expected` block: case category (`criticality`), deadline in days (`deadlineDays`), reporting channel (`channel`) and the sample's note. These are expectations of the sample, not measured results. Most sample texts are German; the narratives of S10a and S10b are English. Section numbers (§) refer to the [API (application programming interface) contract for the reportability classification](../docs/api-contract-eval2-mdr87.md).
+The table lists all 21 signals in the order of `--scenario all`. "Expected outcome" restates the sample's `expected` block: case category (`criticality`), deadline in days (`deadlineDays`), reporting channel (`channel`) and the sample's note. These are expectations of the sample, not measured results. Most sample texts are German; the narratives of S10a and S10b are English. Section numbers (§) refer to the [API (application programming interface) contract for the reportability classification](../docs/pilot/api-contract.md).
 
 Codes used in the table:
 
@@ -90,7 +90,7 @@ All three reports name the same Dunvoral ICD lot and come from Ireland, Germany 
 - **S03a and S03b** are each expected in the 10-day class (Art. 87(5)). With S03b, the risk agent can already propose `SPHT` because of a significant rate signal. That proposal comes from an artificial intelligence (AI) agent alone, so it does not change the category: a provisional 2-day protective deadline runs until the medical reviewer confirms or rejects the proposal (§4).
 - **S03c** is the third report of the same failure from the lot. The same-lot cluster reaches the threshold of the rule pack, three reports within 90 days (`backend/app/rules/packs/EU.yaml:41-42`, which the GB pack inherits). Cohors therefore sets `SPHT` by a deterministic rule, without a human decision on the category, and as a precaution the 2-day deadline of the GB rule pack. The pack names its legal basis as "UK MDR 2002 Part 4A (PMS Regulations 2024) – serious public health threat" (`GB.yaml:15`) and its channel as `MHRA_MORE` (`GB.yaml:9`). The category asks for an FSCA review (`EU.yaml:54`).
 
-The cluster can be a serious public health threat; the rule does not establish that it is one. RA confirms reportability, and the PRRC approves the report. In the [demo script](../docs/demo-script.md), RA decides `REPORTABLE` with report type FSCA. The test `test_s03_series_rate_signal_then_rule_cluster` in [`backend/tests/test_spht_check.py`](../backend/tests/test_spht_check.py) checks this sequence.
+The cluster can be a serious public health threat; the rule does not establish that it is one. RA confirms reportability, and the PRRC approves the report. In the [demo script](../docs/pilot/demo-script.md), RA decides `REPORTABLE` with report type FSCA. The test `test_s03_series_rate_signal_then_rule_cluster` in [`backend/tests/test_spht_check.py`](../backend/tests/test_spht_check.py) checks this sequence.
 
 For a signal with EU or Irish jurisdiction, the 2-day class rests on Art. 87(4) (`EU.yaml:18`; the IE pack inherits it): the report is due "not later than 2 days after the manufacturer becomes aware of that threat". This page does not interpret UK law.
 
@@ -132,7 +132,7 @@ A woman writes via the patient portal about recurring mild pain since her knee s
 
 ## Precedent candidates
 
-`python samples/inject.py --candidates` sends the four signals from [`precedent_candidates/`](./precedent_candidates/); `python samples/inject.py --candidates <name>` sends only the named ones (`docs/learning-loop-precedents.md:217`). They belong to no scenario group, and `--candidates` cannot be combined with `--scenario` or `--file`. Their `expected` block holds only a note with the learning goal. There is no reference answer ("gold"); the reviewers decide in the regular workflow (`:188`). `inject.py` prints the note as `Hinweis`.
+`python samples/inject.py --candidates` sends the four signals from [`precedent_candidates/`](./precedent_candidates/); `python samples/inject.py --candidates <name>` sends only the named ones ([learning loop, section 10.2](../docs/pilot/learning-loop.md#102-process-up-to-approval)). They belong to no scenario group, and `--candidates` cannot be combined with `--scenario` or `--file`. Their `expected` block holds only a note with the learning goal. There is no reference answer ("gold"); the reviewers decide in the regular workflow ([section 10.1](../docs/pilot/learning-loop.md#101-candidates)). `inject.py` prints the note as `Hinweis`.
 
 | Candidate | Source | Device | Question for the reviewers |
 |---|---|---|---|
@@ -143,13 +143,13 @@ A woman writes via the patient portal about recurring mild pain since her knee s
 
 The notes of PC1, PC3 and PC4 also say where the local mock AI agent gets the case wrong; the reviewer is expected to correct it.
 
-Why these signals exist: Cohors has a learning loop. A reviewed, closed case can become a precedent that the medical AI agent compares new cases with. The rules ([learning loop and precedents](../docs/learning-loop-precedents.md)):
+Why these signals exist: Cohors has a learning loop. A reviewed, closed case can become a precedent that the medical AI agent compares new cases with. The rules ([learning loop and precedents](../docs/pilot/learning-loop.md)):
 
-- Only QA-approved precedents are used (`docs/learning-loop-precedents.md:18`). The candidates are signals, not precedents; one takes effect only after regular closure and QA approval (`:168`).
-- Only a case in status `CLOSED`, `CLOSED_NOT_REPORTABLE` or `ACKNOWLEDGED` (report submitted and receipt confirmed) can be proposed (`:73`, `:218`). In the demo, a medical or RA reviewer proposes it with a justification, and it becomes `CANDIDATE` (`:219`).
-- QA approves it, and it becomes `APPROVED`. The approver must not be the proposer (four-eyes principle; `:75`). In the demo, `qa.horgan` approves (`:220`).
-- Hard rules win: reportability, category and deadline come only from the rule set; precedents may change only discretionary fields (`:89`). The learning loop changes no reporting obligation and can only shorten deadlines, never extend them (`:159`).
-- Approve PC4 only after the pending expert decision on when a loss of therapy counts (`:221`; API contract §10 and §18 no. 4). Never mark candidates as evaluation data (`:222`).
+- Only QA-approved precedents are used ([learning loop, section 1](../docs/pilot/learning-loop.md#1-goal-and-guiding-principle)). The candidates are signals, not precedents; one takes effect only after regular closure and QA approval ([section 9](../docs/pilot/learning-loop.md#9-limits-of-the-pilot-and-follow-ups)).
+- Only a case in status `CLOSED`, `CLOSED_NOT_REPORTABLE` or `ACKNOWLEDGED` (report submitted and receipt confirmed) can be proposed (sections [4.1](../docs/pilot/learning-loop.md#41-admission-to-the-index) and [10.2](../docs/pilot/learning-loop.md#102-process-up-to-approval)). In the demo, a medical or RA reviewer proposes it with a justification, and it becomes `CANDIDATE` ([section 10.2](../docs/pilot/learning-loop.md#102-process-up-to-approval)).
+- QA approves it, and it becomes `APPROVED`. The approver must not be the proposer (four-eyes principle; [section 4.1](../docs/pilot/learning-loop.md#41-admission-to-the-index)). In the demo, `qa.horgan` approves ([section 10.2](../docs/pilot/learning-loop.md#102-process-up-to-approval)).
+- Hard rules win: reportability, category and deadline come only from the rule set; precedents may change only discretionary fields ([section 4.3](../docs/pilot/learning-loop.md#43-safeguards-against-anchoring)). The learning loop changes no reporting obligation and can only shorten deadlines, never extend them ([section 8](../docs/pilot/learning-loop.md#8-regulatory-context)).
+- Approve PC4 only after the pending expert decision on when a loss of therapy counts ([section 10.2](../docs/pilot/learning-loop.md#102-process-up-to-approval); API contract §10 and §18 no. 4). Never mark candidates as evaluation data ([section 10.2](../docs/pilot/learning-loop.md#102-process-up-to-approval)).
 
 ## Output of inject.py
 
@@ -178,27 +178,27 @@ The status after `Signal` is normally `PROCESSED` or `DUPLICATE`. If the backend
 | `Kandidaten nur mit --candidates` | candidates only with `--candidates` |
 | `--candidates lässt sich nicht mit --scenario oder --file kombinieren` | `--candidates` cannot be combined with `--scenario` or `--file` |
 
-Measured on 2026-11-24: `python samples/inject.py --scenario all` sent all 21 signals in 14.3 s; 20 signals were processed and S11 was recognised as a duplicate of S02. Source: the clean-clone [reference run](../docs/implementation/deployment-guide.md#reference-run) on a developer workstation; canonical values: [Test results](../docs/evaluation/test-results.md#53-setup-time-from-a-clean-clone).
+Measured on 2026-11-24: `python samples/inject.py --scenario all` sent all 21 signals in 14.3 s; 20 signals were processed and S11 was recognised as a duplicate of S02. Source: the clean-clone [reference run](../docs/pilot/installation/README.md#reference-run) on a developer workstation; canonical values: [Test results](../docs/evaluation/test-results.md#53-setup-time-from-a-clean-clone).
 
 ## Sources
 
 - Regulation (EU) 2017/745 on medical devices (MDR), consolidated version of 10 January 2025, Art. 2(64), 2(65), 15, 83, 86, 87 and 88: [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20250110), accessed 2026-11-23.
 - MHRA, Manufacturer's Online Reporting Environment (MORE), guidance page: [GOV.UK](https://www.gov.uk/guidance/manufacturers-online-reporting-environment-more), accessed 2026-11-24. Used only for the name of the portal.
 - Sample files: [`scenarios.json`](./scenarios.json), [`signals/`](./signals/), [`precedent_candidates/`](./precedent_candidates/) and [`inject.py`](./inject.py).
-- [API contract for the reportability classification](../docs/api-contract-eval2-mdr87.md): introduction, §1.1, §1.2, §3.3 to §3.6, §4, §10, §12 no. 6, §16 no. 8 and §18 no. 4.
-- [Learning loop and precedents](../docs/learning-loop-precedents.md): lines 18, 73, 75, 89, 159, 168, 188 and 217 to 222.
-- [Demo script](../docs/demo-script.md): scenarios 1 to 8.
+- [API contract for the reportability classification](../docs/pilot/api-contract.md): introduction, §1.1, §1.2, §3.3 to §3.6, §4, §10, §12 no. 6, §16 no. 8 and §18 no. 4.
+- [Learning loop and precedents](../docs/pilot/learning-loop.md): sections [1](../docs/pilot/learning-loop.md#1-goal-and-guiding-principle), [4.1](../docs/pilot/learning-loop.md#41-admission-to-the-index), [4.3](../docs/pilot/learning-loop.md#43-safeguards-against-anchoring), [8](../docs/pilot/learning-loop.md#8-regulatory-context), [9](../docs/pilot/learning-loop.md#9-limits-of-the-pilot-and-follow-ups), [10.1](../docs/pilot/learning-loop.md#101-candidates) and [10.2](../docs/pilot/learning-loop.md#102-process-up-to-approval).
+- [Demo script](../docs/pilot/demo-script.md): scenarios 1 to 8.
 - Code: [rule packs](../backend/app/rules/packs/), [SPHT check](../backend/app/services/spht.py) and its [tests](../backend/tests/test_spht_check.py), [pre-check](../backend/app/services/submissions.py), [duplicate detection](../backend/app/agents/tools.py), [roles per endpoint](../backend/app/api.py) and [demo users](../backend/app/auth.py).
 
 ## Related
 
-- [Deployment guide](../docs/implementation/deployment-guide.md)
-- [Configuration reference](../docs/implementation/configuration-reference.md), especially [settings that change the PMS process](../docs/implementation/configuration-reference.md#settings-that-change-the-pms-process-)
+- [Deployment guide](../docs/pilot/installation/README.md)
+- [Configuration reference](../docs/pilot/installation/configuration-reference.md), especially [settings that change the PMS process](../docs/pilot/installation/configuration-reference.md#settings-that-change-the-pms-process-)
 - [Test results](../docs/evaluation/test-results.md)
-- [Test cases](../docs/implementation/test-cases.md): product data for these signals, supplementary cases TC-15 … TC-19 and gateway cases TC-20 … TC-26
+- [Test cases](../docs/pilot/test-cases.md): product data for these signals, supplementary cases TC-15 … TC-19 and gateway cases TC-20 … TC-26
 - [Glossary](../docs/glossary.md)
-- [Post-market surveillance](../docs/post-market-surveillance.md)
-- [Regulatory requirements](../docs/regulatory-requirements.md)
+- [Post-market surveillance](../docs/case-study/README.md)
+- [Compliance traceability](../docs/pilot/compliance-traceability.md)
 - [Adapting Cohors](../docs/adapting-cohors.md) (other jurisdictions)
 - [Samples README](./README.md)
-- [Demo script](../docs/demo-script.md)
+- [Demo script](../docs/pilot/demo-script.md)

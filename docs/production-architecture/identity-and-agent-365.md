@@ -1,6 +1,6 @@
 # Agent 365 and agent identities
 
-> Part of the [production architecture concept](README.md) (section 4.2). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 4.2
 
 ## What this page answers
 
@@ -81,5 +81,5 @@ Source of the profiles: `backend/app/agents/profiles.py` and `infra/main.bicep` 
 - [Monitoring](monitoring.md)
 - [Security against prompt injection and other LLM risks](llm-security.md)
 - [GA and preview status](ga-preview-status.md)
-- [AI agents: tasks, methods and data basis](../ai-agents-tasks-methods-data-basis.md)
+- [AI agents: tasks, methods and data basis](../pilot/agents.md)
 - [Foundry](../../foundry/README.md)

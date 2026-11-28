@@ -1,12 +1,12 @@
 """Generate the PMS pilot TARGET architecture diagram (draw.io + SVG + PNG) with official Microsoft icons.
 
 Usage:
-    python docs/architecture/generate_pilot_target_architecture.py [--icons-dir <dir>] [--fabric-icons-dir <dir>] [--no-png]
+    python docs/pilot-target/generate_pilot_target_architecture.py [--icons-dir <dir>] [--fabric-icons-dir <dir>] [--no-png]
 
 The diagram draws the target picture of the pilot after the pilot change plan
-(docs/pilot-change-plan-data-and-identity.md) for docs/pilot-target-architecture.md. It is a concept and is
+(docs/pilot-target/change-plan-data-and-identity.md) for docs/pilot-target/README.md. It is a concept and is
 not implemented. Style, colours, groups and the numbers of the kept flows follow the pilot diagram
-(docs/architecture/generate_architecture.py -> docs/architecture/pms-pilot-architecture.*), so that both
+(docs/pilot/architecture/generate_architecture.py -> docs/pilot/architecture/pms-pilot-architecture.*), so that both
 pictures can be compared side by side. Nodes carry the tags NEW or CHANGED; untagged nodes are as in the pilot.
 The output is written to docs/diagrams/pilot-target-architecture.{drawio,svg,png}.
 
@@ -366,13 +366,13 @@ TAG_W, TAG_H = 54, 16
 TAG_NOTE = "untagged = as in the pilot"
 
 TITLE = "PMS pilot for class III implants – target architecture after the pilot change plan (concept, not implemented)"
-SUBTITLE = ("Next planned step of the pilot; not implemented, start date open. Sources: docs/pilot-target-architecture.md and "
-            "docs/pilot-change-plan-data-and-identity.md (all steps, 1 to 8 including 5a and 5b). "
-            "Today: docs/architecture/pms-pilot-architecture. Tags NEW / CHANGED; removed parts are listed below the flows.")
+SUBTITLE = ("Next planned step of the pilot; not implemented, start date open. Sources: docs/pilot-target/README.md and "
+            "docs/pilot-target/change-plan-data-and-identity.md (all steps, 1 to 8 including 5a and 5b). "
+            "Today: docs/pilot/architecture/pms-pilot-architecture. Tags NEW / CHANGED; removed parts are listed below the flows.")
 LEGEND_Y = 2342
 LEGEND_KINDS = [("https", "HTTPS / API call"), ("internal", "service-internal"), ("data", "data / replication"),
                 ("identity", "identity / token / RBAC"), ("telemetry", "telemetry"), ("external", "external / Phase 2")]
-LEGEND_NOTE = ("Flow numbers 1–41 as in the pilot diagram docs/architecture/pms-pilot-architecture; 31, 33, 35 and 36 are removed; "
+LEGEND_NOTE = ("Flow numbers 1–41 as in the pilot diagram docs/pilot/architecture/pms-pilot-architecture; 31, 33, 35 and 36 are removed; "
                "42–52 are new.")
 REMOVED_TITLE = "Removed by the plan (see the pilot diagram)"
 REMOVED = [

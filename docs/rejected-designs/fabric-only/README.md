@@ -1,5 +1,7 @@
 # Rejected design variant: Fabric only
 
+> **Phase:** Rejected · **Status:** Rejected on 2026-11-27 · **As of:** 2026-11-28
+
 > **Rejected design variant, not part of the production target architecture.** [ADR-013](../../decisions/ADR-013-azure-sql-as-production-system-of-record.md) decided on 2026-11-27 that Azure SQL stays the system of record in production and that Microsoft Fabric serves analysis. This folder keeps the rejected Fabric-only variant for traceability. It is not maintained.
 
 ## What this page answers
@@ -36,7 +38,7 @@ Variant A was chosen on 2026-11-27 for four reasons ([ADR-013](../../decisions/A
 - The content is the concept as of 2026-11-27 and is not maintained. Prices, GA status and sources keep their retrieval dates.
 - On 2026-11-28 the two pages and the diagrams were moved here unchanged; only their links were adjusted, and the banners, the links to this page and the extracts were added.
 - Section, table and O-numbers refer to the concept as of 2026-11-27. Sections 7 and 8 no longer exist in the production concept. The open points that concerned only variant B are marked "Not applicable" in the [open points](../../production-architecture/open-points.md); their text is kept in the [extracts](extracts.md#section-10-open-points).
-- Links to the production pages lead to their current version, which describes the target architecture only.
+- Links to the production pages lead to their current version, which describes the production target architecture only.
 - The exit criteria for variant B (section 7.7) and the migration path from A to B (section 8.3) are not maintained. If ADR-013 is revisited, they have to be checked again.
 - The diagrams use icons from the same icon sets, under the same terms, as the diagrams of the production concept ([section 11.3](../../production-architecture/sources-and-icons.md#113-icons)).
 
@@ -50,4 +52,4 @@ ADR-013 is revisited when Microsoft Learn lists ledger tables as supported in SQ
 - [ADR-014: SQL Ledger, not a hash chain anchored in Azure Confidential Ledger, for tamper evidence in production](../../decisions/ADR-014-sql-ledger-for-tamper-evidence.md)
 - [ADR-005: Fabric and OneLake as the extension layer for external systems](../../decisions/ADR-005-fabric-onelake-extension.md)
 - [Production architecture concept](../../production-architecture/README.md)
-- [Target architecture: Azure SQL as system of record, Fabric for analysis](../../production-architecture/target-architecture.md)
+- [Production target architecture: Azure SQL as system of record, Fabric for analysis](../../production-architecture/target-architecture.md)

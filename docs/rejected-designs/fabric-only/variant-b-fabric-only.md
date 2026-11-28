@@ -1,5 +1,7 @@
 # Variant B: Fabric-only solution
 
+> **Phase:** Rejected · **Status:** Rejected on 2026-11-27 · **As of:** 2026-11-28
+
 > **Rejected design variant, not part of the production target architecture.** Formerly section 7 of the [production architecture concept](../../production-architecture/README.md), rejected by [ADR-013](../../decisions/ADR-013-azure-sql-as-production-system-of-record.md) on 2026-11-27. Status: concept, not implemented and no longer maintained. As of 2026-11-27; see the [archive overview](README.md).
 
 ## What this page answers
@@ -227,7 +229,7 @@ The secondary delivery raises alarms throughout the entire switchover; RA/PRRC a
 
 - [Archive overview: rejected design variant Fabric only](README.md)
 - [ADR-013: Azure SQL stays the system of record in production; Fabric serves analysis](../../decisions/ADR-013-azure-sql-as-production-system-of-record.md)
-- [Target architecture (variant A): Azure SQL as system of record, Fabric for analysis](../../production-architecture/target-architecture.md)
+- [Production target architecture (variant A): Azure SQL as system of record, Fabric for analysis](../../production-architecture/target-architecture.md)
 - [Comparison and recommendation](comparison-and-recommendation.md)
 - [Sizing, scaling and costs](../../production-architecture/sizing-and-costs.md)
 - [Integration via OneLake](../../production-architecture/onelake-integration.md)

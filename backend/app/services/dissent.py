@@ -1,4 +1,4 @@
-"""M1 directed verifier dissent (API contract docs/api-contract-eval2-mdr87.md section 2).
+"""M1 directed verifier dissent (API contract docs/pilot/api-contract.md section 2).
 
 * ``current`` / ``for_case``: the decision-relevant dissent of a case (latest successful verifier run, else the one
   stored in the proposal), with direction and rationales also for runs before these were computed at run time.

@@ -1,5 +1,5 @@
 %% EUDAMED gateway: components and the two message paths (EUDAMED via AS4, national interim channels).
-%% Embedded in docs/implementation/eudamed-gateway.md
+%% Embedded in docs/pilot/eudamed-gateway.md
 flowchart LR
   be["Backend<br/>(case, ledger)"] -- "POST /gateway/submissions<br/>X-API-Key" --> api["Gateway API<br/>/gateway"]
   api --> pre["Pre-check<br/>actor, device, certificate"]

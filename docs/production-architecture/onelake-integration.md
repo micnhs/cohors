@@ -1,6 +1,6 @@
 # Integration via OneLake
 
-> Part of the [production architecture concept](README.md) (section 4.1). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 4.1
 
 ## What this page answers
 
@@ -24,7 +24,7 @@ OneLake is the shared layer through which PLM, ERP and other satellite systems p
 | Open mirroring | Sources with their own change data capture (CDC), e.g. QMS or LIMS satellites | the source writes Parquet or CSV into a landing zone; `_metadata.json` with `keyColumns` (immutable once first set) and `__rowMarker__` for insert, update and delete | GA† |
 | Shortcuts | Data that already resides in a data lake or object storage (ADLS Gen2, Blob Storage, S3-compatible, Dataverse, Iceberg), and Gold tables in other workspaces | Access without a copy; caching 1 to 28 days; at most 100,000 shortcuts and 100 connections per item | GA† |
 | Copy Job, pipelines, Dataflow Gen2 | Sources without mirroring, files, APIs, master data exports | incremental or scheduled; transformation in dataflows | GA† (individual connectors Beta or Preview) |
-| VNet data gateway, on-premises data gateway | on-premises or privately connected sources | Default: VNet data gateway in a delegated subnet, managed by Fabric; it reaches on-premises sources via ExpressRoute, and the return path to Fabric runs through an internal Microsoft tunnel on the Azure backbone; 2 cores and 8 GB per instance, cluster for high availability. An on-premises data gateway is possible because the target architecture does not require tenant-level Private Link; it would only be needed for shortcuts to on-premises storage ([section 6.4](target-architecture.md)) | GA† |
+| VNet data gateway, on-premises data gateway | on-premises or privately connected sources | Default: VNet data gateway in a delegated subnet, managed by Fabric; it reaches on-premises sources via ExpressRoute, and the return path to Fabric runs through an internal Microsoft tunnel on the Azure backbone; 2 cores and 8 GB per instance, cluster for high availability. An on-premises data gateway is possible because the production target architecture does not require tenant-level Private Link; it would only be needed for shortcuts to on-premises storage ([section 6.4](target-architecture.md)) | GA† |
 
 **Medallion architecture.**
 
@@ -97,6 +97,6 @@ The structural check of the worker (decision track) reads the Gold structural ta
 - [Change concept: data and identity architecture](data-and-identity-change-concept.md)
 - [ADR-012: One metrics engine in Gold; every consumer reads the same metric tables](../decisions/ADR-012-one-metrics-engine-in-gold.md)
 - [Monitoring](monitoring.md)
-- [Target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
-- [Fabric access layer, PLM and ERP extension](../fabric-access-layer-plm-erp.md)
+- [Production target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
+- [Fabric access layer, PLM and ERP extension](../extensions/plm-erp-access-layer.md)
 - [Fabric](../../fabric/README.md)

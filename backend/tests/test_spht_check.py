@@ -1,4 +1,4 @@
-"""M4 SPHT check (API contract docs/api-contract-eval2-mdr87.md section 4).
+"""M4 SPHT check (API contract docs/pilot/api-contract.md section 4).
 
 Only deterministic rule criteria set the category SPHT (CONFIRMED_BY_RULE). An SPHT proposal resting on agent output or a
 significant rate signal alone (REVIEW_REQUIRED) protects the 2-day deadline provisionally and needs the medical

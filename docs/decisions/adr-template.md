@@ -1,16 +1,20 @@
 # ADR-NNN: Decision title
 
+> **Phase:** {phase, for example Pilot (as built)} · **Status:** {status in that phase, for example Implemented} · **As of:** {YYYY-MM-DD}
+
 <!--
 How to use this template
-- Copy it to ADR-NNN-short-title.md and register the record in README.md (index).
+- Copy it to ADR-NNN-short-title.md and register the record in README.md (index) and in phase-register.md.
 - Keep the section order. Replace every {curly-brace} placeholder; delete these comments.
-- Document a decision that was actually taken and implemented. Take the date from the day it was first implemented.
+- Document a decision that was actually taken. Record the day of the decision under "Decided" ("not recorded" if
+  no source gives it) and the day it was first implemented under "Implemented". A decision that is adopted but not
+  implemented yet shows "— (not implemented before publication, *open*)" there.
 - Cite files, tests and dates, never commit hashes or branch names: the published snapshot is a single commit. Name
   a measured value by the deployment it ran against, for example "pilot deployment of YYYY-MM-DD".
 - Where the repository does not evidence a rationale, write it as an AUTHOR-INPUT comment instead of a claim.
 - Label every number as measured, estimated, observed, configured, PENDING or open, with source and date (see the
   conventions in README.md). Canonical evaluation values live in
-  ../evaluation/test-results.md; copy them verbatim. Costs are linked, never copied (../implementation/cost-model.md).
+  ../evaluation/test-results.md; copy them verbatim. Costs are linked, never copied (../pilot/installation/cost-model.md).
 - Cite ISO standards by clause number with your own paraphrase only; never quote standard text.
 -->
 
@@ -27,7 +31,9 @@ PRRC, QA}.
 | Field | Value |
 |---|---|
 | Status | {Proposed \| Accepted \| Superseded by ADR-NNN \| Deprecated} |
-| Date | {YYYY-MM-DD} ({what was first implemented}) |
+| Phase | {Pilot (as built) \| Pilot target \| Production}; status per phase: [phase register](phase-register.md) |
+| Decided | {YYYY-MM-DD, or "not recorded"} |
+| Implemented | {YYYY-MM-DD (what was first implemented), or "— (not implemented before publication, *open*)"} |
 | Last amended | {YYYY-MM-DD (what changed), or "not amended"} |
 | Priority | {Must \| Should} |
 | Decision owner | Project owner |

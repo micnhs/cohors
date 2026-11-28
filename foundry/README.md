@@ -1,5 +1,7 @@
 # /foundry – Agent definitions, prompts and evals (Azure AI Foundry)
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 | Folder / file | Content |
 |---|---|
 | `agents/*.yaml` | Definition per agent: name `pms-<agent>`, version, model deployment, temperature, tools |
@@ -20,9 +22,9 @@
 | Regulatory Reporting | `pms-regulatory-reporting` (v1.2.0) | `gpt-6.1-terra` (`AGENT_MODEL_REPORTING`, medium) | Foundry IQ `kb-pms-regulatory` and `kb-pms-product` |
 | PSUR conclusion | `pms-regulatory-reporting-psur` | `gpt-6.1-sol` (`AGENT_MODEL_REPORTING_PSUR`, high) | Same as Regulatory Reporting |
 | Deadline Watch | `pms-deadline-watch` | – | None. Deadline logic is deterministic (Container Apps job) |
-| Literature screening | `pms-literature-screening` | `gpt-6.1-terra` (`AGENT_MODEL_LITERATURE`, medium) | Function tools `search_pubmed`, `search_europepmc`, `search_crossref`, `search_clinicaltrials`, `search_openfda`, `fetch_fulltext`, `lookup_device` (live API calls by the backend). Requires tool calling, hence not `gpt-6.2-astra`. See `docs/connectors-fsn-eudamed-literature.md` |
+| Literature screening | `pms-literature-screening` | `gpt-6.1-terra` (`AGENT_MODEL_LITERATURE`, medium) | Function tools `search_pubmed`, `search_europepmc`, `search_crossref`, `search_clinicaltrials`, `search_openfda`, `fetch_fulltext`, `lookup_device` (live API calls by the backend). Requires tool calling, hence not `gpt-6.2-astra`. See `docs/pilot/connectors.md` |
 
-The `historical-signals` index contains the seed profiles and, with `HISTORICAL_INDEX_LIVE_ENABLED=true`, signals pushed live from Azure SQL (pseudonymised, without eval data, duplicates and reporting decision). Details: `docs/fabric-foundry-iq-target-architecture.md`, section 9.
+The `historical-signals` index contains the seed profiles and, with `HISTORICAL_INDEX_LIVE_ENABLED=true`, signals pushed live from Azure SQL (pseudonymised, without eval data, duplicates and reporting decision). Details: `docs/pilot/fabric-add-on.md`, section 9.
 
 Reasoning effort per agent via `AGENT_REASONING_<NAME>`; the deployment names match the model names.
 `create_or_update_agents.py` reads the same variables and stores `reasoning_effort` in the agent metadata.
@@ -56,7 +58,7 @@ Which function tools an agent may see and call is defined solely by `AGENT_FUNCT
   in the grounding.
 
 ## Foundry IQ
-The knowledge bases `kb-pms-regulatory` and `kb-pms-product` are created by Workstream D (`infra/scripts/setup_search.py`).
+The knowledge bases `kb-pms-regulatory` and `kb-pms-product` are created by `infra/scripts/setup_search.py`, which the azd postprovision hook runs.
 They are connected as the MCP tool `knowledge_base_retrieve`, via a RemoteTool project connection
 (`kb-pms-regulatory-mcp` / `kb-pms-product-mcp`, ProjectManagedIdentity) to
 `{AZURE_SEARCH_ENDPOINT}/knowledgebases/<kb>/mcp`, see
@@ -123,7 +125,7 @@ is set, the function tool `search_knowledge_base(kb, query, top)` replaces these
   - The same applies to agent versions that do not yet declare the tool, i.e. before re-provisioning.
   - Alternative: switch only this agent to a tool-capable model via the Responses API, e.g.
     `AGENT_CHAT_COMPLETIONS_MODELS=""` and `AGENT_MODEL_MEDICAL=gpt-6.1-sol`. The A/B run shows whether this is worthwhile.
-- **Recommendation to Workstream D:** dedicated normative KBs without `ks-historical-signals`. Then the
+- **Recommendation for the infrastructure:** dedicated normative KBs without `ks-historical-signals`. Then the
   MCP endpoints can be used even without a backend filter without breaking the blinding.
 
 Activation: set `FOUNDRY_IQ_TOOLS_ENABLED=true` in the backend and run `create_or_update_agents.py` with
@@ -184,4 +186,4 @@ Please mark eval cases as usual so that they do not influence the correlation in
 Same procedure with the labels `fabric-off` / `fabric-on`. `run --out` additionally reads `fabric_retrieval` from the
 `AGENT_RUN` entries; `compare` reports Fabric queries, engines, fallbacks, citation precision and tool latency (p50).
 Run the consistency check (`python -m app.jobs.fabric_consistency`) beforehand. Details and combined matrix:
-[`docs/fabric-foundry-iq-target-architecture.md`](../docs/fabric-foundry-iq-target-architecture.md), section 6.
+[`docs/pilot/fabric-add-on.md`](../docs/pilot/fabric-add-on.md), section 6.

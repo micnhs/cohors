@@ -16,7 +16,7 @@ from public authority pages (MHRA, ANSM) with real safety notices. Sources and t
 | Path | Content |
 |---|---|
 | `signals/*.json` | 21 demo signals according to the concept, section 12 (S01–S14 incl. series a–d), each with the expected classification under `expected` |
-| `precedent_candidates/*.json` | 4 precedent candidates (PC1–PC4, Eval2 M6). They have **no gold**; the reviewers decide. `expected.note` contains only the learning objective; see [`docs/learning-loop-precedents.md`](../docs/learning-loop-precedents.md) section 10 |
+| `precedent_candidates/*.json` | 4 precedent candidates (PC1–PC4, Eval2 M6). They have **no gold**; the reviewers decide. `expected.note` contains only the learning objective; see [`docs/pilot/learning-loop.md`](../docs/pilot/learning-loop.md) section 10 |
 | `documents/` | Physician's letter TAVI (PDF), physician's letter hip loosening (TXT), ICD short letter (TXT), hospital e-mail stent (EML) |
 | `scenarios.json` | Scenarios: `tavi`, `stent`, `icd-cluster`, `hip-fracture`, `hip-trend`, `gb-ni`, `all` |
 | `seed/` | Export of the seed data from `backend/app/seed_data`, see below |

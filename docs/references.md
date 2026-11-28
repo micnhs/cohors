@@ -1,5 +1,7 @@
 # References
 
+> **Phase:** all · **Status:** varies by phase · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Which legal acts, guidance documents, standards and platform documents the Cohors documentation relies on.
@@ -8,7 +10,7 @@
 - Where the figures quoted in the documentation come from.
 - Which public statistics and cases illustrate the PMS problem, and which authority published them.
 
-This page lists the sources behind the [post-market surveillance process](post-market-surveillance.md) and every page linked from it. The content pages paraphrase legal provisions; the binding wording is in the sources below. Standards are cited by clause number only, and their text is not reproduced. Terms follow the [Glossary](glossary.md).
+This page lists the sources behind the [post-market surveillance process](case-study/README.md) and every page linked from it. The content pages paraphrase legal provisions; the binding wording is in the sources below. Standards are cited by clause number only, and their text is not reproduced. Terms follow the [Glossary](glossary.md).
 
 > [!IMPORTANT]
 > Sources change. The retrieval dates show the state the documentation is based on. Check the current version before relying on a provision. This page is not legal advice.
@@ -98,12 +100,12 @@ All pages retrieved from Microsoft Learn on 2026-11-24. Product names and featur
 | [What is the Azure Developer CLI?](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/overview) | Provisioning and deployment |
 | [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/) | Structure of the architecture review |
 | [Microsoft Agent Framework overview](https://learn.microsoft.com/en-us/agent-framework/overview/) | Code before agents: a function where a function can do the task |
-| [Microsoft Agent 365 integration with Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-365-integration) | Next steps in the README: Agent 365 as Microsoft's control plane for agents, with agent identities in Entra Agent ID; registry sync and activity data collection for prompt agents; data residency in the geography of the Entra tenant; opt-out per Foundry resource |
-| [Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) | Next steps in the README: inventory of agents with their owners; access control with Microsoft Entra; protection with Microsoft Defender and Microsoft Purview |
+| [Microsoft Agent 365 integration with Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-365-integration) | [Extensions](extensions/README.md#microsoft-agent-365): Agent 365 as Microsoft's control plane for agents, with agent identities in Entra Agent ID; registry sync and activity data collection for prompt agents; data residency in the geography of the Entra tenant; opt-out per Foundry resource |
+| [Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) | [Extensions](extensions/README.md#microsoft-agent-365): inventory of agents with their owners; access control with Microsoft Entra; protection with Microsoft Defender and Microsoft Purview |
 
 ## Public data sources of the connectors
 
-The connectors query only public sources, through official APIs where these exist. The terms of use were checked per source when the connectors were built and are recorded in the code and in the [connector documentation](connectors-fsn-eudamed-literature.md).
+The connectors query only public sources, through official APIs where these exist. The terms of use were checked per source when the connectors were built and are recorded in the code and in the [connector documentation](pilot/connectors.md).
 
 | Connector | Sources | Terms recorded in |
 |---|---|---|
@@ -128,12 +130,13 @@ The README section "Why signals get lost" quotes these figures and summarises th
 
 ## Figures
 
-All measured and estimated figures in this documentation have one home: [Test results](evaluation/test-results.md), with the method in [Methodology](evaluation/methodology.md) and the cost assumptions in the [Cost model](implementation/cost-model.md). Other pages quote these figures with their label (measured, estimated or pending), source and date. Figures published by authorities are listed under [Public statistics and cases](#public-statistics-and-cases).
+All measured and estimated figures in this documentation have one home: [Test results](evaluation/test-results.md), with the method in [Methodology](evaluation/methodology.md) and the cost assumptions in the [Cost model](pilot/installation/cost-model.md). Other pages quote these figures with their label (measured, estimated or pending), source and date. Figures published by authorities are listed under [Public statistics and cases](#public-statistics-and-cases).
 
 ## Related
 
 - [Glossary](glossary.md): terms used across the documentation.
-- [Regulatory requirements](regulatory-requirements.md): where the legal sources are applied, provision by provision.
-- [Post-market surveillance with Cohors](post-market-surveillance.md): the process the sources belong to.
+- [Compliance traceability](pilot/compliance-traceability.md): where the legal sources are applied, provision by provision.
+- [Regulatory context](case-study/regulatory-context.md): the EUDAMED roll-out and the reporting route until the vigilance module is mandatory.
+- [Post-market surveillance with Cohors](case-study/README.md): the process the sources belong to.
 - [Adapting Cohors](adapting-cohors.md): other jurisdictions and reporting duties.
 - [Documentation index](README.md)

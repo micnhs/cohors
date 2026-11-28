@@ -1,5 +1,7 @@
 # ADR-001: One specialised agent per PMS step
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Why does Cohors split the AI work into specialised agents instead of one generalist agent or a rules-only system?
@@ -16,7 +18,9 @@ person responsible for regulatory compliance (PRRC) ensures that the reporting o
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (agent definitions, backend pipeline) |
+| Phase | Pilot (as built); status in the pilot target and production: [phase register](phase-register.md) |
+| Decided | not recorded |
+| Implemented | 2026-11-19 (agent definitions, backend pipeline) |
 | Last amended | 2026-11-20 (per-agent model profiles and medical verifier); 2026-11-23 (per-agent tool allowlist) |
 | Priority | Must |
 | Decision owner | Project owner |
@@ -32,7 +36,7 @@ corrective action (FSCA) report, a trend report or a periodic safety update repo
 
 These steps differ in their inputs, their tools, the data they may see and the depth of reasoning they need. The
 architecture concept defines the agent roles and lets intake and correlation act automatically, while the medical and
-risk agents only propose ([Architecture concept](../architecture-concept-pms-pilot.md), §4 and principle A8).
+risk agents only propose ([Architecture concept](../history/architecture-concept-v0.9.md), §4 and principle A8).
 
 ## Decision drivers
 
@@ -42,7 +46,7 @@ risk agents only propose ([Architecture concept](../architecture-concept-pms-pil
 | D2 | Each step sees only the data and tools it needs; an independent second opinion stays independent | Principle A8 and §4 of the architecture concept; API contract §2 |
 | D3 | A change to one step can be evaluated and released without revalidating the whole chain | ISO 13485 §4.1.6 (validation of software used in the QMS), §7.3.9 (control of design changes) |
 | D4 | Free-text narratives, literature and documents are read and coded, not only structured fields | MDR Art. 83(2), 87; MDCG 2023-3 rev.2 (causality and severity concepts) |
-| D5 | Reasoning depth, latency and cost fit the step | Operating cost, see the [cost model](../implementation/cost-model.md) |
+| D5 | Reasoning depth, latency and cost fit the step | Operating cost, see the [cost model](../pilot/installation/cost-model.md) |
 | D6 | A failing step is visible and never leaves a case without a protective deadline | MDR Art. 87(3) to (5) |
 
 ## Considered options
@@ -123,7 +127,7 @@ Defaults come from `backend/app/agents/profiles.py` and can be changed per agent
   (measured, two repeated runs over 43 signals on the pilot deployment of 2026-11-21). The chain exceeded the gateway
   timeout, so signal processing became asynchronous (2026-11-20).
 - Token use is high: measured mean 58,182 tokens per case (same runs). Costs: see the
-  [cost model](../implementation/cost-model.md).
+  [cost model](../pilot/installation/cost-model.md).
 - The steps can disagree. Measured: the IMDRF codes of medical assessment and verifier differed in 33.7 % of cases
   (29/86, same runs). Each disagreement needs a human resolution ([ADR-003](ADR-003-human-in-the-loop.md)).
 - Context does not flow by itself; the backend must pass shared facts explicitly, for example one statistics
@@ -134,7 +138,7 @@ Defaults come from `backend/app/agents/profiles.py` and can be changed per agent
 | What it shows | Kind | Where | Date |
 |---|---|---|---|
 | Ten agent definitions with instructions and evaluation data | Document | `foundry/agents/`, `foundry/scripts/evals.py` | 2026-11-19 |
-| Task, process step, model and reasoning effort, data sources and recipient per agent; the backend calls each agent on its own and checks its result; agents never talk to each other; numbers and deadlines come from code, not from a model | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), sections 1.1 and 1.2 | 2026-11-23 |
+| Task, process step, model and reasoning effort, data sources and recipient per agent; the backend calls each agent on its own and checks its result; agents never talk to each other; numbers and deadlines come from code, not from a model | Design document | [Agent overview](../pilot/agents.md), sections 1.1 and 1.2 | 2026-11-23 |
 | Fixed order of the steps, fail-safe on any failed agent | Code | `backend/app/services/pipeline.py` (`assess_case`, `activate_failsafe`) | 2026-11-19; fail-safe 2026-11-20 |
 | Model and reasoning effort per agent, overridable by configuration | Test | `backend/tests/test_models_consensus.py::test_profiles_defaults_and_env_override` | 2026-11-20 |
 | Tool allowlist per agent enforced for hosted and local calls | Test (mock agents) | `backend/tests/test_agent_isolation.py` (7 tests, e.g. `test_foundry_invoke_refuses_tool_outside_allowlist`) | 2026-11-23 |
@@ -168,6 +172,6 @@ Defaults come from `backend/app/agents/profiles.py` and can be changed per agent
 - [ADR-002: Orchestration](ADR-002-orchestration.md), [ADR-003: Human in the loop](ADR-003-human-in-the-loop.md),
   [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md),
   [ADR-010: Model selection and evaluation gate](ADR-010-model-selection-and-eval-gate.md)
-- [Agent orchestration](../architecture/agent-orchestration.md)
+- [Agent orchestration](../pilot/architecture/agent-orchestration.md)
 - [Test results](../evaluation/test-results.md)
-- [Architecture concept of the PMS pilot](../architecture-concept-pms-pilot.md), §4
+- [Architecture concept of the PMS pilot](../history/architecture-concept-v0.9.md), §4

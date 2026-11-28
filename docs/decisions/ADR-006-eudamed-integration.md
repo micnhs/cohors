@@ -1,5 +1,7 @@
 # ADR-006: EUDAMED integration through a separate gateway, simulator first
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - How does Cohors deliver an approved vigilance or post-market surveillance (PMS) report to EUDAMED or to a national
@@ -18,12 +20,14 @@ of the former directives continue to apply to vigilance reporting (Art. 123(3)(d
 what was sent and acknowledged stays controlled and retrievable (ISO 13485 §4.2.5, paraphrased). Accountable roles:
 regulatory affairs (RA) prepares and decides reportability, the person responsible for regulatory compliance (PRRC)
 approves; only a person with one of these roles triggers a submission. Agents prepare content and never submit.
-See [Post-market surveillance](../post-market-surveillance.md).
+See [Post-market surveillance](../case-study/README.md).
 
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (separate gateway with pilot schemas, AS4 client and access-point simulator) |
+| Phase | Pilot (as built); status in the pilot target and production: [phase register](phase-register.md) |
+| Decided | not recorded |
+| Implemented | 2026-11-19 (separate gateway with pilot schemas, AS4 client and access-point simulator) |
 | Last amended | 2026-11-24 (machine-to-machine authentication: shared key on the gateway interface, signed acknowledgement callback; follow-up decided: replay protection and a plausibility check of the acknowledgement time, open). Earlier amendment: 2026-11-20 (legacy certificate rule aligned with the backend pre-check; read-only master-data connector to the public EUDAMED data API) |
 | Priority | Must |
 | Decision owner | Project owner |
@@ -72,7 +76,7 @@ The decision took shape in three steps:
 | D4 | Proof of what was sent and what came back, linked to the case | ISO 13485 §4.2.5; [ADR-004](ADR-004-ledger-architecture.md) |
 | D5 | The path can be tested end to end before EUDAMED access exists, including rejection, timeout, expired token and unregistered device | Vigilance module not live, no voluntary phase (Commission overview, retrieved 2026-11-24) |
 | D6 | Protocol and schema changes stay out of the case core and the agents | Data-exchange guideline; [ADR-002](ADR-002-orchestration.md) |
-| D7 | Build and operating effort proportionate to the report volume | Data-exchange guideline; [Cost model](../implementation/cost-model.md) |
+| D7 | Build and operating effort proportionate to the report volume | Data-exchange guideline; [Cost model](../pilot/installation/cost-model.md) |
 
 ## Considered options
 
@@ -110,7 +114,7 @@ Notes on the ratings:
   the EUDAMED modules one by one and four are already mandatory: the machine-to-machine connection keeps Cohors
   compatible and prepares it for the obligations still to come (decision owner's rationale, given on 2026-11-24). The
   roll-out follows Regulation (EU) 2024/1860; the status is in the context above and in
-  [EUDAMED registration and certificates, section 6.2](../implementation/eudamed-registration.md#62-gradual-roll-out).
+  [EUDAMED registration and certificates, section 6.2](../pilot/eudamed-registration.md#62-gradual-roll-out).
 - **Option 2** can do the same mapping, pre-check and evidence (D2, D4 Strong). But the asynchronous acknowledgement,
   the retries and the resend logic would share the case service's process and release cycle (D3 Partial), and every
   schema change would touch the case core (D6 Weak). Without a separate simulator, an end-to-end test needs the
@@ -204,7 +208,7 @@ flowchart LR
   vigilance and PSUR schemas are available; that work is open.
 - Production needs an own eDelivery access point, the onboarding by the manufacturer's local actor administrator with
   a security key per module, and a successful submission in the Playground before production use (architecture
-  concept, assumption A4). None of this exists and no real submission has been made; all of it is open.
+  concept, requirement A4). None of this exists and no real submission has been made; all of it is open.
 - The simulator simplifies: the payload travels Base64-encoded in the message body instead of as a compressed
   attachment, the master-data answer is synchronous, and signing and encryption are left to the access point. A
   green test against the simulator does not prove that EUDAMED accepts a message.
@@ -245,7 +249,7 @@ flowchart LR
 | Legacy-certificate rule identical in gateway and backend | Code | `eudamed-gateway/app/certificates.py`, `backend/app/services/submissions.py` | 2026-11-20 |
 | Read-only master-data sync from the public data interface; personal data removed; differences become review items | Code | `backend/app/connectors/eudamed.py` | 2026-11-20 |
 | Submission only by RA or PRRC, only for approved reports, with pre-check and audit events for submission, failure and acknowledgement | Code | `backend/app/services/submissions.py` (`submit_report`, `handle_ack`) | 2026-11-23 (last change) |
-| A report goes to the gateway only after the PRRC release; in the pilot the submission is simulated, and master data are read from the public EUDAMED interface | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), sections 1.1 and 4 | 2026-11-23 |
+| A report goes to the gateway only after the PRRC release; in the pilot the submission is simulated, and master data are read from the public EUDAMED interface | Design document | [Agent overview](../pilot/agents.md), sections 1.1 and 4 | 2026-11-23 |
 | Gateway tests before the authentication change of 2026-11-24: 73 of 73 passed in a local run (measured) | Test run | `eudamed-gateway/tests` | 2026-11-23 |
 | Shared key on every route under `/gateway` and on the AS4 endpoint of the simulator, `/health` and `/sim/admin` without a key; acknowledgement callback signed with HMAC-SHA256 and checked within 300 seconds (configured), also in the demo sign-in mode; both sides fail closed without a configured secret; both secrets passed to backend and gateway as Container Apps secrets; rotation documented as a manual step | Code, test | `eudamed-gateway/app/security.py`, `eudamed-gateway/app/main.py`, `backend/app/gateway_auth.py`, `backend/app/config.py`, `infra/main.bicep`, `infra/scripts/gateway-secrets.ps1`, `eudamed-gateway/tests/test_auth.py`, `backend/tests/test_gateway_auth.py` | 2026-11-24 |
 | Simulator admin API: off by default (404), switched on deliberately for demos with `SIM_ADMIN_ENABLED=true`, locally and in the infrastructure parameters; unavailable in production mode; optional rule for source address ranges at the public entry point, empty by default (configured) | Code, configuration, test | `eudamed-gateway/app/config.py`, `eudamed-gateway/app/simulator/admin.py`, `eudamed-gateway/app/main.py`, `docker-compose.yml`, `infra/main.bicep`, `infra/main.parameters.json`, `infra/modules/appgw.bicep`, `eudamed-gateway/tests/test_auth.py` | 2026-11-25 (last change) |
@@ -294,11 +298,11 @@ flowchart LR
 - [ADR-003: Human in the loop](ADR-003-human-in-the-loop.md): who approves before anything is sent.
 - [ADR-004: Ledger architecture](ADR-004-ledger-architecture.md): where submission and acknowledgement are recorded.
 - [ADR-007: Deadline clock](ADR-007-deadline-clock.md): the deadlines a submission has to meet.
-- [EUDAMED gateway](../implementation/eudamed-gateway.md): design, security, tests and the way to production of the
+- [EUDAMED gateway](../pilot/eudamed-gateway.md): design, security, tests and the way to production of the
   gateway.
-- [EUDAMED registration and certificates](../implementation/eudamed-registration.md): the registrations a submission
+- [EUDAMED registration and certificates](../pilot/eudamed-registration.md): the registrations a submission
   needs and the gradual roll-out of EUDAMED.
-- [Architecture concept](../architecture-concept-pms-pilot.md), §7 and assumptions A3 and A4.
-- [Connectors for field safety notices, EUDAMED and literature](../connectors-fsn-eudamed-literature.md).
-- [System overview](../architecture/system-overview.md).
+- [Architecture concept](../history/architecture-concept-v0.9.md), §7 and requirements A3 and A4.
+- [Connectors for field safety notices, EUDAMED and literature](../pilot/connectors.md).
+- [System overview](../pilot/architecture/system-overview.md).
 - [Decision index](README.md).

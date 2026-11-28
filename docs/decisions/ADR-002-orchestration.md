@@ -1,5 +1,7 @@
 # ADR-002: Deterministic orchestration in the backend
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Who decides which step a post-market surveillance (PMS) case takes next: a model, a workflow engine or code?
@@ -17,7 +19,9 @@ gates; the system for all other transitions.
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (state machine and pipeline) |
+| Phase | Pilot (as built); status in the pilot target and production: [phase register](phase-register.md) |
+| Decided | not recorded |
+| Implemented | 2026-11-19 (state machine and pipeline) |
 | Last amended | 2026-11-20 (asynchronous processing; fail-safe state `AI_FAILED` and stale-work recovery) |
 | Priority | Must |
 | Decision owner | Project owner |
@@ -30,7 +34,7 @@ itself part of the validated system: an inspector or notified body must be able 
 allowed path and that no case was lost.
 
 The architecture concept fixes the lifecycle as a state machine and gives the reason: a reproducible flow that can be
-validated in the spirit of GAMP 5 ([Architecture concept](../architecture-concept-pms-pilot.md), §4 and §4.1).
+validated in the spirit of GAMP 5 ([Architecture concept](../history/architecture-concept-v0.9.md), §4 and §4.1).
 With hosted models, one case takes minutes, longer than the timeout of the application gateway, which forced
 background processing.
 
@@ -144,7 +148,7 @@ in `workflow.py` and in the [human-in-the-loop record](ADR-003-human-in-the-loop
 |---|---|---|---|
 | 15 states, allowed transitions, human gates; each transition validated and written to the ledger | Code | `backend/app/services/workflow.py` | 2026-11-19 |
 | Fixed step order; fail-safe on failure, unreadable document or device conflict | Code | `backend/app/services/pipeline.py` (`assess_case`, `activate_failsafe`) | 2026-11-19; fail-safe 2026-11-20 |
-| The backend steers the sequence and calls each agent on its own; the agents never talk to each other; every step is committed on its own; the case assessment runs strictly in sequence | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), section 1.1 | 2026-11-23 |
+| The backend steers the sequence and calls each agent on its own; the agents never talk to each other; every step is committed on its own; the case assessment runs strictly in sequence | Design document | [Agent overview](../pilot/agents.md), section 1.1 | 2026-11-23 |
 | Full path from signal to acknowledged report | Test | `backend/tests/test_e2e.py::test_end_to_end_serious_incident` | 2026-11-19 |
 | Background processing of signals | Test | `backend/tests/test_e2e.py::test_async_signal_processing` | 2026-11-20 |
 | Fail-safe, re-run and manual assessment | Test | `backend/tests/test_review_features.py::test_failsafe_ai_failed_then_rerun_and_manual_assessment` | 2026-11-20 |
@@ -175,5 +179,5 @@ in `workflow.py` and in the [human-in-the-loop record](ADR-003-human-in-the-loop
 - [ADR-001: Agents per PMS step](ADR-001-multi-agent-design.md),
   [ADR-003: Human in the loop](ADR-003-human-in-the-loop.md), [ADR-004: Ledger](ADR-004-ledger-architecture.md),
   [ADR-007: Deadline clock](ADR-007-deadline-clock.md)
-- [Agent orchestration](../architecture/agent-orchestration.md)
-- [Architecture concept of the PMS pilot](../architecture-concept-pms-pilot.md), §4.1
+- [Agent orchestration](../pilot/architecture/agent-orchestration.md)
+- [Architecture concept of the PMS pilot](../history/architecture-concept-v0.9.md), §4.1

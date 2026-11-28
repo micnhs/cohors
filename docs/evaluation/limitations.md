@@ -1,5 +1,7 @@
 # Limitations: what Cohors does not show and does not do
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - What do the automated tests and the two evaluation rounds not show, and why?
@@ -32,7 +34,7 @@ This page reports no results of its own. Every number is copied from the [test r
 | directed dissent | Dissent with a direction: the verifier is stricter or laxer than the proposal. |
 | code mismatch | A difference in IMDRF codes or harm severity between the medical agent and the verifier. It is recorded, but it is not dissent. |
 | preview | A service, feature or API version that Microsoft offers for evaluation under the preview supplemental terms ([section 5](#5-preview-dependencies)). |
-| profile L, C, F | Deployment profiles: L is the local stack with mock agents, C the Azure core, F the Azure core with the Fabric extension (see the [deployment guide](../implementation/deployment-guide.md)). |
+| profile L, C, F | Deployment profiles: L is the local stack with mock agents, C the Azure core, F the Azure core with the Fabric add-on (see the [deployment guide](../pilot/installation/README.md)). |
 | gate 11 | The `ontology-context` step of [`fabric/scripts/setup_fabric.py`](../../fabric/scripts/setup_fabric.py). It checks that the published Fabric Data Agent received the complete ontology context. |
 | E1–E8 | The open domain decisions in section 10 of the API contract v1.6 ([section 4.1](#41-open-domain-decisions)). |
 
@@ -151,7 +153,7 @@ The test files are in [`backend/tests/`](../../backend/tests/). The safeguards a
 
 ## 3 Technical limits
 
-- **Throughput.** The backend processes one case at a time (`_PROCESS_LOCK` in [`api.py`](../../backend/app/api.py)). At the processing p50 of r7 (176 s) the serial worker has a ceiling of 20.45 cases per hour and 490.91 per day, against 684.93 signals per day at 250,000 signals per year (estimated). "It is an upper bound, not a forecast." ([6.3](test-results.md#63-throughput), [cost model](../implementation/cost-model.md#7-throughput)). Parallel processing is not built.
+- **Throughput.** The backend processes one case at a time (`_PROCESS_LOCK` in [`api.py`](../../backend/app/api.py)). At the processing p50 of r7 (176 s) the serial worker has a ceiling of 20.45 cases per hour and 490.91 per day, against 684.93 signals per day at 250,000 signals per year (estimated). "It is an upper bound, not a forecast." ([6.3](test-results.md#63-throughput), [cost model](../pilot/installation/cost-model.md#7-throughput)). Parallel processing is not built.
 - **Personal data.** The intake model receives the signal text unredacted and pseudonymises it as instructed by its prompt ([`signal_intake.md`](../../foundry/prompts/signal_intake.md)). The deterministic redaction (`redact` in [`pii.py`](../../backend/app/agents/pii.py)) misses names without a salutation, addresses and dates without a keyword. The original document is stored unredacted. Data minimisation before the model call therefore depends on a model following its prompt.
 - **Audit trail.** The hash chain of the audit log is verified on request (`verify_ledger` in [`api.py`](../../backend/app/api.py), `verify_hash_chain` in [`audit.py`](../../backend/app/audit.py)), not on a schedule. Of the Azure SQL database ledger, the [project README (German)](../README.de.md), section 3, says that it makes tampering detectable, not impossible. The automated tests run on SQLite and do not exercise the lock that serialises the hash chain on SQL Server (`sp_getapplock`, [what the tests do not cover](test-results.md#what-the-automated-tests-do-not-cover)). In the code as of 2026-11-23, which the pilot deployment of 2026-11-24 runs, an error while checking against the stored digests is only recorded (`digest_storage_error`); the code then checks against a digest generated during the check and can report the ledger as valid (`_run_sql_ledger_verification` in [`audit.py`](../../backend/app/audit.py)). Such a digest comes from the current state of the database and is not compared with a digest stored earlier. This release reports such an error as not verified; the pilot does not have this change.
 - **Audit chain lock.** On SQL Server every audit entry takes an exclusive application lock on the hash chain and holds it until its transaction ends (`_chain_guard` in [`audit.py`](../../backend/app/audit.py): `sp_getapplock` on `pms.audit_event.chain` with `@LockOwner = 'Transaction'` and `@LockTimeout = 60000`, in milliseconds). The IMPORT decision on a literature hit keeps its transaction open while the agent pipeline runs: the route `POST /api/literature/hits/{hit_id}/decide` ([`router.py`](../../backend/app/connectors/router.py)) leads through `decide` and `import_as_signal` in [`literature_service.py`](../../backend/app/connectors/literature_service.py) to `ingest_signal` in [`pipeline.py`](../../backend/app/services/pipeline.py), called without `defer`, which records `SIGNAL_RECEIVED` and then runs the whole agent pipeline within the request; the request commits only at its end. The docstring of `ingest_signal` notes that "real models need minutes, longer than the ingress/App Gateway timeouts" (processing p50 of r7: 176 s, [6.3](test-results.md#63-throughput)). Submitting a report keeps the transaction open during the call to the gateway: `submit_report` in [`submissions.py`](../../backend/app/services/submissions.py) records `SUBMISSION_PRECHECK` and then calls `gateway.submit` in the same transaction. Meanwhile every other audit writer waits, including new signals, review actions and jobs; a writer that waits longer than 60 seconds fails with the error "audit chain lock not acquired". A fix for both operations is planned after this release (decision of 2026-11-25); until then they are known limits. In the pilot deployment of 2026-11-24 the hourly literature watch holds the lock as well: `_run_source` in [`literature_service.py`](../../backend/app/connectors/literature_service.py) processes the hits of each search profile in a savepoint and commits only once per source, and a hit that the screening routes to import runs the whole agent pipeline within that transaction. In this release a literature run no longer holds the lock during its search, full-text or model calls, and the watch skips a source while a run of that source that started less than 55 minutes earlier is still running.
@@ -169,18 +171,7 @@ The test files are in [`backend/tests/`](../../backend/tests/). The safeguards a
 
 ### 4.1 Open domain decisions
 
-Section 10 of the [API contract v1.6](../api-contract-eval2-mdr87.md) lists eight domain decisions. Until an expert decides, an interim rule applies; the contract marks E1 and E6 explicitly as provisional. The table summarizes those questions and rules.
-
-| No. | Question | Interim rule or decision | Status |
-|---|---|---|---|
-| E1 | May RA, under the four-eyes principle, confirm a relaxed deadline after the medical review has downgraded a case? | Yes, with a justification | open; interim rule, marked provisional |
-| E2 | May a field correction extend a running deadline (a later awareness date, for example after an entry error, or a corrected jurisdiction), and who may do it? | Blocked (HTTP 422) | open; interim rule |
-| E3 | Does `NOT_AWARE` end the deadline protection? | No; only `NOT_REPORTABLE` releases it, under four-eyes | open; interim rule |
-| E4 | SPHT criteria: are the criteria of the rule set confirmed (a cluster of the same lot, documented indicators), and is a pure rate increase a criterion? | A rate increase (p < 0.05, rate above baseline, serious category) leads to a domain review (`REVIEW_REQUIRED`) | open; interim rule |
-| E5 | Threshold for similar-case links (`SIMILAR_CASE`) | 0.80 by default, configurable through `CORRELATION_SIMILARITY_THRESHOLD`, filtered when read | decided on 2026-11-23, on the evaluation data ([section 1](#1-limits-of-the-evaluation)) |
-| E6 | Default mapping of source type to reliability | Table in the rule set | open; interim rule, marked provisional |
-| E7 | Release of the precedent candidates PC1–PC4 | Only by quality assurance in the existing path: proposal after case closure, approval under four-eyes | decided on 2026-11-23; PC4 waits for the expert decision on the threshold for loss of therapy, which is still open |
-| E8 | Target of the relaxation after an SPHT is rejected, if no deadline follows without the SPHT | 10 days (`DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION`); further only through an own category with RA confirmation, or `NOT_REPORTABLE` under four-eyes | open; interim rule |
+The binding text of the eight domain decisions E1 to E8 is in section 10 of the [API contract v1.6](../pilot/api-contract.md#10-domain-decisions-open-e5-and-e7-decided-on-2026-11-23); this page does not repeat it. E5, the threshold for similar-case links, and E7, the release of the precedent candidates, were decided on 2026-11-23. The 0.80 threshold was chosen on the evaluation data ([section 1](#1-limits-of-the-evaluation)), and PC4 waits for the expert decision on the threshold for loss of therapy, which is still open. For the other six an interim rule applies until an expert decides; the contract marks E1 and E6 explicitly as provisional. Whether E1 to E8 also hold for the pilot target and production is not stated in any document ([phase register](../decisions/phase-register.md#domain-decisions)).
 
 ### 4.2 Further regulatory and domain limits
 
@@ -209,21 +200,7 @@ Fabric mirroring, which copies the Azure SQL data into Fabric, is generally avai
 
 ## 6 Not built
 
-The [infrastructure README](../../infra/README.md) lists the following as phase 2, paraphrased here:
-
-1. Network isolation: private endpoints also for the container registry, AI Services, AI Search and Fabric, with public access disabled; a firewall or network virtual appliance for outbound traffic; hub-and-spoke; VPN or ExpressRoute; Bastion.
-2. Foundry Standard Agent Setup with an own Cosmos DB, storage and search in an own virtual network.
-3. Locked WORM storage, retention aligned with MDR periods and ledger verification as a scheduled job; the SQL Ledger digests in Azure Blob Storage with a locked immutability policy are the integrity anchor, and anchoring in Azure Confidential Ledger follows only if the security organization approves its endpoint ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md)).
-4. One user-assigned managed identity per service, separate identities for schema changes and data access, Privileged Identity Management and Conditional Access.
-5. A public certificate with automatic rotation, an own domain, TLS 1.3 (TLS 1.2 is set) and end-to-end TLS.
-6. Microsoft Defender for Cloud, Microsoft Sentinel and Microsoft Purview.
-7. Detection or redaction of personal data before the model call, Prompt Shields and Content Safety.
-8. High availability: zone-redundant Container Apps, an application gateway with at least two instances across zones, Azure SQL Business Critical or zone-redundant, geo-backup and a disaster recovery region.
-9. CI/CD: GitHub Actions with OIDC, separate development, test and production environments, policy as code and gates with PSRule and what-if.
-10. Model lifecycle: Foundry evaluations as a release gate, monitoring of drift and quality.
-11. A production connection to EUDAMED and the MHRA, certificate-based (AS4 through an access point) with keys in a Key Vault HSM, instead of the simulator.
-
-The same README plans alerts for the backend health of the application gateway and for failed jobs for phase 2.
+The hardening that the pilot needs before production use is listed in [section 10.13 of the open points](../production-architecture/open-points.md#1013-hardening-before-production) of the production architecture (O122 to O146): among others network isolation, separate identities, locked WORM storage with scheduled ledger verification, TLS, security services, protection against prompt attacks and personal data in prompts, high availability, CI/CD, the model lifecycle, the production connection to EUDAMED, and alerts for the backend health of the application gateway and for failed jobs.
 
 Not built and not on that list: parallel processing of cases and, planned after this release, a plausibility check of the acknowledgement time and replay protection for acknowledgements ([section 3](#3-technical-limits)); deadlines in working days with public holidays; and a direct RA path for an incomplete initial report ([section 4.2](#42-further-regulatory-and-domain-limits)).
 
@@ -240,14 +217,15 @@ Not built and not on that list: parallel processing of cases and, planned after 
 
 - [Test results](test-results.md): all numbers, with status, source, code state and date
 - [Evaluation methodology](methodology.md): how the tests and the evaluation rounds were run
-- [Cost model](../implementation/cost-model.md): cost per case and per year and the throughput ceiling, estimated
-- [Security and compliance](../architecture/security-and-compliance.md): security architecture and compliance controls
-- [Regulatory requirements](../regulatory-requirements.md): the MDR obligations behind the safeguards
+- [Cost model](../pilot/installation/cost-model.md): cost per case and per year and the throughput ceiling, estimated
+- [Security and compliance](../pilot/architecture/security-and-compliance.md): security architecture and compliance controls
+- [Compliance traceability](../pilot/compliance-traceability.md): the MDR obligations behind the safeguards
 - [ADR-007: deadline clock](../decisions/ADR-007-deadline-clock.md)
 - [ADR-008: blinded verifier](../decisions/ADR-008-blinded-verifier.md)
 - [ADR-010: model selection and eval gate](../decisions/ADR-010-model-selection-and-eval-gate.md)
-- [Deployment guide](../implementation/deployment-guide.md): profiles L, C and F
-- [API contract v1.6](../api-contract-eval2-mdr87.md): interim rules E1–E8 in section 10
-- [Azure infrastructure templates](../../infra/README.md): alerts and the phase-2 list
-- [Fabric extension](../../fabric/README.md): setup gates, pause schedule and fallback
+- [Deployment guide](../pilot/installation/README.md): profiles L, C and F
+- [API contract v1.6](../pilot/api-contract.md): interim rules E1–E8 in section 10
+- [Azure infrastructure templates](../../infra/README.md): alerts
+- [Open points, section 10.13](../production-architecture/open-points.md#1013-hardening-before-production): hardening before production
+- [Fabric add-on (profile F)](../../fabric/README.md): setup gates, pause schedule and fallback
 - [Glossary](../glossary.md)

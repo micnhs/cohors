@@ -1,8 +1,8 @@
 # PLM simulation (planned extension) – SYNTHETIC DATA
 
 > **Status: planned / simulation.** This directory belongs to the planned extension from
-> [docs/fabric-access-layer-plm-erp.md](../../docs/fabric-access-layer-plm-erp.md).
-> It is **not** part of the running pilot: the backend, agents, Fabric setup and Infra do not access it.
+> [docs/extensions/plm-erp-access-layer.md](../../docs/extensions/plm-erp-access-layer.md).
+> It is **not** part of the running pilot: the backend, agents, Fabric setup and the infrastructure do not access it.
 > All data is **synthetic and fictional** (`data_origin = SYNTHETIC`). It does not come from any real PLM system.
 
 ## Purpose
@@ -23,7 +23,7 @@ is assessed by Medical/RA and the QM system (CAPA-2025-0117), not by the data.
 | `generate_plm_testdata.py` | Generates the data set deterministically (standard library only; `--seed`, default 20251114). Writes `landing_zone_out/`. |
 | `landing_zone_out/` | Generated landing zone (27 files, 85 rows, approx. 32 KB), including `manifest.json` with SHA-256 per file. Is checked in; a test checks that it matches the generator. |
 | `upload_landing_zone.py` | Upload to OneLake. **The default is a dry run**; files are uploaded only with `--execute`. Never overwrites; manifest and checksum verification. |
-| [`UPLOAD.md`](UPLOAD.md) | Quick guide for Infra: upload only after a green Fabric proof. |
+| [`UPLOAD.md`](UPLOAD.md) | Quick guide for the platform team: upload only after a green Fabric proof. |
 | `tests/test_plm_testdata.py` | 16 integrity tests (format, referential integrity, effectivity, negative controls, determinism, upload protection). |
 | [`ontology/`](ontology/README.md) | Draft of the ontology extension (Part, PartRevision, ChangeOrder …) and its relationships to Lot/Device/Signal. |
 

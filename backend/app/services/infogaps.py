@@ -1,4 +1,4 @@
-"""M3a (API contract docs/api-contract-eval2-mdr87.md section 3.1-3.4): awareness basis, missing information items and
+"""M3a (API contract docs/pilot/api-contract.md section 3.1-3.4): awareness basis, missing information items and
 information requests, source reliability and the RA/PRRC awareness clarification.
 
 Everything here is derived from case/signal data and the ledger, except :func:`decide_clarification`. Nothing changes a

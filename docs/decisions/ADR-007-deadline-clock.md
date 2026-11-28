@@ -1,5 +1,7 @@
 # ADR-007: The deadline clock starts at the awareness date and is guarded against relaxation
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - When does the reporting deadline of a serious incident start, how long does it run, and who may change it?
@@ -20,12 +22,14 @@ responsible for regulatory compliance (PRRC) is responsible for fulfilling these
 (Art. 15(3)(d)). ISO 13485 asks for documented procedures and records for notifying regulatory authorities (§8.2.3,
 paraphrased), and for records that stay identifiable and retrievable (§4.2.5, paraphrased). Accountable roles: the
 medical reviewer, regulatory affairs (RA) and the PRRC. Agents propose a category; the backend counts the deadline.
-See [Post-market surveillance](../post-market-surveillance.md).
+See [Post-market surveillance](../case-study/README.md).
 
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (deadlines counted from the awareness date with periods from versioned rule packs; deterministic deadline watch) |
+| Phase | Pilot (as built); status in the pilot target and production: [phase register](phase-register.md) |
+| Decided | not recorded |
+| Implemented | 2026-11-19 (deadlines counted from the awareness date with periods from versioned rule packs; deterministic deadline watch) |
 | Last amended | 2026-11-23 (deadline guard; basis of the awareness date and requests for information; incomplete initial report, linked follow-up reports and SPHT check) |
 | Priority | Must |
 | Decision owner | Project owner |
@@ -284,13 +288,13 @@ flowchart LR
 | Deadline counted from the awareness date for four jurisdictions and three deadline types | Test | `backend/tests/test_rules_stats_ledger.py::test_deadlines_from_awareness` | 2026-11-19 |
 | Watch job escalates at 75 % of the elapsed period, once per level | Test | `backend/tests/test_api.py::test_deadline_watch_job` | 2026-11-19 |
 | Watch job every 15 minutes (configured) | Infrastructure code | `infra/modules/container-job.bicep` | 2026-11-19 |
-| The watch job calls no model and warns at 50, 75, 90 and 100 % of the period, because deadlines are arithmetic and must not depend on a model | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), section 2.8 | 2026-11-23 |
+| The watch job calls no model and warns at 50, 75, 90 and 100 % of the period, because deadlines are arithmetic and must not depend on a model | Design document | [Agent overview](../pilot/agents.md), section 2.8 | 2026-11-23 |
 | 47 of 47 deadline tests passed in a local run with mock agents (measured): deadline guard, information gaps, follow-up, SPHT check, and the two tests above | Test run | `backend/tests` | 2026-11-24 |
 | Deadline agreed with the expected deadline in 34 of 44 cases (77.3 %, 95 % confidence interval 62.2 to 88.5), before the guard existed; 4 deviations were lax (no deadline instead of 15 days), 6 used 15 instead of 10 days where the expected result allowed both | Measurement (measured) | [Test results](../evaluation/test-results.md#22-accuracy); evaluation round 2, two repeated runs over 43 signals, pilot deployment of 2026-11-21 | 2026-11-21 |
 | Recomputed with the stricter verifier category on directed dissent: 40 of 44 (90.9 %); confirmation by a new run is open | Measurement (estimated) | [Test results](../evaluation/test-results.md#25-what-if-stricter-verifier-category-on-directed-dissent-estimated); evaluation report, recomputed on evaluation round 2 | 2026-11-22 |
 | In 1 of 86 cases the risk agent alone raised a case to SPHT, and the stricter category became the result: a conservative false alarm | Measurement (measured) | [Test results](../evaluation/test-results.md#26-run-to-run-consistency); evaluation round 2, same runs | 2026-11-21 |
 | Countdown of a 15-day deadline from the awareness date in the case view: "Kenntnisdatum (Awareness)" (awareness date), "Meldung schwerw. Vorkommnis (15 Tage)" (serious incident report, 15 days), "noch 11 T 15 h" (11 d 15 h left) | Screenshot | [Case pre-check](../screenshots/07-case-precheck-s13.png) (product names and lot numbers masked) | 2026-11-20 |
-| Interim rules E1, E2, E3 and E8, all provisional | Decision record | [API contract](../api-contract-eval2-mdr87.md), §10 | 2026-11-23 |
+| Interim rules E1, E2, E3 and E8, all provisional | Decision record | [API contract](../pilot/api-contract.md), §10 | 2026-11-23 |
 
 ## Revisit when
 
@@ -326,11 +330,11 @@ flowchart LR
 - [ADR-003: Human in the loop](ADR-003-human-in-the-loop.md): who may relax a deadline and who approves a report.
 - [ADR-004: Ledger architecture](ADR-004-ledger-architecture.md): where deadline events are recorded.
 - [ADR-006: EUDAMED integration](ADR-006-eudamed-integration.md): the submission that meets the deadline.
-- [EUDAMED gateway](../implementation/eudamed-gateway.md): the submission and the acknowledgement that close a
+- [EUDAMED gateway](../pilot/eudamed-gateway.md): the submission and the acknowledgement that close a
   deadline.
-- [EUDAMED registration and certificates](../implementation/eudamed-registration.md): reporting routes and dates
+- [EUDAMED registration and certificates](../pilot/eudamed-registration.md): reporting routes and dates
   while the vigilance module is not mandatory.
 - [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md): the second opinion whose stricter deadline counts.
-- [API contract](../api-contract-eval2-mdr87.md): §1 on the deadline guard, §3 on the awareness date and
+- [API contract](../pilot/api-contract.md): §1 on the deadline guard, §3 on the awareness date and
   information gaps, §10 on the interim rules.
 - [Decision index](README.md).

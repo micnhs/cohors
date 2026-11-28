@@ -992,7 +992,7 @@ def _deploy_views_default(server: str, database: str, sql_file: Path) -> list[st
 
 
 def activation(env: dict[str, str]) -> dict:
-    """Activation commands, one block per gate (fabric/README.md step 5, target architecture sections 1 and 8).
+    """Activation commands, one block per gate (fabric/README.md step 5, docs/pilot/fabric-add-on.md sections 1 and 8).
 
     "activation" only writes IDs and switches nothing on. Each further block may run only after its precondition
     is proven; the data agent endpoint is always set together with the client ID of the app registration."""

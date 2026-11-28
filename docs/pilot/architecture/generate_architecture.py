@@ -1,7 +1,7 @@
 """Generate the PMS pilot architecture diagram (draw.io + SVG + PNG) with official Microsoft icons.
 
 Usage:
-    python docs/architecture/generate_architecture.py [--icons-dir <dir>] [--fabric-icons-dir <dir>] [--no-png]
+    python docs/pilot/architecture/generate_architecture.py [--icons-dir <dir>] [--fabric-icons-dir <dir>] [--no-png]
 
 Azure services use the Azure Architecture Icons V25 (https://learn.microsoft.com/azure/architecture/icons/),
 Microsoft Fabric items the npm package @fabric-msft/svg-icons 6.1.0 (MIT,

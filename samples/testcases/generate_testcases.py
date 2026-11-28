@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the supplementary test cases TC-15 ... TC-26 (docs/implementation/test-cases.md).
+"""Generate the supplementary test cases TC-15 ... TC-26 (docs/pilot/test-cases.md).
 
 Deterministic (fixed random seed, no network, standard library only). Reads the master data in ``samples/seed`` and
 writes, next to this script:
@@ -365,7 +365,7 @@ def main() -> int:
         shutil.rmtree(HERE / sub, ignore_errors=True)
         (HERE / sub).mkdir()
     cases = new_cases()
-    manifest = {"description": "Test-case catalogue for docs/implementation/test-cases.md (fictional data).",
+    manifest = {"description": "Test-case catalogue for docs/pilot/test-cases.md (fictional data).",
                 "generator": "samples/testcases/generate_testcases.py", "randomSeed": RANDOM_SEED, "cases": []}
     for tc, purpose, ids, scenario in EXISTING:
         manifest["cases"].append({"id": tc, "kind": "existing", "purpose": purpose, "signals": ids,

@@ -10,7 +10,7 @@
 <style>.lbl{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}</style></defs>
 <rect width="2620" height="3180" fill="#ffffff"/>
 <text x="20" y="40" font-size="26" font-weight="600" fill="#201F1E">PMS pilot for class III implants – target architecture after the pilot change plan (concept, not implemented)</text>
-<text x="20" y="64" font-size="14" fill="#605E5C">Next planned step of the pilot; not implemented, start date open. Sources: docs/pilot-target-architecture.md and docs/pilot-change-plan-data-and-identity.md (all steps, 1 to 8 including 5a and 5b). Today: docs/architecture/pms-pilot-architecture. Tags NEW / CHANGED; removed parts are listed below the flows.</text>
+<text x="20" y="64" font-size="14" fill="#605E5C">Next planned step of the pilot; not implemented, start date open. Sources: docs/pilot-target/README.md and docs/pilot-target/change-plan-data-and-identity.md (all steps, 1 to 8 including 5a and 5b). Today: docs/pilot/architecture/pms-pilot-architecture. Tags NEW / CHANGED; removed parts are listed below the flows.</text>
 <rect x="20" y="80" width="300" height="2232" rx="6" fill="#FAFAFA" stroke="#A19F9D" stroke-width="1.5" stroke-dasharray="6 4"/>
 <rect x="35" y="840" width="270" height="600" rx="6" fill="#FFF4EE" stroke="#D83B01" stroke-width="1.5" stroke-dasharray="6 4"/>
 <rect x="350" y="80" width="1745" height="2232" rx="6" fill="#FFFFFF" stroke="#0078D4" stroke-width="1.5"/>
@@ -580,7 +580,7 @@
 <rect x="2068" y="2353" width="54" height="16" rx="8" fill="#107C10"/><text x="2095.0" y="2364.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">NEW</text>
 <rect x="2132" y="2353" width="54" height="16" rx="8" fill="#CA5010"/><text x="2159.0" y="2364.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">CHANGED</text>
 <text x="2196" y="2365" font-size="12" fill="#323130">untagged = as in the pilot</text>
-<text x="35" y="2390" font-size="12" fill="#605E5C">Flow numbers 1–41 as in the pilot diagram docs/architecture/pms-pilot-architecture; 31, 33, 35 and 36 are removed; 42–52 are new.</text>
+<text x="35" y="2390" font-size="12" fill="#605E5C">Flow numbers 1–41 as in the pilot diagram docs/pilot/architecture/pms-pilot-architecture; 31, 33, 35 and 36 are removed; 42–52 are new.</text>
 <circle cx="45" cy="2414.0" r="10" fill="#0078D4"/>
 <text x="45" y="2418.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff">1</text>
 <text x="63" y="2418.0" font-size="12" fill="#323130">Users → Public IP / App Gateway: HTTPS 443 (TLS ≥ 1.2); HTTP 80 → 301 HTTPS; WAF inspects every request</text>

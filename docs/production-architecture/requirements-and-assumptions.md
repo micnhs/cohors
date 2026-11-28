@@ -1,10 +1,10 @@
 # Requirements and assumptions
 
-> Part of the [production architecture concept](README.md) (sections 1 and 2). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), sections 1 and 2
 
 ## What this page answers
 
-- What is the concept for, and what is the scope of the target architecture?
+- What is the concept for, and what is the scope of the production target architecture?
 - Which assumptions does the concept rest on, and who has to confirm them?
 - Which regulatory requirements, business rules and non-functional targets shape the architecture?
 - Which decisions from the pilot's ADRs carry over into production?
@@ -15,7 +15,7 @@
 
 This architecture concept with architecture diagrams (Azure icons) prepares a future move to production. It answers these requirements:
 
-1. Two variants: the existing architecture (Azure SQL and Fabric) and a Fabric-only solution. [ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md) chose the existing architecture as the target architecture; the rejected design variant "Fabric only" is archived in [docs/rejected-designs/fabric-only](../rejected-designs/fabric-only/README.md).
+1. Two variants: the existing architecture (Azure SQL and Fabric) and a Fabric-only solution. [ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md) chose the existing architecture as the production target architecture; the rejected design variant "Fabric only" is archived in [docs/rejected-designs/fabric-only](../rejected-designs/fabric-only/README.md).
 2. Scalability for 250,000 signals; this concept reads this as 250,000 signals per year, an assumption of the example scenario.
 3. Connection to the product management system (referred to as PLM in the repository), to ERP systems and to further satellite systems, provided via OneLake; the data is evaluated and used for the analysis of the signals.
 4. Agent 365 with an end-to-end monitoring concept.
@@ -23,9 +23,9 @@ This architecture concept with architecture diagrams (Azure icons) prepares a fu
 6. Connection to EUDAMED.
 7. Documentation only: no implementation.
 
-### 1.2 Scope of the target architecture
+### 1.2 Scope of the production target architecture
 
-The target architecture expands option 1 of [ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) for production ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)). Azure SQL remains the system of record with ledger protection ([ADR-004](../decisions/ADR-004-ledger-architecture.md)) and the deadline clock ([ADR-007](../decisions/ADR-007-deadline-clock.md)). Fabric and OneLake are the read-only analysis, integration and serving layer. If Fabric fails, case processing continues with a labelled data as-of time; no deadline depends on Fabric (ADR-005, D4 and D5).
+The production target architecture expands option 1 of [ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) for production ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)). Azure SQL remains the system of record with ledger protection ([ADR-004](../decisions/ADR-004-ledger-architecture.md)) and the deadline clock ([ADR-007](../decisions/ADR-007-deadline-clock.md)). Fabric and OneLake are the read-only analysis, integration and serving layer. If Fabric fails, case processing continues with a labelled data as-of time; no deadline depends on Fabric (ADR-005, D4 and D5).
 
 Besides the system of record, the application, agent, integration, security and evidence services also run outside Fabric, because Fabric has no equivalent GA service:
 
@@ -63,7 +63,7 @@ Besides the system of record, the application, agent, integration, security and 
 - Implementation, IaC, migration scripts and deployment. The concept is part of the repository documentation only.
 - Environment data of the pilot (address ranges, resource names, identifiers).
 - Licence costs (Agent 365, Microsoft 365 E5 or E7, Entra ID P1 or P2, Purview), support, network traffic, non-production environments, discounts and contracts, as well as compute and the hub network in the disaster recovery region; only the data replicas are priced in there ([section 5.7](sizing-and-costs.md)).
-- Legal assessment: the legal sources serve only to derive technical requirements. The classification under the AI Act (Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744) remains with the operator. The pilot's overview of regulatory requirements ([regulatory requirements](../regulatory-requirements.md), section 11.1) lists Cohors as QMS software without a medical intended purpose for individual patients.
+- Legal assessment: the legal sources serve only to derive technical requirements. The classification under the AI Act (Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744) remains with the operator. The pilot's compliance traceability ([AI Act and data protection](../pilot/compliance-traceability.md#ai-act-and-data-protection)) lists Cohors as QMS software without a medical intended purpose for individual patients.
 - Business content of the agents (prompts, rule sets) beyond the pilot state.
 
 ## 2 Requirements
@@ -139,5 +139,6 @@ Cohors calculates deadlines conservatively: awareness date plus N × 24 hours in
 - [Shared building blocks](shared-building-blocks.md)
 - [Sizing, scaling and costs](sizing-and-costs.md)
 - [Open points](open-points.md)
-- [Regulatory requirements](../regulatory-requirements.md)
+- [Compliance traceability](../pilot/compliance-traceability.md)
+- [Regulatory context](../case-study/regulatory-context.md)
 - [Architecture decisions](../decisions/README.md)

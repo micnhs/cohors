@@ -1,5 +1,7 @@
 # ADR-004: Tamper-evident ledger for PMS records
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Which records of the post-market surveillance (PMS) process must stay unchanged and provable, and for how long?
@@ -15,12 +17,14 @@ be protected against unauthorised change, keep every change identifiable and be 
 the device (ISO 13485 §4.2.5, paraphrased); PMS documentation is part of the technical documentation (MDR Annex III),
 which the manufacturer keeps for at least 10 years after the last device was placed on the market, and for at least
 15 years for implantable devices (MDR Art. 10(8)). Accountable roles: quality assurance (QA) owns record control; the
-system writes every record. See [Regulatory requirements](../regulatory-requirements.md).
+system writes every record. See [Compliance traceability](../pilot/compliance-traceability.md).
 
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (ledger tables, hash chain and verification; digest storage) |
+| Phase | Pilot (as built); status in the pilot target and production: [phase register](phase-register.md) |
+| Decided | not recorded |
+| Implemented | 2026-11-19 (ledger tables, hash chain and verification; digest storage) |
 | Last amended | 2026-11-27 (anchoring of the digests in Azure Confidential Ledger at go-live made conditional on the approval of its endpoint by the security organisation, [ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md)). Earlier amendments: 2026-11-24 (integrity check fails closed; why the hash chain also runs on Azure SQL; working tables outside the ledger named as a gap); 2026-11-20 (concurrency fixes) |
 | Priority | Must |
 | Decision owner | Project owner |
@@ -33,7 +37,7 @@ protected, that changes stay identifiable and that the evidence survives for the
 process, one more question arises: which agent, model, prompt and rule set produced the proposal a human accepted?
 The architecture concept therefore demands an unbroken provenance chain from source to release, including all
 versions, kept for 15 years, and concludes that a ledger in Azure SQL is required
-([Architecture concept](../architecture-concept-pms-pilot.md), requirement A9 and §6).
+([Architecture concept](../history/architecture-concept-v0.9.md), requirement A9 and §6).
 
 The concept describes ledger tables in Azure SQL, automatic storage of the ledger digests on immutable blob storage,
 an integrity check in the user interface and, for local development, a hash-chain emulation on SQLite. The
@@ -58,8 +62,8 @@ A third fix reset a connection setting that the lock call had changed and that b
 
 | ID | Driver | Origin |
 |---|---|---|
-| D1 | A change or deletion of any decision, agent run or status change is detectable, also against privileged administrators | ISO 13485 §4.2.5; requirement A9 |
-| D2 | Each record carries full provenance: actor, role, justification, before and after state, agent, model, prompt hash, rule-set version, knowledge snapshot, trace | Requirement A9; [ADR-002](ADR-002-orchestration.md) D2 |
+| D1 | A change or deletion of any decision, agent run or status change is detectable, also against privileged administrators | ISO 13485 §4.2.5; concept requirement A9 |
+| D2 | Each record carries full provenance: actor, role, justification, before and after state, agent, model, prompt hash, rule-set version, knowledge snapshot, trace | Concept requirement A9; [ADR-002](ADR-002-orchestration.md) D2 |
 | D3 | Evidence is retained for 10 years, 15 years for implantable devices, independent of log retention | MDR Art. 10(8) with Annex III |
 | D4 | The record is written in the same transaction as the change: no state without a record, no record without a state | ISO 13485 §4.2.5; [ADR-002](ADR-002-orchestration.md) |
 | D5 | An auditor can verify integrity without relying on the operator's word alone | ISO 13485 §4.2.5; certification audit |
@@ -166,13 +170,13 @@ still lets the database engine enforce immutability (D1) at pilot effort (D6). I
 verification (D5): the digests are only as safe as the storage that holds them. The go-live plan closes this gap with
 the combination Microsoft documents for it: lock the immutability policies, set the retention to the device lifetime
 and at least 15 years for implantable devices, run the verification on a schedule and anchor the digests in Azure
-Confidential Ledger ([infra README](../../infra/README.md), "Phase 2"). Options 2 and 4 are therefore not
+Confidential Ledger ([open points](../production-architecture/open-points.md#1013-hardening-before-production) O130 and O41). Options 2 and 4 are therefore not
 rejected but placed where they are strong: as anchors for digests, not as the record system. Since 2026-11-27, the
 anchoring in Azure Confidential Ledger depends on the approval of its public endpoint by the security organisation
 ([ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md)).
 
 The application chain also runs where the engine ledger does not exist: the local mode and, by default, the tests use
-SQLite and emulate the ledger with the same chain ([architecture concept](../architecture-concept-pms-pilot.md);
+SQLite and emulate the ledger with the same chain ([architecture concept](../history/architecture-concept-v0.9.md);
 `backend/tests/conftest.py`). On Azure SQL both run, because they prove different things and neither replaces the
 other:
 
@@ -243,7 +247,7 @@ other:
 | Ledger tables declared per table; the schema generator adds the ledger clauses | Code | `backend/app/models.py` (`APPEND_ONLY_LEDGER_TABLES`, `UPDATABLE_LEDGER_TABLES`), `backend/app/db_schema.py` | 2026-11-19 |
 | Hash chain, write lock and integrity check | Code | `backend/app/audit.py` | 2026-11-19 |
 | What ledger and chain cover: 15 ledger tables, 7 append-only and 8 updatable; 19 hashed fields per audit event, the model version in the payload of agent runs; agent assessments, IMDRF codes, trend signals and links between cases and signals outside the ledger; trend figures overwritten on re-evaluation | Analysis | `backend/app/models.py`, `backend/app/audit.py`, `backend/app/services/pipeline.py`, `backend/app/services/reviews.py`, `backend/app/services/trend.py`; code read on 2026-11-24 | 2026-11-24 |
-| Updatable ledger tables for case, report, submission and deadline keep their full version history; audit events and decisions sit in append-only ledger tables; agents reach the data only through backend functions with fixed parameters | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), section 3.2 | 2026-11-23 |
+| Updatable ledger tables for case, report, submission and deadline keep their full version history; audit events and decisions sit in append-only ledger tables; agents reach the data only through backend functions with fixed parameters | Design document | [Agent overview](../pilot/agents.md), section 3.2 | 2026-11-23 |
 | Verification against database digests on SQL Server; tests runnable against SQL Server | Code | `backend/app/audit.py`, `backend/tests/conftest.py` | 2026-11-20 |
 | Deadlock fix with a database application lock | Code | `backend/app/audit.py` | 2026-11-20 |
 | Fork fix: return code checked, timeout 60 seconds, forks reported as warnings | Code | `backend/app/audit.py` | 2026-11-20 |
@@ -254,7 +258,7 @@ other:
 | Log retention of 90 days; long-term evidence through ledger and immutable storage | Infrastructure code | `infra/modules/monitoring.bicep` | 2026-11-19 |
 | Long-term database backups, the yearly ones kept for 10 years, deployed only if automatic pause of the database is switched off, which is not the default | Infrastructure code | `infra/modules/sql.bicep`, `infra/main.bicep` | 2026-11-19 |
 | Integrity check in the user interface: "Ledger-Integrität prüfen" (verify ledger integrity) with the result "Ledger verifiziert" (ledger verified) | Screenshot | [24-ui-audit-ledger-verify.png](../screenshots/24-ui-audit-ledger-verify.png) | 2026-11-20 |
-| Go-live hardening: lock policies, MDR retention, scheduled verification, Confidential Ledger anchoring | Plan | [infra README](../../infra/README.md), "Phase 2" | 2026-11-19 |
+| Go-live hardening: lock policies, MDR retention, scheduled verification, Confidential Ledger anchoring | Plan | [Open points](../production-architecture/open-points.md#1013-hardening-before-production) O130 and O41 | 2026-11-19 |
 | SQL Ledger as the mechanism of tamper evidence in production; anchoring in Azure Confidential Ledger only if the security organisation approves its endpoint | Decision record | [ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md) | 2026-11-27 |
 
 ## Revisit when
@@ -295,5 +299,5 @@ other:
   [ADR-006: EUDAMED integration](ADR-006-eudamed-integration.md),
   [ADR-013: Azure SQL as production system of record](ADR-013-azure-sql-as-production-system-of-record.md),
   [ADR-014: SQL Ledger for tamper evidence](ADR-014-sql-ledger-for-tamper-evidence.md)
-- [Regulatory requirements](../regulatory-requirements.md)
-- [Architecture concept of the PMS pilot](../architecture-concept-pms-pilot.md), requirement A9 and §6
+- [Compliance traceability](../pilot/compliance-traceability.md)
+- [Architecture concept of the PMS pilot](../history/architecture-concept-v0.9.md), requirement A9 and §6

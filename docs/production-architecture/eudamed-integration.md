@@ -1,6 +1,6 @@
 # EUDAMED integration
 
-> Part of the [production architecture concept](README.md) (section 4.5). Status: concept, not implemented. As of 2026-11-25.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 4.5
 
 ## What this page answers
 
@@ -203,4 +203,4 @@ If an acknowledgement violates a rule, the report moves to ACK_REVIEW: the deadl
 - [Monitoring](monitoring.md)
 - [Open points](open-points.md)
 - [ADR-006: EUDAMED integration through a separate gateway, simulator first](../decisions/ADR-006-eudamed-integration.md)
-- [Regulatory requirements](../regulatory-requirements.md)
+- [Regulatory context](../case-study/regulatory-context.md)

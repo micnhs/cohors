@@ -1,5 +1,7 @@
 # Glossary
 
+> **Phase:** all · **Status:** varies by phase · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Which post-market surveillance (PMS) and vigilance terms the Cohors documentation uses, and where the EU MDR defines them.
@@ -13,7 +15,7 @@ This page is the shared vocabulary for every step of the PMS process, from signa
 ### Post-market surveillance (PMS)
 
 All activities a manufacturer carries out, together with other economic operators, to collect and review experience with its devices on the market in a systematic and proactive way, so that any need for corrective or preventive action is identified immediately. Source: MDR Art. 2(60); manufacturer obligations in Art. 83 to 86.
-In Cohors: the whole pipeline from signal intake to submission, trend detection and periodic reports. See [Post-market surveillance](post-market-surveillance.md).
+In Cohors: the whole pipeline from signal intake to submission, trend detection and periodic reports. See [Post-market surveillance](case-study/README.md).
 
 ### PMS system
 
@@ -138,7 +140,7 @@ In Cohors: role `PRRC`; the only role that approves a report for submission, and
 
 ### EUDAMED
 
-The European database on medical devices. Its vigilance and PMS module is the electronic system of MDR Art. 92. Regulation (EU) 2024/1860 introduced a module-by-module start: obligations linked to a module apply six months after the Commission's notice that the module is functional (MDR Art. 123(3)(d) as amended). Status and dates: see [Regulatory requirements](regulatory-requirements.md#eudamed-and-its-gradual-roll-out).
+The European database on medical devices. Its vigilance and PMS module is the electronic system of MDR Art. 92. Regulation (EU) 2024/1860 introduced a module-by-module start: obligations linked to a module apply six months after the Commission's notice that the module is functional (MDR Art. 123(3)(d) as amended). Status and dates: see [Regulatory context](case-study/regulatory-context.md#eudamed-and-its-gradual-roll-out).
 
 ### Unique Device Identifier (UDI)
 
@@ -150,7 +152,7 @@ Hierarchical codes of the adverse event terminology of the International Medical
 
 ### Quality management system (QMS)
 
-The manufacturer's system of processes and records required by MDR Art. 10(9). Among its aspects are the PMS system, communication with authorities, vigilance reporting and CAPA (Art. 10(9)(i) to (l)). EN ISO 13485 is the harmonised standard for it; see [Regulatory requirements](regulatory-requirements.md#iso-13485-and-the-ledger).
+The manufacturer's system of processes and records required by MDR Art. 10(9). Among its aspects are the PMS system, communication with authorities, vigilance reporting and CAPA (Art. 10(9)(i) to (l)). EN ISO 13485 is the harmonised standard for it; see [Compliance traceability](pilot/compliance-traceability.md#iso-13485-and-the-ledger).
 
 ### MDCG
 
@@ -175,7 +177,7 @@ Evidence status: the evaluation with deployed models ran on the backend of evalu
 
 ### Case
 
-The unit of assessment and reporting. A case groups one or more signals about the same event, carries the awareness date, category, deadlines and reports, and moves through a fixed set of statuses (`RECEIVED`, `TRIAGED`, `AI_ASSESSED` … `SUBMITTED`, `ACKNOWLEDGED`, `CLOSED`). See [Agent orchestration](architecture/agent-orchestration.md#case-state-machine).
+The unit of assessment and reporting. A case groups one or more signals about the same event, carries the awareness date, category, deadlines and reports, and moves through a fixed set of statuses (`RECEIVED`, `TRIAGED`, `AI_ASSESSED` … `SUBMITTED`, `ACKNOWLEDGED`, `CLOSED`). See [Agent orchestration](pilot/architecture/agent-orchestration.md#case-state-machine).
 
 ### Agent
 
@@ -195,7 +197,7 @@ The route by which a report leaves Cohors: `EUDAMED`, `HPRA` or `MHRA_MORE`. In 
 
 ### Deadline clock
 
-Cohors term for the deterministic deadline logic. It computes each reporting deadline from the awareness date and the rule pack, checks it every 15 minutes on Azure (Deadline Watch job; every 60 seconds in the local profile) and escalates at 50, 75, 90 and 100 % of the period. Automatic paths may shorten a deadline but never relax it; a relaxation needs a second person (this guard was added on 23 November 2026). See [Agent orchestration](architecture/agent-orchestration.md#deadline-clock).
+Cohors term for the deterministic deadline logic. It computes each reporting deadline from the awareness date and the rule pack, checks it every 15 minutes on Azure (Deadline Watch job; every 60 seconds in the local profile) and escalates at 50, 75, 90 and 100 % of the period. Automatic paths may shorten a deadline but never relax it; a relaxation needs a second person (this guard was added on 23 November 2026). See [Agent orchestration](pilot/architecture/agent-orchestration.md#deadline-clock).
 
 ### Protective deadline
 
@@ -231,7 +233,7 @@ A versioned, hashed set of curated cases with expected results, such as reportab
 
 ### Eval gate
 
-A dry run of the agent chain against the gold set, once with the production configuration and once with a candidate. A change to rules or prompts can only be released if the gate passes: no loss of accuracy in reportability, category or deadline, no more lax or overly conservative results, no failed twin case, no higher anchoring rate and no more agent failures ([`backend/app/learning/evalgate.py`](../backend/app/learning/evalgate.py)). See [Data architecture](architecture/data-architecture.md#learning-loop).
+A dry run of the agent chain against the gold set, once with the production configuration and once with a candidate. A change to rules or prompts can only be released if the gate passes: no loss of accuracy in reportability, category or deadline, no more lax or overly conservative results, no failed twin case, no higher anchoring rate and no more agent failures ([`backend/app/learning/evalgate.py`](../backend/app/learning/evalgate.py)). See [Data architecture](pilot/architecture/data-architecture.md#learning-loop).
 
 ### Change proposal and learned rule
 
@@ -243,11 +245,11 @@ A candidate configuration assesses new cases in parallel, for comparison only, w
 
 ### Ledger
 
-Cohors term for the tamper-evident record of all state changes and decisions. It has two layers: an application-level hash chain on `audit_event`, and ledger tables of Azure SQL Database or SQL Server 2022 (append-only for events and decisions, updatable with history for cases, reports and deadlines). In Azure, database digests go to Blob Storage with an immutability (WORM) policy. See [Data architecture](architecture/data-architecture.md#ledger).
+Cohors term for the tamper-evident record of all state changes and decisions. It has two layers: an application-level hash chain on `audit_event`, and ledger tables of Azure SQL Database or SQL Server 2022 (append-only for events and decisions, updatable with history for cases, reports and deadlines). In Azure, database digests go to Blob Storage with an immutability (WORM) policy. See [Data architecture](pilot/architecture/data-architecture.md#ledger).
 
 ### Hash chain
 
-Each audit event stores the SHA-256 hash of its payload and a record hash over the event fields, the payload hash and the record hash of the previous event. A change or deletion of hashed content breaks the chain and is found by verification; two fields are outside the record hash ([Limits](architecture/data-architecture.md#limits)). The chain has no anchor of its own: against changes to stored events it relies on the append-only ledger table `audit_event`. Writes are serialised so that two concurrent writers cannot both append to the same predecessor (a fork).
+Each audit event stores the SHA-256 hash of its payload and a record hash over the event fields, the payload hash and the record hash of the previous event. A change or deletion of hashed content breaks the chain and is found by verification; two fields are outside the record hash ([Limits](pilot/architecture/data-architecture.md#limits)). The chain has no anchor of its own: against changes to stored events it relies on the append-only ledger table `audit_event`. Writes are serialised so that two concurrent writers cannot both append to the same predecessor (a fork).
 
 ### EUDAMED gateway and simulator
 
@@ -255,7 +257,7 @@ A separate service (`eudamed-gateway/`) that maps reports to XML, validates it a
 
 ### AS4 and M2M
 
-AS4 is the messaging protocol of the EU eDelivery building block; machine-to-machine (M2M) is the EUDAMED access mode for systems instead of the web user interface. In production, an eDelivery access point operated by the manufacturer signs and encrypts the messages; it is not part of Cohors. The pilot carries the payload Base64-encoded in the SOAP body and uses pilot schemas instead of the official EUDAMED schemas ([`eudamed-gateway/README.md`](../eudamed-gateway/README.md)). See [Security and compliance](architecture/security-and-compliance.md).
+AS4 is the messaging protocol of the EU eDelivery building block; machine-to-machine (M2M) is the EUDAMED access mode for systems instead of the web user interface. In production, an eDelivery access point operated by the manufacturer signs and encrypts the messages; it is not part of Cohors. The pilot carries the payload Base64-encoded in the SOAP body and uses pilot schemas instead of the official EUDAMED schemas ([`eudamed-gateway/README.md`](../eudamed-gateway/README.md)). See [Security and compliance](pilot/architecture/security-and-compliance.md).
 
 ### Pre-check
 
@@ -271,11 +273,11 @@ Optional analytics layer: mirrored SQL data in OneLake, a semantic model, an ont
 
 ### Profiles L, C, F, H
 
-Deployment profiles. L: local with Docker, mock agents, no Azure. C: Azure core. F: Fabric add-on, uses preview features, optional. H: hybrid, experimental. See [Deployment guide](implementation/deployment-guide.md).
+Deployment profiles. L: local with Docker, mock agents, no Azure. C: Azure core. F: Fabric add-on, uses preview features, optional. H: hybrid, experimental. See [Deployment guide](pilot/installation/README.md).
 
 ### Pseudonymisation
 
-Replacement of direct identifiers by pseudonyms. Cohors replaces patient names and identifiers in signal text with pattern rules before the text reaches a language model, and stores the number of redactions ([`backend/app/agents/pii.py`](../backend/app/agents/pii.py)). Scans and images are transcribed before this step. Pseudonymised data remain personal data; see [Security and compliance](architecture/security-and-compliance.md).
+Replacement of direct identifiers by pseudonyms. Cohors replaces patient names and identifiers in signal text with pattern rules before the text reaches a language model, and stores the number of redactions ([`backend/app/agents/pii.py`](../backend/app/agents/pii.py)). Scans and images are transcribed before this step. Pseudonymised data remain personal data; see [Security and compliance](pilot/architecture/security-and-compliance.md).
 
 ## Abbreviations
 
@@ -308,7 +310,7 @@ Replacement of direct identifiers by pseudonyms. Cohors replaces patient names a
 
 ## Related
 
-- [Post-market surveillance](post-market-surveillance.md): the process these terms describe
-- [Regulatory requirements](regulatory-requirements.md): obligations, sources and traceability
+- [Post-market surveillance](case-study/README.md): the process these terms describe
+- [Compliance traceability](pilot/compliance-traceability.md): obligations, sources and traceability
 - [References](references.md): legal sources with retrieval dates
 - [Documentation index](README.md)

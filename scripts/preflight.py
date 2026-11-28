@@ -14,7 +14,7 @@ azd environments, Docker or the file system, and only reads .env in the reposito
 Profiles:
     L  local stack with Docker Compose, no Azure checks
     C  Azure core via azd up (default)
-    F  Profile C plus the Fabric extension
+    F  Profile C plus the Fabric add-on
 
 Examples:
     python scripts/preflight.py --profile L
@@ -50,10 +50,10 @@ STATUSES = (GREEN, YELLOW, RED)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOTENV_PATH = REPO_ROOT / ".env"
-GUIDE = "docs/implementation/deployment-guide.md"
+GUIDE = "docs/pilot/installation/README.md"
 GUIDE_L = f"see {GUIDE}, Profile L: local stack"
 GUIDE_C = f"see {GUIDE}, Profile C: Azure core"
-GUIDE_F = f"see {GUIDE}, Profile F: Fabric extension"
+GUIDE_F = f"see {GUIDE}, Profile F: Fabric add-on"
 
 DEFAULT_LOCATION = "swedencentral"
 MIN_PYTHON = (3, 10, 0)
@@ -1072,7 +1072,7 @@ def check_fabric_subnet(ctx: Context) -> Result:
 def check_fabric_tenant(ctx: Context) -> Result:
     return Result(
         "fabric-tenant", YELLOW, "Fabric tenant settings not checked",
-        f"the preflight cannot read Fabric tenant settings; check them as listed in {GUIDE}, Profile F: Fabric extension",
+        f"the preflight cannot read Fabric tenant settings; check them as listed in {GUIDE}, Profile F: Fabric add-on",
     )
 
 
@@ -1308,7 +1308,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--profile", choices=("L", "C", "F"), default="C",
-        help="L: local Docker Compose stack only; C: Azure core via azd up (default); F: C plus the Fabric extension",
+        help="L: local Docker Compose stack only; C: Azure core via azd up (default); F: C plus the Fabric add-on",
     )
     parser.add_argument(
         "--location", type=_location_arg, metavar="LOCATION",

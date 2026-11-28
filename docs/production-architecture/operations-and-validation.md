@@ -1,6 +1,6 @@
 # Operations, environments and validation
 
-> Part of the [production architecture concept](README.md) (section 4.6). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 4.6
 
 ## What this page answers
 
@@ -183,5 +183,5 @@ Region outage and disaster recovery of the SoR are covered in [section 6.5](targ
 - [Monitoring](monitoring.md)
 - [Security against prompt injection and other LLM risks](llm-security.md)
 - [EUDAMED integration](eudamed-integration.md)
-- [Target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
-- [Regulatory requirements](../regulatory-requirements.md)
+- [Production target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
+- [Compliance traceability](../pilot/compliance-traceability.md)

@@ -1,5 +1,7 @@
 # Fabric data basis of the PMS prototype (Fabric IQ, ontology, semantic model, data agent)
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 This folder contains all Fabric artefacts and the setup script for the **analytical data basis** of the
 post-market surveillance prototype (class III implants, markets EU/IE/GB/NI). The **operational** case handling including
 the ledger runs in Azure SQL (`/backend`). Fabric receives the data via mirroring and computes from them
@@ -34,7 +36,14 @@ by an IaC schedule (two Logic Apps, `infra/modules/fabric-schedule.bicep`). Afte
 mirroring via `startMirroring`. Deadlines and alerts never depend on Fabric; they run on Azure SQL. Procedure and
 check: [Operations: weekend pause and restart](#operations-weekend-pause-and-restart). Overall picture, switches,
 rights per role, eval A/B and activation:
-[`docs/fabric-foundry-iq-target-architecture.md`](../docs/fabric-foundry-iq-target-architecture.md).
+[`docs/pilot/fabric-add-on.md`](../docs/pilot/fabric-add-on.md).
+
+**Phase.** This folder is the Fabric add-on (profile F) of the pilot as built: optional and off by default
+(`ENABLE_FABRIC_CAPACITY=false`). Installation: [Deployment guide, profile F](../docs/pilot/installation/README.md#profile-f-fabric-add-on).
+List prices of the F2 capacity, around the clock and with the pause:
+[Cost model, section 8](../docs/pilot/installation/cost-model.md#8-fabric-f2-capacity). The
+[production target architecture](../docs/production-architecture/README.md) keeps Azure SQL as the system of record and
+uses Microsoft Fabric for analysis ([ADR-013](../docs/decisions/ADR-013-azure-sql-as-production-system-of-record.md)).
 
 ## What are the individual building blocks for?
 
@@ -44,7 +53,7 @@ rights per role, eval A/B and activation:
 | **SQL views `pms_analytics`** (`sql-endpoint/pms_analytics.sql`) | Cleansing (markets, quarters, dedup, eval data excluded), rates per 1,000 implants, baseline over 8 quarters, Poisson, CUSUM and reporting KPIs. One calculation basis for backend, semantic model and data agent. | **Standard** |
 | **Semantic model `PmsAnalytics`** | Model on the mirrored database with DAX measures (Poisson via `POISSON.DIST`, trend flag, threshold from the PMS plan, CUSUM, O/E ratio, reports, submissions, AI override rate) and `Consistency Deviations` as a self-check against the views. The same metric appears in Power BI, the PSUR draft and the agent answer and is versioned as TMDL in Git. The tables point to SQL views; for them, Direct Lake reads via DirectQuery fallback. | **Standard** |
 | **Fabric IQ – ontology `PmsOntology`** | Semantic layer, bound **live** to the views `pms_ontology.*` of the mirrored database (no daily run), with the business entities from the concept, section 5 (Actor, Certificate, DeviceMaster, Lot, Signal, Case, ImdrfCode, RegulatoryReport, Submission, TrendSignal, PmsPlanIndicator), their relationships and domain rules (reporting deadlines, trend breach forces a case, denominator of the incidence rate). Agents query via business terms instead of table names, e.g. "Which lots belong to case X?". | useful (preview) |
-| **Fabric data agent `pms-data-agent`** | Answers natural-language questions from three sources: `PmsAnalytics` for metrics (NL2DAX), the mirrored database with exactly the views `pms_ontology.*` for records (with data source instructions and example queries) and `PmsOntology` as a context source for business terms and relationships. It is used **by Foundry agents as a tool**; this way the agents do not access SQL directly. Background runs use an app registration without rights on `PmsOntology` and `pms_ontology.*` and therefore see only metrics (target architecture, section 4). | recommended |
+| **Fabric data agent `pms-data-agent`** | Answers natural-language questions from three sources: `PmsAnalytics` for metrics (NL2DAX), the mirrored database with exactly the views `pms_ontology.*` for records (with data source instructions and example queries) and `PmsOntology` as a context source for business terms and relationships. It is used **by Foundry agents as a tool**; this way the agents do not access SQL directly. Background runs use an app registration without rights on `PmsOntology` and `pms_ontology.*` and therefore see only metrics ([Fabric add-on (profile F)](../docs/pilot/fabric-add-on.md#4-identities-and-fabric-rights-per-role), section 4). | recommended |
 | **Foundry IQ** (in `/infra`, AI Search) | Knowledge bases for **unstructured** content: regulatory corpus (MDR/MEDDEV/MDCG/UK MDR), device knowledge (IFU, risk management file), literature and historical signals. Fabric IQ, by contrast, covers the **structured** facts. Both are combined in the Foundry agents. | necessary |
 
 **Fabric IQ versus Foundry IQ:** Fabric IQ (ontology plus data agent) answers questions such as "how many, which
@@ -89,7 +98,7 @@ from incoming documents the structured fields that then land in SQL and subseque
    [prerequisites of the data agent](https://learn.microsoft.com/fabric/data-science/data-agent-tenant-settings) and is only
    relevant in case of a specific error.
 
-   Sources and effects: `docs/fabric-foundry-iq-target-architecture.md`, section 8.
+   Sources and effects: `docs/pilot/fabric-add-on.md`, section 8.
 3. The Azure infrastructure is provisioned (`azd up`, see `infra/README.md`) and the backend has created the schema `pms`.
 4. For the **SQL mirroring prerequisites** see `mirroring/README.md`: system-assigned managed identity on the SQL server
    (enabled in Bicep, object ID in the azd output `AZURE_SQL_SERVER_PRINCIPAL_ID`), a Fabric connection of type
@@ -130,7 +139,7 @@ python -m venv .venv-fabric; .venv-fabric/Scripts/pip install -r fabric/scripts/
 #      no longer contains orphaned schema nodes of earlier runs (otherwise Publish again).
 #    As long as mirroring is not running, the backend computes on Azure SQL (calc_source = sql_fallback).
 
-# 5. Grant rights according to the target architecture, section 4, then run the commands from "activation", "analyticsActivation" and
+# 5. Grant rights according to docs/pilot/fabric-add-on.md, section 4, then run the commands from "activation", "analyticsActivation" and
 #    "dataAgentActivation", each after its gate.
 #    FABRIC_HEARTBEAT_SECONDS=300 is the pilot value (decision 2026-11-23); the gateway load is measured afterwards.
 azd env set FABRIC_WORKSPACE_ID <ws-id>; azd env set FABRIC_SQL_ENDPOINT <endpoint>; azd env set FABRIC_SQL_DATABASE mdb_pms_sql
@@ -140,7 +149,7 @@ azd env set FABRIC_DATA_AGENT_ID <agent-id>
 #    id-pms-fabricops-<token> the role Contributor in the workspace (Manage access).
 azd env set FABRIC_MIRRORED_DATABASE_ID <mirrored-db-id>
 #    Analytics only once a SELECT with the app MI id-pms-apps-<token> on the SQL endpoint is proven (workspace role
-#    Contributor, target architecture, section 4); without this right the backend computes on Azure SQL (sql_fallback).
+#    Contributor, docs/pilot/fabric-add-on.md, section 4); without this right the backend computes on Azure SQL (sql_fallback).
 azd env set FABRIC_ANALYTICS_ENABLED true
 #    Data Agent only after a successful test with the app registration. Set endpoint and client ID only together,
 #    otherwise the backend calls the Data Agent with the app MI (section 4). Without an endpoint, in the pilot
@@ -162,14 +171,14 @@ The verifier gets no Fabric access. If the flag is off, the agents use the backe
 
 > **Identity:** The hosted Foundry tool `fabric_dataagent` uses *Identity Passthrough (On-Behalf-Of)* and works
 > only with user tokens (interactive, `FABRIC_DATA_AGENT_OBO_ENABLED`). Pipeline runs run without a user and therefore use
-> the app identity via the backend. Rights per role: see `docs/fabric-foundry-iq-target-architecture.md`, section 4.
+> the app identity via the backend. Rights per role: see `docs/pilot/fabric-add-on.md`, section 4.
 
 ## Assumptions for the operational schema (alignment with the backend)
 
 Mirroring expects the SQL schema **`pms`** with the tables from `config.sample.json → sourceTables`:
 `actor, certificate, device_master, lot, lot_exposure, signal, case, case_signal, case_imdrf, imdrf_code,
 agent_assessment, reportability_decision, review_decision, regulatory_report, submission, deadline, trend_signal,
-pms_plan_indicator, audit_event, ai_correction, precedent, change_proposal, gold_case, mirror_heartbeat`. `ai_correction` is the feedback record of the learning loop (see `docs/learning-loop-precedents.md`); `mirror_heartbeat` feeds the data-as-of display (see "Data freshness"). Column names are in snake_case.
+pms_plan_indicator, audit_event, ai_correction, precedent, change_proposal, gold_case, mirror_heartbeat`. `ai_correction` is the feedback record of the learning loop (see `docs/pilot/learning-loop.md`); `mirror_heartbeat` feeds the data-as-of display (see "Data freshness"). Column names are in snake_case.
 
 The views `pms_analytics.*` and `pms_ontology.*` read exactly these columns. If the schema changes,
 `backend/tests/test_fabric_consistency.py` fails, because the views there run against the same tables.
@@ -197,7 +206,7 @@ DAX measures replicate it.
 | Deadlines, signal to decision | Deliberately stay near real time on Azure SQL (backend dashboard, Deadline Watch), so that they do not depend on replication lag or a capacity outage. |
 
 The statistical method is deliberately kept simple for the pilot. Validated procedures (e.g. SPRT, Bayesian approaches
-or method-specific approaches per PMS plan) are planned for phase 2.
+or method-specific approaches per PMS plan) are planned as follow-ups of the Fabric add-on (profile F).
 
 ## Data freshness: Fabric only with a provably current mirror (review finding B5)
 
@@ -244,7 +253,7 @@ weekend; the transaction log grows only slightly as a result). The gateway consu
 ([Learn](https://learn.microsoft.com/data-integration/vnet/data-gateway-business-model)); its actual run time in the
 mirroring path has not been measured yet. F2 is the pilot size set on 2026-11-23, not a verified sizing
 and not a budget commitment. The load is measured after the setup and not scaled up as a precaution (see "Operations:
-weekend pause and restart" and `docs/fabric-foundry-iq-target-architecture.md`, section 10).
+weekend pause and restart" and `docs/pilot/fabric-add-on.md`, section 10).
 
 **Open decision – freshness SLO:** The backend needs no SLO, because it compares exactly: either the mirror is
 current, or it computes on Azure SQL. For the display in Power BI and in the data agent, by contrast, a defined
@@ -252,7 +261,7 @@ heartbeat interval and a tolerance are missing. For the pilot, interval 300 s an
 approved by the business.
 Under sustained write load, the mirror also often lags briefly; the backend then computes on Azure SQL more often.
 That is correct, but reduces the Fabric share. A tolerated delay for pure display KPIs requires an
-approved SLO (phase 2).
+approved SLO (follow-up of the Fabric add-on).
 
 **Invariants and limits**
 - There are no deletions in the watermark tables; only then do row count and change sum grow monotonically.
@@ -340,7 +349,7 @@ python fabric/scripts/ontology_mcp_proof.py --workspace-id <ws> --ontology-id <P
 - The ontology MCP does not support service principals. The proof therefore always runs with a user identity.
 - `kpi_open_cases` contains only open statuses. The SQL endpoint reconciles the closed cases.
 
-## Limitations and phase 2
+## Limitations and follow-ups of the Fabric add-on
 
 - The ontology is in **preview**; its definition format (TMDL) and its storage as a source in the data agent (`ontology.json`)
   may change. The data agent is generally available (GA); only the Purview controls for data
@@ -350,13 +359,13 @@ python fabric/scripts/ontology_mcp_proof.py --workspace-id <ws> --ontology-id <P
 - The review findings B1–B6 (ontology binding, data agent sources, mirroring permission, freshness, metric semantics,
   current reporting decision) and the mapping gaps are fixed locally and covered by regression tests. The
   live proofs are pending until activation; local tests are not a Fabric end-to-end proof. Status per finding:
-  `docs/fabric-foundry-iq-target-architecture.md`, section 10.
+  `docs/pilot/fabric-add-on.md`, section 10.
 - The semantic model reads via the **SQL endpoint**; because the tables point to views, it uses DirectQuery fallback there.
   Whether it reads with the caller's identity (SSO with `GRANT` on the views at the SQL endpoint) or via a cloud connection
-  with a fixed identity is still to be decided (target architecture, sections 4 and 10).
-  In phase 2, the switch to Direct Lake over OneLake with a fixed identity (or the workspace identity)
+  with a fixed identity is still to be decided ([Fabric add-on (profile F)](../docs/pilot/fabric-add-on.md), sections 4 and 10).
+  As a follow-up, the switch to Direct Lake over OneLake with a fixed identity (or the workspace identity)
   is planned for materialised tables.
 - ERP/QMS connection (later, documented only): Dataflow Gen2 or a copy pipeline into tables `ext_*` of a Fabric
   Warehouse `wh_pms_ext`, which the views include through a cross-database query.
-- Phase 2: data quality checks (Fabric Data Quality), deployment pipelines (Dev→Test→Prod), Git integration of the
+- Follow-ups: data quality checks (Fabric Data Quality), deployment pipelines (Dev→Test→Prod), Git integration of the
   workspace and outbound access protection of the workspace.

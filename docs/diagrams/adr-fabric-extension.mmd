@@ -4,7 +4,7 @@ flowchart LR
     DW["Deadline watch<br/>reads Azure SQL only"]
     GATE{"Freshness gate and<br/>circuit breaker"}
     FB["SQL fallback<br/>calc_source = sql_fallback"]
-    SNAP[("Evidence snapshot in SQL<br/>planned, phase 2")]
+    SNAP[("Evidence snapshot in SQL<br/>planned, PLM extension phase 2")]
   end
   subgraph FAB["Fabric and OneLake: optional, read-only"]
     MIR[("Mirrored PMS data")]

@@ -1,6 +1,6 @@
 # Security against prompt injection and other LLM risks
 
-> Part of the [production architecture concept](README.md) (section 4.4). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 4.4
 
 ## What this page answers
 
@@ -196,4 +196,4 @@ The base price of Defender for Storage per storage account is in [table T6](sizi
 - [Monitoring](monitoring.md)
 - [Operations, environments and validation](operations-and-validation.md)
 - [Sizing, scaling and costs](sizing-and-costs.md)
-- [Security and compliance of the pilot](../architecture/security-and-compliance.md)
+- [Security and compliance of the pilot](../pilot/architecture/security-and-compliance.md)

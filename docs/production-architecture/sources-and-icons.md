@@ -1,6 +1,6 @@
 # Sources, icons and files
 
-> Part of the [production architecture concept](README.md) (section 11). Status: concept, not implemented. As of 2026-11-28.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 11
 
 ## What this page answers
 
@@ -15,23 +15,23 @@ The documents were read up to 2026-11-27 from several active working versions of
 
 | Document | Used for |
 |---|---|
-| [`docs/architecture-concept-pms-pilot.md`](../architecture-concept-pms-pilot.md) | Baseline architecture of the pilot |
-| [`docs/fabric-access-layer-plm-erp.md`](../fabric-access-layer-plm-erp.md) | Fabric access layer and connection of PLM and ERP ([section 4.1](onelake-integration.md)) |
-| [`docs/ai-agents-tasks-methods-data-basis.md`](../ai-agents-tasks-methods-data-basis.md) | Agent overview: tasks, methods and data basis of the agents ([section 4.2](identity-and-agent-365.md)) |
-| [`docs/regulatory-requirements.md`](../regulatory-requirements.md) | Classification of Cohors as QMS software ([section 1.4](requirements-and-assumptions.md)) |
+| [`docs/history/architecture-concept-v0.9.md`](../history/architecture-concept-v0.9.md) | Baseline architecture of the pilot |
+| [`docs/extensions/plm-erp-access-layer.md`](../extensions/plm-erp-access-layer.md) | Fabric access layer and connection of PLM and ERP ([section 4.1](onelake-integration.md)) |
+| [`docs/pilot/agents.md`](../pilot/agents.md) | Agent overview: tasks, methods and data basis of the agents ([section 4.2](identity-and-agent-365.md)) |
+| [`docs/pilot/compliance-traceability.md`](../pilot/compliance-traceability.md) | Classification of Cohors as QMS software ([section 1.4](requirements-and-assumptions.md)) |
 | [`docs/references.md`](../references.md) | Title and address of the IMDRF terminology (section 11.2) |
-| [`docs/architecture/system-overview.md`](../architecture/system-overview.md), [`docs/architecture/data-architecture.md`](../architecture/data-architecture.md), [`docs/architecture/security-and-compliance.md`](../architecture/security-and-compliance.md) | Background on system structure, data storage and security |
+| [`docs/pilot/architecture/system-overview.md`](../pilot/architecture/system-overview.md), [`docs/pilot/architecture/data-architecture.md`](../pilot/architecture/data-architecture.md), [`docs/pilot/architecture/security-and-compliance.md`](../pilot/architecture/security-and-compliance.md) | Background on system structure, data storage and security |
 | [`docs/decisions/`](../decisions/README.md) | Architecture decisions (table below) |
 | [`backend/app/agents/profiles.py`](../../backend/app/agents/profiles.py), [`infra/main.bicep`](../../infra/main.bicep) | Model profiles of the agents ([section 4.2](identity-and-agent-365.md)) |
 | [`infra/fabric-addon.bicep`](../../infra/fabric-addon.bicep), `infra/modules/` | Background on the set-up; no environment values adopted |
 | [`foundry/README.md`](../../foundry/README.md), [`fabric/README.md`](../../fabric/README.md) | Background on Foundry and Fabric in the pilot |
 | [`eudamed-gateway/README.md`](../../eudamed-gateway/README.md) | Gateway, simulator and authentication (sections [2.5](requirements-and-assumptions.md) and [4.5](eudamed-integration.md)) |
 | [`extensions/plm/`](../../extensions/plm/README.md) | PLM simulation ([section 4.1](onelake-integration.md)) |
-| [`docs/implementation/cost-model.md`](../implementation/cost-model.md) | Cost model of the pilot |
+| [`docs/pilot/installation/cost-model.md`](../pilot/installation/cost-model.md) | Cost model of the pilot |
 | [`docs/evaluation/test-results.md`](../evaluation/test-results.md) | Evaluation round 2 (runs r7 and r8 of 2026-11-21, 86 cases): source of the figures marked [pilot measurement] |
 | [`docs/evaluation/limitations.md`](../evaluation/limitations.md) | Limitations of the pilot measurements |
-| [`docs/lessons-learned.md`](../lessons-learned.md), [`docs/pilot-change-plan-data-and-identity.md`](../pilot-change-plan-data-and-identity.md) | Findings of the review as lessons learned, and the changes to the pilot ([section 12](data-and-identity-change-concept.md)) |
-| [`contracts/cohors-data-contract.yaml`](../../contracts/cohors-data-contract.yaml) | Data contract of the pilot, draft, patch 1.0.1 of 2026-11-27 ([section 12](data-and-identity-change-concept.md)) |
+| [`docs/pilot-target/lessons-learned.md`](../pilot-target/lessons-learned.md), [`docs/pilot-target/change-plan-data-and-identity.md`](../pilot-target/change-plan-data-and-identity.md) | Findings of the review as lessons learned, and the changes to the pilot ([section 12](data-and-identity-change-concept.md)) |
+| [`contracts/cohors-data-contract.yaml`](../../contracts/cohors-data-contract.yaml) | Data contract of the pilot, draft, patch 1.0.2 of 2026-11-28 ([section 12](data-and-identity-change-concept.md)) |
 | [`fabric/sql-endpoint/pms_ontology.sql`](../../fabric/sql-endpoint/pms_ontology.sql), [`backend/app/stats.py`](../../backend/app/stats.py), [`backend/app/config.py`](../../backend/app/config.py), [`foundry/scripts/create_or_update_agents.py`](../../foundry/scripts/create_or_update_agents.py) | Ontology views, reference statistics and data-path settings of the pilot ([section 12](data-and-identity-change-concept.md)) |
 
 **Architecture decisions.** ADR-001 to ADR-012 are decisions of the pilot, with their titles in English as in the pilot; ADR-013 and ADR-014 record the decisions of 2026-11-27 for production.
@@ -148,7 +148,7 @@ The diagrams use official icons from Microsoft. The terms are worded identically
 | Microsoft Entra | [entra/architecture/architecture-icons](https://learn.microsoft.com/en-us/entra/architecture/architecture-icons) (as of 2026-06-15) | "Microsoft Entra architecture icons – Oct 2023" | 1 icon |
 | Microsoft 365 | [previous-versions/microsoft-365/solutions/architecture-icons-templates](https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates) (as of 2026-03-13, archived) | Content Icons 2024, variant "Microsoft Blue / 48x48 Dark Blue Icon" | 27 icons |
 
-The counts cover the eleven diagrams of the target architecture. The archived diagrams 04 and 05 of the [rejected design variant](../rejected-designs/fabric-only/README.md) use the same sets under the same terms, plus two icons that the target architecture no longer shows: "Confidential Ledgers" from the Azure set and "SQL database" from the Fabric set.
+The counts cover the eleven diagrams of the production target architecture. The archived diagrams 04 and 05 of the [rejected design variant](../rejected-designs/fabric-only/README.md) use the same sets under the same terms, plus two icons that the production target architecture no longer shows: "Confidential Ledgers" from the Azure set and "SQL database" from the Fabric set.
 
 **Implementation.**
 
@@ -251,8 +251,8 @@ The concept consists of the 16 pages in `docs/production-architecture/` (entry: 
 | File (without extension) | Title | Embedded in section |
 |---|---|---|
 | `01-system-context` | System context | [3](system-context.md) |
-| `02-target-overview` | Target architecture, overview | [6.2](target-architecture.md) |
-| `03-target-network` | Target architecture, network | [6.4](target-architecture.md) |
+| `02-target-overview` | Production target architecture, overview | [6.2](target-architecture.md) |
+| `03-target-network` | Production target architecture, network | [6.4](target-architecture.md) |
 | `06-onelake-integration` | Integration via OneLake | [4.1](onelake-integration.md) |
 | `07-agent-365` | Agent 365 and agent identities | [4.2](identity-and-agent-365.md) |
 | `08-monitoring` | Monitoring | [4.3](monitoring.md) |
@@ -272,4 +272,4 @@ Diagrams 04 and 05 showed the rejected Fabric-only variant. They are kept with t
 - [GA and preview status](ga-preview-status.md)
 - [Open points](open-points.md)
 - [Architecture decisions](../decisions/README.md)
-- [Architecture concept of the pilot](../architecture-concept-pms-pilot.md)
+- [Architecture concept of the pilot](../history/architecture-concept-v0.9.md)

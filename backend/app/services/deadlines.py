@@ -1,6 +1,6 @@
 """Deadline handling (concept 4 agent 6 + rule packs). Deadlines run from the awareness date (calendar days).
 
-Deadline guard (MDR Art. 87(6)/(7), docs/api-contract-eval2-mdr87.md section 1). ``set_reporting_deadline`` compares the
+Deadline guard (MDR Art. 87(6)/(7), docs/pilot/api-contract.md section 1). ``set_reporting_deadline`` compares the
 target deadline per jurisdiction with the open reporting deadlines (due date first, then type strictness) and applies it
 according to ``mode``:
 

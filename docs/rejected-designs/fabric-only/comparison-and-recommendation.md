@@ -1,5 +1,7 @@
 # Comparison and recommendation
 
+> **Phase:** Rejected · **Status:** Rejected on 2026-11-27 · **As of:** 2026-11-28
+
 > **Rejected design variant, not part of the production target architecture.** Formerly section 8 of the [production architecture concept](../../production-architecture/README.md), rejected by [ADR-013](../../decisions/ADR-013-azure-sql-as-production-system-of-record.md) on 2026-11-27. Status: concept, not implemented and no longer maintained. As of 2026-11-27; see the [archive overview](README.md).
 
 ## What this page answers
@@ -158,7 +160,7 @@ The agents access data in the same way in both variants. What differs is only th
 
 - [Archive overview: rejected design variant Fabric only](README.md)
 - [ADR-013: Azure SQL stays the system of record in production; Fabric serves analysis](../../decisions/ADR-013-azure-sql-as-production-system-of-record.md)
-- [Target architecture (variant A): Azure SQL as system of record, Fabric for analysis](../../production-architecture/target-architecture.md)
+- [Production target architecture (variant A): Azure SQL as system of record, Fabric for analysis](../../production-architecture/target-architecture.md)
 - [Variant B: Fabric-only solution](variant-b-fabric-only.md)
 - [Sizing, scaling and costs](../../production-architecture/sizing-and-costs.md)
 - [GA and preview status](../../production-architecture/ga-preview-status.md)

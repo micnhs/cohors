@@ -1,5 +1,5 @@
 {
-  "description": "Test-case catalogue for docs/implementation/test-cases.md (fictional data).",
+  "description": "Test-case catalogue for docs/pilot/test-cases.md (fictional data).",
   "generator": "samples/testcases/generate_testcases.py",
   "randomSeed": 20261124,
   "cases": [

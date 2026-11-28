@@ -1,6 +1,6 @@
 # GA and preview status
 
-> Part of the [production architecture concept](README.md) (section 9). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 9
 
 ## What this page answers
 
@@ -307,7 +307,7 @@ For every feature from tables T11 to T13 that has a preview or beta label and th
 ## Related
 
 - [Operations, environments and validation](operations-and-validation.md)
-- [Target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
+- [Production target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
 - [Open points](open-points.md)
 - [Data and identity change concept](data-and-identity-change-concept.md)
 - [Sources, icons and files](sources-and-icons.md)

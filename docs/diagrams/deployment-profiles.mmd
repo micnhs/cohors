@@ -1,5 +1,5 @@
 %% Which deployment profile fits: the path from the goal to Profile L, C, F or H.
-%% Embedded in docs/implementation/deployment-guide.md
+%% Embedded in docs/pilot/installation/README.md
 flowchart TD
   start(["Goal: run Cohors"]) --> q1{"Azure subscription<br/>to deploy into?"}
   q1 -- "no, or just exploring" --> L["Profile L<br/>local stack"]
@@ -11,6 +11,6 @@ flowchart TD
   fix --> pre
   q2 -- "no" --> C["Profile C<br/>Azure core: azd up"]
   C --> q3{"Trend analytics<br/>in Fabric needed?"}
-  q3 -- "yes" --> F["Profile F<br/>Fabric extension"]
+  q3 -- "yes" --> F["Profile F<br/>Fabric add-on"]
   q3 -- "no" --> run["Verify and operate"]
   F --> run

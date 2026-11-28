@@ -1,5 +1,7 @@
 # ADR-003: Mandatory human gates with four-eyes approval
 
+> **Phase:** Pilot (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Which post-market surveillance (PMS) decisions stay with people, and in which role?
@@ -17,7 +19,9 @@ affairs (RA) reviewer, PRRC and quality assurance (QA).
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-19 (human gates in the state machine and PRRC approval) |
+| Phase | Pilot (as built); status in the pilot target and production: [phase register](phase-register.md) |
+| Decided | not recorded |
+| Implemented | 2026-11-19 (human gates in the state machine and PRRC approval) |
 | Last amended | 2026-11-23 (second person for "not reportable" and for relaxing a deadline; explicit resolution of AI dissent; decision E7) |
 | Priority | Must |
 | Decision owner | Project owner |
@@ -33,7 +37,7 @@ need a report, costs work. A lax error, such as judging a serious incident as no
 deadline, can mean a missing or late report under Art. 87. The architecture concept therefore made human gates
 mandatory for reportability, causality, benefit-risk, corrective and preventive actions (CAPA) and FSCA, conclusions
 of the periodic safety update report (PSUR), submission, closing as not reportable and master-data changes, with
-four-eyes approval for FSCA, PSUR and submission ([Architecture concept](../architecture-concept-pms-pilot.md),
+four-eyes approval for FSCA, PSUR and submission ([Architecture concept](../history/architecture-concept-v0.9.md),
 requirement A8).
 
 ## Decision drivers
@@ -43,7 +47,7 @@ requirement A8).
 | D1 | The manufacturer decides reportability and deadline; the PRRC ensures the reporting obligations are met | MDR Art. 87(1), Art. 15(3)(d); ISO 13485 §8.2.3 |
 | D2 | A confident but lax AI proposal must not lead to a missing or late report | MDR Art. 87(3) to (5); measured lax errors, see Evidence |
 | D3 | Review effort fits the deadlines; asking for missing information never pauses them | MDR Art. 87(6), (7) |
-| D4 | Decisions that end or weaken protection, and report approval, need a second person | ISO 13485 §5.5.1 (independence of those who verify); architecture concept A8 |
+| D4 | Decisions that end or weaken protection, and report approval, need a second person | ISO 13485 §5.5.1 (independence of those who verify); concept requirement A8 |
 | D5 | Every human decision is attributable and justified, and recorded with the AI proposal it accepts or overrides | ISO 13485 §4.2.5; [ADR-004](ADR-004-ledger-architecture.md) |
 | D6 | The AI learns only from human decisions, and changes to its rules and examples are controlled | ISO 13485 §4.1.6 (revalidation after changes) |
 
@@ -125,7 +129,7 @@ Further rules:
   whether it was overridden. Corrections feed the learning loop with reason codes.
 
 How precedent candidates become precedents was decided on 23.11.2026 (decision E7, quoted from the
-[API contract](../api-contract-eval2-mdr87.md), §10):
+[API contract](../pilot/api-contract.md), §10):
 
 > "only by QA in the existing path (proposal after case closure, approval under the four-eyes principle); PC4 only
 > after the expert decision on the loss-of-therapy threshold (Eval2 P2 item 5, still open)"
@@ -194,7 +198,7 @@ flowchart LR
 | What it shows | Kind | Where | Date |
 |---|---|---|---|
 | Human gates with their roles; the AI cannot pass them | Code | `backend/app/services/workflow.py` (`HUMAN_GATES`) | 2026-11-19 |
-| Every case ends in medical review; RA decides on reportability; the PRRC releases reports under four eyes, and only then does a report go to the gateway | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), section 1.1 | 2026-11-23 |
+| Every case ends in medical review; RA decides on reportability; the PRRC releases reports under four eyes, and only then does a report go to the gateway | Design document | [Agent overview](../pilot/agents.md), section 1.1 | 2026-11-23 |
 | Approval only by the PRRC, not by the author or last editor; incomplete report only with acknowledgement | Code | `backend/app/services/submissions.py` (`approve_report`) | 2026-11-19; acknowledgement 2026-11-23 |
 | "Not reportable" and deadline relaxation need a second person | Code | `backend/app/services/reviews.py` | 2026-11-23 |
 | Report author cannot approve their own report | Test | `backend/tests/test_samples.py::test_four_eyes_prrc_author_cannot_self_approve` | 2026-11-19 |
@@ -205,7 +209,7 @@ flowchart LR
 | Precedents need QA approval by a second person | Test | `backend/tests/test_learning.py::test_precedent_four_eyes_and_two_stage_reconciliation` | 2026-11-21 |
 | The user interface blocks self-approval | Test | `frontend/src/test/reviewFlows.test.tsx` | 2026-11-19 |
 | 4 lax reportability errors in 86 cases; the verifier was stricter in all 4; undirected dissent 2 of 30 against 3 of 56 | Measurement (measured) | [Test results](../evaluation/test-results.md#28-dissent-and-human-review-effort); evaluation round 2, two repeated runs over 43 signals, pilot deployment of 2026-11-21 | 2026-11-21 |
-| Decision E7 and the provisional rules E1 to E8 | Decision record | [API contract](../api-contract-eval2-mdr87.md), §10 | 2026-11-23 |
+| Decision E7 and the provisional rules E1 to E8 | Decision record | [API contract](../pilot/api-contract.md), §10 | 2026-11-23 |
 
 ## Revisit when
 
@@ -233,5 +237,5 @@ flowchart LR
 - [ADR-002: Orchestration](ADR-002-orchestration.md), [ADR-007: Deadline clock](ADR-007-deadline-clock.md),
   [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md),
   [ADR-010: Evaluation gate](ADR-010-model-selection-and-eval-gate.md)
-- [Regulatory requirements](../regulatory-requirements.md)
-- [Learning loop and precedents](../learning-loop-precedents.md)
+- [Compliance traceability](../pilot/compliance-traceability.md)
+- [Learning loop and precedents](../pilot/learning-loop.md)

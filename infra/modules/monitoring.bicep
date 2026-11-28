@@ -2,7 +2,7 @@ param location string
 param tags object
 param logAnalyticsName string
 param applicationInsightsName string
-@description('Log retention in days (pilot). The workspace holds logs, telemetry and audit events (incl. SQL auditing), not the PMS records; retention under Art. 10(8) MDR is not covered by these templates (see docs/architecture/security-and-compliance.md, Before production).')
+@description('Log retention in days (pilot). The workspace holds logs, telemetry and audit events (incl. SQL auditing), not the PMS records; retention under Art. 10(8) MDR is not covered by these templates (see docs/pilot/architecture/security-and-compliance.md, Before production).')
 param retentionInDays int = 90
 
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {

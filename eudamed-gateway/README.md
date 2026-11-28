@@ -11,8 +11,8 @@ complete **EUDAMED access point simulator** with fault injection.
 > (see "Deviations").
 
 Described in detail: channels, status model, error handling, simulator and migration checklist in
-[EUDAMED gateway](../docs/implementation/eudamed-gateway.md); registration, certificates and M2M access in
-[EUDAMED registration and certificates](../docs/implementation/eudamed-registration.md).
+[EUDAMED gateway](../docs/pilot/eudamed-gateway.md); registration, certificates and M2M access in
+[EUDAMED registration and certificates](../docs/pilot/eudamed-registration.md).
 
 ## Architecture
 

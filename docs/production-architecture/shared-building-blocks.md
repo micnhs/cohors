@@ -1,14 +1,14 @@
 # Shared building blocks
 
-> Part of the [production architecture concept](README.md) (section 4). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 4
 
 ## What this page answers
 
-- Which building blocks and services does the target architecture use around its data layer?
+- Which building blocks and services does the production target architecture use around its data layer?
 - Which task does each shared building block perform?
 - How are keys, certificates and secrets managed, and why is there no separate HSM?
 
-The building blocks in this section surround the data layer of the target architecture. The data layer itself (system of record, tamper evidence, connection of the SoR to OneLake, disaster recovery and network of the data layer) is described in [section 6](target-architecture.md).
+The building blocks in this section surround the data layer of the production target architecture. The data layer itself (system of record, tamper evidence, connection of the SoR to OneLake, disaster recovery and network of the data layer) is described in [section 6](target-architecture.md).
 
 | Building block | Service and design | Task |
 |---|---|---|

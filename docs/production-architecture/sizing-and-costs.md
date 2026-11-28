@@ -1,13 +1,13 @@
 # Sizing, scaling and costs
 
-> Part of the [production architecture concept](README.md) (section 5). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 5
 
 ## What this page answers
 
 - Which load assumptions drive the sizing, and how many worker replicas does the peak hour need?
 - Which model quotas do the agents need, and what do tokens and models cost per year?
 - How does storage grow over the retention period, and where are the limits of the system of record and of Azure AI Search?
-- What does the target architecture cost per month at list prices, and what is not priced in?
+- What does the production target architecture cost per month at list prices, and what is not priced in?
 
 The sizing implements assumptions A1, A2 and A6 to A10 from [section 1.3](requirements-and-assumptions.md). Every signal counts as a case that the agents assess in full [assumption, upper bound]; duplicates and non-cases that are sorted out beforehand reduce load and costs. Operation runs around the clock ([section 2.2](requirements-and-assumptions.md)); a month has 730 hours. Values from the pilot are labelled [pilot measurement] (evaluation round 2, runs r7 and r8 of 2026-11-21, 86 cases). The load test is described in [section 4.6](operations-and-validation.md).
 
@@ -286,7 +286,7 @@ Peak hour 405 cases = 6.75 cases/min. p95 factor 1.2478 (72,602 / 58,182 tokens 
 |---:|---:|---:|---:|
 | 34,107.13 | 30,876.58 | 36,626.48 | 33,395.94 |
 
-Costs did not decide the choice of the target architecture ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)); the cost comparison with the rejected design variant is archived ([extracts](../rejected-designs/fabric-only/extracts.md#sizing-totals-per-variant)).
+Costs did not decide the choice of the production target architecture ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)); the cost comparison with the rejected design variant is archived ([extracts](../rejected-designs/fabric-only/extracts.md#sizing-totals-per-variant)).
 
 **Data MCP ([section 12.15](data-and-identity-change-concept.md)).** The Data MCP runs in its own Container Apps environment with three nodes of the Dedicated D4 workload profile [assumption]. List prices from the Azure Retail Prices API, retrieved 2026-11-26 21:58; region Sweden Central; EUR; product Azure Container Apps, SKU Dedicated; 730 operating hours per month:
 
@@ -361,5 +361,5 @@ Old Hyperscale storage meter for comparison: SQL Database SingleDB Hyperscale - 
 
 - [Requirements and assumptions](requirements-and-assumptions.md)
 - [Operations, environments and validation](operations-and-validation.md)
-- [Target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
-- [Cost model of the pilot](../implementation/cost-model.md)
+- [Production target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
+- [Cost model of the pilot](../pilot/installation/cost-model.md)

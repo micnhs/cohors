@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Cohors – PMS prototype API",
-    "description": "Cohors – post-market surveillance prototype for class III implants (EU/IE/GB/NI), see docs/architecture-concept-pms-pilot.md.",
+    "description": "Cohors – post-market surveillance prototype for class III implants (EU/IE/GB/NI), see docs/pilot/README.md.",
     "version": "0.2.0"
   },
   "paths": {

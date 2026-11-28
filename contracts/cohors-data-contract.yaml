@@ -13,14 +13,14 @@
 # Trust tiers, data owners and target entities are proposals until open items O81 and O84 are closed.
 # Open items (O77-O88, O106) and decision items (DI1-DI8, DI13) are defined in the production change concept
 # (docs/production-architecture/data-and-identity-change-concept.md).
-# Background: docs/decisions/ADR-012-one-metrics-engine-in-gold.md and docs/pilot-change-plan-data-and-identity.md.
+# Background: docs/decisions/ADR-012-one-metrics-engine-in-gold.md and docs/pilot-target/change-plan-data-and-identity.md.
 # Explanation of the structure: contracts/README.md.
 
 contract:
   name: cohors-data-contract
-  version: 1.0.1
+  version: 1.0.2
   status: draft
-  date: "2026-11-27"
+  date: "2026-11-28"
   decision_owner: Michael Niehues
   decisions: [DI2, DI3, DI5, DI6, DI13]
   open_items: [O81, O84, O106]
@@ -54,7 +54,7 @@ contract:
     - backend/app/models.py
     - backend/app/seed_data/imdrf_codes.json
     - extensions/plm/ontology/README.md
-    - docs/fabric-access-layer-plm-erp.md
+    - docs/extensions/plm-erp-access-layer.md
 
 trust_tiers:
   default: T2
@@ -85,13 +85,13 @@ trust_tiers:
       examples: [incident report, attachment, literature, QMS complaint description]
       check: >-
         Prompt Shields plus spotlighting, as in the production concept. The pilot has neither yet
-        (docs/architecture/security-and-compliance.md).
+        (docs/pilot/architecture/security-and-compliance.md).
       on_hit: AI_FAILED and manual assessment.
   data_mcp: >-
     The Data MCP returns T1 fields only on explicit request and only if the agent role allows it. The worker checks the
     free text from its function tools, and the Data MCP checks the free text in its own results, in both stages, each
     with Prompt Shields and spotlighting. API Management is not the check point. No agent role receives T2 fields
-    through the Data MCP in contract 1.0.1 [assumption].
+    through the Data MCP in contract 1.0.2 [assumption].
 
 # Satellite data reaches agents only through Gold. The Data MCP reads Gold only, and in stage 1 every Data MCP call
 # goes through the worker. Whether agents may use MCP servers directly or only through the worker, also for live
@@ -377,7 +377,7 @@ entities:
     fields:
       case_id: {type: string, tier: T0}
       case_number: {type: string, tier: T0}
-      status: {type: string, tier: T0, note: "Workflow status; values are not enumerated in contract 1.0.1."}
+      status: {type: string, tier: T0, note: "Workflow status; values are not enumerated in contract 1.0.2."}
       device_id: {type: string, tier: T0}
       lot_id: {type: string, tier: T0}
       device_family: {type: string, tier: T0}
@@ -386,7 +386,7 @@ entities:
       event_date: {type: datetime, tier: T0}
       awareness_date: {type: datetime, tier: T0}
       closed_at: {type: datetime, tier: T0}
-      final_category: {type: string, tier: T0, note: "Category of the human decision; values are not enumerated in contract 1.0.1."}
+      final_category: {type: string, tier: T0, note: "Category of the human decision; values are not enumerated in contract 1.0.2."}
       is_reportable: {type: int64, tier: T0}
       ai_overridden: {type: int64, tier: T0}
       signal_to_decision_hours: {type: double, tier: T0}
@@ -841,9 +841,9 @@ relationships:
     min_similarity: 0.80
     filter: >-
       Applied on read: links below the threshold are not shown and not counted; the stored agent output stays unchanged
-      (decided on 2026-11-23 in API contract v1.6, docs/api-contract-eval2-mdr87.md section 6, CORRELATION_SIMILARITY_THRESHOLD).
+      (decided on 2026-11-23 in API contract v1.6, docs/pilot/api-contract.md section 6, CORRELATION_SIMILARITY_THRESHOLD).
     traversable_by_data_mcp: false
-    note: Not traversable through the Data MCP in contract 1.0.1 [assumption].
+    note: Not traversable through the Data MCP in contract 1.0.2 [assumption].
 
 dimensions:
   imdrf_code:
@@ -975,7 +975,7 @@ metrics:
         counts as open or only flags the case is O106.
 
 data_mcp:
-  status: Target. Proof of concept in stage 1 (through the worker), see docs/pilot-change-plan-data-and-identity.md.
+  status: Target. Proof of concept in stage 1 (through the worker), see docs/pilot-target/change-plan-data-and-identity.md.
   hosting: Azure Container Apps with internal ingress in its own delegated subnet.
   reads: >-
     Gold only, through the SQL analytics endpoint. The server builds parameterized queries; the model never sends

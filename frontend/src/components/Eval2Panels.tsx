@@ -1,5 +1,5 @@
 /**
- * Eval2/MDR-Bausteine gemäß Backend-Vertrag v1 (docs/api-contract-eval2-mdr87.md, Typen in api/eval2Types.ts).
+ * Eval2/MDR-Bausteine gemäß Backend-Vertrag v1 (docs/pilot/api-contract.md, Typen in api/eval2Types.ts).
  * Die Bausteine rendern nur, wenn das Backend die Felder liefert. Fachregeln (Dissens-Richtung, Schutzfristen,
  * Pflichtangaben, Vollständigkeit) rechnet ausschließlich das Backend; Pflicht und Aktionen kommen aus Backend-Flags.
  * Grundsatz: Fehlende Angaben halten die Meldefrist weder an noch verschieben sie sie.

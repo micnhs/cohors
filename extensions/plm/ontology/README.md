@@ -2,7 +2,7 @@
 
 > **Status:** Draft only.
 > - None of this is bound to the live ontology `PmsOntology`.
-> - This draft does not change `fabric/**`. Core decides on and carries out the adoption, after Phase 2 of the [planned extension](../../../docs/fabric-access-layer-plm-erp.md).
+> - This draft does not change `fabric/**`. The adoption is decided and carried out after phase 2 of the [planned extension](../../../docs/extensions/plm-erp-access-layer.md).
 > - Data basis: the **synthetic** landing zone in [`../landing_zone_out/`](../landing_zone_out/).
 
 ## 1. Goal
@@ -94,7 +94,7 @@ Expectation with the synthetic data. The tests in `../tests/` check the same at 
 
 ## 6. Guardrails
 
-- **Verifier without PLM:** `medical_verifier` gets neither ontology nor PLM access. Isolation is a target requirement here; Core is responsible for the technical enforcement via the tool scope (see [agent overview §3.5](../../../docs/ai-agents-tasks-methods-data-basis.md#35-microsoft-fabric-ontology-semantic-model-data-agent-optional)).
+- **Verifier without PLM:** `medical_verifier` gets neither ontology nor PLM access. Isolation is a target requirement here; the backend enforces it with the tool allowlist per agent (see [agent overview §3.5](../../../docs/pilot/agents.md#35-microsoft-fabric-ontology-semantic-model-data-agent-optional)).
 - **Snapshot in SQL:** If PLM evidence feeds into a case decision, the backend stores it in SQL as a snapshot with source ID, revision, `source_modified_at` and retrieval time (ISO 13485 §4.2.5, MDR Art. 10(13)). The ontology is **not** the place of record.
 - **No deadline dependency:** Deadline Watch and deadline calculation never use PLM/Fabric.
 - **IP protection:** Drawings and documents are only referenced (`drawing_ref`, `doc_ref_id`); there are no file contents in the landing zone.

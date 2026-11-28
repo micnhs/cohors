@@ -5,7 +5,7 @@ Every source implements ``search(client, query, since, max_results) -> list[reco
 abstract, url, open_access, raw (bytes), content_type`` – ``raw`` is the original API record (stored as the source
 document of the hit, so the reviewer sees what the API returned).
 
-Terms of use (checked; see docs/connectors-fsn-eudamed-literature.md):
+Terms of use (checked; see docs/pilot/connectors.md):
 * PubMed / NCBI E-utilities: max. 3 requests/s without, 10/s with ``api_key``; ``tool`` and ``email`` parameters;
   abstracts may be subject to publisher copyright (internal PMS use, attribution "Source: PubMed/NLM").
 * Europe PMC REST: free; open-access full text only for the OA subset (licence per article, attribution).

@@ -1,6 +1,6 @@
 # System context
 
-> Part of the [production architecture concept](README.md) (section 3). Status: concept, not implemented. As of 2026-11-25.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 3
 
 ## What this page answers
 
@@ -35,5 +35,5 @@ Cohors runs as a production system in an EU region around the clock. Business un
 - [Integration via OneLake](onelake-integration.md)
 - [Agent 365 and agent identities](identity-and-agent-365.md)
 - [EUDAMED integration](eudamed-integration.md)
-- [System overview of the pilot](../architecture/system-overview.md)
-- [Architecture concept of the pilot](../architecture-concept-pms-pilot.md)
+- [System overview of the pilot](../pilot/architecture/system-overview.md)
+- [Architecture concept of the pilot](../history/architecture-concept-v0.9.md)

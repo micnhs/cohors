@@ -388,7 +388,7 @@ def case_summary(db: Session, c: Case) -> dict:
 
 
 def _deadline_protection(db: Session, c: Case, user=None) -> dict:
-    """``CaseDetail.deadlineProtection`` (API contract docs/api-contract-eval2-mdr87.md section 1.3)."""
+    """``CaseDetail.deadlineProtection`` (API contract docs/pilot/api-contract.md section 1.3)."""
     from .i18n import user_names
 
     proposal = c.proposal or {}

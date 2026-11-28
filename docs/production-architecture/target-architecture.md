@@ -1,29 +1,29 @@
-# Target architecture: Azure SQL as system of record, Fabric for analysis
+# Production target architecture: Azure SQL as system of record, Fabric for analysis
 
-> Part of the [production architecture concept](README.md) (section 6). Status: concept, not implemented. As of 2026-11-28.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 6
 
 ## What this page answers
 
-- How is the target architecture built, and which data flows connect the portal, the system of record, the agents, EUDAMED and Fabric?
-- How does the target architecture make PMS records tamper-evident?
+- How is the production target architecture built, and which data flows connect the portal, the system of record, the agents, EUDAMED and Fabric?
+- How does the production target architecture make PMS records tamper-evident?
 - How do deadline alarms stay on time when the system of record or the primary region fails, and how does the switchover to the secondary region work?
-- How does the target architecture scale, and which risks remain?
+- How does the production target architecture scale, and which risks remain?
 - How do the agents access data, and which conditions must be met before go-live?
 
 ## 6.1 Scope and principles
 
-The target architecture builds out option 1 of [ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) for production: Azure SQL is the system of record, Fabric serves analysis ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)). SQL Ledger provides the tamper evidence ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md)).
+The production target architecture builds out option 1 of [ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) for production: Azure SQL is the system of record, Fabric serves analysis ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)). SQL Ledger provides the tamper evidence ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md)).
 
 - **System of record.** Azure SQL Database Hyperscale holds the case file, deadline clock, outbox, audit and alarm log. Only the core services of the application (portal and API, case worker, deadline watch, relay and gateway) may write to it, never an agent.
 - **Agents deliver, the worker takes over.** Agents return structured results; the case worker validates them against the JSON schema and writes them to the SoR ([ADR-002](../decisions/ADR-002-orchestration.md)).
 - **Fabric only reads (ADR-005, D4 and D5).** A pseudonymised analysis schema is mirrored (section 6.6); nothing writes back from Fabric to the SoR. If Fabric fails, case processing continues, with the data as-of time labelled.
-- **One active region.** The SoR has exactly one writable primary replica. The target architecture therefore works active-passive: the secondary region holds the replicas, a standby environment and the secondary delivery of the deadline alarms (section 6.5).
+- **One active region.** The SoR has exactly one writable primary replica. The production target architecture therefore works active-passive: the secondary region holds the replicas, a standby environment and the secondary delivery of the deadline alarms (section 6.5).
 
 ## 6.2 Architecture and data flows
 
-![Target architecture, overview with data flows 1 to 11: Application Gateway with WAF and portal, system of record in Azure SQL Database Hyperscale, case worker with the Data MCP in stage 1 (called only by the worker, reads only Gold), agents behind API Management, deadline watch, EUDAMED gateway and mirroring to Fabric; flow 4 splits into the decision track (context snapshot with SHA-256) and the investigation track (Gold, read only, through the Data MCP)](diagrams/02-target-overview.png)
+![Production target architecture, overview with data flows 1 to 11: Application Gateway with WAF and portal, system of record in Azure SQL Database Hyperscale, case worker with the Data MCP in stage 1 (called only by the worker, reads only Gold), agents behind API Management, deadline watch, EUDAMED gateway and mirroring to Fabric; flow 4 splits into the decision track (context snapshot with SHA-256) and the investigation track (Gold, read only, through the Data MCP)](diagrams/02-target-overview.png)
 
-*Diagram 02 – Target architecture, overview with data flows 1 to 11; flow 4 comprises the decision track and the investigation track through the Data MCP (stage 1). Source: [02-target-overview.drawio](diagrams/02-target-overview.drawio), [SVG](diagrams/02-target-overview.svg).*
+*Diagram 02 – Production target architecture, overview with data flows 1 to 11; flow 4 comprises the decision track and the investigation track through the Data MCP (stage 1). Source: [02-target-overview.drawio](diagrams/02-target-overview.drawio), [SVG](diagrams/02-target-overview.svg).*
 
 | No. | Flow | Content |
 |---|---|---|
@@ -43,7 +43,7 @@ PLM, ERP and satellite systems deliver to OneLake via mirroring, shortcuts and p
 
 ## 6.3 Tamper evidence
 
-[ADR-004](../decisions/ADR-004-ledger-architecture.md) requires tamper-evident PMS records. The target architecture protects them in three layers, with SQL Ledger in the database ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md)):
+[ADR-004](../decisions/ADR-004-ledger-architecture.md) requires tamper-evident PMS records. The production target architecture protects them in three layers, with SQL Ledger in the database ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md)):
 
 | Layer | Mechanism | Verification |
 |---|---|---|
@@ -54,16 +54,16 @@ PLM, ERP and satellite systems deliver to OneLake via mirroring, shortcuts and p
 - **Signing key [assumption].** Each region signs with its own key; verification knows the public keys of both regions. Learn recommends performing public-key operations such as verification locally; verification is therefore done against the archived public keys, not via Key Vault. The key is rotated annually; an old version is deactivated only once its public key is in WORM storage. In the event of compromise, runbook 5 applies ([section 4.6](operations-and-validation.md)): the chain heads since the suspected time, if in doubt since the key was created, are checked against WORM storage and the ledger digests and re-signed with the new key; the new signatures are additionally stored in WORM storage.
 - **Check fails.** Runbook 10 and immediate notification of RA/PRRC; the deadlines keep running.
 - **Failover and restore.** Geo-replication is asynchronous. According to Learn, data not yet replicated are lost after a geographic failover, and the ledger issues automatic digests only for data already replicated to the geo-secondary, so that no digest refers to data that can be lost. According to Learn, both servers of the failover group write to the same digest path; both managed identities need Storage Blob Data Contributor for this. A restore creates a new incarnation of the database; according to Learn, the digests of every incarnation are kept, and the verification uses all relevant digests across the incarnations.
-- **Azure Confidential Ledger only after approval.** According to Learn, Azure Confidential Ledger can be the storage location of the digests, and the location can be changed during the lifecycle of the ledger tables, for example from immutable storage to Azure Confidential Ledger. The Learn pages on Azure Confidential Ledger and on Private Link checked on 2026-11-28 name no Private Link for the service. The target architecture therefore uses it only if the security organisation approves access to its public endpoint (O41); the digests then go there. Until then, they stay in the immutable storage ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md), item 2).
+- **Azure Confidential Ledger only after approval.** According to Learn, Azure Confidential Ledger can be the storage location of the digests, and the location can be changed during the lifecycle of the ledger tables, for example from immutable storage to Azure Confidential Ledger. The Learn pages on Azure Confidential Ledger and on Private Link checked on 2026-11-28 name no Private Link for the service. The production target architecture therefore uses it only if the security organisation approves access to its public endpoint (O41); the digests then go there. Until then, they stay in the immutable storage ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md), item 2).
 - **Digest storage and verification.** A check job inspects `digest_locations`, as Learn recommends, and confirms that no privileged user has moved the digest storage to a location without a configured and locked immutability policy. Alerts fire on failed digest uploads and when the number of successful uploads drops to zero, because Learn does not count explicitly disabled uploads as failures. According to Learn, the verification recomputes the hashes of all rows, is resource-intensive for databases with large amounts of data and can be restricted to individual ledger tables or a subset. A rotating verification plan therefore checks the ledger tables in turn, outside peak load or in a maintenance window. The verification after every failover and every restore stays ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md), item 4).
 - **Deletability [assumption].** According to Learn, the history of ledger tables cannot be deleted. Free texts with personal data are therefore kept outside the ledger tables in normal or temporal tables; the ledger contains only their hashes. Deletions after the retention period expires affect only these tables.
 - **Fallback.** If the acceptance test does not confirm the ledger on Hyperscale (section 6.9), the hash chain carries the evidence alone: signed chain heads in WORM storage, anchored in Azure Confidential Ledger only after the approval (O41). The daily check then recomputes the chain from the event rows outside peak load, every chain link contains a hash of the current state of the case file, and the audit raises alerts on disabled triggers, ALTER and TRUNCATE. An anchor job for Azure Confidential Ledger is idempotent and uses the default flow: the ledger returns the transaction ID at once, and the job polls its status until it is Committed. ADR-013 and ADR-014 are then revisited ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md), items 3 and 5).
 
 ## 6.4 Network
 
-![Target architecture, network: hub-and-spoke per region with VNet Gateway, Azure Firewall Premium and Azure Bastion in the hub, Application Gateway with WAF as the only public entry point, and application, agent and data services behind Private Endpoints in the spoke; the Data MCP has its own subnet snet-aca-mcp, receives tool calls from the case worker, reaches Prompt Shields through API Management and reads Gold over the Private Endpoints and Workspace Private Link; both regions built the same way](diagrams/03-target-network.png)
+![Production target architecture, network: hub-and-spoke per region with VNet Gateway, Azure Firewall Premium and Azure Bastion in the hub, Application Gateway with WAF as the only public entry point, and application, agent and data services behind Private Endpoints in the spoke; the Data MCP has its own subnet snet-aca-mcp, receives tool calls from the case worker, reaches Prompt Shields through API Management and reads Gold over the Private Endpoints and Workspace Private Link; both regions built the same way](diagrams/03-target-network.png)
 
-*Diagram 03 – Target architecture, network with the Data MCP in its own subnet; both regions are built the same way. Source: [03-target-network.drawio](diagrams/03-target-network.drawio), [SVG](diagrams/03-target-network.svg).*
+*Diagram 03 – Production target architecture, network with the Data MCP in its own subnet; both regions are built the same way. Source: [03-target-network.drawio](diagrams/03-target-network.drawio), [SVG](diagrams/03-target-network.svg).*
 
 - **Hub-and-spoke per region.** The hub contains the VNet Gateway for ExpressRoute and VPN, Azure Firewall Premium, DNS Private Resolver, Azure Bastion (administration only via PIM) and DDoS protection. The spoke has one subnet each for Application Gateway, API Management, Container Apps, the Data MCP (`snet-aca-mcp`: its own Container Apps environment with internal ingress only, delegated to Container Apps; [section 12.3](data-and-identity-change-concept.md)), the Agent Service (own VNet, delegated), Private Endpoints and the VNet Data Gateway. The address ranges come from the landing zone.
 - **Ingress.** Application Gateway with WAF is the only public entry point. Business units reach the portal via ExpressRoute and a private listener (A12). API Management Premium v2 is injected into the VNet.
@@ -74,7 +74,7 @@ PLM, ERP and satellite systems deliver to OneLake via mirroring, shortcuts and p
   - **"Integration":** Mirrored Database, Lakehouses, Notebooks, Pipelines, Copy Jobs and Dataflow Gen2 (CI/CD); Workspace Private Link (GA†) with restricted inbound access and Outbound Access Protection (GA†). According to Learn, dataflows under Workspace Private Link need a connection via the VNet Data Gateway, also for the destination (as of 2026-11-24).
   - **"Analytics":** semantic model, reports and Data Agent. According to Learn, semantic models and reports do not support Workspace Private Link. This workspace therefore has no Workspace Private Link and contains only pseudonymised or aggregated Gold data; access only with Entra ID and Conditional Access. The semantic model uses Direct Lake on OneLake and reads Gold of the "Integration" workspace through a shortcut; whether this works under Workspace Private Link of the "Integration" workspace is [open] (O79, replaces O28; [section 12.6](data-and-identity-change-concept.md)).
   - **"Operations":** Eventstream and Eventhouse for capacity events, operational data only, without Workspace Private Link and without Outbound Access Protection ([section 4.3](monitoring.md)).
-- **Further Fabric points.** Trusted Workspace Access (GA) reaches ADLS accounts behind a firewall. NSP and the autoscaling of the gateway are in preview and are not used. According to Learn, Workspace Private Link does not protect the admin APIs; they are secured via Conditional Access and PIM [assumption]. Deployment Pipelines are not supported under Workspace Private Link; deployment is done via the Git integration and fabric-cicd [assumption]. An On-premises Data Gateway is possible because the target architecture does not require tenant-level Private Link; it serves only local data stores ([section 4.1](onelake-integration.md)).
+- **Further Fabric points.** Trusted Workspace Access (GA) reaches ADLS accounts behind a firewall. NSP and the autoscaling of the gateway are in preview and are not used. According to Learn, Workspace Private Link does not protect the admin APIs; they are secured via Conditional Access and PIM [assumption]. Deployment Pipelines are not supported under Workspace Private Link; deployment is done via the Git integration and fabric-cicd [assumption]. An On-premises Data Gateway is possible because the production target architecture does not require tenant-level Private Link; it serves only local data stores ([section 4.1](onelake-integration.md)).
 - **Global services.** Entra, Microsoft 365 and Agent 365 are global services; they are reached via the firewall.
 
 ## 6.5 Disaster recovery, region outage and deadlines
@@ -206,7 +206,7 @@ The secondary delivery raises alarms throughout the entire switchover; RA/PRRC a
 
 **Review.** The architecture board reviews ADR-013 and ADR-014 every six months [assumption] and whenever one of their revisit triggers occurs, among them Microsoft Learn listing ledger tables as supported in SQL database in Fabric, or the failover capabilities of SQL database in Fabric improving for this scenario ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md), "Revisit when"). The approval of the public endpoint of Azure Confidential Ledger (O41) changes only the storage location of the digests (section 6.3), not the decision.
 
-**Decided separately.** The costs did not decide ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)); the costs of the target architecture are in [section 5.7](sizing-and-costs.md). The region (A3), the operating location of the access point ([section 4.5](eudamed-integration.md)) and the licence requirements for Agent 365 ([section 4.2](identity-and-agent-365.md)) are decided separately.
+**Decided separately.** The costs did not decide ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)); the costs of the production target architecture are in [section 5.7](sizing-and-costs.md). The region (A3), the operating location of the access point ([section 4.5](eudamed-integration.md)) and the licence requirements for Agent 365 ([section 4.2](identity-and-agent-365.md)) are decided separately.
 
 **Rejected design variant.** ADR-013 rejected the design with SQL database in Fabric as the system of record (option 2 of ADR-005). Its description, the comparison and the migration path are archived [separately](../rejected-designs/fabric-only/README.md) and are no longer maintained.
 
@@ -232,5 +232,5 @@ The secondary delivery raises alarms throughout the entire switchover; RA/PRRC a
 - [Shared building blocks](shared-building-blocks.md)
 - [Sizing, scaling and costs](sizing-and-costs.md)
 - [Operations, environments and validation](operations-and-validation.md)
-- [Data architecture of the pilot](../architecture/data-architecture.md)
+- [Data architecture of the pilot](../pilot/architecture/data-architecture.md)
 - [Archive of the rejected design variant](../rejected-designs/fabric-only/README.md)

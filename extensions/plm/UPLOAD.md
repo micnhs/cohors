@@ -1,6 +1,6 @@
-# Upload of the synthetic PLM landing zone – quick guide for Infra
+# Upload of the synthetic PLM landing zone – quick guide for the platform team
 
-> **Synthetic test data.** The upload is performed by **Infra**.
+> **Synthetic test data.** The upload is performed by the **platform team**.
 >
 > Prerequisites:
 > - The pilot workspace is in place.
@@ -12,8 +12,8 @@
 
 | Check | Evidence |
 |---|---|
-| Fabric proof green | Log of `setup_fabric.py` with passed gates (see `docs/Installation.md` §4) |
-| Capacity is running | No upload at the weekend: the F2 capacity is paused Fri 20:00 – Mon 06:00 (`docs/Installation.md` §6.1). |
+| Fabric proof green | Log of `setup_fabric.py` with passed gates (see `docs/pilot/installation/README.md`, profile F) |
+| Capacity is running | No upload at the weekend: the F2 capacity is paused Fri 20:00 – Mon 06:00 (`docs/pilot/installation/operations.md`, Fabric capacity pause). |
 | Separate item | There is a **new** item "Mirrored Database" with Open Mirroring (proposal: `PlmSimulation`), separate from the SQL mirroring `mdb_pms_sql`. |
 | Permissions | The executing account or identity has the workspace role **Contributor** or higher (write access to the item). |
 | Tools | `pip install azure-identity azure-storage-file-datalake`, `az login` to the pilot tenant |

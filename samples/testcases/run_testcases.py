@@ -31,7 +31,7 @@ MED, MED2, RA, RA2, PRRC = "dr.mueller", "dr.fischer", "s.schmidt", "j.keller", 
 # resent without editing the report (needs the gateway build with incomplete-MIR pre-check and NACK retry)
 VARIANT: str = "default"
 SIM_ADMIN_HINT = ("simulator admin API answered 404 - start the gateway with SIM_ADMIN_ENABLED=true "
-                  "(see docs/implementation/deployment-guide.md#eudamed-mailbox-page-for-demos)")
+                  "(see docs/pilot/installation/README.md#eudamed-mailbox-page-for-demos)")
 
 
 class Http:

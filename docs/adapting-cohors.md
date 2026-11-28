@@ -1,5 +1,7 @@
 # Adapting Cohors
 
+> **Phase:** all · **Status:** varies by phase · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Which parts of Cohors stay when you carry it to another manufacturer, device type or market, and which four things you swap.
@@ -7,7 +9,7 @@
 - How to add a jurisdiction, and what a production reporting channel needs.
 - How the same patterns could carry other reporting duties with hard deadlines (outlook only).
 
-This page is for the architect or developer who moves Cohors into another post-market surveillance context. It serves the manufacturer's [PMS system](glossary.md#pms-system) (MDR Art. 83 and Annex III) and its [vigilance](glossary.md#vigilance) duties (Art. 87 to 92). Each swap point below changes how Cohors classifies, times or routes a report. Regulatory affairs (RA) and the [person responsible for regulatory compliance (PRRC)](glossary.md#person-responsible-for-regulatory-compliance-prrc) (Art. 15) should therefore approve every change through the change control of the [quality management system (QMS)](glossary.md#quality-management-system-qms); see [Roles and responsibilities](post-market-surveillance.md#roles-and-responsibilities). The obligations behind each mechanism are in [Regulatory requirements](regulatory-requirements.md); sources with retrieval dates are in [References](references.md).
+This page is for the architect or developer who moves Cohors into another post-market surveillance context. It serves the manufacturer's [PMS system](glossary.md#pms-system) (MDR Art. 83 and Annex III) and its [vigilance](glossary.md#vigilance) duties (Art. 87 to 92). Each swap point below changes how Cohors classifies, times or routes a report. Regulatory affairs (RA) and the [person responsible for regulatory compliance (PRRC)](glossary.md#person-responsible-for-regulatory-compliance-prrc) (Art. 15) should therefore approve every change through the change control of the [quality management system (QMS)](glossary.md#quality-management-system-qms); see [Roles and responsibilities](case-study/README.md#roles-and-responsibilities). The obligations behind each mechanism are in [Compliance traceability](pilot/compliance-traceability.md); sources with retrieval dates are in [References](references.md).
 
 > [!IMPORTANT]
 > Cohors is a prototype. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
@@ -18,18 +20,18 @@ Cohors keeps what the law fixes per market in data, and what every PMS context n
 
 ### Patterns that stay
 
-The first five patterns put principles 2 to 5 of the [design principles](architecture/system-overview.md#design-principles) into practice; the last three are implementation practices from building Cohors.
+The first five patterns put principles 2 to 5 of the [design principles](pilot/architecture/system-overview.md#design-principles) into practice; the last three are implementation practices from building Cohors.
 
 | Pattern | What it does | Where it is described |
 |---|---|---|
-| Deadline clock | The core, not an agent, computes each reporting deadline from the [awareness date](glossary.md#awareness-date) and the rule pack, escalates and records every change. A [protective deadline](glossary.md#protective-deadline) holds the shortest indicated period until a person decides. | [Deadline clock](architecture/agent-orchestration.md#deadline-clock) |
-| Propose, blind-verify, approve | An agent proposes, a [blinded verifier](glossary.md#blinded-verifier) assesses the same case without the first assessment, and a person approves. The [evaluation](evaluation/test-results.md) found 4 too-lax reportability classifications, which is why the human gate stays. | [Isolation and the blinded verifier](architecture/agent-orchestration.md#isolation-and-the-blinded-verifier) |
-| Ledger | An append-only record of signals, proposals, decisions, deadlines and submissions, linked by a [hash chain](glossary.md#hash-chain). | [Ledger](architecture/data-architecture.md#ledger) |
-| Governed learning | Human decisions become precedents, [change proposals](glossary.md#change-proposal-and-learned-rule) and [gold-set](glossary.md#gold-set) cases; a change reaches production only through the [eval gate](glossary.md#eval-gate). In the [evaluation](evaluation/test-results.md), correlated case pairs reached a precision of 27.3 %; most false pairs were similar-case links with a score below 0.80. Cohors therefore hides similar-case links below that score and does not count them as similar incidents in the MIR ([`correlation_links.py`](../backend/app/services/correlation_links.py); threshold in [`config.py`](../backend/app/config.py) l. 67). | [Learning loop](architecture/data-architecture.md#learning-loop) |
-| Analytics with SQL fallback | Statistics run on the SQL database and, with the [Fabric add-on](glossary.md#fabric-add-on), on OneLake. [`calc_source`](glossary.md#calc_source) records which path computed a figure; on a pilot deployment, the dashboard figures switched between `fabric` and `sql_fallback` with the capacity ([Test results §5.2](evaluation/test-results.md#52-analytics-path-on-the-deployed-pilot)). | [Analytics layer](architecture/data-architecture.md#analytics-layer-fabric-and-onelake) |
+| Deadline clock | The core, not an agent, computes each reporting deadline from the [awareness date](glossary.md#awareness-date) and the rule pack, escalates and records every change. A [protective deadline](glossary.md#protective-deadline) holds the shortest indicated period until a person decides. | [Deadline clock](pilot/architecture/agent-orchestration.md#deadline-clock) |
+| Propose, blind-verify, approve | An agent proposes, a [blinded verifier](glossary.md#blinded-verifier) assesses the same case without the first assessment, and a person approves. The [evaluation](evaluation/test-results.md) found 4 too-lax reportability classifications, which is why the human gate stays. | [Isolation and the blinded verifier](pilot/architecture/agent-orchestration.md#isolation-and-the-blinded-verifier) |
+| Ledger | An append-only record of signals, proposals, decisions, deadlines and submissions, linked by a [hash chain](glossary.md#hash-chain). | [Ledger](pilot/architecture/data-architecture.md#ledger) |
+| Governed learning | Human decisions become precedents, [change proposals](glossary.md#change-proposal-and-learned-rule) and [gold-set](glossary.md#gold-set) cases; a change reaches production only through the [eval gate](glossary.md#eval-gate). In the [evaluation](evaluation/test-results.md), correlated case pairs reached a precision of 27.3 %; most false pairs were similar-case links with a score below 0.80. Cohors therefore hides similar-case links below that score and does not count them as similar incidents in the MIR ([`correlation_links.py`](../backend/app/services/correlation_links.py); threshold in [`config.py`](../backend/app/config.py) l. 67). | [Learning loop](pilot/architecture/data-architecture.md#learning-loop) |
+| Analytics with SQL fallback | Statistics run on the SQL database and, with the [Fabric add-on](glossary.md#fabric-add-on), on OneLake. [`calc_source`](glossary.md#calc_source) records which path computed a figure; on a pilot deployment, the dashboard figures switched between `fabric` and `sql_fallback` with the capacity ([Test results §5.2](evaluation/test-results.md#52-analytics-path-on-the-deployed-pilot)). | [Analytics layer](pilot/architecture/data-architecture.md#analytics-layer-fabric-and-onelake) |
 | Simulator-first gateway | Every report runs through the same XML mapping and AS4 message exchange as in production, but against a simulator until the manufacturer has the credentials for a production channel. | [Production reporting channel](#production-reporting-channel) |
 | Activation after proof | The Fabric setup prints one activation block per step. The first only records IDs and switches nothing on; analytics and the data agent may be activated only after their precondition is proven. | [`setup_fabric.py`](../fabric/scripts/setup_fabric.py) l. 994–1003 |
-| Policy-aware infrastructure as code | The templates take the IDs of network security groups (NSGs) that a policy attaches, so a deployment in a governed subscription keeps them instead of detaching them. | [Policy-attached NSGs](architecture/security-and-compliance.md#policy-attached-nsgs) |
+| Policy-aware infrastructure as code | The templates take the IDs of network security groups (NSGs) that a policy attaches, so a deployment in a governed subscription keeps them instead of detaching them. | [Policy-attached NSGs](pilot/architecture/security-and-compliance.md#policy-attached-nsgs) |
 
 ### Blueprint for other PMS contexts
 
@@ -54,7 +56,7 @@ Each row names the files, what you change and the tests that guard the change.
 | 4. Jurisdiction registry | `JURISDICTIONS` l. 14 and `jurisdiction_for_country` l. 49–58 in [`rules/__init__.py`](../backend/app/rules/__init__.py), plus the places in the [checklist](#checklist-places-that-list-jurisdictions) | The list of markets and the mapping from country to market. | `eudamed-gateway/tests/test_api.py::test_routing_errors`, `eudamed-gateway/tests/test_api.py::test_mir_reference_follows_reporting_jurisdiction` |
 | 5. Gateway channel, mapping and schemas | [`channels/routing.py`](../eudamed-gateway/app/channels/routing.py), [`mapping/`](../eudamed-gateway/app/mapping/), [`schemas/`](../eudamed-gateway/schemas/), [`config.py`](../eudamed-gateway/app/config.py) l. 14 | Routes per jurisdiction and report type, the XML mapping per authority form, the schema version. | `eudamed-gateway/tests/test_mapping.py::test_all_report_types_map_to_schema_valid_xml`, `eudamed-gateway/tests/test_api.py::test_mapping_error_returns_422` |
 | 6. Master data | [`seed_data/`](../backend/app/seed_data/) (devices, actors, certificates, technical data, IMDRF codes); [`seed.py`](../backend/app/seed.py) l. 22–23 and l. 133–137 (split of lot exposure by market) | Devices, lots, certificates and markets of the manufacturer. Run from `backend/`, `python -m app.seed --export ../samples/seed` writes the master data and the generated exposure and history profiles to `samples/seed` ([`seed.py`](../backend/app/seed.py) l. 177–199). The EUDAMED connector proposes changes that a person accepts or rejects. | `test_connectors_eudamed.py::test_sync_detects_deltas_without_overwriting`, `test_connectors_eudamed.py::test_accept_applies_and_rerun_is_idempotent`, `test_connectors_eudamed.py::test_delta_api_requires_reason_for_reject` |
-| 7. PMS-plan indicators and statistics | [`pms_plan_indicators.json`](../backend/app/seed_data/pms_plan_indicators.json) (code, name, device family, IMDRF code, method, threshold, alpha, serious only), loaded by [`seed.py`](../backend/app/seed.py) l. 99; methods in [`stats.py`](../backend/app/stats.py): Poisson interval l. 75, rate per 1,000 l. 83, exact Poisson test l. 97, CUSUM l. 109, `evaluate_indicator` l. 146 | The indicators and methods of your PMS plan, which must describe the trend method (Art. 88(1)). The shipped indicators are illustrative ([Known gaps](regulatory-requirements.md#known-gaps)). | `test_rules_stats_ledger.py::test_rate_ci_and_poisson`, `test_rules_stats_ledger.py::test_cusum_alarm` |
+| 7. PMS-plan indicators and statistics | [`pms_plan_indicators.json`](../backend/app/seed_data/pms_plan_indicators.json) (code, name, device family, IMDRF code, method, threshold, alpha, serious only), loaded by [`seed.py`](../backend/app/seed.py) l. 99; methods in [`stats.py`](../backend/app/stats.py): Poisson interval l. 75, rate per 1,000 l. 83, exact Poisson test l. 97, CUSUM l. 109, `evaluate_indicator` l. 146 | The indicators and methods of your PMS plan, which must describe the trend method (Art. 88(1)). The shipped indicators are illustrative ([Known gaps](pilot/compliance-traceability.md#known-gaps)). | `test_rules_stats_ledger.py::test_rate_ci_and_poisson`, `test_rules_stats_ledger.py::test_cusum_alarm` |
 | 8. Prompts | [`foundry/prompts/`](../foundry/prompts/) (nine files, the source of truth); [`create_or_update_agents.py`](../foundry/scripts/create_or_update_agents.py) copies them to [`backend/app/agents/prompts/`](../backend/app/agents/prompts/) and updates the agents (l. 38, l. 116) | Domain examples, categories and output language. `--dry-run` shows the plan; `--agent` (repeatable) limits the run to the named agents. Deployed agents keep their old instructions until you run the script again. | `test_i18n_agents.py::test_mock_agents_follow_output_language`; the eval harness (row 12) |
 | 9. Knowledge | [`services/knowledge.py`](../backend/app/services/knowledge.py) l. 26–35 (review roles, files, folders); [`build_knowledge.py`](../samples/knowledge/build_knowledge.py); index definition [`pms-search.json`](../infra/search/pms-search.json) and [`setup_search.py`](../infra/scripts/setup_search.py); tool [`kb_retrieval.py`](../backend/app/agents/kb_retrieval.py) | Guidance documents and your own procedures, and which agent may query what. | `test_foundry_iq.py::test_toolbox_scope_audit_and_citations`, `test_foundry_iq.py::test_kb_retrieve_drops_historical_signals_source`, `test_foundry_iq.py::test_flag_off_no_kb_retrieval` |
 | 10. Literature | [`literature_profiles.py`](../backend/app/connectors/literature_profiles.py) (`FAMILY_DEFAULTS` l. 14); [`literature_sources.py`](../backend/app/connectors/literature_sources.py) | Search profiles per device family. Sources: PubMed l. 85, Europe PMC l. 145, Crossref l. 184, ClinicalTrials.gov l. 210, openFDA device data l. 240. | `test_connectors_literature.py::test_literature_api_status_profiles_live_search`, `test_connectors_literature.py::test_background_run_screens_and_routes` |
@@ -99,7 +101,7 @@ Decide also whether the new market belongs to the EU family. When the RA reviewe
 
 ## Production reporting channel
 
-Today the gateway reports to a simulator. It runs the same mapping and AS4 message exchange as in production, so a manufacturer can test the whole chain before it has EUDAMED credentials. Three modes exist ([`config.py`](../eudamed-gateway/app/config.py) l. 15, l. 114; [gateway README](../eudamed-gateway/README.md) l. 148–154):
+Today the gateway reports to a simulator. It runs the same mapping and AS4 message exchange as in production, so a manufacturer can test the whole chain before it has EUDAMED credentials. Three modes exist ([`config.py`](../eudamed-gateway/app/config.py) l. 15, l. 114; [gateway README, operating modes](../eudamed-gateway/README.md#operating-modes-eudamed_mode)):
 
 | `EUDAMED_MODE` | Behaviour |
 |---|---|
@@ -114,10 +116,10 @@ Before you switch to production, you need the following (gateway README l. 156�
 3. **An eDelivery access point.** The gateway README names Domibus, with a PKI certificate, a party ID registered with the Commission, a PMode for EUDAMED and firewall rules. The [AS4 client](../eudamed-gateway/app/as4/client.py) exists, but the infrastructure templates deploy no access point.
 4. **Playground tests.** The gateway README lists test submissions in the EUDAMED playground as mandatory before production.
 5. **Official schemas.** The mapping targets the pilot schema `pms-pilot-v0` ([`config.py`](../eudamed-gateway/app/config.py) l. 14, [`schemas/`](../eudamed-gateway/schemas/)). Replace it with the official EUDAMED schemas and adjust the mapping.
-6. **A national route.** National interim channels are always simulated. As long as the EUDAMED vigilance module is not mandatory, reports go to the national authorities ([EUDAMED and its gradual roll-out](regulatory-requirements.md#eudamed-and-its-gradual-roll-out)). Build the national adapter or a documented manual hand-over.
-7. **Hardening.** Authenticate backend and EUDAMED gateway with Entra ID or mutual TLS instead of two shared secrets (API key, callback signature); until then keep the secrets in Key Vault and rotate them. Add replay protection for acknowledgement callbacks and a plausibility check of the acknowledgement time. Remove the simulator; until then keep its admin API off, as it is by default, and switch it on only for demos ([Before production](architecture/security-and-compliance.md#before-production)).
+6. **A national route.** National interim channels are always simulated. As long as the EUDAMED vigilance module is not mandatory, reports go to the national authorities ([EUDAMED and its gradual roll-out](case-study/regulatory-context.md#eudamed-and-its-gradual-roll-out)). Build the national adapter or a documented manual hand-over.
+7. **Hardening.** Authenticate backend and EUDAMED gateway with Entra ID or mutual TLS instead of two shared secrets (API key, callback signature); until then keep the secrets in Key Vault and rotate them. Add replay protection for acknowledgement callbacks and a plausibility check of the acknowledgement time. Remove the simulator; until then keep its admin API off, as it is by default, and switch it on only for demos ([Hardening before production](production-architecture/open-points.md#1013-hardening-before-production)).
 
-When the EUDAMED vigilance module becomes mandatory for a market, change three places together: `reporting.channel` in its pack, `DEFAULT_CHANNEL` in [`routing.py`](../eudamed-gateway/app/channels/routing.py) l. 7 and `defaultChannelFor` in [`labels.ts`](../frontend/src/labels.ts) l. 79–84. The [Known gaps](regulatory-requirements.md#known-gaps) list the production route and the pilot schema as open.
+When the EUDAMED vigilance module becomes mandatory for a market, change three places together: `reporting.channel` in its pack, `DEFAULT_CHANNEL` in [`routing.py`](../eudamed-gateway/app/channels/routing.py) l. 7 and `defaultChannelFor` in [`labels.ts`](../frontend/src/labels.ts) l. 79–84. The [Known gaps](pilot/compliance-traceability.md#known-gaps) list the production route and the pilot schema as open.
 
 ## Other MDR manufacturers and device classes
 
@@ -173,11 +175,11 @@ Cohors already has packs for Great Britain (GB) and Northern Ireland (NI). Both 
 | FSCA and FSN (Art. 87(8), 89(8)) | Partial: draft only | Decision, execution and FSN authoring stay in the QMS |
 | PMCF (Annex XIV Part B) | Not implemented | A new signal source and indicators for study data; ledger and gates stay |
 | Literature (Annex III, Section 1(a)) | Partial: automated screening (swap point 10) | A systematic literature review |
-| Product data from PLM and ERP | Described as an extension: [Fabric access layer for PLM and ERP](fabric-access-layer-plm-erp.md) and [PLM extension](../extensions/plm/README.md) | Follow the extension design |
+| Product data from PLM and ERP | Described as an extension: [Fabric access layer for PLM and ERP](extensions/plm-erp-access-layer.md) and [PLM extension](../extensions/plm/README.md) | Follow the extension design |
 
 ## Try it locally
 
-Profile L runs the whole chain on Docker with mock agents ([Deployment profiles](architecture/system-overview.md#deployment-profiles)):
+Profile L runs the whole chain on Docker with mock agents ([Deployment profiles](pilot/architecture/system-overview.md#deployment-profiles)):
 
 ```
 git clone https://github.com/micnhs/cohors.git cohors
@@ -187,9 +189,9 @@ docker compose up --build --detach --wait
 python samples/inject.py --scenario all
 ```
 
-Then open http://localhost:5173 and pick a demo user; on macOS/Linux use `python3`. The third command writes `.env` with the three required secrets and stops if `.env` already exists. The Azure profiles are in the [Deployment guide](implementation/deployment-guide.md).
+Then open http://localhost:5173 and pick a demo user; on macOS/Linux use `python3`. The third command writes `.env` with the three required secrets and stops if `.env` already exists. The Azure profiles are in the [Deployment guide](pilot/installation/README.md).
 
-After a change, run the three test suites from the repository root, each in its own shell ([Installation guide](Installation.md)):
+After a change, run the three test suites from the repository root, each in its own shell ([Tests and helper commands](pilot/installation/README.md#tests-and-helper-commands)):
 
 ```
 cd backend && python -m pytest tests -q
@@ -197,9 +199,9 @@ cd eudamed-gateway && python -m pytest -q
 cd frontend && npm test
 ```
 
-The frontend tests need Node 22 or later. `test_samples.py::test_all_samples_match_expectations` sends every demo signal from `samples/` through the API with the mock agents and compares the result with its expectation, so add a sample for each new jurisdiction or category. The suites had 319 backend and 83 frontend tests ([Test results](evaluation/test-results.md)).
+The frontend tests need Node 22 or later. `test_samples.py::test_all_samples_match_expectations` sends every demo signal from `samples/` through the API with the mock agents and compares the result with its expectation, so add a sample for each new jurisdiction or category.
 
-Then evaluate the agents ([Evaluating the agents](architecture/agent-orchestration.md#evaluating-the-agents)):
+Then evaluate the agents ([Evaluating the agents](pilot/architecture/agent-orchestration.md#evaluating-the-agents)):
 
 ```
 python foundry/scripts/evals.py build
@@ -232,13 +234,13 @@ Art. 73 of the AI Act uses the same three periods as MDR Art. 87(3) to (5), 15, 
 
 ## Related
 
-- [Post-market surveillance with Cohors](post-market-surveillance.md#scope-covered-partial-and-extensions): what is covered, partial or an extension today.
-- [Regulatory requirements](regulatory-requirements.md#known-gaps): the known gaps to close before production.
-- [System overview](architecture/system-overview.md): components, deployment profiles and repository map.
-- [Agent orchestration](architecture/agent-orchestration.md): pipeline, blinded verifier, deadline clock and evaluation.
-- [Data architecture](architecture/data-architecture.md): ledger, learning loop, knowledge and analytics.
-- [Security and compliance](architecture/security-and-compliance.md#before-production): what to harden before production.
+- [Post-market surveillance with Cohors](pilot/README.md#scope-covered-partial-and-extensions): what is covered, partial or an extension today.
+- [Compliance traceability](pilot/compliance-traceability.md#known-gaps): the known gaps to close before production.
+- [System overview](pilot/architecture/system-overview.md): components, deployment profiles and repository map.
+- [Agent orchestration](pilot/architecture/agent-orchestration.md): pipeline, blinded verifier, deadline clock and evaluation.
+- [Data architecture](pilot/architecture/data-architecture.md): ledger, learning loop, knowledge and analytics.
+- [Open points, section 10.13](production-architecture/open-points.md#1013-hardening-before-production): what to harden before production.
 - [ADR-006: EUDAMED integration](decisions/ADR-006-eudamed-integration.md) and [ADR-007: Deadline clock](decisions/ADR-007-deadline-clock.md): the decisions behind the gateway and the clock.
-- [Deployment guide](implementation/deployment-guide.md) and [Configuration reference](implementation/configuration-reference.md): deploying and configuring the profiles.
+- [Deployment guide](pilot/installation/README.md) and [Configuration reference](pilot/installation/configuration-reference.md): deploying and configuring the profiles.
 - [EUDAMED gateway README](../eudamed-gateway/README.md): modes, prerequisites and tests of the gateway.
 - [Glossary](glossary.md) and [References](references.md): terms and sources with retrieval dates.

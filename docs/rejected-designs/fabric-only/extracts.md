@@ -1,5 +1,7 @@
 # Extracts on variant B from the concept pages
 
+> **Phase:** Rejected · **Status:** Rejected on 2026-11-27 · **As of:** 2026-11-28
+
 > **Rejected design variant, not part of the production target architecture.** Passages on variant B from the pages of the [production architecture concept](../../production-architecture/README.md), removed from them on 2026-11-28 after [ADR-013](../../decisions/ADR-013-azure-sql-as-production-system-of-record.md) rejected the variant. Status: concept, not implemented and no longer maintained. As of 2026-11-27; see the [archive overview](README.md).
 
 ## What this page answers
@@ -7,7 +9,7 @@
 - Which passages on variant B (Fabric only) did the other pages of the production architecture concept contain on 2026-11-27?
 - From which page and section does each passage come?
 
-Each passage is copied verbatim as it stood on 2026-11-27 and names its source page and section; only its links were adjusted to this folder. Table rows are shown with the header row of their table. A heading that ends in "before clause removal" shows a row or sentence as it stood before a clause on variant B was removed from it; the production page keeps the rest. Section, table and O-numbers refer to the concept of 2026-11-27. Links lead to the current pages, which describe the target architecture only.
+Each passage is copied verbatim as it stood on 2026-11-27 and names its source page and section; only its links were adjusted to this folder. Table rows are shown with the header row of their table. A heading that ends in "before clause removal" shows a row or sentence as it stood before a clause on variant B was removed from it; the production page keeps the rest. Section, table and O-numbers refer to the concept of 2026-11-27. Links lead to the current pages, which describe the production target architecture only.
 
 ## Sections 1 and 2: requirements and assumptions
 
@@ -265,9 +267,9 @@ Source: [sizing-and-costs.md](../../production-architecture/sizing-and-costs.md)
 
 - Archive concept for the 4 TB limit in variant B.
 
-## Section 6: variant A, now the target architecture
+## Section 6: variant A, now the production target architecture
 
-### Target architecture notes on variant B
+### Production target architecture notes on variant B
 
 Source: [target-architecture.md](../../production-architecture/target-architecture.md), 6.1 Scope and principles and 6.5 Disaster recovery, region outage and deadlines.
 

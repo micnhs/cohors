@@ -1,5 +1,5 @@
 %% Profile C: the steps and azd hooks from sign-in to the QA release.
-%% Embedded in docs/implementation/deployment-guide.md
+%% Embedded in docs/pilot/installation/README.md
 flowchart TD
   env["az login, azd auth login,<br/>azd env new, azd env set"] --> pre["preflight.py<br/>(read-only)"]
   pre --> up["azd up"]

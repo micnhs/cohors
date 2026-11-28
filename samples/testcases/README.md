@@ -2,7 +2,7 @@
 
 Fictional supplementary cases for the 21 demo signals in `samples/signals`. The catalogue, expected
 and measured results and the coverage matrix are in the chapter
-[docs/implementation/test-cases.md](../../docs/implementation/test-cases.md).
+[docs/pilot/test-cases.md](../../docs/pilot/test-cases.md).
 
 | Path | Content |
 |---|---|

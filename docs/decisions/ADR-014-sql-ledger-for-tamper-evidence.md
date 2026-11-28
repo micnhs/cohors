@@ -1,5 +1,7 @@
 # ADR-014: SQL Ledger, not a hash chain anchored in Azure Confidential Ledger, for tamper evidence in production
 
+> **Phase:** Production · **Status:** Adopted, not implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Which mechanism makes the records of the production system of record tamper-evident: SQL Ledger in Azure SQL, or
@@ -19,12 +21,14 @@ is part of the technical documentation (MDR Annex III), which is kept for at lea
 (Art. 10(8)); personal data are kept no longer than necessary (GDPR Art. 5(1)(e)). Accountable roles: quality
 assurance (QA) owns record control and the validation; regulatory affairs (RA) and the person responsible for
 regulatory compliance (PRRC) rely on the deadline evidence; the security organisation decides on exceptions to "no
-public access". See [Regulatory requirements](../regulatory-requirements.md).
+public access". See [Compliance traceability](../pilot/compliance-traceability.md).
 
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-27 (not implemented before publication, *open*) |
+| Phase | Production; status per phase: [phase register](phase-register.md) |
+| Decided | 2026-11-27 |
+| Implemented | — (not implemented before publication, *open*) |
 | Last amended | not amended |
 | Priority | Should |
 | Decision owner | Project owner |
@@ -411,4 +415,4 @@ flowchart LR
   conditional by this record),
   [ADR-013: Azure SQL as production system of record](ADR-013-azure-sql-as-production-system-of-record.md)
 - [Production architecture concept](../production-architecture/README.md),
-  [Regulatory requirements](../regulatory-requirements.md)
+  [Compliance traceability](../pilot/compliance-traceability.md)

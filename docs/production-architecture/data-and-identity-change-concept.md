@@ -1,6 +1,6 @@
 # Change concept: data and identity architecture
 
-> Part of the [production architecture concept](README.md) (section 12). Status: concept, not implemented. As of 2026-11-27.
+> **Phase:** Production (target) · **Status:** Adopted concept, not implemented · **As of:** 2026-11-28 · **Part of:** [production architecture concept](README.md), section 12
 
 ## What this page answers
 
@@ -12,7 +12,7 @@
 
 ## 12.1 Reason and findings
 
-The review "Cohors – concept revision: data access, agent identity and prompt protection" (draft of 2026-11-26, not in the repository) examined the pilot and this concept. Its findings are recorded in the [lessons learned](../lessons-learned.md) of the prototype. This page draws the consequences for the production architecture; the [pilot change plan](../pilot-change-plan-data-and-identity.md) describes the changes to the pilot.
+The review "Cohors – concept revision: data access, agent identity and prompt protection" (draft of 2026-11-26, not in the repository) examined the pilot and this concept. Its findings are recorded in the [lessons learned](../pilot-target/lessons-learned.md) of the prototype. This page draws the consequences for the production architecture; the [pilot change plan](../pilot-target/change-plan-data-and-identity.md) describes the changes to the pilot.
 
 - **The decision track is right.** The case worker selects the data for each case step, checks its data state against the freshness contract and stores it with a hash as a context snapshot ([ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) D3 and D5). This stays.
 - **For analysis, it is too narrow.** Agents see only the extracts that the worker selects in advance. The correlation agent can't check whether two cases share a component lot, whether a design change was effective before the event or whether a CAPA is open.
@@ -243,9 +243,9 @@ The Fabric IQ ontology and its agent tool stay outside the case path.
 | Network | private networking partly supported, depending on the item type; semantic models not supported under workspace-level Private Link | open |
 
 - **Review every six months (O85).** The criteria are GA status, an Agent ID without a user, no processing outside the compliance boundary and private reachability. If all are met, the Fabric IQ tool can replace the tools of the Data MCP; the data contract and the metrics engine stay.
-- **Pilot ontology (O91).** The pilot keeps its ontology `PmsOntology` until the review O85 ([pilot change plan](../pilot-change-plan-data-and-identity.md)). Whether it can stay that long depends on which ontology experience it uses, because the previous experience ends on 31 January 2027.
+- **Pilot ontology (O91).** The pilot keeps its ontology `PmsOntology` until the review O85 ([pilot change plan](../pilot-target/change-plan-data-and-identity.md)). Whether it can stay that long depends on which ontology experience it uses, because the previous experience ends on 31 January 2027.
 - **Data Agent for business units (O86).** The Fabric Data Agent stays available to business units and queries on behalf of the signed-in person. It is GA; service principal authentication is in preview, and managed identities are not supported. In the pilot, a call with a service principal returned HTTP 401 on 2026-11-24 [pilot state].
-- According to Learn, the earlier Fabric data agent tool of Foundry was scheduled for deprecation on 2026-11-06 and is no longer supported from that date; its successor is the Fabric IQ tool (preview) ([azure/foundry/agents/how-to/tools/fabric](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric), as of 2026-11-24, and [fabric/data-science/data-agent-foundry](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-foundry), as of 2026-10-14, both retrieved 2026-11-27; [section 9](ga-preview-status.md)). The pilot removes its hosted `fabric_dataagent` entries as the plan's first change, before step 2 of section 12.15; the plan's start date is open; in v1.0.1, `foundry/agents` stays unchanged. The removal of the function tool `query_pms_analytics` follows as planned in step 7 of the [pilot change plan](../pilot-change-plan-data-and-identity.md).
+- According to Learn, the earlier Fabric data agent tool of Foundry was scheduled for deprecation on 2026-11-06 and is no longer supported from that date; its successor is the Fabric IQ tool (preview) ([azure/foundry/agents/how-to/tools/fabric](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric), as of 2026-11-24, and [fabric/data-science/data-agent-foundry](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-foundry), as of 2026-10-14, both retrieved 2026-11-27; [section 9](ga-preview-status.md)). The pilot removes its hosted `fabric_dataagent` entries as the plan's first change, before step 2 of section 12.15; the plan's start date is open; in v1.0.1, `foundry/agents` stays unchanged. The removal of the function tool `query_pms_analytics` follows as planned in step 7 of the [pilot change plan](../pilot-target/change-plan-data-and-identity.md).
 
 ## 12.10 Foundry adjustments (DI7)
 
@@ -333,7 +333,7 @@ Table T40 in section 12.26 adds further risks.
 
 ## 12.15 Implementation steps and costs
 
-The steps carry the numbers of the [pilot change plan](../pilot-change-plan-data-and-identity.md). Stage 2 of the Data MCP isn't a plan step; table T27 lists it without a number.
+The steps carry the numbers of the [pilot change plan](../pilot-target/change-plan-data-and-identity.md). Stage 2 of the Data MCP isn't a plan step; table T27 lists it without a number.
 
 **Table T27 – Implementation steps**
 
@@ -365,7 +365,7 @@ Table T39 in section 12.26 extends steps 1, 2, 4, 5 and 7, adds steps 5a, 5b and
 
 ## 12.16 Pilot and changed sections
 
-The [pilot change plan](../pilot-change-plan-data-and-identity.md) applies DI1 to DI13 to the pilot, together with [ADR-012](../decisions/ADR-012-one-metrics-engine-in-gold.md), the [data contract](../../contracts/cohors-data-contract.yaml) and the [lessons learned](../lessons-learned.md).
+The [pilot change plan](../pilot-target/change-plan-data-and-identity.md) applies DI1 to DI13 to the pilot, together with [ADR-012](../decisions/ADR-012-one-metrics-engine-in-gold.md), the [data contract](../../contracts/cohors-data-contract.yaml) and the [lessons learned](../pilot-target/lessons-learned.md).
 
 **Table T28 – Sections changed by this concept**
 
@@ -380,11 +380,11 @@ The [pilot change plan](../pilot-change-plan-data-and-identity.md) applies DI1 t
 | [4.4 Security against prompt injection and other LLM risks](llm-security.md) | trust tiers T0 to T2, layer 3 with the Data MCP (resolves the contradiction), check points of Prompt Shields, no agent rights on AI Search indexes, exception of the medical stages on the call path, emergency stop; diagram 09 |
 | [4.6 Operations, environments and validation](operations-and-validation.md) | service lifecycle: Fabric data agent tool replaced by the Data MCP in the investigation track; change process of the data contract and contract tests, test arms of the evaluation gate, runbook for a Gold outage |
 | [5 Sizing, scaling and costs](sizing-and-costs.md) | nodes of the Data MCP and their list price outside table T6; load of the materialization (O78) and storage of the query results (O87) open |
-| [6 Target architecture](target-architecture.md) | data flows 4, 5, 6 and 10; "Analytics" workspace reads Gold through a shortcut; case rate context (DI13) in data flow 4, exception of the medical stages in data flow 6; diagram 02 |
+| [6 Production target architecture](target-architecture.md) | data flows 4, 5, 6 and 10; "Analytics" workspace reads Gold through a shortcut; case rate context (DI13) in data flow 4, exception of the medical stages in data flow 6; diagram 02 |
 | [6.8 Data access of the agents and the semantic layer](target-architecture.md#68-data-access-of-the-agents-and-the-semantic-layer) | context snapshot and semantic layer; exception DI13 in the semantic layer |
 | [9 GA and preview status](ga-preview-status.md) | status of the new building blocks; Fabric data agent tool no longer supported; hosted AI Search tool not used |
 | [10 Open points](open-points.md) | O28 replaced by O79, O33 met for REST API v1, new section 10.12 with O77 to O91 |
-| [11 Sources, icons and files](sources-and-icons.md) | sources, diagrams 11 and 12; data contract patch 1.0.1, ADR index |
+| [11 Sources, icons and files](sources-and-icons.md) | sources, diagrams 11 and 12; data contract patch 1.0.2, ADR index |
 
 ## 12.17 Open points
 
@@ -396,7 +396,7 @@ Sections 12.18 to 12.27 come from addendum 1 of 2026-11-27 (not in the repositor
 
 Section 12 frees the question for three agents: correlation, risk and PSUR reporting ask the Data MCP through typed tools, and the worker adopts cited results as evidence (DI1, DI5). A review of this proposal on 2026-11-27 (not in the repository) checked whether Cohors can then trace hidden lots and indirect problems that no worker function foresees. The answer is: partly.
 
-- **What becomes possible.** The reverse direction, where-used (component lot → other lots → their cases), and the effectivity of changes over time. The fixed path already gives, per lot, hazard → component → design verification → lot QA, as `technical_correlation` in the deterministic candidates of the correlation agent ([`correlation.md`](../../foundry/prompts/correlation.md) l. 19–23).
+- **What becomes possible.** The reverse direction, where-used (component lot → other lots → their cases), and the effectivity of changes over time. The fixed path already gives, per lot, hazard → component → design verification → lot QA, as `technical_correlation` in the deterministic candidates of the correlation agent ([`correlation.md`](../../foundry/prompts/correlation.md#input), section "Input").
 - **What the pilot data already contain.** Lot GLVR-2025-033 carries `CR-GLVR-2025-012`, a supplier change of the VPS coating (new plasma torch), effective for this lot only. The PLM risk reference RR-007 marks the change as `AFFECTS_CONTROL` for hazard HAZ-GLVR-07, aseptic loosening of the stem ([`generate_plm_testdata.py`](../../extensions/plm/generate_plm_testdata.py) l. 206–224, 266). The trend series S09a–d consists of four loosenings on exactly this lot ([Sample scenarios](../../samples/SCENARIOS.md)). The pilot change plan uses the change only as a confounder for the fracture hypothesis of lot GLVR-2025-015; no document and no test in the repository links it to the S09 trend (branch state of 2026-11-26). That is the kind of indirect link that sections 12.18 to 12.27 are meant to find.
 - **What stays limited.** Free questions help only where an agent thinks of them, and only along relationships that the contract declares. Table T29 lists the limits.
 
@@ -413,7 +413,7 @@ Section 12 frees the question for three agents: correlation, risk and PSUR repor
 | L7 | The pilot catalogue holds IMDRF annexes A, E and F only (34 codes in [`imdrf_codes.json`](../../samples/seed/imdrf_codes.json)); annexes B to D (investigation) and G (component) are missing, and so is A0102 "Osseointegration Problem" | components and investigation results can't be coded, and a loosening can't be coded by its mechanism | catalogue extension; codes from investigations (DI12, O93) | 12.22 |
 | L8 | Complaint descriptions in the QMS are T2, and the Data MCP returns no T2 text | complaints count only by what someone coded | coded complaint fields as T0; the text stays out (DI6 unchanged) | 12.22 |
 | L9 | Gold holds a signal only after the next refresh | related cases since the refresh are missing | the structural check adds newer cases from the system of record as IDs, without a rate | 12.19 |
-| L10 | The prompts of correlation and risk allow counts and rates only from `shared_statistics` ([`correlation.md`](../../foundry/prompts/correlation.md) l. 25; [`risk_criticality.md`](../../foundry/prompts/risk_criticality.md) l. 9) | Data MCP figures can't be used, not even as a hypothesis | decision figures from the snapshot; investigation figures as hypotheses with a query ID | 12.22 |
+| L10 | The prompts of correlation and risk allow counts and rates only from `shared_statistics` ([`correlation.md`](../../foundry/prompts/correlation.md#input), section "Input"; [`risk_criticality.md`](../../foundry/prompts/risk_criticality.md), introduction) | Data MCP figures can't be used, not even as a hypothesis | decision figures from the snapshot; investigation figures as hypotheses with a query ID | 12.22 |
 | L11 | Untested: every planted cluster in the samples is a cluster of one finished-goods lot (S03, S04, S09) | the ability to find hidden links isn't measured | scenarios with hidden links and discovery measures in the evaluation gate | 12.24 |
 | L12 | Each signal is assessed once, and stage 1 of the medical assessment runs before correlation | what correlation finds never reaches a medical assessment, and earlier cases aren't reassessed ([Sample scenarios](../../samples/SCENARIOS.md), cluster S03) | conditional second round with supplements to linked cases (DI10) | 12.20 |
 
@@ -455,7 +455,7 @@ The case worker asks a fixed set of structural questions for every incident case
 
 **The first pass keeps its order.** Correlation needs the medical result and the bound IMDRF codes. Stage 1 of the medical assessment must stay independent of precedents and correlations; the precedent guard protects it against anchoring. The verifier stays blinded, and no deadline waits for an agent. So the medical assessment doesn't move behind correlation, correlation results never reach the verifier, and agents don't call each other ([ADR-002](../decisions/ADR-002-orchestration.md)).
 
-**What the first pass can't do.** The medical assessment expects positive SPHT findings with evidence from the signal, the correlation or the knowledge base, and offers "check the cluster through the correlation agent" as a review note ([`medical_assessment.md`](../../foundry/prompts/medical_assessment.md) l. 44–53). Yet stage 1 runs before correlation. Cohors assesses each signal once, and a later report doesn't reassess the earlier cases ([Sample scenarios](../../samples/SCENARIOS.md), cluster S03). A re-run doesn't help, because it resets the review decision of the case ([Agent orchestration](../architecture/agent-orchestration.md#fail-safe-and-re-run)).
+**What the first pass can't do.** The medical assessment expects positive SPHT findings with evidence from the signal, the correlation or the knowledge base, and offers "check the cluster through the correlation agent" as a review note ([`medical_assessment.md`](../../foundry/prompts/medical_assessment.md#tasks), task 6). Yet stage 1 runs before correlation. Cohors assesses each signal once, and a later report doesn't reassess the earlier cases ([Sample scenarios](../../samples/SCENARIOS.md), cluster S03). A re-run doesn't help, because it resets the review decision of the case ([Agent orchestration](../pilot/architecture/agent-orchestration.md#fail-safe-and-re-run)).
 
 **Table T31 – Triggers of the second round**
 
@@ -760,8 +760,8 @@ O92 to O103 are new. O104 to O120 give a number to the open points that the pilo
 
 ## Related
 
-- [Lessons learned](../lessons-learned.md)
-- [Pilot change plan for data and identity](../pilot-change-plan-data-and-identity.md)
+- [Lessons learned](../pilot-target/lessons-learned.md)
+- [Pilot change plan for data and identity](../pilot-target/change-plan-data-and-identity.md)
 - [ADR-012: One metrics engine in Gold; every consumer reads the same metric tables](../decisions/ADR-012-one-metrics-engine-in-gold.md)
 - [Data contract](../../contracts/cohors-data-contract.yaml)
 - [Integration via OneLake](onelake-integration.md)

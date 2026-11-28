@@ -1,8 +1,14 @@
 # PMS prototype infrastructure (Azure, azd + Bicep)
 
+> **Phase:** Pilot installation (as built) · **Status:** Implemented · **As of:** 2026-11-28
+
 This directory provisions the complete Azure platform of the post-market surveillance prototype for
-class III implants (EU, IE, GB, NI) with the **Azure Developer CLI (azd)** and **Bicep**. It is based on the approved
-architecture concept (sections 6, 8–11).
+class III implants (EU, IE, GB, NI) with the **Azure Developer CLI (azd)** and **Bicep**. The pilot architecture is described in
+[docs/pilot/architecture/](../docs/pilot/architecture/README.md), the installation in the
+[deployment guide](../docs/pilot/installation/README.md) and every variable in the
+[configuration reference](../docs/pilot/installation/configuration-reference.md). The architecture concept that the
+first version was built from is kept as history
+([v0.9 of 2026-11-19, superseded](../docs/history/architecture-concept-v0.9.md)).
 
 ## Architecture (pilot)
 
@@ -32,8 +38,8 @@ DNS zone `privatelink.database.windows.net`), because an organisation policy (Az
 can forcibly disable public access (`sqlPublicAccess=false`). Storage and Key Vault are likewise reachable only via private
 endpoints in subnet `pe`, because such policies can switch off public access there too. The other PaaS services
 (AI Services, Search, ACR) remain reachable via public endpoints for the pilot, secured by Entra auth and RBAC;
-local keys and SAS are disabled where possible. Private endpoints for these services, firewall and VPN are **Phase 2**
-(see below).
+local keys and SAS are disabled where possible. Private endpoints for these services, firewall and VPN are part of the
+[production hardening](#production-hardening).
 
 ## Modules
 
@@ -64,7 +70,7 @@ local keys and SAS are disabled where possible. Private endpoints for these serv
 - Sufficient quota (DataZoneStandard) for `gpt-6.2-astra` (50k TPM), `gpt-6.1-sol` (100k TPM), `gpt-6.1-terra`
   (100k TPM) and `text-embedding-3-large` (Standard, 50k TPM) in the target region. Checked on 2026-11-20 in swedencentral:
   all available; DataZone quota (free/limit): astra 667k, sol 333k, terra 667k TPM.
-- The folders `backend/`, `eudamed-gateway/` and `frontend/` with Dockerfile from workstreams A–C.
+- The folders `backend/`, `eudamed-gateway/` and `frontend/` with their Dockerfiles.
 
 ## Deployment
 
@@ -107,7 +113,7 @@ simulator admin of the gateway is off by default.
 4. **deploy**: remote build of the three images in ACR (`remoteBuild: true`, Docker not needed locally) and update of the container apps.
    The backend's `postdeploy` hook sets the same image on the job `caj-pms-deadline-watch` and on the connector jobs
    (`CONNECTOR_JOB_NAMES`: FSN fetch `FSN_FETCH_CRON`, EUDAMED reconciliation `MASTERDATA_SYNC_CRON`, literature monitoring
-   `LITERATURE_FETCH_CRON`; for egress FQDNs see `docs/connectors-fsn-eudamed-literature.md`).
+   `LITERATURE_FETCH_CRON`; for egress FQDNs see `docs/pilot/connectors.md`).
 
 Individual hooks can be run again: `azd hooks run postprovision`.
 
@@ -140,7 +146,7 @@ can read the values in plain text.
 
 ### Fabric (after the infrastructure deployment)
 
-See `fabric/README.md` and `docs/fabric-foundry-iq-target-architecture.md`. Summary:
+See `fabric/README.md` and `docs/pilot/fabric-add-on.md`. Summary:
 
 1. `azd env set ENABLE_FABRIC_CAPACITY true`, `FABRIC_GATEWAY_SUBNET_PREFIX 10.40.6.0/27`, `FABRIC_CAPACITY_ADMIN_UPNS <upn>` and
    `ENABLE_FABRIC_SCHEDULE true`, then `azd provision`. This creates the F2 capacity (`modules/fabric-capacity.bicep`), the delegated
@@ -184,7 +190,7 @@ schedule without `startTime` immediately on deployment.
 **Prepared variant nightly pause (`FABRIC_PAUSE_MODE=nightly`, default `weekend`):** Suspend additionally Mon–Fri 20:00 (resume
 Mon–Fri 06:00 anyway); the Friday suspend is only resumed on Monday, so the weekend stays paused. Background: the VNet data gateway
 consumes 4 CU per running member, F2 has 2 CU; the smoothed background load is limited by daily pauses.
-At a pause, the smoothed load not yet burned down is billed immediately. Costs: [Cost model, section 8](../docs/implementation/cost-model.md#8-fabric-f2-capacity).
+At a pause, the smoothed load not yet burned down is billed immediately. Costs: [Cost model, section 8](../docs/pilot/installation/cost-model.md#8-fabric-f2-capacity).
 Switch without `azd provision` only via the schedule module:
 `az deployment group create -g <rg> -n fabric-schedule -f infra/modules/fabric-schedule.bicep -p @<params> pauseMode=nightly`
 (the fixed `startTime` prevents an immediate run). Consequence: after every resume, mirroring has to catch up (reseed if necessary).
@@ -212,7 +218,7 @@ azd provision --preview                              # What-if (requires login)
 |---|---|---|
 | `AZURE_LOCATION` | `swedencentral` | Region (EU data residency) |
 | `AGENT_PROVIDER` | `foundry` | `foundry` (Foundry Agent Service) or `mock` (demo without models) |
-| `EUDAMED_MODE` | `SIMULATOR` | `SIMULATOR`, `PLAYGROUND` or `PRODUCTION` (production only in Phase 2) |
+| `EUDAMED_MODE` | `SIMULATOR` | `SIMULATOR`, `PLAYGROUND` or `PRODUCTION` (`PRODUCTION` only after the [production hardening](#production-hardening)) |
 | `GATEWAY_API_KEY` / `GATEWAY_ACK_SECRET` | generated by the preprovision hook | Required, at least 32 characters: API key of the gateway and HMAC key of the acknowledgements, respectively (see "Gateway secrets") |
 | `ENTRA_CLIENT_ID` / `ENTRA_API_SCOPE` | set by the hook | Empty means `AUTH_MODE=demo` |
 | `APP_GATEWAY_CERT_SECRET_ID` | empty | Key Vault secret ID of your own TLS certificate |
@@ -223,7 +229,7 @@ azd provision --preview                              # What-if (requires login)
 | `PE_SUBNET_NSG_ID` / `FABRIC_GATEWAY_SUBNET_NSG_ID` | empty | Resource ID of the NSG attached by Azure Policy to `pe` or `fabric-gw`, respectively; when set, it is kept on `azd provision` |
 | `ENABLE_FABRIC_SCHEDULE` / `FABRIC_MIRRORED_DATABASE_ID` | `true` / empty (applies only with `ENABLE_FABRIC_CAPACITY`; `false` = 24/7) | Suspend Fri 20:00, resume Mon–Fri 06:00 (only if paused) and `startMirroring` if mirroring is not running |
 | `ENABLE_APPGW_SCHEDULE` | `true` | Starts the Application Gateway Mon–Fri 06:00 if stopped (never stops it) |
-| `FABRIC_PAUSE_MODE` | `weekend` | `nightly` = additional nightly pause Mon–Fri 20:00 – 06:00 (prepared; costs in the [Cost model](../docs/implementation/cost-model.md#8-fabric-f2-capacity)) |
+| `FABRIC_PAUSE_MODE` | `weekend` | `nightly` = additional nightly pause Mon–Fri 20:00 – 06:00 (prepared; costs in the [Cost model](../docs/pilot/installation/cost-model.md#8-fabric-f2-capacity)) |
 | `FABRIC_ANALYTICS_ENABLED`, `FABRIC_DATA_AGENT_ENABLED` | `false` | Fabric as calculation basis or as tool of the agents, respectively (SQL = fallback) |
 | `FOUNDRY_IQ_TOOLS_ENABLED`, `FOUNDRY_IQ_RETRIEVAL` | `false`, `auto` | Foundry IQ retrieval of the medical and RA agents |
 | `HISTORICAL_INDEX_LIVE_ENABLED` / `HISTORICAL_INDEX_SYNC_CRON` | `false` / `*/15 * * * *` | Search index `historical-signals` live: the backend pushes signals after the commit, the job `caj-pms-hist-index-sync` reconciles by content hash. Seed profiles remain. |
@@ -277,7 +283,8 @@ AI Search with semantic ranker and Fabric. Possible alternatives are `westeurope
 Model quota and CU availability must be checked beforehand (`aiLocation` allows a different region only for the
 AI resource). `DataZoneStandard` keeps inference in the EU data zone. For strictly regional processing, `Standard` must be set
 in `modules/ai-foundry.bicep`. The Fabric capacity should be in the same region. For GB/NI data, the
-EU residency is sufficient for the pilot; a UK region (`uksouth`) is a topic for Phase 2 if the MHRA or customers require it.
+EU residency is sufficient for the pilot; a UK region (`uksouth`) is a question for production if the MHRA or customers require it
+([open point O10](../docs/production-architecture/open-points.md#102-region-a3)).
 
 ### Models
 
@@ -296,7 +303,7 @@ Content Understanding supports `gpt-6.1-sol` as completion model, but not `gpt-6
 the analyzers therefore use `gpt-6.1-sol`. Fallback if a model is missing in another region: `gpt-6.1-sol` instead of
 `gpt-6.2-astra` or `GlobalStandard` (leaves the EU data zone, only after approval).
 
-## Environment variables per container (contract with workstreams A–C)
+## Environment variables per container
 
 **backend** (`ca-pms-backend`, port 8000, probe `/api/health`) and **job** `caj-pms-deadline-watch`
 (command `python -m app.jobs.deadline_watch`, same image, `OTEL_SERVICE_NAME=pms-deadline-watch`):
@@ -370,18 +377,19 @@ the analyzers therefore use `gpt-6.1-sol`. Fallback if a model is missing in ano
   signal-to-decision (P50/P95), AI override rate, deadline escalations, container restarts.
 - **Alerts** (log search alerts, action group `pms-oncall`): deadline escalation ≥ 90 % (`deadline_escalations_total`),
   gateway errors (ackCode `ERROR` or 5xx) and agent errors (failed Foundry agent runs, fail-safe to
-  manual assessment). Alerts for App GW backend health and job failures will be added in Phase 2.
+  manual assessment). Alerts for App GW backend health and job failures are part of the
+  [production hardening](#production-hardening) (O131).
 
 ## Costs (pilot)
 
-List prices, price assumptions and sources are in the [Cost model](../docs/implementation/cost-model.md):
+List prices, price assumptions and sources are in the [Cost model](../docs/pilot/installation/cost-model.md):
 model costs per case in section 3, Fabric F2 capacity in section 8, platform in section 9. Cost drivers of this
 template:
 
 - **Application Gateway WAF_v2** (1–2 instances): largest block of fixed costs; WAF is mandatory according to the concept.
 - **Container Apps** (3 apps, min. 1 replica) and job: `minReplicas: 0` saves costs but causes cold starts.
 - **Azure SQL Serverless GP_S_Gen5_2**: runs practically around the clock at minimum compute, because the deadline job
-  `caj-pms-deadline-watch` starts every 15 minutes (Cost model, assumption A9); the configured auto-pause does not take effect.
+  `caj-pms-deadline-watch` starts every 15 minutes (Cost model, assumption P-A9); the configured auto-pause does not take effect.
 - **AI Search Basic**; Standard S1 for a larger corpus.
 - **Foundry models / Content Understanding** (optional): per token; CU per page, only for scans/images
   (`EXTRACTION_MODE=auto`).
@@ -389,34 +397,12 @@ template:
 - **Storage, Key Vault, ACR Basic**.
 - **Fabric F2 capacity** (`ENABLE_FABRIC_CAPACITY`): billed per hour of run time, hence the pause schedule.
   OneLake storage is billed during the pause as well; the Logic Apps cost only cents. A VNet data gateway
-  additionally consumes CU of the capacity (open sizing question, see `docs/fabric-foundry-iq-target-architecture.md`).
+  additionally consumes CU of the capacity (open sizing question, see `docs/pilot/fabric-add-on.md`).
 
 To reduce costs: remove the environment after demos with `azd down --purge`. The Fabric capacity pauses
 automatically at the weekend; with `FABRIC_PAUSE_MODE=nightly` also at night, which extends the mirroring catch-up time.
 
-## Phase 2: Hardening for production use
+## Production hardening
 
-1. **Network isolation:** private endpoints also for ACR, AI Services, Search and Fabric (Private Link), plus
-   `publicNetworkAccess: Disabled`, Azure Firewall or NVA for egress (UDR on `snet-aca`),
-   hub-spoke and VPN/ExpressRoute for admin access, Azure Bastion.
-2. **Foundry Standard Agent Setup** (own Cosmos DB, storage and search, BYO VNet) instead of the Basic setup, and agent data
-   inside your own tenant perimeter.
-3. **Lock the WORM policies** (`locked`) and align the retention with the MDR periods (lifetime of the product, at least
-   15 years for implants). In addition, ledger verification as a scheduled job; the SQL Ledger digests
-   in Azure Blob Storage with a locked immutability policy are the integrity anchor, and anchoring in Azure Confidential Ledger follows only if the security organisation approves its endpoint ([ADR-014](../docs/decisions/ADR-014-sql-ledger-for-tamper-evidence.md)).
-4. **Separate the identities:** a dedicated UAMI per service, separate migration identity (DDL) and runtime identity (DML),
-   PIM for admin roles and Conditional Access.
-5. **TLS:** public certificate (Key Vault, auto-rotation), custom domain, minimum version TLS 1.2 (already set) or
-   1.3, and end-to-end TLS with its own certificate internally as well.
-6. **Defender for Cloud** (Containers, SQL, Storage, Key Vault, AI), Microsoft Sentinel and Purview (data catalogue,
-   sensitivity labels for health data).
-7. **PII protection:** Azure AI Language PII detection or redaction before the model call, as well as Prompt Shields and Content Safety
-   (Foundry Guardrails) with custom policies.
-8. **High availability:** zone-redundant ACA environment, App Gateway with at least 2 instances and zones, SQL Business
-   Critical or zone-redundant, geo-backup and a DR region.
-9. **CI/CD:** GitHub Actions with OIDC (`azd pipeline config`), Dev/Test/Prod environments, policy as code (Azure Policy,
-   MCSB, if applicable an initiative for ISO 13485 / IEC 62304 evidence) as well as infrastructure validation (PSRule, what-if gates).
-10. **Model lifecycle:** switch to gpt-5.x, evaluations (Foundry Evaluations) as a release gate, and monitoring for
-    drift and quality.
-11. **EUDAMED/MHRA production connection:** certificate-based communication (AS4 or access point) with Key Vault HSM
-    instead of the simulator.
+The hardening for production use moved in v1.0.3 to [section 10.13 of the open points](../docs/production-architecture/open-points.md#1013-hardening-before-production) of the production
+architecture (O122 to O146), merged with the checklist of the pilot's security page.

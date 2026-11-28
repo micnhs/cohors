@@ -2,6 +2,8 @@
 
 # Cohors – KI-gestützte Post-Market-Surveillance und Vigilanz für Klasse-III-Implantate
 
+> **Phase:** alle · **Status:** je nach Phase · **Stand:** 2026-11-28
+
 Cohors ist ein **Prototyp** für die Marktüberwachung (Post-Market Surveillance, PMS) und Vigilanz von Klasse-III-Implantaten in
 den Märkten **EU, Irland (IE), Großbritannien (GB) und Nordirland (NI)**. KI-Agenten in Microsoft Foundry bereiten Signale
 auf, bewerten sie medizinisch, korrelieren sie und entwerfen Berichte. **Menschen treffen jede regulatorische Entscheidung.**
@@ -13,14 +15,19 @@ Azure-SQL-Ledger-Tabellen.
 > Microsoft nicht unterstützt. EUDAMED, HPRA und MHRA werden im Pilot **simuliert**. Dieses Dokument beschreibt Konzept und
 > Ist-Stand. Es ist keine Rechtsberatung und keine Zusicherung regulatorischer Konformität.
 
-**Weiterführend:** Installation und Deployment → **[docs/Installation.md](Installation.md)** ·
-Architekturkonzept → [docs/architecture-concept-pms-pilot.md](architecture-concept-pms-pilot.md) ·
-KI-Agenten im Detail → [docs/ai-agents-tasks-methods-data-basis.md](ai-agents-tasks-methods-data-basis.md) ·
-Fabric und Foundry IQ → [docs/fabric-foundry-iq-target-architecture.md](fabric-foundry-iq-target-architecture.md), [fabric/README.md](../fabric/README.md) ·
-Marktquellen → [docs/connectors-fsn-eudamed-literature.md](connectors-fsn-eudamed-literature.md) ·
-Lernkreislauf → [docs/learning-loop-precedents.md](learning-loop-precedents.md) ·
-Demo → [docs/demo-script.md](demo-script.md) ·
-**Geplante Ausbaustufe** (Fabric-Zugriffsschicht, PLM, ERP) → [docs/fabric-access-layer-plm-erp.md](fabric-access-layer-plm-erp.md)
+**Weiterführend (englisch):** Dokumentation nach Phasen → [docs/README.md](README.md) ·
+Phasenregister → [docs/decisions/phase-register.md](decisions/phase-register.md) ·
+Installation und Deployment des Piloten → **[docs/pilot/installation/README.md](pilot/installation/README.md)** ·
+Pilotarchitektur → [docs/pilot/architecture/README.md](pilot/architecture/README.md) ·
+KI-Agenten im Detail → [docs/pilot/agents.md](pilot/agents.md) ·
+Fabric-Add-on (Profil F) und Foundry IQ → [docs/pilot/fabric-add-on.md](pilot/fabric-add-on.md), [fabric/README.md](../fabric/README.md) ·
+Marktquellen → [docs/pilot/connectors.md](pilot/connectors.md) ·
+Lernkreislauf → [docs/pilot/learning-loop.md](pilot/learning-loop.md) ·
+Demo → [docs/pilot/demo-script.md](pilot/demo-script.md) ·
+Zielarchitektur des Piloten (nächster geplanter Schritt) → [docs/pilot-target/README.md](pilot-target/README.md) ·
+Produktionszielarchitektur → [docs/production-architecture/README.md](production-architecture/README.md) ·
+Erweiterungen (PLM und ERP, Agent 365 im Piloten, Fine-Tuning-Versuch) → [docs/extensions/README.md](extensions/README.md) ·
+Historisches Architekturkonzept (v0.9) → [docs/history/architecture-concept-v0.9.md](history/architecture-concept-v0.9.md)
 
 ## Inhalt
 
@@ -101,7 +108,7 @@ lila = KI-Vorschlag, blau = deterministisch. Fallstatus laut `backend/app/servic
 |---|---|---|
 | 1 Eingang | Klinikmeldungen, Arztbriefe (PDF, Scan, E-Mail), Patientenmeldungen, Literatur, FSN, EUDAMED-Daten. **Eingangszeitpunkt und Kenntniszeitpunkt sind verschieden:** Die Frist beginnt am Kenntnisdatum (`awareness_date`), das früher liegen kann als der Eingang (im Szenario der Anruf beim Außendienst). Im Code gibt es dafür ein Feld; fehlt es, setzt das Backend den Eingangszeitpunkt ein. Dieser Ersatzwert kann zu spät liegen und ist zu prüfen. | `services/pipeline.py`, Connector-Jobs |
 | 2 Intake und Extraktion | Bei Text extrahiert ein LLM die Felder, bei Scans und Bildern Content Understanding (`EXTRACTION_MODE=auto`). Der Intake-Agent ordnet Produkt und Charge über das Tool `lookup_device` zu und erkennt Duplikate. **Intake ist daher nicht rein deterministisch.** Nur Workflow und Fristen sind es. | `extraction.py`, `agents/tools.py` |
-| 3 Medizinische Bewertung | Stufe 1: Medical Assessment (Schweregrad, IMDRF-Codes, Kausalität). Stufe 2: Reconciliation gegen freigegebene, pseudonymisierte Präzedenzfälle. **Verifier:** Zweitmeinung mit anderem Modell. Er erhält den Eingangskontext ohne die Ergebnisse von Stufe 1 und 2 und ohne Präzedenzfälle. Weicht er ab, markiert das Backend den Fall mit `dissent`. Die Unabhängigkeit von Fallhistorie und Fabric ist eine **Soll-Anforderung, technisch noch nicht durchgesetzt** (siehe [Abschnitt 5.2](#52-optionaler-fabric-ontologie-datenfluss)). | `agents/prompts/medical_*.md` |
+| 3 Medizinische Bewertung | Stufe 1: Medical Assessment (Schweregrad, IMDRF-Codes, Kausalität). Stufe 2: Reconciliation gegen freigegebene, pseudonymisierte Präzedenzfälle. **Verifier:** Zweitmeinung mit anderem Modell. Er erhält den Eingangskontext ohne die Ergebnisse von Stufe 1 und 2 und ohne Präzedenzfälle. Weicht er ab, markiert das Backend den Fall mit `dissent`. Seit 23.11.2026 erhält er auch technisch keine Fallhistorie, Statistik oder Fabric-Daten; geprüft ist das nur mit Mock-Tests (siehe [Abschnitt 5.2](#52-optionaler-fabric-ontologie-datenfluss)). | `agents/prompts/medical_*.md` |
 | 4 Korrelation und Trend | Der Correlation-Agent verknüpft Charge, Gerät, Literatur und FSN. Raten, Konfidenzintervalle und CUSUM rechnet das Backend deterministisch (`stats.py`, `services/trend.py`), optional aus Fabric-Kennzahlen mit SQL-Fallback. | `agents/tools.py` |
 | 5 Risiko und Regeln | Der Risk-Agent schlägt eine MDR-Kategorie vor. Das Rule Pack der Jurisdiktion liefert Frist-Schlüssel und Rechtsgrundlage. Weichen Regelwerk und Agenten ab, gelten die strengere Kategorie und die kürzere Frist. | `rules/packs/*.yaml` |
 | 6 Frist | Die Frist beginnt am Kenntnisdatum: 2 Tage (Art. 87 Abs. 4), 10 Tage (Abs. 5) oder 15 Tage (Abs. 3), im Pilot in Kalendertagen. **Implementierungsbeschreibung, keine MDR-Vorgabe:** Bei `INSUFFICIENT_INFORMATION` setzt der Code pauschal eine provisorische 15-Tage-Frist, bei einem KI-Ausfall (`AI_FAILED`) eine provisorische 10-Tage-Frist. Ob das die Pflichten im Einzelfall abdeckt, ist eine offene Compliance-Prüfstelle (siehe [Abschnitt 4](#4-verbindliches-fristprinzip-mdr-art-87-abs-67)). | `services/pipeline.py`, `services/deadlines.py` |
@@ -168,7 +175,7 @@ Stammdatenkorrektur.
    öffentliche Gesundheit, 10 Tage bei Tod oder unerwarteter schwerwiegender Verschlechterung), darf Unsicherheit oder fehlende
    Information diese Frist **nicht** auf einen späteren Standardtermin verschieben.
 
-**Umsetzungsstand (Fristenschutz R1; Vertrag: [API-Vertrag §1](api-contract-eval2-mdr87.md#1-deadline-guard-r1-stable-except-14-provisional)):**
+**Umsetzungsstand (Fristenschutz R1 und M3; Vertrag: [API-Vertrag §1](pilot/api-contract.md#1-deadline-guard-r1-stable-except-14-provisional) und [§3](pilot/api-contract.md#3-m3-awareness-date-information-gaps-source-awareness-clarification-initialfollow-up-report)):**
 
 | Aspekt | Status |
 |---|---|
@@ -176,10 +183,10 @@ Stammdatenkorrektur.
 | Provisorische Schutzfrist bei der Erstbewertung: die **kürzeste** aus KI-Vorschlag, 15-Tage-Standard bei `INSUFFICIENT_INFORMATION`, SPHT-Hinweis (2 Tage), 10-Tage-Hinweis (Tod, unerwartete schwerwiegende Verschlechterung) und strengerer Verifier-Frist; Fail-safe mindestens 10 Tage | **umgesetzt (R1)**, als `PROVISORISCH` gekennzeichnet. Die Pauschalwerte 15/10 Tage bleiben eine **offene Compliance-Prüfstelle**, keine allgemeine MDR-Freigabe. Hinweise verschärfen nur eine vorhandene Fristgrundlage. |
 | Automatische Pfade (KI-Lauf, Re-Run, Fail-safe, Trendfall) lockern oder stornieren keine laufende Meldefrist | **umgesetzt (R1)**; ein verhinderter Versuch wird als `DEADLINE_RELAXATION_BLOCKED` auditiert. Lockerung nur durch Menschen: Medical Review schlägt vor, RA bestätigt im Vier-Augen-Prinzip (Zwischenregel E1, **vorläufig**); ein späteres Kenntnisdatum ist gesperrt (E2, **vorläufig**). |
 | Berichtstypen `MIR_INITIAL`, `MIR_FOLLOWUP`, `MIR_FINAL`; Folgefrist nach ACK der Erstmeldung | **umgesetzt** (`reporting/`, `services/submissions.py`) |
-| Kenntnisdatum am Signal und am Fall | **umgesetzt** (ein Feld; fehlt es, gilt der Eingangszeitpunkt) |
-| Getrennte Felder für Eingangszeitpunkt, maßgeblichen Kenntniszeitpunkt, Begründung und Liste fehlender Angaben | **offen** (bestätigte Anforderung) |
-| Erstmeldung bei offenem `REQUEST_INFO`: Der Fall muss heute erst von `INFO_REQUESTED` zurück nach `MEDICAL_REVIEW` und dann zu RA. Ein direkter RA-Pfad „unvollständige Erstmeldung“ fehlt. | **offen** (bestätigte Anforderung) |
-| RA/PRRC-Klärung des Kenntnisstands bei vagen Mitteilungen als eigener Workflowschritt | **offen** (bestätigte Anforderung) |
+| Kenntnisdatum am Signal und am Fall | **umgesetzt**; fehlt es, gilt der Eingangszeitpunkt |
+| Getrennte Felder für Eingangszeitpunkt, maßgeblichen Kenntniszeitpunkt, Begründung und Liste fehlender Angaben | **umgesetzt** (M3, 23.11.2026): `awareness` mit `receivedAt`, `awarenessDate`, Grundlage und Verlauf samt Begründung; `missingInformationItems` und `informationRequests` ([API-Vertrag §3.1](pilot/api-contract.md#31-casedetailawareness-stable), [§3.2](pilot/api-contract.md#32-missing-information-and-information-requests-stable)) |
+| Erstmeldung bei offenem `REQUEST_INFO`: Der Fall muss heute erst von `INFO_REQUESTED` zurück nach `MEDICAL_REVIEW` und dann zu RA. Ein direkter RA-Pfad „unvollständige Erstmeldung“ fehlt. | **offen** (bestätigte Anforderung). Umgesetzt ist seit 23.11.2026 die Freigabe einer unvollständigen Erstmeldung mit Bestätigung der Lücken und Begründung ([API-Vertrag §3.5](pilot/api-contract.md#35-incomplete-initial-report-stable-list-of-mandatory-fields-provisional)); die Pflichtfeldliste ist **vorläufig**. |
+| RA/PRRC-Klärung des Kenntnisstands bei vagen Mitteilungen als eigener Workflowschritt | **umgesetzt** (M3, 23.11.2026) als Pflichtentscheidung ohne eigenen Status: Bevor ein Fall als nicht meldepflichtig geschlossen wird, hält RA oder PRRC mit Begründung `AWARE`, `IN_DOUBT` oder `NOT_AWARE` fest; Status und Fristen ändern sich nicht. Die Wirkung von `NOT_AWARE` ist **vorläufig** (E3) ([API-Vertrag §3.4](pilot/api-contract.md#34-awareness-clarification-by-raprrc-stable-effect-of-not_aware-provisional-e3)). |
 | Fusion von Duplikaten: Das früheste Kenntnisdatum gewinnt | **nicht nachgewiesen**, fachlich zu prüfen |
 | Verschiebung auf Werktage und Feiertage (MDCG 2023-3 Rev. 2, Frage 14) und MIR-Feld 1.2.d (Kenntnis der Meldepflicht) | **nicht umgesetzt und nicht beauftragt:** Kalendertage ohne Feiertagskalender. Die fachliche Entscheidung steht aus. |
 
@@ -197,7 +204,7 @@ oder optionaler Pfad; optional sind nur die mit „optional“ beschrifteten Fab
 Fabric-Kasten.
 Ausführliche Azure-Diagramme mit offiziellen Symbolen: [Gesamtbild](diagrams/cohors-architecture.png),
 [Netzwerk](diagrams/cohors-network.png), [Agenten und Datenfluss](diagrams/cohors-agents-dataflow.png) (Quellen `.drawio`
-in `docs/diagrams/`) sowie [docs/architecture/README.md](architecture/README.md).*
+in `docs/diagrams/`) sowie [docs/pilot/architecture/README.md](pilot/architecture/README.md).*
 
 | Komponente | Verantwortung | Schnittstelle und Auth |
 |---|---|---|
@@ -208,10 +215,10 @@ in `docs/diagrams/`) sowie [docs/architecture/README.md](architecture/README.md)
 | **EUDAMED-Gateway** | Mapping auf EUDAMED-XML (Pilotschema), AS4-Push, ACK, Pre-Check, nationale Kanäle HPRA und MHRA MORE (immer simuliert), Evidenz mit SHA-256 | `EUDAMED_MODE=SIMULATOR` (Standard); `PLAYGROUND`/`PRODUCTION` erst mit eigenem Domibus-Access-Point |
 | **Azure SQL** (Serverless, Entra-only) | Operative Fallakte und Audit; Ledger-Tabellen (append-only für Audit und Entscheidungen, updatable für Falldaten) | Nur Private Endpoint; Managed Identity als Contained User |
 | **Blob Storage** | Rohdokumente, Berichte, Evidenz, Ledger-Digests | Private Endpoint, kein Shared Key; zeitbasierte WORM-Policy (im Pilot **nicht gesperrt**) auf `sqldbledgerdigests` und `evidence` |
-| **Microsoft Foundry** | Modell-Deployments (`gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `text-embedding-3-large`, DataZoneStandard), 10 Agentendefinitionen in `foundry/agents/`, Content Understanding (optional) | Öffentlicher Endpunkt mit Entra/RBAC (Private Endpoint ist Phase 2) |
+| **Microsoft Foundry** | Modell-Deployments (`gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `text-embedding-3-large`, DataZoneStandard), 10 Agentendefinitionen in `foundry/agents/`, Content Understanding (optional) | Öffentlicher Endpunkt mit Entra/RBAC (Private Endpoint vor der Produktion) |
 | **Azure AI Search** | Indizes `regulatory-corpus`, `product-knowledge`, `literature`, `historical-signals`; Knowledge Bases `kb-pms-regulatory` und `kb-pms-product` (Foundry IQ) | Öffentlicher Endpunkt mit Entra/RBAC; Foundry-IQ-Tools per Flag (Standard aus) |
-| **Microsoft Fabric** (optional) | Read-only-Analytik: Mirror, Views, Semantic Model, Ontologie, Data Agent | Abschnitt 5.2; Standard **aus** |
-| **Entra ID** | App-Registrierung mit den App-Rollen MedicalReviewer, RAReviewer, PRRC, Auditor, Admin (die vom Backend genutzte Rolle `QA` legt das Skript noch nicht an) | OIDC/JWT |
+| **Microsoft Fabric** (Fabric-Add-on, Profil F, optional) | Read-only-Analytik: Mirror, Views, Semantic Model, Ontologie, Data Agent | Abschnitt 5.2; Standard **aus** |
+| **Entra ID** | App-Registrierung mit den App-Rollen MedicalReviewer, RAReviewer, PRRC, Auditor, QA und Admin aus `infra/scripts/entra-app-roles.json` | OIDC/JWT |
 | **Key Vault, App Insights, Log Analytics** | Zertifikate, Telemetrie, Workbook „PMS Operations“, Alerts | Private Endpoint (Key Vault); OpenTelemetry |
 
 **Netzwerk.** VNet `10.40.0.0/16` mit den Subnetzen `snet-appgw` (/24), `snet-aca` (/23, delegiert), `pe` (/24) und
@@ -224,19 +231,22 @@ Entra/RBAC abgesichert. Details stehen in [infra/README.md](../infra/README.md).
 ![Fabric-Datenfluss](diagrams/readme/fabric-datenfluss.svg)
 
 *Quelle: [fabric-datenfluss.mmd](diagrams/readme/fabric-datenfluss.mmd). Details: [fabric/README.md](../fabric/README.md),
-[docs/fabric-foundry-iq-target-architecture.md](fabric-foundry-iq-target-architecture.md).*
+[docs/pilot/fabric-add-on.md](pilot/fabric-add-on.md).*
 
 - **Azure SQL bleibt führend.** Fabric führt keinen operativen Fallzustand und erhält keinen Schreibzugriff. Gespiegelte
   Falldaten können dort als read-only Kopie für Analytik und Kontext liegen.
 - **Mirroring ist der einzige Datenweg:** kontinuierlich über ein VNet Data Gateway. Es gibt keine Notebooks, keinen
   Notebook-Fallback und keinen Ledger-Export. Die Ledger-Historie bleibt in Azure SQL.
-- **Werktagsbetrieb (Entscheidung 23.11.2026):** F2 bleibt. Die Fabric-Kapazität wird am Wochenende pausiert, vorgeschlagen
-  Fr 20:00 bis Mo 06:00 (Europe/Berlin). Nur Fabric pausiert: Fallbearbeitung, Deadline Watch und Fristen laufen weiter auf
-  Azure SQL, und MDR-Fristen zählen Kalendertage, also auch am Wochenende. Am Wochenende sind Data Agent und Fabric-Kennzahlen
-  nicht verfügbar. Nach dem Fortsetzen steht die Spiegelung auf *Paused* und muss im Portal fortgesetzt werden
-  („Resume replication“, [Microsoft Learn](https://learn.microsoft.com/fabric/mirroring/troubleshooting#changes-to-fabric-capacity)).
-  **Noch nicht automatisiert:** `infra/` enthält keinen Pause-/Fortsetzungs-Job (Bicep beschreibt noch 24/7); bis Infra einen
-  Zeitplan umsetzt, wird manuell pausiert ([Installation §6.1](Installation.md#61-fabric-working-day-operation-pause-at-the-weekend)).
+- **Wochenendpause als Kostenmaßnahme des Piloten (Entscheidung 23.11.2026):** F2 bleibt. Die Fabric-Kapazität wird am
+  Wochenende pausiert. Nur Fabric pausiert: Fallbearbeitung, Deadline Watch und Fristen laufen weiter auf Azure SQL, und
+  MDR-Fristen zählen Kalendertage, also auch am Wochenende. Am Wochenende sind Data Agent und Fabric-Kennzahlen nicht
+  verfügbar. **Automatisiert:** Mit `ENABLE_FABRIC_SCHEDULE=true` (Standard) pausieren und starten zwei Logic Apps aus
+  `infra/modules/fabric-schedule.bicep` die Kapazität nach Zeitplan; mit `FABRIC_PAUSE_MODE=nightly` pausiert sie zusätzlich
+  werktags über Nacht. Nach dem Fortsetzen startet die Logic App die Spiegelung, wenn `FABRIC_WORKSPACE_ID` und
+  `FABRIC_MIRRORED_DATABASE_ID` gesetzt sind und ihre Identität die Workspace-Rolle Contributor hat (von Hand zugewiesen).
+  Sonst steht die Spiegelung auf *Paused* und muss im Portal fortgesetzt werden („Resume replication“,
+  [Microsoft Learn](https://learn.microsoft.com/fabric/mirroring/troubleshooting#changes-to-fabric-capacity)). Details:
+  [Operations, Fabric capacity pause](pilot/installation/operations.md#fabric-capacity-pause).
 - **Frische ist nicht garantiert**, auch nicht während der Laufzeit. Das Backend vergleicht je Tabelle die Watermarks von Quelle
   und Mirror. Weichen sie ab oder tritt ein Fehler auf, rechnet es auf Azure SQL (`calc_source = sql_fallback`); am Montag
   also, bis die Spiegelung aufgeholt hat.
@@ -244,21 +254,25 @@ Entra/RBAC abgesichert. Details stehen in [infra/README.md](../infra/README.md).
   Über Views fällt es auf DirectQuery zurück, ebenso die Ontologie.
 - **Die Ontologie ist virtuell** und kein materialisierter, live aktualisierter Graph. Der Data Agent nutzt das Semantic Model
   und die `pms_ontology`-Views als Quellen. Die Ontologie selbst muss **manuell im Portal** als Quelle ergänzt werden.
-- **Nutzung:** Das Data-Agent-Tool `query_pms_analytics` ist auf Correlation und Risk begrenzt (Flag
-  `FABRIC_DATA_AGENT_ENABLED`, Standard aus). Diese Begrenzung gilt **nicht** für vorbereitete Kontexte: Ist
-  `FABRIC_ANALYTICS_ENABLED` an, holt `tools.event_series` die Kennzahlen standardmäßig aus Fabric (`use_fabric=True`). Diese
-  Ereignisreihe gibt das Backend im Chat-Completions-Pfad als Grounding mit, sobald eine Geräteklasse bekannt ist und
-  `shared_statistics` fehlt. Damit kann auch Medical Assessment indirekt Fabric-Zahlen erhalten.
-- **Unabhängigkeit des Medical Verifiers (Soll-Anforderung, technisch noch offen):** Der Verifier soll unabhängig von
-  Fallhistorie, Präzedenzentscheidungen und Fabric-Kontext bewerten. **Belegt** ist: Er bekommt die Ergebnisse von Stufe 1
-  und 2 und die Präzedenzfälle nicht in den Eingangskontext. **Nicht durchgesetzt** ist:
-  - `foundry/agents/medical_verifier.yaml` deklariert das Tool `find_similar_signals` (ähnliche historische Signale). Das
-    Setup übernimmt es, `pipeline.run_agent` übergibt die vollständigen `DbAgentTools`, und `agents/foundry.py` führt das
-    Tool ohne agentenspezifische Sperre aus.
-  - Liefe der Verifier über den Chat-Completions-Pfad, enthielte sein Grounding ebenfalls die Ereignisreihe, bei aktivierter
-    Analytik möglicherweise aus Fabric.
+- **Nutzung:** Statistik erhalten bewusst nur Correlation und Risk: `shared_statistics` aus `stats_snapshot` (mit
+  `FABRIC_ANALYTICS_ENABLED` aus den konsistenzgeprüften Views, sonst aus Azure SQL), ersatzweise eine Quartalsreihe aus
+  Azure SQL, und das Data-Agent-Tool `query_pms_analytics` (nur für `FABRIC_TOOL_AGENTS` mit `FABRIC_DATA_AGENT_ENABLED`,
+  Standard aus). Die medizinischen Agenten erhalten keine Statistik, auch nicht als Grounding.
+- **Unabhängigkeit des Medical Verifiers (umgesetzt am 23.11.2026):** Trendreihen und Familienraten verdichten frühere
+  Fälle und würden den verblindeten Zweitgutachter verankern. Der Verifier erhält deshalb weder `query_pms_analytics` noch
+  `fabric_dataagent`, weder `event_series` noch `find_similar_signals`. Sein Eingangskontext enthält keine Präzedenzfälle,
+  ähnlichen Signale oder Statistik und nicht die Ergebnisse von Stufe 1 und 2. Zugriff hat er auf die regulatorische und
+  die Produkt-Wissensbasis (normatives Wissen, kein Fallwissen). Eine Allowlist je Agent (`AGENT_FUNCTION_TOOLS` in
+  `backend/app/agents/function_schemas.py`) setzt das auf jeder Ebene durch:
+  - `pipeline.run_agent` und der Probelauf des Eval-Gates übergeben nur erlaubte Tools (`agent_boundary` in
+    `backend/app/agents/tools.py`) und entfernen für den Verifier Historie, Präzedenzfälle und Statistik aus dem Kontext.
+  - Der Foundry-Provider (`agents/foundry.py`) bietet nur erlaubte Function Tools an, führt nicht erlaubte Tool-Aufrufe
+    nicht aus und gibt Statistik nur Correlation und Risk als Grounding mit.
+  - `foundry/scripts/create_or_update_agents.py` bricht ab, wenn eine Agentendefinition ein nicht erlaubtes Tool deklariert;
+    `foundry/agents/medical_verifier.yaml` deklariert weder `find_similar_signals` noch `event_series`.
 
-  Ob diese Wege in Eval2 live genutzt wurden, ist damit **nicht** nachgewiesen. Die technische Durchsetzung liegt beim Core.
+  Geprüft ist das nur mit Mock-Tests (`backend/tests/test_agent_isolation.py`), nicht mit bereitgestellten Modellen. Eval2
+  lief vor dieser Änderung; ob der Verifier dort Historie oder die Ereignisreihe live genutzt hat, ist **nicht** nachgewiesen.
 - **Kapazität:** F2 ist Standard. Ob F2 zusammen mit dem VNet Data Gateway ausreicht, ist **nicht live belegt**. Die bekannten
   F2-Listenpreise sind kein Gesamtbudget; OneLake-Speicher wird auch während der Pause berechnet.
 
@@ -275,22 +289,44 @@ Entra/RBAC abgesichert. Details stehen in [infra/README.md](../infra/README.md).
 
 ## 6. Umsetzungsstand
 
-Enthalten sind die Fabric-Korrekturen B1–B6 mit Mirror-Heartbeat und der Fristenschutz R1. Die weiteren Eval2-Maßnahmen
-(M1–M6, [API-Vertrag](api-contract-eval2-mdr87.md)) sind in Arbeit.
+Die Dokumentation ist nach Phasen geordnet. Die Case Study ist der Kontext für alle Phasen; der Pilot ist gebaut; die
+Zielarchitektur des Piloten, die Produktion und die Erweiterungen sind Konzepte und Pläne. Welche Entscheidung in welcher
+Phase gilt, wann sie getroffen wurde und ob sie umgesetzt ist, und wo die Annahmen und offenen Punkte jeder Phase stehen,
+zeigt das [Phasenregister (englisch)](decisions/phase-register.md).
 
-| Umgesetzt | Optional/deaktiviert | Geplant / Zielbild |
+| Phase | Status | Lesen (englisch) |
 |---|---|---|
-| Workflow, Human Gates, Vier-Augen-Prinzip, Begründungspflicht | Fabric (Kapazität, Mirroring, Modell, Ontologie, Data Agent), Standard aus | Getrennte Felder für Eingangs- und Kenntniszeitpunkt sowie fehlende Angaben; RA-Pfad für unvollständige Erstmeldung |
+| Case Study | Kontext für alle Phasen | [`docs/case-study/`](case-study/README.md) |
+| Pilot | Umgesetzt, v1.0.x | [`docs/pilot/`](pilot/README.md), [`docs/pilot/installation/`](pilot/installation/README.md), [`docs/evaluation/`](evaluation/README.md) |
+| Zielarchitektur des Piloten | Beschlossenes Konzept, nicht umgesetzt; nächster geplanter Schritt, Start offen, Begründung unten | [`docs/pilot-target/`](pilot-target/README.md) |
+| Produktion | Beschlossenes Konzept, nicht umgesetzt | [`docs/production-architecture/`](production-architecture/README.md) |
+| Erweiterungen | Geplant, nicht entschieden | [`docs/extensions/`](extensions/README.md) |
+
+**Pilot.** Enthalten sind die Fabric-Korrekturen B1–B6 mit Mirror-Heartbeat, der Fristenschutz R1, die Eval2-Maßnahmen
+M1–M6 ([API-Vertrag](pilot/api-contract.md), Teillieferungen R2a bis R4 vom 23.11.2026; bei M6 erscheinen die Kandidaten
+nicht automatisch als `CANDIDATE`) und die technische Isolation des Medical Verifiers (23.11.2026, nur mit Mock-Tests
+geprüft). Sechs fachliche Entscheidungen (E1–E4, E6, E8) gelten bis zur Expertenentscheidung als Zwischenregel
+([API-Vertrag §10](pilot/api-contract.md#10-domain-decisions-open-e5-and-e7-decided-on-2026-11-23)).
+
+| Umgesetzt | Optional/deaktiviert | Offen oder geplant |
+|---|---|---|
+| Workflow, Human Gates, Vier-Augen-Prinzip, Begründungspflicht | Fabric-Add-on (Profil F: Kapazität, Mirroring, Modell, Ontologie, Data Agent), Standard aus | Direkter RA-Pfad für eine unvollständige Erstmeldung aus `INFO_REQUESTED` |
 | Rule Packs EU/IE/GB/NI, Fristen, Deadline Watch | Foundry-IQ-Tools (`FOUNDRY_IQ_TOOLS_ENABLED`, Standard aus) | Feiertags- und Werktagslogik, MIR-Feld 1.2.d |
 | 9 genutzte LLM-Agenten über Foundry oder Mock, Verifier mit Dissens | Live-Index `historical-signals` (`HISTORICAL_INDEX_LIVE_ENABLED`, Standard aus) | Konflikterkennung UDI ↔ Charge |
-| Statistik und Trend deterministisch | Content Understanding (Standard an, abschaltbar) | Private Endpoints für AI Services, Search und ACR; Firewall (Phase 2) |
+| Statistik und Trend deterministisch | Content Understanding (Standard an, abschaltbar) | Private Endpoints für AI Services, Search und ACR; Firewall (vor der Produktion, [O132](production-architecture/open-points.md#1013-hardening-before-production)) |
 | Ledger-Tabellen, Digest-Ablage, Verifikations-API | EUDAMED `PLAYGROUND`/`PRODUCTION` (eigener Domibus-AP nötig) | Gesperrte WORM-Policy mit Produktiv-Retention, Zweitregion |
 | Gateway-Simulator EUDAMED/HPRA/MHRA mit ACK | Fabric-Korrekturen B1–B6 (Ontologie-Quelle am Data Agent bleibt manuell) | Formale Validierung (ISO 13485 4.1.6), AI-Act-Einstufung |
 | Connectors FSN, EUDAMED-Stammdaten, Literatur | Dimensionierung F2 + Gateway; Wochenendpause als Kostenmaßnahme des Piloten (zwei Logic Apps in `infra/modules/fabric-schedule.bicep`) | Produktive Behördenanbindung |
-| Fristenschutz R1: automatische Pfade lockern keine laufende Frist | | **Geplante Ausbaustufe:** Fabric als gemeinsame analytische Zugriffsschicht, PLM als erste Zusatzquelle, ERP-Skizze ([Konzept](fabric-access-layer-plm-erp.md)) |
-| Lernkreislauf mit Präzedenzfällen und Change Control (kein Fine-Tuning) | | Technische Isolation des Medical Verifiers: Tool-Sperre für Historie, Grounding ohne Ereignisreihe/Fabric (Core in Arbeit) |
+| Fristenschutz R1: automatische Pfade lockern keine laufende Frist | | **Erweiterungen:** Fabric als gemeinsame analytische Zugriffsschicht, PLM als erste Zusatzquelle, ERP-Skizze ([Konzept](extensions/plm-erp-access-layer.md)) |
+| Eval2-Maßnahmen M1–M6, darunter Kenntnisdatum mit Grundlage und Verlauf, Liste fehlender Angaben, Klärung des Kenntnisstands und unvollständige Erstmeldung mit Begründung | | |
+| Isolation des Medical Verifiers: Tool-Allowlist, Kontext ohne Historie und Statistik, Grounding ohne Ereignisreihe (nur mit Mock-Tests geprüft) | | |
+| Lernkreislauf mit Präzedenzfällen und Change Control (kein Fine-Tuning) | | |
 
-**Nächster geplanter Schritt: Zielarchitektur des Piloten.** Das [Konzept (englisch)](pilot-target-architecture.md) beschreibt den Piloten nach allen Schritten des [Änderungsplans (englisch)](pilot-change-plan-data-and-identity.md); nicht umgesetzt, Startdatum offen. Heute berechnet der Pilot die Art.-88-Indikatoren dreifach und hält sie nur mit Tests und einer Konsistenzprüfung gleich, erreicht Fabric mit Workspace-Rechten, prüft keinen nicht vertrauenswürdigen Text auf Prompt-Angriffe, nutzt gehostete Suchwerkzeuge, deren Aufrufe nicht im Ledger erscheinen, und gibt Agenten nur vorberechnete Ausschnitte, sodass Verbindungen über Chargen, Komponenten und Änderungen verborgen bleiben. Das Zielbild schließt diese Lücken mit einer Berechnung in Gold, Leserecht auf Item-Ebene plus genau einer OneLake-Sicherheitsrolle je Identität, einer Prüfung mit Prompt Shields nach Vertrauensstufe, einer festen Strukturprüfung je Fall, typisierten Data-MCP-Tools, die der Worker ausführt, und einer fallunabhängigen wöchentlichen Suche. Was es in den Demo-Szenarien ändert: [Demo-Skript (englisch)](demo-script.md#next-planned-step-pilot-target-architecture).
+**Nächster geplanter Schritt: Zielarchitektur des Piloten.** Das [Konzept (englisch)](pilot-target/README.md) beschreibt den Piloten nach allen Schritten des [Änderungsplans (englisch)](pilot-target/change-plan-data-and-identity.md); nicht umgesetzt, Startdatum offen. Heute berechnet der Pilot die Art.-88-Indikatoren dreifach und hält sie nur mit Tests und einer Konsistenzprüfung gleich, erreicht Fabric mit Workspace-Rechten, prüft keinen nicht vertrauenswürdigen Text auf Prompt-Angriffe, nutzt gehostete Suchwerkzeuge, deren Aufrufe nicht im Ledger erscheinen, und gibt Agenten nur vorberechnete Ausschnitte, sodass Verbindungen über Chargen, Komponenten und Änderungen verborgen bleiben. Die Zielarchitektur des Piloten schließt diese Lücken mit einer Berechnung in Gold, Leserecht auf Item-Ebene plus genau einer OneLake-Sicherheitsrolle je Identität, einer Prüfung mit Prompt Shields nach Vertrauensstufe, einer festen Strukturprüfung je Fall, typisierten Data-MCP-Tools, die der Worker ausführt, und einer fallunabhängigen wöchentlichen Suche. Prompt Shields läuft dabei über eine eigene, privat angebundene Azure-AI-Content-Safety-Ressource mit Zugriff über Microsoft Entra ID. Was die Zielarchitektur in den Demo-Szenarien ändert: [Demo-Skript (englisch)](pilot/demo-script.md#next-planned-step-pilot-target-architecture).
+
+**Produktion.** Die [Produktionszielarchitektur (englisch)](production-architecture/README.md) behält Azure SQL als führendes System (System of Record) und nutzt Microsoft Fabric für die Analyse ([ADR-013](decisions/ADR-013-azure-sql-as-production-system-of-record.md)); SQL Ledger macht die Aufzeichnungen manipulationserkennbar ([ADR-014](decisions/ADR-014-sql-ledger-for-tamper-evidence.md)). Was der Pilot vor der Produktion braucht, für Identitäten und Geheimnisse, Netzwerk, Aufzeichnungen, Betrieb, Datenschutz und Lieferkette: [Härtung vor der Produktion (englisch)](production-architecture/open-points.md#1013-hardening-before-production).
+
+**Erweiterungen.** PLM und ERP in der Fallanalyse, Microsoft Agent 365 für den Piloten und ein Fine-Tuning-Versuch sind geplant, nicht entschieden: [Erweiterungen (englisch)](extensions/README.md). Agent 365 gehört zum beschlossenen Produktionskonzept ([Agent 365 und Agentenidentitäten (englisch)](production-architecture/identity-and-agent-365.md)).
 
 ---
 
@@ -308,12 +344,12 @@ python samples/inject.py --scenario all          # zweites Terminal, sobald die 
 ```
 
 Die zweite Zeile legt einmalig eine `.env` mit zufälligen lokalen Geheimnissen an; Details in
-[docs/Installation.md §2.1](Installation.md#21-docker-compose-recommended). Die Seite EUDAMED-Postfach braucht die
+[docs/pilot/installation/README.md, Quickstart](pilot/installation/README.md#quickstart). Die Seite EUDAMED-Postfach braucht die
 Simulator-Admin-API des Gateways; sie ist standardmäßig aus und wird für Demos mit `SIM_ADMIN_ENABLED=true` in der `.env`
 eingeschaltet.
 
 Frontend http://localhost:5173 · API http://localhost:8000/api/docs · Gateway/Simulator http://localhost:8100.
-Azure-Deployment, Voraussetzungen, Fabric, Betrieb und Rückbau: **[docs/Installation.md](Installation.md)**.
+Azure-Deployment, Voraussetzungen, Fabric, Betrieb und Rückbau: **[docs/pilot/installation/](pilot/installation/README.md)**.
 
 ### Agenten und Modelle (Standard)
 
@@ -331,7 +367,7 @@ Azure-Deployment, Voraussetzungen, Fabric, Betrieb und Rückbau: **[docs/Install
 | Deadline Watch | – | **deterministisch** | – | parallel |
 
 Für Deadline Watch gibt es in `foundry/agents/` eine Definition, aber der Job ruft kein Modell auf. Details zu Aufgaben,
-Methoden und Datenbasis stehen in [docs/ai-agents-tasks-methods-data-basis.md](ai-agents-tasks-methods-data-basis.md),
+Methoden und Datenbasis stehen in [docs/pilot/agents.md](pilot/agents.md),
 Agentendefinitionen und Evals in [foundry/README.md](../foundry/README.md).
 
 ### Rollen
@@ -341,7 +377,7 @@ Agentendefinitionen und Evals in [foundry/README.md](../foundry/README.md).
 | `MedicalReviewer` | Medical Review: `ACCEPT`, `ACCEPT_WITH_CHANGES`, `DEFER`, `REQUEST_INFO`; manuelle Bewertung nach `AI_FAILED` |
 | `RAReviewer` | Entscheidung über die Meldepflicht, Berichte bearbeiten und übermitteln, Änderungsvorschläge prüfen |
 | `PRRC` | Berichte freigeben, nicht für selbst bearbeitete (Vier-Augen-Prinzip); Fristeskalation ab 75 % |
-| `QA` | Lernkreislauf: Präzedenzfälle, Gold-Set, Änderungsvorschläge (App-Rolle derzeit manuell in Entra ergänzen, siehe [Installation](Installation.md#37-administrative-steps-and-demo-data-writing)) |
+| `QA` | Lernkreislauf: Präzedenzfälle, Gold-Set, Änderungsvorschläge (App-Rolle aus `infra/scripts/entra-app-roles.json`; Zuweisung siehe [Deployment guide, step 8](pilot/installation/README.md#8-assign-app-roles)) |
 | `Auditor` | Lesezugriff auf Audit-Trail und Ledger-Verifikation |
 | `Admin` | Alles |
 
@@ -359,7 +395,7 @@ Agentendefinitionen und Evals in [foundry/README.md](../foundry/README.md).
 
 **Lernkreislauf:** Pflicht-Korrekturgründe, Präzedenzfall-Index mit Anti-Anchoring-Guard, Musterjob, Änderungsvorschläge mit
 Vier-Augen-Freigabe und Eval-Gate, versioniertes Gold-Set, Schattenmodus; kein Fine-Tuning
-([Konzept](learning-loop-precedents.md)).
+([Konzept](pilot/learning-loop.md)).
 
 **Sprachen:** UI, API-Fehler, Agentenausgaben und Berichte gibt es auf Englisch (Standard) und Deutsch (`AGENT_OUTPUT_LANGUAGE`,
 `REPORT_LANGUAGE`, Umschalter in der UI). Regulatorische Begriffe und Codes werden nicht übersetzt.

@@ -9,7 +9,7 @@ the layout and the English labels. If an entry is missing (e.g. a new entity or 
 with a message so that the diagram does not silently drift from the model. The rule statements in rules/*.tmdl are
 German model text: the diagram shows their English translations from RULE_STATEMENTS, marked as translated, and the
 script aborts as soon as a statement no longer matches the SHA-256 stored with its translation.
-Usage: python docs/architecture/generate_fabric_models.py
+Usage: python docs/pilot/architecture/generate_fabric_models.py
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ import tempfile  # noqa: E402
 import time  # noqa: E402
 
 OUT = Path(__file__).parent
-ROOT = OUT.parents[1]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "fabric" / "ontology").is_dir())  # repository root
 ONTO_DEF = ROOT / "fabric" / "ontology" / "PmsOntology.Ontology"
 SEM_DEF = ROOT / "fabric" / "semantic-model" / "PmsAnalytics.SemanticModel" / "definition"
 MIRROR = "mdb_pms_sql"

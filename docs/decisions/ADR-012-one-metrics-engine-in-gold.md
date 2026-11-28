@@ -1,5 +1,7 @@
 # ADR-012: One metrics engine in Gold; every consumer reads the same metric tables
 
+> **Phase:** Pilot target and production · **Status:** Adopted, not implemented · **As of:** 2026-11-28
+
 ## What this page answers
 
 - Why are the trend indicators under MDR Art. 88 to be computed once, in a materialized Gold layer, instead of three
@@ -19,20 +21,22 @@ stay controlled and retrievable, and software used in the quality management sys
 use (ISO 13485 §4.2.5 and §4.1.6, paraphrased). Accountable roles: regulatory affairs (RA) and quality assurance (QA)
 own the method and its version in the PMS plan; the person responsible for regulatory compliance (PRRC) ensures that
 the PMS and reporting obligations are met (Art. 15(3)(c) and (d)); the agents only read.
-See [Post-market surveillance](../post-market-surveillance.md).
+See [Post-market surveillance](../case-study/README.md).
 
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-26 (not implemented before publication, *open*) |
+| Phase | Pilot target and production; status per phase: [phase register](phase-register.md) |
+| Decided | 2026-11-26 |
+| Implemented | — (not implemented before publication, *open*) |
 | Last amended | 2026-11-27 (reference to exception DI13) |
 | Priority | Should |
 | Decision owner | Project owner |
 
 ## Context
 
-The pilot computes the indicators of the PMS plan in three places, although the target architecture calls for one
-calculation basis ([Fabric and Foundry IQ target architecture](../fabric-foundry-iq-target-architecture.md), §2):
+The pilot computes the indicators of the PMS plan in three places, although the design calls for one
+calculation basis ([Fabric add-on (profile F)](../pilot/fabric-add-on.md), §2):
 
 1. `backend/app/stats.py`, method version `stats-1.0.0`, is binding: rate per 1,000 units implanted with an exact
    Garwood 95% interval, a one-sided exact Poisson test and an upper cumulative sum (CUSUM) with k = 0.5 and, by
@@ -54,7 +58,7 @@ Because Fabric delivers figures that also exist in Azure SQL, the backend checks
 reasons (`uncommitted_changes`, `circuit_open`, `freshness_unknown`, `mirror_stale`, `fabric_error`). A heartbeat
 (`backend/app/jobs/mirror_heartbeat.py`) keeps the freshness display of Power BI and the Data Agent current; it is
 off by default, and the pilot sets its interval to 300 seconds (decision of 2026-11-23; `fabric/README.md`, setup
-sequence, step 5; `docs/implementation/deployment-guide.md`, F4). On the pilot deployment of 2026-11-24,
+sequence, step 5; `docs/pilot/installation/README.md`, F4). On the pilot deployment of 2026-11-24,
 `fabric_error` and `circuit_open` were measured while the capacity was paused, and `fabric` after the resume; the
 other three reasons were not shown live. The live job found 0 deviations across 6 indicators and 5 KPI groups
 (measured, [test results §5.2](../evaluation/test-results.md#52-analytics-path-on-the-deployed-pilot)).
@@ -75,11 +79,11 @@ The semantic model reads views on the SQL analytics endpoint of the mirror with 
 (`model.tmdl`, `expressions.tmdl`). Direct Lake cannot read views, so these tables run in DirectQuery fallback and the
 DAX measures are computed on demand against the current mirror ([ADR-005](ADR-005-fabric-onelake-extension.md), negative
 consequences). The pilot ontology lies on 13 further views (`fabric/sql-endpoint/pms_ontology.sql`), and read grants
-are set one by one on 12 objects ([target architecture](../fabric-foundry-iq-target-architecture.md), §4).
+are set one by one on 12 objects ([Fabric add-on (profile F)](../pilot/fabric-add-on.md), §4).
 
 A review of the data and identity architecture on 2026-11-26 rated this as redundant: three implementations of one
 method, two semantic layers on two sets of views, and a freshness gate that exists only because Fabric delivers
-figures that also lie in Azure SQL ([lessons learned](../lessons-learned.md);
+figures that also lie in Azure SQL ([lessons learned](../pilot-target/lessons-learned.md);
 [production change concept for data and identity](../production-architecture/data-and-identity-change-concept.md)).
 It was decided on 2026-11-26 to compute the indicators once, in Gold. The pilot pauses its Fabric capacity
 on a schedule (`infra/modules/fabric-schedule.bicep`); that is a cost measure of the pilot and plays no part in the
@@ -94,7 +98,7 @@ ratings below.
 | D3 | Stale data are never used silently; every value carries its data state | [ADR-005](ADR-005-fabric-onelake-extension.md) D5; production change concept D5 |
 | D4 | No deadline waits for the metrics engine or is relaxed when it fails; a case continues when the engine fails | MDR Art. 87(3) to (7); [ADR-007](ADR-007-deadline-clock.md); production change concept D4 |
 | D5 | Least privilege and private network paths; the blinded verifier gets no metrics | [ADR-005](ADR-005-fabric-onelake-extension.md) D6; [ADR-008](ADR-008-blinded-verifier.md); production change concept D6 |
-| D6 | Proportionate effort: a method change is made in one place | [ADR-005](ADR-005-fabric-onelake-extension.md) D7; [Cost model](../implementation/cost-model.md) |
+| D6 | Proportionate effort: a method change is made in one place | [ADR-005](ADR-005-fabric-onelake-extension.md) D7; [Cost model](../pilot/installation/cost-model.md) |
 | D7 | The computation is tested against an independent reference | ISO 13485 §4.1.6; [ADR-002](ADR-002-orchestration.md) |
 
 ## Considered options
@@ -124,7 +128,7 @@ Rating scale: **Strong** meets the driver as built. **Partial** meets it only wi
 Notes on the ratings:
 
 - **Option 1 is rated as designed, not as built.** Nothing of it exists in the pilot yet. Each Strong rating has to
-  be confirmed by an acceptance criterion of the [pilot change plan](../pilot-change-plan-data-and-identity.md).
+  be confirmed by an acceptance criterion of the [pilot change plan](../pilot-target/change-plan-data-and-identity.md).
   D5 is Partial because two points are open: Direct Lake on OneLake from an analysis workspace that reads Gold
   through a shortcut while the Gold workspace uses workspace private links (O79), and OneLake security for the SQL
   analytics endpoint in user identity mode with managed identities as role members (O80).
@@ -161,7 +165,7 @@ Notes on the ratings:
 
 The indicators of the PMS plan are computed exactly once, in a materialized Gold layer in OneLake, with method,
 threshold, alpha and baseline window taken from the versioned PMS plan. Every consumer reads the same metric tables.
-The pilot keeps its three computations until the [pilot change plan](../pilot-change-plan-data-and-identity.md) is
+The pilot keeps its three computations until the [pilot change plan](../pilot-target/change-plan-data-and-identity.md) is
 carried out after publication (*open*).
 
 1. **Metric tables in Gold.** `gold.kpi_trend_art88` holds per indicator and period the numerator, denominator, rate
@@ -197,7 +201,7 @@ carried out after publication (*open*).
 
 **Exception DI13:** for the rate context of a case, see decision DI13 in section 12.25 of the
 [production change concept](../production-architecture/data-and-identity-change-concept.md) and step 2 of the
-[pilot change plan](../pilot-change-plan-data-and-identity.md).
+[pilot change plan](../pilot-target/change-plan-data-and-identity.md).
 
 What goes away with the change plan: the DAX rebuild of Poisson test, CUSUM and trend flag, the measure
 `Consistency Deviations`, the statistics in the analytics views, the live consistency job, the freshness gate with
@@ -256,7 +260,7 @@ flowchart LR
 - One number: the worker, the Data MCP, reports, PSUR tables and the Data Agent read the same value with the same
   data state.
 - Five mechanisms go away: the DAX rebuild, the view statistics, the live job, the freshness gate and the data-path
-  switches ([pilot change plan](../pilot-change-plan-data-and-identity.md)).
+  switches ([pilot change plan](../pilot-target/change-plan-data-and-identity.md)).
 - The rounding residual becomes a test rule that CI checks, instead of a documented difference between runtimes.
 - A failure is visible: a missing or stale metric table shows as a flagged data state, not as a silent switch to a
   second computation.
@@ -307,13 +311,13 @@ flowchart LR
 | Interval, Poisson test and CUSUM alarm against known values | Test | `backend/tests/test_rules_stats_ledger.py::test_rate_ci_and_poisson`, `::test_cusum_alarm` | 2026-11-19; last changed 2026-11-25 |
 | Second computation in T-SQL, with the documented rounding residual and the interval left to the consumer | Code | `fabric/sql-endpoint/pms_analytics.sql`, header | 2026-11-21; aligned 2026-11-22 |
 | Third computation in DAX and the consistency measure; model on views with `directLakeBehavior: automatic` | Code | `fabric/semantic-model/PmsAnalytics.SemanticModel/definition/` (`tables/indicator_series.tmdl`, `tables/indicator_cusum.tmdl`, `tables/indicator.tmdl`, `model.tmdl`, `expressions.tmdl`) | 2026-11-21; amended 2026-11-23 |
-| Freshness gate: watermarks over 10 tables, circuit breaker of 60 seconds, five fallback reasons; heartbeat for the freshness display, off by default, interval of 300 seconds in the pilot (decision of 2026-11-23) | Code, setup guide | `backend/app/fabric_analytics.py`, `backend/app/jobs/mirror_heartbeat.py`, `fabric/README.md` (setup sequence, step 5), `docs/implementation/deployment-guide.md` (F4) | 2026-11-21 to 2026-11-23 |
+| Freshness gate: watermarks over 10 tables, circuit breaker of 60 seconds, five fallback reasons; heartbeat for the freshness display, off by default, interval of 300 seconds in the pilot (decision of 2026-11-23) | Code, setup guide | `backend/app/fabric_analytics.py`, `backend/app/jobs/mirror_heartbeat.py`, `fabric/README.md` (setup sequence, step 5), `docs/pilot/installation/README.md` (F4) | 2026-11-21 to 2026-11-23 |
 | Rate context of a case computed with `stats.py` at run time, and again from Azure SQL by the risk agent if the snapshot fails; during the assessment the backend reads Azure SQL (`uncommitted_changes`) | Code | `backend/app/agents/tools.py` (`stats_snapshot`, `event_series`), `backend/app/agents/mock.py`, `backend/app/services/pipeline.py`, `backend/app/fabric_analytics.py` (`call`) | 2026-11-21 to 2026-11-22 |
 | Rate criterion of the SPHT check: a significant rise in a serious category is an open criterion that holds the 2-day protective deadline; a missing test result counts as not met | Code, test | `backend/app/services/spht.py` (`_rate_signal`), `backend/app/services/deadlines.py` (`protection_target`), `backend/tests/test_spht_check.py` | 2026-11-23; last changed 2026-11-25 |
 | Views and fallback kept equal with `stats.py` on seed data | Test | `backend/tests/test_fabric_consistency.py` (27 tests) | 2026-11-21; last changed 2026-11-25 |
 | Live comparison of Fabric and Azure SQL figures | Code | `backend/app/jobs/fabric_consistency.py` | 2026-11-21 to 2026-11-22 |
 | `fabric_error`, `circuit_open` and `fabric` measured; 0 deviations across 6 indicators and 5 KPI groups; `uncommitted_changes`, `freshness_unknown` and `mirror_stale` not shown | Measurement (measured) | [Test results §5.2](../evaluation/test-results.md#52-analytics-path-on-the-deployed-pilot) | 2026-11-24 |
-| One calculation basis as target; read grants on 12 objects | Design document | [Fabric and Foundry IQ target architecture](../fabric-foundry-iq-target-architecture.md), §2 and §4 | 2026-11-25 (English version) |
+| One calculation basis as target; read grants on 12 objects | Design document | [Fabric add-on (profile F)](../pilot/fabric-add-on.md), §2 and §4 | 2026-11-25 (English version) |
 | Scheduled pause of the Fabric capacity, a cost measure | Infrastructure code | `infra/modules/fabric-schedule.bicep` | 2026-11-23 to 2026-11-24 |
 | Metric definitions, Gold metric table, data-state stamp and snapshot fields as a contract, checked against `stats.py` and the backend | Design document, test | [Data contract](../../contracts/README.md), `backend/tests/test_data_contract.py` | 2026-11-26 |
 
@@ -367,8 +371,8 @@ flowchart LR
 - [ADR-005: Fabric and OneLake extension](ADR-005-fabric-onelake-extension.md) (partly superseded),
   [ADR-004: Ledger](ADR-004-ledger-architecture.md), [ADR-007: Deadline clock](ADR-007-deadline-clock.md),
   [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md)
-- [Pilot change plan for data and identity](../pilot-change-plan-data-and-identity.md),
-  [Data contract](../../contracts/README.md), [Lessons learned](../lessons-learned.md)
+- [Pilot change plan for data and identity](../pilot-target/change-plan-data-and-identity.md),
+  [Data contract](../../contracts/README.md), [Lessons learned](../pilot-target/lessons-learned.md)
 - [Production change concept for data and identity](../production-architecture/data-and-identity-change-concept.md)
-- [Fabric and Foundry IQ target architecture](../fabric-foundry-iq-target-architecture.md),
+- [Fabric add-on (profile F)](../pilot/fabric-add-on.md),
   [Test results](../evaluation/test-results.md)
