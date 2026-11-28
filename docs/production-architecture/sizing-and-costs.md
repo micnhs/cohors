@@ -7,7 +7,7 @@
 - Which load assumptions drive the sizing, and how many worker replicas does the peak hour need?
 - Which model quotas do the agents need, and what do tokens and models cost per year?
 - How does storage grow over the retention period, and where are the limits of the system of record and of Azure AI Search?
-- What do variants A and B cost per month at list prices, and what is not priced in?
+- What does the target architecture cost per month at list prices, and what is not priced in?
 
 The sizing implements assumptions A1, A2 and A6 to A10 from [section 1.3](requirements-and-assumptions.md). Every signal counts as a case that the agents assess in full [assumption, upper bound]; duplicates and non-cases that are sorted out beforehand reduce load and costs. Operation runs around the clock ([section 2.2](requirements-and-assumptions.md)); a month has 730 hours. Values from the pilot are labelled [pilot measurement] (evaluation round 2, runs r7 and r8 of 2026-11-21, 86 cases). The load test is described in [section 4.6](operations-and-validation.md).
 
@@ -172,10 +172,8 @@ Peak hour 405 cases = 6.75 cases/min. p95 factor 1.2478 (72,602 / 58,182 tokens 
 
 - **Retention.** At least 15 years after the last implantable device has been placed on the market ([section 2.1](requirements-and-assumptions.md)). Because the period only starts with the last device, 15 years is a lower bound.
 - **Limits of the SoR.**
-  - Variant A: Hyperscale grows up to 128 TB.
-  - Variant B: SQL database in Fabric holds up to 4 TB. After 15 years with growth, 2,517.7 GB are occupied, about 63 % (calculated in decimal units).
-  - From year 6, the SoR grows by 188.56 GB per year. 80 % of the 4 TB is reached in year 19, the limit in year 23.
-  - Variant B therefore needs an archive concept ([section 7.5](variant-b-fabric-only.md)) [open].
+  - Hyperscale grows up to 128 TB. After 15 years with growth, 2,517.7 GB are occupied.
+  - From year 6, the SoR grows by 188.56 GB per year.
 - **Query results of the Data MCP.** Where the stored query results are kept as evidence (SoR or WORM storage), how long and in what volume is [open] (O87, [section 12.3](data-and-identity-change-concept.md)); T5 does not include them.
 - **Azure AI Search.** Learn now lists the service as "Foundry IQ (Azure AI Search)" ([section 9](ga-preview-status.md)); the limits apply unchanged.
 
@@ -204,8 +202,7 @@ Peak hour 405 cases = 6.75 cases/min. p95 factor 1.2478 (72,602 / 58,182 tokens 
 
 | Building block | Design and behaviour |
 |---|---|
-| Azure SQL Database Hyperscale (A) | premium-series with 24 vCores: 8 in the primary replica, 8 in the high-availability replica, 8 in the geo-secondary replica [assumption]. Online scaling drops the connections at the final switchover; the application then retries. Up to 128 TB. Zone redundancy can only be selected at creation. |
-| SQL database in Fabric (B, capacity F32) | 1 CU corresponds to 0.383 vCores, so F32 to about 12.26 vCores; the database scales automatically up to 32 vCores, and load above the capacity goes into smoothing. SQL load counts as interactive with 5 minutes of smoothing. Overload of up to 10 minutes is not throttled; from 10 to 60 minutes, interactive requests are delayed by 20 s, and from 60 minutes they are rejected; from 24 hours, the capacity also rejects background jobs (`CapacityLimitExceeded`). Up to 4 TB. The database pauses after 15 minutes without activity; the probe (every minute) and the backstop of the deadline watch (every 5 minutes) keep it active. Scaling up F32 → F64 follows runbook 2 ([section 4.6](operations-and-validation.md)). |
+| Azure SQL Database Hyperscale | premium-series with 24 vCores: 8 in the primary replica, 8 in the high-availability replica, 8 in the geo-secondary replica [assumption]. Online scaling drops the connections at the final switchover; the application then retries. Up to 128 TB. Zone redundancy can only be selected at creation. |
 | Fabric capacity F64 (analysis) | Utilisation permanently below 80 % [assumption]; with permanently higher load, F128. Throttling only affects analysis, never the deadline path. The load of the materialization of Gold and of the queries of the Data MCP is [open] (O78, [section 12.6](data-and-identity-change-concept.md)). |
 | Azure Cosmos DB | 3,000 RU/s for the threads of the Agent Service (Standard Agent Setup). |
 | Service Bus Premium | 1 messaging unit per region; steps of 1, 2, 4, 8 and 16; autoscaling based on CPU load; number after the load test [open]. |
@@ -255,17 +252,14 @@ Peak hour 405 cases = 6.75 cases/min. p95 factor 1.2478 (72,602 / 58,182 tokens 
 | Shared | Private Endpoints (primary region) | Virtual Network Private Link / Standard / Standard Private Endpoint (meter region Global) | 20 | 730 | 0.0090 | 1 Hour | 131.40 |
 | Shared | Container Registry Premium – registry | Container Registry / Premium / Premium Registry Unit | 1 | 30.42 days | 1.4961 | 1/Day | 45.51 |
 | Shared | Container Registry Premium – geo-replica | Container Registry / Premium / Premium Registry Replication Unit | 1 | 30.42 days | 1.4961 | 1/Day | 45.51 |
-| Variant A | Azure SQL Hyperscale premium-series (primary, HA, geo) | SQL Database Single/Elastic Pool Hyperscale - Premium Series Compute / vCore / vCore | 24 | 730 | 0.1804 | 1 Hour | 3,160.61 |
-| Variant A | Defender for SQL | Microsoft Defender for SQL / Standard / Standard Instance | 2 | 730 | 0.0181 | 1 Hour | 26.43 |
-| Variant B | Fabric capacity for SoR F32 (dedicated) | Fabric Capacity / Compute Pool Capacity Usage / Compute Pool Capacity Usage CU | 32 | 730 | 0.1706 | 1 Hour | 3,985.22 |
-| Variant B | Azure Confidential Ledger Standard (integrity anchor) | Azure confidential ledger / Standard / Standard Instance | 1 | 730 | 0.1447 | 1 Hour | 105.63 |
+| Data layer | Azure SQL Hyperscale premium-series (primary, HA, geo) | SQL Database Single/Elastic Pool Hyperscale - Premium Series Compute / vCore / vCore | 24 | 730 | 0.1804 | 1 Hour | 3,160.61 |
+| Data layer | Defender for SQL | Microsoft Defender for SQL / Standard / Standard Instance | 2 | 730 | 0.0181 | 1 Hour | 26.43 |
 | Shared | Models (year 1, average month) | see T4 | | | | | 8,124.18 |
 
 - Total shared (without models): €22,795.91
-- Variant A total (PAYG, including models): €34,107.13
-- Variant B total (PAYG, including models): €35,010.94
-- Fabric reservation for 1 year: F64 at €4,739.89/month, F32 at €2,369.94/month (meter Fabric Capacity Reservation / Fabric Capacity / Fabric Capacity CU, €888.7293 per CU and year)
-- Variant A with F64 reservation: €30,876.58; variant B with F64 and F32 reservation: €30,165.13
+- Total (PAYG, including models): €34,107.13
+- Fabric reservation for 1 year: F64 at €4,739.89/month (meter Fabric Capacity Reservation / Fabric Capacity / Fabric Capacity CU, €888.7293 per CU and year)
+- Total with F64 reservation: €30,876.58
 
 **Cost groups of the shared core** (without models; share of €22,795.91 per month)
 
@@ -282,18 +276,17 @@ Peak hour 405 cases = 6.75 cases/min. p95 factor 1.2478 (72,602 / 58,182 tokens 
 
 - API Management alone accounts for 28.7 %, the hub for 20.5 % (of which the DDoS plan accounts for 11.6 %).
 - Hub, Private Endpoints and Container Registry together cost €4,901.33 per month. If a landing zone provides the hub and the DDoS plan centrally, this share decreases.
-- According to the Key Vault pricing page ([section 11.2](sources-and-icons.md)), HSM-protected keys are only billed if they were used in the preceding 30 days; each version counts as a separate key. The calculation assumes 10 RSA 2048 keys for CMK and 3 Advanced keys: one signing key for the chain heads (EC P-384) per region and the key of the access point, conservatively calculated as Advanced [assumption]. Older versions of the signing keys are no longer used, because signatures are verified locally with the archived public keys ([section 6.3](variant-a-azure-sql.md)).
+- According to the Key Vault pricing page ([section 11.2](sources-and-icons.md)), HSM-protected keys are only billed if they were used in the preceding 30 days; each version counts as a separate key. The calculation assumes 10 RSA 2048 keys for CMK and 3 Advanced keys: one signing key for the chain heads (EC P-384) per region and the key of the access point, conservatively calculated as Advanced [assumption]. Older versions of the signing keys are no longer used, because signatures are verified locally with the archived public keys ([section 6.3](target-architecture.md)).
 
-**Data layer per variant (€/month).** A: 3,187.03 (Hyperscale 3,160.61, Defender for SQL 26.43). B: 4,090.85 (Fabric capacity F32 3,985.22, Azure Confidential Ledger 105.63).
+**Data layer (€/month).** 3,187.03 (Hyperscale 3,160.61, Defender for SQL 26.43).
 
-**Totals per variant (€/month)**
+**Totals (€/month)**
 
-| Variant | Pay-as-you-go | With Fabric reservation | Pay-as-you-go + T7 (example year 1) | With reservation + T7 (example year 1) |
-|---|---:|---:|---:|---:|
-| A | 34,107.13 | 30,876.58 | 36,626.48 | 33,395.94 |
-| B | 35,010.94 | 30,165.13 | 37,505.37 | 32,659.56 |
+| Pay-as-you-go | With Fabric reservation | Pay-as-you-go + T7 (example year 1) | With reservation + T7 (example year 1) |
+|---:|---:|---:|---:|
+| 34,107.13 | 30,876.58 | 36,626.48 | 33,395.94 |
 
-**Caveat.** B has no SQL compute in the secondary region, whereas A has a geo-secondary replica with 8 vCores. The comparison is therefore not like for like, and the costs are not the deciding factor ([section 8](comparison-and-recommendation.md)).
+Costs did not decide the choice of the target architecture ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)); the cost comparison with the rejected design variant is archived ([extracts](../rejected-designs/fabric-only/extracts.md#sizing-totals-per-variant)).
 
 **Data MCP ([section 12.15](data-and-identity-change-concept.md)).** The Data MCP runs in its own Container Apps environment with three nodes of the Dedicated D4 workload profile [assumption]. List prices from the Azure Retail Prices API, retrieved 2026-11-26 21:58; region Sweden Central; EUR; product Azure Container Apps, SKU Dedicated; 730 operating hours per month:
 
@@ -301,7 +294,7 @@ Peak hour 405 cases = 6.75 cases/min. p95 factor 1.2478 (72,602 / 58,182 tokens 
 - Dedicated Memory Usage at €0.0045 per GiB hour: 48 GiB, €157.68;
 - Dedicated Plan Management at €0.0898 per hour: one environment, €65.55.
 
-Together €671.75 per month in both variants, 1.97 % of the pay-as-you-go total of variant A and 1.92 % of variant B. The amount is not included in T6 or in the totals above. No new licences are needed. The running costs beyond the nodes (logs, stored query results under O87) and the load of the materialization on the capacity are [open]; the levers are listed in section 12.15, without amounts.
+Together €671.75 per month, 1.97 % of the pay-as-you-go total. The amount is not included in T6 or in the totals above. No new licences are needed. The running costs beyond the nodes (logs, stored query results under O87) and the load of the materialization on the capacity are [open]; the levers are listed in section 12.15, without amounts.
 
 **Table T7 – Consumption-based items (formula and example)**
 
@@ -316,8 +309,6 @@ Together €671.75 per month in both variants, 1.97 % of the pay-as-you-go total
 | Defender for AI Services (meter region Global) | Microsoft Defender for AI Services / Standard / Standard Tokens | €0.0007 per 1,000 tokens | Tokens/year / 1,000 × price | All input and output tokens counted (assumption): 14.546 billion tokens in year 1 | €10,181.85/year (from year 6: 20,479.34) |
 | Malware Scanning (Defender for Storage) | Microsoft Defender for Storage / Malware Scanning / Malware Scanning Data Ingested (retrieved 2026-11-25) | €0.1347/GB | GB × price | 150 GB of attachments in year 1 | €20.21/year (from year 6: 40.64) |
 | Hyperscale data storage (primary + geo) | SQL Database Hyperscale - Storage / Hyperscale / Hyperscale Data Stored | €0.2322/GB-month | GB × price × 2 | SoR gross year 1 / 15 years with growth | €43.54 / €1,169.24/month |
-| SQL database in Fabric – storage | OneLake / SQL Storage / SQL Storage Data Stored | €0.1985/GB-month | GB × price | SoR gross year 1 / 15 years with growth | €18.61 / €499.77/month |
-| SQL database in Fabric – backup | OneLake / SQL Backup Storage / SQL Backup Storage Data Stored | €0.0794/GB-month | GB × price | – | – |
 | Attachments Blob Hot ZRS / Cold RA-GZRS | General Block Blob v2 / Hot ZRS / Hot ZRS Data Stored / General Block Blob v2 / Cold RA-GZRS / Cold RA-GZRS Data Stored | €0.0206 / €0.0097/GB-month | GB × price | 15 years with growth | €82.98 / €39.08/month |
 | Firewall Premium – data processing | Azure Firewall / Premium / Premium Data Processed | €0.0144/GB | GB × price | – | – |
 | Private Endpoints – data processed (meter region Global, first pricing tier) | Virtual Network Private Link / Standard / Standard Data Processed - Ingress and Egress | €0.0090/GB per direction | GB inbound and outbound × price | – | – |
@@ -337,16 +328,15 @@ Old Hyperscale storage meter for comparison: SQL Database SingleDB Hyperscale - 
 | Malware Scanning | 1.68 |
 | Attachments Blob Hot ZRS (150 GB) | 3.09 |
 | **Shared** | 2,475.82 |
-| Variant A: plus Hyperscale data storage 43.54 | 2,519.36 |
-| Variant B: plus storage of the SQL database in Fabric 18.61 | 2,494.43 |
+| **Total** (plus Hyperscale data storage 43.54) | 2,519.36 |
 
 **Not priced in.**
 
 - ExpressRoute circuit and provider; VPN traffic.
 - Defender CSPM and Defender for Containers.
 - Key Vault operations; storage transactions; DNS queries; data processed by Private Endpoints and Firewall.
-- Backup of Hyperscale and of the SQL database in Fabric.
-- Compute and hub in the secondary region, as well as the disaster recovery of variant B ([section 7.5](variant-b-fabric-only.md)).
+- Backup of Hyperscale.
+- Compute and hub in the secondary region.
 - Licences and support.
 - VMs and software of the AS4 access point.
 - Non-production environments.
@@ -364,7 +354,6 @@ Old Hyperscale storage meter for comparison: SQL Database SingleDB Hyperscale - 
 - Token profile of production and cache share.
 - Replica limit (planned 16; at a utilisation of at most 75 %, the load profile of the load test would need 20), lower and upper limits of the nodes; time for scaling out during bursts.
 - Messaging units of Service Bus and units of API Management.
-- Archive concept for the 4 TB limit in variant B.
 - Load of the materialization of Gold and of the Data MCP queries on F64 (O78); storage of the query results (O87).
 - Region (A3).
 
@@ -372,7 +361,5 @@ Old Hyperscale storage meter for comparison: SQL Database SingleDB Hyperscale - 
 
 - [Requirements and assumptions](requirements-and-assumptions.md)
 - [Operations, environments and validation](operations-and-validation.md)
-- [Variant A: Azure SQL as system of record](variant-a-azure-sql.md)
-- [Variant B: Fabric-only solution](variant-b-fabric-only.md)
-- [Comparison and recommendation](comparison-and-recommendation.md)
+- [Target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
 - [Cost model of the pilot](../implementation/cost-model.md)

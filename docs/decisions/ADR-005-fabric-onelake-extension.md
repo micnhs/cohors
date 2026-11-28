@@ -7,7 +7,8 @@
   each system into the backend?
 - Why do the PMS core, its deadlines, decisions and ledger, keep running without Fabric?
 - Which risks remain: preview features, data freshness and open measurements?
-- What is planned next, and what must be decided before a complete switch to Fabric only?
+- What is planned next, and what became of the planned complete switch to Fabric only (rejected by
+  [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md))?
 
 **PMS link.** Process steps: signal correlation, risk assessment, trend reporting and periodic reports. The
 manufacturer uses PMS data to detect and report trends (MDR Art. 83(3)(h)) and to identify the need for preventive,
@@ -23,11 +24,11 @@ See [Post-market surveillance](../post-market-surveillance.md).
 
 | Field | Value |
 |---|---|
-| Status | Accepted; decision item 2 (one calculation basis with a fallback) and the "no notebooks, no lakehouses" part of item 1 superseded by [ADR-012](ADR-012-one-metrics-engine-in-gold.md) (decided 2026-11-26, not implemented, *open*) |
+| Status | Accepted; decision item 2 (one calculation basis with a fallback) and the "no notebooks, no lakehouses" part of item 1 superseded by [ADR-012](ADR-012-one-metrics-engine-in-gold.md) (decided 2026-11-26, not implemented, *open*); partly superseded by [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md) (decided 2026-11-27): the planned complete switch to Fabric only is rejected |
 | Date | 2026-11-21 (Fabric analytics layer with SQL fallback) |
-| Last amended | 2026-11-24 (activation stops before the data-agent stage because the service-principal test of the same day failed, observed; a complete switch to Fabric only is planned). Earlier amendment: 2026-11-23 (extension stage for PLM and ERP; gated activation) |
+| Last amended | 2026-11-27 (the planned complete switch to Fabric only rejected by [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md)). Earlier amendments: 2026-11-24 (activation stops before the data-agent stage because the service-principal test of the same day failed, observed; a complete switch to Fabric only is planned); 2026-11-23 (extension stage for PLM and ERP; gated activation) |
 | Priority | Must |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 
@@ -54,7 +55,8 @@ The decision took shape in five steps:
    ontology and semantic model and added a freshness gate.
 4. **2026-11-23.** An extension stage adds a simulated PLM source and an ERP sketch; activation runs through gates.
 5. **2026-11-24.** The service-principal test of the data-agent stage fails, so the activation stops before that
-   stage (observed). The decision owner plans a complete switch to Fabric only as future development.
+   stage (observed). The decision owner plans a complete switch to Fabric only as future development. On 2026-11-27,
+   [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md) rejected this switch.
 
 ## Decision drivers
 
@@ -109,8 +111,9 @@ Notes on the ratings:
   (D3 Weak). The deadline clock and the deadline watch run on Azure SQL ([ADR-007](ADR-007-deadline-clock.md)), and
   nothing built yet keeps deadlines in Fabric independent of the capacity, which Fabric throttles when operations use
   more than the capacity size allows (capacity throttling, Microsoft Learn, see Sources) (D4 Weak). Getting there
-  means rebuilding persistence, ledger protection and deadline watch (D7 Weak). A complete switch to option 2 is
-  planned; these points are its prerequisites ([Planned: Fabric only](#planned-fabric-only)).
+  means rebuilding persistence, ledger protection and deadline watch (D7 Weak). A complete switch to option 2 was
+  planned, with these points as its prerequisites ([Planned: Fabric only](#planned-fabric-only)); on 2026-11-27,
+  [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md) rejected it.
 - **Option 3** avoids a second platform but needs one connector, one set of credentials and one data mapping per
   source system and version. The backend would hold credentials for every source (D2, D6, D7 Weak), and every live
   lookup would still need a snapshot to be reproducible (D3 Partial). External data would stay outside the shared
@@ -133,7 +136,9 @@ Notes on the ratings:
 
 Cohors uses Microsoft Fabric and OneLake as an optional, read-only analytical access layer and as the docking point
 for external systems. Azure SQL stays the operational system and the system of record. A complete switch to Fabric
-only is planned as future development ([Planned: Fabric only](#planned-fabric-only)).
+only was planned as future development ([Planned: Fabric only](#planned-fabric-only)); on 2026-11-27,
+[ADR-013](ADR-013-azure-sql-as-production-system-of-record.md) rejected it, so Azure SQL stays the system of record in
+production as well.
 
 1. **Mirror only.** Azure SQL is mirrored continuously into OneLake through a virtual network data gateway, without
    opening the database to public access (`infra/modules/network.bicep`;
@@ -166,7 +171,8 @@ Why: option 5 is the strongest for the core, and it stays in place as the fallba
 Fabric offers mirroring for databases and an open landing zone for partner or own exporters, plus a semantic layer
 with ontology and data agent, so PLM and ERP become additional mirrored items rather than new code paths in the core.
 Because Fabric is optional, the core keeps its legal properties (D3, D4) when Fabric is unavailable, the mirror is
-stale or the feature flag is off. Option 2 has not been built yet for reasons of time; it is planned (see below).
+stale or the feature flag is off. Option 2 has not been built for reasons of time; the switch to it was planned (see
+below) and was rejected by [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md) on 2026-11-27.
 
 ```mermaid
 flowchart LR
@@ -203,6 +209,13 @@ flowchart LR
 *Source: [adr-fabric-extension.mmd](../diagrams/adr-fabric-extension.mmd).*
 
 ### Planned: Fabric only
+
+**Rejected on 2026-11-27.** [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md) keeps Azure SQL as the
+system of record in production and uses Fabric for analysis. The
+[production architecture concept](../production-architecture/README.md) had answered the three points below for a
+Fabric-only variant before the variant with Azure SQL was chosen; these answers are archived with the
+[rejected design variant](../rejected-designs/fabric-only/variant-b-fabric-only.md#73-answers-to-adr-005-planned-fabric-only).
+The rest of this section records the plan as of 2026-11-24.
 
 A complete switch to Fabric only, option 2, is planned as future development. For reasons of time it has not been
 implemented yet (decision owner, 2026-11-24). The decision above and the ratings of option 2 describe the state as
@@ -264,6 +277,7 @@ built. Before the switch, three points are decided anew:
 | Gated activation of analytics and data agent | Code | `fabric/scripts/setup_fabric.py` | 2026-11-23 |
 | Service-principal test of the data-agent stage: token issued; data-agent item and Assistants call 401; MCP initialize and tools/list JSON-RPC error -32600; semantic model, mirrored database and SQL view readable; ontology schema refused (observed) | Test run | Pilot environment, not recorded in the repository | 2026-11-24, 12:13 UTC |
 | A complete switch to Fabric only (option 2) is planned as future development and has not been implemented yet for reasons of time | Decision owner's statement | Review comment on this page | 2026-11-24 |
+| The planned complete switch to Fabric only is rejected; Azure SQL stays the system of record in production, and Fabric serves analysis | Decision record | [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md) | 2026-11-27 |
 | Trend evaluation reads Fabric only when the mirror is current, otherwise Azure SQL with a reason | Code | `backend/app/services/trend.py`, `backend/app/fabric_analytics.py` | 2026-11-22 |
 | Fabric is the analytical layer, not the operational one; the case assessment works without Fabric because every number for a case comes from Azure SQL and the statistics code; the semantic model gives one KPI definition for report and agent | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), section 3.5 | 2026-11-23 |
 | Fallback when Fabric is down; every value from Azure SQL during a capacity outage; stale mirror served from Azure SQL until caught up | Test | `backend/tests/test_fabric_consistency.py` (27 tests), among them `test_fallback_to_sql_when_fabric_down`, `test_capacity_outage_every_value_from_sql_fallback`, `test_stale_mirror_served_from_sql_until_caught_up` | 2026-11-21 |
@@ -273,8 +287,9 @@ built. Before the switch, three points are decided anew:
 
 ## Revisit when
 
-- The planned switch to Fabric only starts ([Planned: Fabric only](#planned-fabric-only)). Record and ledger, the
-  deadline clock and deadlines independent of capacity throttling are decided before it.
+- [ADR-013](ADR-013-azure-sql-as-production-system-of-record.md) is revisited because Microsoft Learn lists ledger
+  tables as supported in SQL database in Fabric or the failover capabilities of SQL database in Fabric improve for
+  this scenario. Until then, the switch to Fabric only stays rejected ([Planned: Fabric only](#planned-fabric-only)).
 - The phase 2 measurements are done: capacity load with PLM queries, data-agent answers, verifier isolation. Then
   decide the capacity size.
 - A real PLM or ERP system and its connection path are chosen, or the data protection review of ERP columns is done.
@@ -312,7 +327,8 @@ built. Before the switch, three points are decided anew:
 
 - [Decision index](README.md)
 - [ADR-004: Ledger](ADR-004-ledger-architecture.md), [ADR-007: Deadline clock](ADR-007-deadline-clock.md),
-  [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md)
+  [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md),
+  [ADR-013: Azure SQL as production system of record](ADR-013-azure-sql-as-production-system-of-record.md)
 - [System overview](../architecture/system-overview.md), [Cost model](../implementation/cost-model.md)
 - [Fabric as a shared access layer for PLM and ERP](../fabric-access-layer-plm-erp.md),
   [Fabric and Foundry IQ target architecture](../fabric-foundry-iq-target-architecture.md)

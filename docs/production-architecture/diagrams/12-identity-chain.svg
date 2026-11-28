@@ -9,7 +9,7 @@
 </defs>
 <rect x="0" y="0" width="1760" height="1130" fill="#FFFFFF"/>
 <text x="24" y="34" font-size="18" font-weight="bold" fill="#323130">Identity chain of the Data MCP in stage 2</text>
-<text x="24" y="54" font-size="12" fill="#605E5C">Example: the correlation agent follows a lot relationship · target path, not released (O88) · applies to variants A and B (section 12.7)</text>
+<text x="24" y="54" font-size="12" fill="#605E5C">Example: the correlation agent follows a lot relationship · target path, not released, O88 (section 12.7)</text>
 <line x1="176" y1="154" x2="176" y2="905" stroke="#A19F9D" stroke-width="1.2" stroke-dasharray="4.8 4.8"/>
 <line x1="528" y1="154" x2="528" y2="905" stroke="#A19F9D" stroke-width="1.2" stroke-dasharray="4.8 4.8"/>
 <line x1="880" y1="154" x2="880" y2="905" stroke="#A19F9D" stroke-width="1.2" stroke-dasharray="4.8 4.8"/>
@@ -88,5 +88,5 @@
 <rect x="258.0" y="840.0" width="195.0" height="26.0" fill="#FFFFFF" fill-opacity="0.92"/>
 <text x="355.5" y="850.5" font-size="10" fill="#323130" text-anchor="middle">12 Fetch evidence by query ID, check hash</text>
 <text x="355.5" y="862.5" font-size="10" fill="#323130" text-anchor="middle">and data state, store as snapshot (D3)</text>
-<text x="24.0" y="1117.5" font-size="10" fill="#8A8886" text-anchor="start">As of 2026-11-26 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)</text>
+<text x="24.0" y="1117.5" font-size="10" fill="#8A8886" text-anchor="start">As of 2026-11-28 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)</text>
 </svg>

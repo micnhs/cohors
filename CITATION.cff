@@ -13,7 +13,7 @@ abstract: >-
 authors:
   - given-names: Michael
     family-names: Niehues
-version: "1.0.1"
+version: "1.0.2"
 license: MIT
 repository-code: "https://github.com/micnhs/cohors"
 keywords:

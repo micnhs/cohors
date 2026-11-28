@@ -9,7 +9,7 @@
 - How is round-the-clock operation organised, with which runbooks and exercises?
 - What does NIS2 require, and what does the load test measure?
 
-This section applies to both variants. Whatever concerns only one variant, such as region outage and SoR capacity, is in sections [6.5](variant-a-azure-sql.md), [7.3](variant-b-fabric-only.md) and [7.5](variant-b-fabric-only.md).
+Region outage and disaster recovery of the SoR are covered in [section 6.5](target-architecture.md), the scaling of the SoR in [section 6.6](target-architecture.md).
 
 **Environments [assumption].**
 
@@ -38,9 +38,9 @@ This section applies to both variants. Whatever concerns only one variant, such 
 | Pre-production | the same artefacts by digest; IQ and OQ tests; load test if the change affects load or models |
 | Production | Switchover with rollback (see below) |
 
-- **Fabric.** Fabric deployment pipelines are ruled out: a workspace in a deployment pipeline cannot block public access. Fabric items reach the workspaces via Git integration and the Fabric REST APIs, e.g. with the open-source library fabric-cicd (support status [open]). Self-hosted runners in the VNet carry this out [assumption]. Learn does not say whether Git integration works under tenant-level Private Link with public access blocked (variant B) [open].
-- **Database schema.** The schema is a SQL project (A: Azure SQL; B: SQL database in Fabric via Git integration). Changes follow the expand/contract pattern: first expand, then switch over, finally remove the old parts. The deadline clock and the deadline watch keep running throughout. If an update fails with SQL database in Fabric, it must be reverted by hand in source control; every schema change therefore runs in pre-production first.
-- **Ledger and hash chain.** QA reviews changes to ledger tables (A) or to the tables of the hash chain (B) separately; columns are only added there [assumption]. The schema is not rolled back automatically; a new version fixes errors.
+- **Fabric.** Fabric deployment pipelines are ruled out: a workspace in a deployment pipeline cannot block public access. Fabric items reach the workspaces via Git integration and the Fabric REST APIs, e.g. with the open-source library fabric-cicd (support status [open]). Self-hosted runners in the VNet carry this out [assumption].
+- **Database schema.** The schema of the SoR (Azure SQL Database Hyperscale) is a SQL project. Changes follow the expand/contract pattern: first expand, then switch over, finally remove the old parts. The deadline clock and the deadline watch keep running throughout.
+- **Ledger and hash chain.** QA reviews changes to ledger tables and to the tables of the hash chain separately; columns are only added there [assumption]. The schema is not rolled back automatically; a new version fixes errors.
 - **Container Apps.** A new revision gets a label and 0 % of the traffic. After a smoke test via the label URL, the traffic is switched over; the old revision stays active for rollback (traffic splitting, GA†). Workers without ingress: the new revision starts, and the old one is deactivated as soon as its in-flight messages are completed. Processing is idempotent (keys in the SoR).
 - **Rollback.** Containers: traffic back to the old revision. Fabric: Git revert and redeployment. Models and prompts: the last approved version, as long as the model has not been retired.
 
@@ -106,17 +106,17 @@ This section applies to both variants. Whatever concerns only one variant, such 
 - a round-the-clock on-call team for platform and operations in case of Sev 0 and Sev 1 ([section 4.3](monitoring.md));
 - an on-call duty of RA/PRRC for deadline alarms and acknowledgement errors;
 - a round-the-clock SOC, as an in-house team or as a service provider [open];
-- a **deadline export** [assumption]: every hour, the deadline watch writes the open deadlines (case ID, report type, awareness date, deadline end) to a dedicated geo-redundant blob container outside the SoR. Only RA/PRRC and the on-call team may read it. If the SoR or the deadline watch fails, RA/PRRC uses it to monitor the deadlines by hand (sections [6.5](variant-a-azure-sql.md) and [7.3](variant-b-fabric-only.md)).
+- a **deadline export** [assumption]: every hour, the deadline watch writes the open deadlines (case ID, report type, awareness date, deadline end) to a dedicated geo-redundant blob container outside the SoR. Only RA/PRRC and the on-call team may read it. If the SoR or the deadline watch fails, RA/PRRC uses it to monitor the deadlines by hand ([section 6.5](target-architecture.md)).
 
 **Runbooks.** No runbook stops a deadline; the deadlines keep running in every case.
 
 | No. | Trigger | Key steps | Responsible | Section |
 |---|---|---|---|---|
-| 1 | Outage of the SoR or the region | Switchover depending on the variant; deadlines from the deadline export; reserve access point, if available | On-call team, RA/PRRC | [6.5](variant-a-azure-sql.md), [7.5](variant-b-fabric-only.md), [4.5](eudamed-integration.md) |
-| 2 | Fabric capacity overloaded or throttled; capacity paused in production | Postpone background jobs, scale up (B: SoR capacity F32 → F64), resume a paused capacity, check freshness | On-call team, data team | [4.1](onelake-integration.md), [7.3](variant-b-fabric-only.md) |
+| 1 | Outage of the SoR or the region | Switchover with forced failover of the failover group; deadlines from the deadline export; reserve access point, if available | On-call team, RA/PRRC | [6.5](target-architecture.md), [4.5](eudamed-integration.md) |
+| 2 | Fabric capacity overloaded or throttled; capacity paused in production | Postpone background jobs, scale up, resume a paused capacity, check freshness | On-call team, data team | [4.1](onelake-integration.md) |
 | 3 | Acknowledgement overdue or report in state UNKNOWN | Reconcile the status via GET; do not resend blindly | RA/PRRC, on-call team | [4.5](eudamed-integration.md) |
 | 4 | M2M disrupted or EUDAMED unavailable | Bulk upload from the WORM storage after a hash check; otherwise emergency procedure towards the NCA | RA/PRRC | [4.5](eudamed-integration.md) |
-| 5 | Certificate or key expires or is compromised, including the EUDAMED security key | Rotate; if compromised, withdraw the permissions for backup and restore, create a new key (not a new version) in a separate vault, switch dependent services over, only then disable the old one; revoke and reissue the certificate; have the LAA regenerate the EUDAMED security key; check and re-sign the chain heads; NIS2 check | On-call team, SOC, RA/PRRC | [4](shared-building-blocks.md), [4.5](eudamed-integration.md), [6.3](variant-a-azure-sql.md) |
+| 5 | Certificate or key expires or is compromised, including the EUDAMED security key | Rotate; if compromised, withdraw the permissions for backup and restore, create a new key (not a new version) in a separate vault, switch dependent services over, only then disable the old one; revoke and reissue the certificate; have the LAA regenerate the EUDAMED security key; check and re-sign the chain heads; NIS2 check | On-call team, SOC, RA/PRRC | [4](shared-building-blocks.md), [4.5](eudamed-integration.md), [6.3](target-architecture.md) |
 | 6 | Agent behaves anomalously | Emergency shutdown of the agent; its cases go to manual assessment as AI_FAILED | On-call team, vigilance | [4.4](llm-security.md), layer 3 |
 | 7 | Malware scanning limit reached | Raise the limit; unscanned attachments stay blocked and go to manual review | On-call team, SOC | [4.4](llm-security.md), layer 1 |
 | 8 | Token limit reached (HTTP 429 or 403) | Clarify load or misuse; increase the quota or shift load; AI_FAILED after retries | On-call team | [4.4](llm-security.md), layer 2 |
@@ -131,7 +131,7 @@ This section applies to both variants. Whatever concerns only one variant, such 
 |---|---|
 | monthly | Alarm chain through to the on-call team and RA/PRRC |
 | quarterly | one runbook in rotation, including the bulk upload in the Playground |
-| half-yearly | Region switchover with deadline alarms during the switchover (sections [6.5](variant-a-azure-sql.md) and [7.5](variant-b-fabric-only.md)) |
+| half-yearly | Region switchover with deadline alarms during the switchover ([section 6.5](target-architecture.md)) |
 | annually | Restore from the WORM storage with hash check, NIS2 exercise, key rotation |
 
 **NIS2.**
@@ -143,7 +143,7 @@ This section applies to both variants. Whatever concerns only one variant, such 
 |---|---|---|
 | 1 | Risk analysis, security concepts | Threat model and protection layers ([section 4.4](llm-security.md)) |
 | 2 | Handling of security incidents | Sentinel, SOC, playbooks, runbooks |
-| 3 | Business continuity, backup, recovery, crisis management | Sections [6.5](variant-a-azure-sql.md) and [7.5](variant-b-fabric-only.md), WORM storage, exercises |
+| 3 | Business continuity, backup, recovery, crisis management | [Section 6.5](target-architecture.md), WORM storage, exercises |
 | 4 | Supply chain security | Assessment of Microsoft and of the provider of the access point; SBOM, signed images |
 | 5 | Acquisition, development and maintenance, handling of vulnerabilities | Pipeline with four-eyes review, scans, Defender for Cloud |
 | 6 | Assessing effectiveness | Exercises, red-teaming suite in the eval gate, recommendations of Defender for Cloud |
@@ -166,12 +166,11 @@ This section applies to both variants. Whatever concerns only one variant, such 
 - **Environment.** Pre-production with real models on test deployments with a production-equivalent quota. According to [section 5](sizing-and-costs.md), the model costs are about €0.39 per case.
 - **Metrics.** Processing time p95 ≤ 15 minutes; deadline alarm ≤ 1 minute under load; replicas as in [section 5](sizing-and-costs.md); capacity utilisation below 80 % without throttling; probe p99 ≤ 2 seconds.
 - **Decisions.** The load test sets the WAF thresholds. It clarifies whether `llm-token-limit` captures the consumption of the Responses calls, whether `llm-content-safety` is used, and whether standard quota (TPM) or provisioned throughput (PTU) is chosen (sections [4.4](llm-security.md) and [5](sizing-and-costs.md)).
-- **Variant B** is additionally tested under deliberate throttling of the SoR capacity; this is an exit criterion (sections [7.3](variant-b-fabric-only.md) and [7.7](variant-b-fabric-only.md)).
 
 **Open in this section** (collected in [section 10](open-points.md)):
 
 - Method and thresholds of the eval gate.
-- Support status of fabric-cicd; Git integration under tenant-level Private Link with public access blocked (variant B).
+- Support status of fabric-cicd.
 - Timely availability of successor models as Data Zone Standard (EU), so that the eval gate is completed before the retirement.
 - SOC model; organisation of the round-the-clock on-call duty of RA/PRRC.
 - NIS2 reporting route and roles.
@@ -184,6 +183,5 @@ This section applies to both variants. Whatever concerns only one variant, such 
 - [Monitoring](monitoring.md)
 - [Security against prompt injection and other LLM risks](llm-security.md)
 - [EUDAMED integration](eudamed-integration.md)
-- [Variant A: Azure SQL as system of record](variant-a-azure-sql.md)
-- [Variant B: Fabric-only solution](variant-b-fabric-only.md)
+- [Target architecture: Azure SQL as system of record, Fabric for analysis](target-architecture.md)
 - [Regulatory requirements](../regulatory-requirements.md)

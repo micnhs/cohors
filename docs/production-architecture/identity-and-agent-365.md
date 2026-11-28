@@ -12,7 +12,7 @@
 
 ![Agent 365 – identity, governance and observability: the Cohors portal and the nine agents in the Foundry Agent Service, each with its own Agent ID from Microsoft Entra; the Data MCP, which the agents reach in stage 1 through the case worker and in stage 2 with their Agent ID (not released, O88); Agent 365 registry, observability and access policies; Conditional Access and ID Governance with sponsors; Defender, Sentinel and Purview; business units review and approve only in the portal](diagrams/07-agent-365.png)
 
-*Diagram 07 – Agent 365 and agent identities, applies to variants A and B. Source: [07-agent-365.drawio](diagrams/07-agent-365.drawio), [SVG](diagrams/07-agent-365.svg).*
+*Diagram 07 – Agent 365 and agent identities. Source: [07-agent-365.drawio](diagrams/07-agent-365.drawio), [SVG](diagrams/07-agent-365.svg).*
 
 **Role of Agent 365.** Microsoft Agent 365 is the management layer for the Cohors agents: registry (inventory), access control via Microsoft Entra Agent ID, observability and connection to Defender and Purview. Agent 365 is generally available per user for the commercial segment, as a separate subscription on top of eligible Microsoft 365 subscriptions or included in Microsoft 365 E7 (GA since 2026-05-01 according to the Microsoft Security Blog; Learn gives no date). Licensing is per user, not per agent; licence requirements and licence costs are not part of this concept [open]. Agent 365 decides nothing in case processing: agents prepare, justify and cite sources; they approve nothing, report nothing and do not write to EUDAMED ([ADR-003](../decisions/ADR-003-human-in-the-loop.md)).
 
@@ -76,7 +76,7 @@ Source of the profiles: `backend/app/agents/profiles.py` and `infra/main.bicep` 
 
 ## Related
 
-- [Shared building blocks of both variants](shared-building-blocks.md)
+- [Shared building blocks](shared-building-blocks.md)
 - [Change concept: data and identity architecture](data-and-identity-change-concept.md)
 - [Monitoring](monitoring.md)
 - [Security against prompt injection and other LLM risks](llm-security.md)

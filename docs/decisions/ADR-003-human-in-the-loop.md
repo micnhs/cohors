@@ -20,7 +20,7 @@ affairs (RA) reviewer, PRRC and quality assurance (QA).
 | Date | 2026-11-19 (human gates in the state machine and PRRC approval) |
 | Last amended | 2026-11-23 (second person for "not reportable" and for relaxing a deadline; explicit resolution of AI dissent; decision E7) |
 | Priority | Must |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 
@@ -124,7 +124,7 @@ Further rules:
 - **Record.** Each human decision is written to the ledger with actor, role, justification, the AI proposal and
   whether it was overridden. Corrections feed the learning loop with reason codes.
 
-Michael Niehues decided on 23.11.2026 how precedent candidates become precedents (decision E7, quoted from the
+How precedent candidates become precedents was decided on 23.11.2026 (decision E7, quoted from the
 [API contract](../api-contract-eval2-mdr87.md), §10):
 
 > "only by QA in the existing path (proposal after case closure, approval under the four-eyes principle); PC4 only

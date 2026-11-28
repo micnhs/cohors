@@ -11,7 +11,7 @@
 
 ![Security layers against prompt injection and other LLM risks: six layers from intake and identity to the reporting route, with Prompt Shields per trust tier in layer 2 and the typed read tools of the Data MCP in layer 3, plus the cross-cutting areas data and knowledge, and operations](diagrams/09-security-layers.png)
 
-*Diagram 09 – Security layers, applies to variants A and B. Source: [09-security-layers.drawio](diagrams/09-security-layers.drawio), [SVG](diagrams/09-security-layers.svg).*
+*Diagram 09 – Security layers. Source: [09-security-layers.drawio](diagrams/09-security-layers.drawio), [SVG](diagrams/09-security-layers.svg).*
 
 Cohors processes texts that nobody in the company wrote: reports, attachments and literature. Satellite systems contain such text as well, for example complaint descriptions from customers or supplier e-mails copied into a change description. Trust is therefore set per field, not per source system: the data contract assigns each field a trust tier from T0 (structured) through T1 (internally authored) to T2 (externally authored), and a field of unknown provenance counts as T2 ([section 12.8](data-and-identity-change-concept.md)). T1 and T2 text and tool results that contain such fields are considered untrusted. They can contain instructions to a language model, intentionally or accidentally (indirect prompt injection). The protective measures form six layers and two cross-cutting areas (diagram 09). At the end of this section are the costs, the mapping to the OWASP lists and the features that are deliberately not used.
 

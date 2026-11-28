@@ -19,7 +19,7 @@
 </defs>
 <rect x="0" y="0" width="1760" height="770" fill="#FFFFFF"/>
 <text x="24" y="34" font-size="18" font-weight="bold" fill="#323130">Integration via OneLake – PLM, ERP and satellite systems</text>
-<text x="24" y="54" font-size="12" fill="#605E5C">Applies to variants A and B; context snapshot according to ADR-005 D3/D5 (section 4.1)</text>
+<text x="24" y="54" font-size="12" fill="#605E5C">Context snapshot according to ADR-005 D3/D5 (section 4.1)</text>
 <rect x="20" y="90" width="270" height="350" rx="6" fill="#FAF9F8" stroke="#8A8886" stroke-width="1" stroke-dasharray="6 4"/>
 <text x="30.0" y="111.4" font-size="12" fill="#323130" text-anchor="start" font-weight="bold">Source systems (examples)</text>
 <rect x="20" y="470" width="270" height="150" rx="6" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
@@ -83,9 +83,8 @@
 <text x="155.0" y="404.1" font-size="11" fill="#323130" text-anchor="middle">managed by Fabric</text>
 <rect x="40" y="515" width="230" height="80" rx="4" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.2"/>
 <use href="#i7" xlink:href="#i7" x="48.0" y="543.0" width="24" height="24"/>
-<text x="171.0" y="544.8" font-size="12" fill="#323130" text-anchor="middle" font-weight="bold">Cohors system of record</text>
-<text x="171.0" y="559.2" font-size="12" fill="#323130" text-anchor="middle">A: Azure SQL Hyperscale</text>
-<text x="171.0" y="573.6" font-size="12" fill="#323130" text-anchor="middle">B: SQL database in Fabric</text>
+<text x="171.0" y="552.0" font-size="12" fill="#323130" text-anchor="middle" font-weight="bold">Cohors system of record</text>
+<text x="171.0" y="566.4" font-size="12" fill="#323130" text-anchor="middle">Azure SQL Database Hyperscale</text>
 <rect x="670" y="280" width="485" height="80" rx="4" fill="#E9F5F2" stroke="#117865" stroke-width="1.2"/>
 <text x="912.5" y="302.6" font-size="12" fill="#323130" text-anchor="middle" font-weight="bold">Gold data products (examples)</text>
 <text x="912.5" y="317.0" font-size="12" fill="#323130" text-anchor="middle">Metric tables under MDR Art. 88 (metrics engine, ADR-012) · Sales and implantations per</text>
@@ -136,9 +135,8 @@
 <text x="30.0" y="710.5" font-size="11" fill="#323130" text-anchor="start" font-weight="bold">Legend</text>
 <text x="70.0" y="726.5" font-size="11" fill="#323130" text-anchor="start">Data integration, serving</text>
 <text x="330.0" y="726.5" font-size="11" fill="#323130" text-anchor="start">Case file, context snapshot</text>
-<rect x="367.7" y="542.0" width="61.0" height="26.0" fill="#FFFFFF" fill-opacity="0.92"/>
-<text x="398.2" y="552.5" font-size="10" fill="#323130" text-anchor="middle">A: Mirroring</text>
-<text x="398.2" y="564.5" font-size="10" fill="#323130" text-anchor="middle">B: automatic</text>
+<rect x="375.2" y="548.0" width="46.0" height="14.0" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="398.2" y="558.5" font-size="10" fill="#323130" text-anchor="middle">Mirroring</text>
 <rect x="797.0" y="151.0" width="56.0" height="26.0" fill="#FFFFFF" fill-opacity="0.92"/>
 <text x="825.0" y="161.5" font-size="10" fill="#323130" text-anchor="middle">Notebooks,</text>
 <text x="825.0" y="173.5" font-size="10" fill="#323130" text-anchor="middle">dataflows</text>
@@ -151,5 +149,5 @@
 <rect x="708.0" y="647.0" width="264.0" height="26.0" fill="#FFFFFF" fill-opacity="0.92"/>
 <text x="840.0" y="657.5" font-size="10" fill="#323130" text-anchor="middle">Context snapshot in the case file (ADR-005 D3)</text>
 <text x="840.0" y="669.5" font-size="10" fill="#323130" text-anchor="middle">Source, object, revision, change and retrieval time, SHA-256</text>
-<text x="24.0" y="757.5" font-size="10" fill="#8A8886" text-anchor="start">As of 2026-11-26 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)</text>
+<text x="24.0" y="757.5" font-size="10" fill="#8A8886" text-anchor="start">As of 2026-11-28 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)</text>
 </svg>

@@ -178,7 +178,7 @@ The status after `Signal` is normally `PROCESSED` or `DUPLICATE`. If the backend
 | `Kandidaten nur mit --candidates` | candidates only with `--candidates` |
 | `--candidates lässt sich nicht mit --scenario oder --file kombinieren` | `--candidates` cannot be combined with `--scenario` or `--file` |
 
-Measured on 2026-11-24: `python samples/inject.py --scenario all` sent all 21 signals in 14.3 s; 20 signals were processed and S11 was recognised as a duplicate of S02. Source: the clean-clone [reference run](../docs/implementation/deployment-guide.md#reference-run) on the author's machine; canonical values: [Test results](../docs/evaluation/test-results.md#53-setup-time-from-a-clean-clone).
+Measured on 2026-11-24: `python samples/inject.py --scenario all` sent all 21 signals in 14.3 s; 20 signals were processed and S11 was recognised as a duplicate of S02. Source: the clean-clone [reference run](../docs/implementation/deployment-guide.md#reference-run) on a developer workstation; canonical values: [Test results](../docs/evaluation/test-results.md#53-setup-time-from-a-clean-clone).
 
 ## Sources
 

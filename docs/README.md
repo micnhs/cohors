@@ -56,10 +56,11 @@ Cohors supports [post-market surveillance](glossary.md#post-market-surveillance-
 | Architecture | [Agent orchestration](architecture/agent-orchestration.md) | Agents, pipeline, case state machine, deadline clock, blinded verifier, evaluation |
 | Architecture | [Security and compliance](architecture/security-and-compliance.md) | Threat model, identities, network, data protection, checklist before production |
 | Architecture | [Data architecture](architecture/data-architecture.md) | Data model, ledger, statistics, learning loop, analytics layer |
-| Architecture | [Production architecture (concept)](production-architecture/README.md) | Concept, not implemented: variant A (Azure SQL and Fabric) and variant B (Fabric only), comparison and recommendation, and the [change concept for data and identity](production-architecture/data-and-identity-change-concept.md) (section 12) |
+| Architecture | [Production architecture (concept)](production-architecture/README.md) | Concept, not implemented: the target architecture with Azure SQL as the system of record and Fabric for analysis, and the [change concept for data and identity](production-architecture/data-and-identity-change-concept.md) (section 12) |
 | Architecture | [Pilot change plan: data and identity](pilot-change-plan-data-and-identity.md) | Not implemented: steps 1 to 8 (with steps 5a and 5b) with acceptance criteria, risks and open items for the data and identity architecture of the pilot |
 | Architecture | [Lessons learned: data and identity architecture](lessons-learned.md) | Findings of the review of the data and identity architecture: observation, consequence and measure per finding |
 | Architecture | [Pilot target architecture (concept)](pilot-target-architecture.md) | Concept, not implemented, and the next planned step: the pilot after all steps of the change plan, with building blocks, data flows, identities and rights, prompt protection and the prerequisites before go-live |
+| Architecture | [Rejected design: Fabric only](rejected-designs/fabric-only/README.md) | Rejected design variant, kept for traceability and not maintained; production keeps Azure SQL as the system of record ([ADR-013](decisions/ADR-013-azure-sql-as-production-system-of-record.md)) |
 | Decisions | [Architecture decisions](decisions/README.md) | Index of the architecture decision records (ADRs) |
 | Decisions | [ADR-001: Multi-agent design](decisions/ADR-001-multi-agent-design.md) | Specialised agents that only propose |
 | Decisions | [ADR-002: Orchestration](decisions/ADR-002-orchestration.md) | A fixed pipeline in code, not an LLM planner or a group chat |
@@ -71,6 +72,8 @@ Cohors supports [post-market surveillance](glossary.md#post-market-surveillance-
 | Decisions | [ADR-008: Blinded verifier](decisions/ADR-008-blinded-verifier.md) | A second medical opinion without seeing the first; a person resolves dissent |
 | Decisions | [ADR-010: Model selection and evaluation gate](decisions/ADR-010-model-selection-and-eval-gate.md) | A model profile per agent; learned changes need four-eyes approval and a passed evaluation gate |
 | Decisions | [ADR-012: One metrics engine in Gold](decisions/ADR-012-one-metrics-engine-in-gold.md) | The trend indicators under MDR Art. 88 are computed once in Gold, and every consumer reads the same metric tables; not implemented yet |
+| Decisions | [ADR-013: Azure SQL as the production system of record](decisions/ADR-013-azure-sql-as-production-system-of-record.md) | Azure SQL stays the system of record in production and Fabric serves analysis; the switch to Fabric only is rejected; not implemented yet |
+| Decisions | [ADR-014: SQL Ledger for tamper evidence](decisions/ADR-014-sql-ledger-for-tamper-evidence.md) | SQL Ledger, not a hash chain anchored in Azure Confidential Ledger, makes the production records tamper-evident; not implemented yet |
 | Evaluation | [Methodology](evaluation/methodology.md) | How the evaluation was run |
 | Evaluation | [Test results](evaluation/test-results.md) | Measured values with their status date |
 | Evaluation | [Limitations](evaluation/limitations.md) | What is not validated or not yet measured |

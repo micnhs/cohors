@@ -24,9 +24,9 @@ and release learned changes; the operator sets the model profiles. The agents on
 |---|---|
 | Status | Accepted |
 | Date | 2026-11-20 (model and reasoning-effort profile per agent, recorded per run) |
-| Last amended | 2026-11-20 (chat-completions path for the medical model); 2026-11-21 (learning loop: change proposals, four-eyes approval, gold set, evaluation gate, shadow mode); 2026-11-23 (gate dry run behind the same isolation boundary as the pipeline); 2026-11-24 (follow-up decided by Michael Niehues: a candidate mode for the gate, an A/A series for its tolerance and four-eyes approval of twin cases, all open) |
+| Last amended | 2026-11-20 (chat-completions path for the medical model); 2026-11-21 (learning loop: change proposals, four-eyes approval, gold set, evaluation gate, shadow mode); 2026-11-23 (gate dry run behind the same isolation boundary as the pipeline); 2026-11-24 (follow-up decided: a candidate mode for the gate, an A/A series for its tolerance and four-eyes approval of twin cases, all open) |
 | Priority | Should |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 
@@ -260,7 +260,7 @@ flowchart LR
 - **Model changes are not gated.** A change of model, reasoning effort, agent definition or system prompt goes live
   without a gate run. A gate run without a proposal compares production with itself and only checks the twin cases;
   the effect of a model change shows only in two runs, before and after, compared by hand.
-  **Follow-up decided on 2026-11-24 (Michael Niehues):** a change of model, reasoning effort, agent definition or
+  **Follow-up decided on 2026-11-24:** a change of model, reasoning effort, agent definition or
   system prompt for an agent whose output feeds the decision on a signal or filters signals out (intake, the medical
   stages, the verifier, correlation, risk, literature screening) needs a passed gate run and release by two different
   people with QA or RA roles, as for a learned change. For the drafting agents (regulatory reporting, PSUR
@@ -280,7 +280,7 @@ flowchart LR
   already differ: in evaluation round 2, category, reportability and deadline were identical between the two runs in
   42 of 43 signals, 97.7 % (measured, 2026-11-21). The gate compares single runs, so an unchanged candidate can fail
   by chance.
-  **Follow-up decided on 2026-11-24 (Michael Niehues):** zero tolerance stays for more lax errors, a failed twin case
+  **Follow-up decided on 2026-11-24:** zero tolerance stays for more lax errors, a failed twin case
   and a higher anchoring rate, the criteria that guard against a late or missed report. For accuracy and conservative
   errors, the gate will compare repeated runs or allow a measured margin; an A/A series (repeated runs of an unchanged
   candidate against production) decides between the two and sets the margin. That series is open.
@@ -290,7 +290,7 @@ flowchart LR
   recomputed on the same data looks.
 - **A twin case needs no second person.** The QA person who writes a twin case can approve it; the four-eyes check on
   gold entries applies only to promoted cases. Twin cases are the gate's main guard against anchoring.
-  **Follow-up decided on 2026-11-24 (Michael Niehues):** twin cases will also need four-eyes approval; implemented
+  **Follow-up decided on 2026-11-24:** twin cases will also need four-eyes approval; implemented
   after 2026-11-25, open. Until then the current exception applies.
 - **Not every agent is in the gate.** The dry run leaves out the verifier, the reporting agents and literature
   screening. Learned changes target only intake, the medical agent and risk today, but a model change for the others

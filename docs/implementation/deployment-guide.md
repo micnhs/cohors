@@ -18,7 +18,7 @@
 | Profile | What runs | Evidence |
 |---|---|---|
 | [L: local stack](#profile-l-local-stack) | Four containers on one machine with Docker Compose: SQL Server, the backend with mock agents, the EUDAMED gateway with its simulator, the web app. No Azure account. | Measured on 2026-11-24, see [Reference run](#reference-run) |
-| [C: Azure core](#profile-c-azure-core) | The same services in Azure Container Apps behind an Application Gateway with WAF, with Azure SQL, Foundry models and agents, Azure AI Search and Entra ID sign-in | Pilot deployment in the author's tenant, recorded in [Test results](../evaluation/test-results.md#54-deployments-to-azure); a deployment into another tenant is open |
+| [C: Azure core](#profile-c-azure-core) | The same services in Azure Container Apps behind an Application Gateway with WAF, with Azure SQL, Foundry models and agents, Azure AI Search and Entra ID sign-in | Pilot deployment in one Azure tenant, recorded in [Test results](../evaluation/test-results.md#54-deployments-to-azure); a deployment into another tenant is open |
 | [F: Fabric extension](#profile-f-fabric-extension) | Profile C plus a Fabric capacity, mirroring of Azure SQL into OneLake, analytics views, a semantic model, an ontology and a data agent for trend analysis | Unit tests `backend/tests/test_fabric_setup.py`, `backend/tests/test_fabric_consistency.py` and `backend/tests/test_fabric_weekday_schedule.py`; live checks of the analytics path and the consistency check on the pilot deployment, recorded in [Test results](../evaluation/test-results.md#52-analytics-path-on-the-deployed-pilot); the data agent proof is PENDING |
 | [H: hybrid, experimental](#profile-h-hybrid-experimental) | The local stack calling Azure AI services | Untested |
 
@@ -122,7 +122,7 @@ docker compose up --build --detach --wait
 
 ### Reference run
 
-Measured on 2026-11-24 by the author on an x86-64 Windows workstation with Docker Desktop: a fresh `git clone` of the author's branch from a local repository into an empty folder, then the Quickstart commands of that day with the project name `cohors-cleanroom` (`-p cohors-cleanroom`) and the standard ports. The Quickstart had no `.env` command yet. Source: reference run by the author; the raw output is not published.
+Measured on 2026-11-24 on an x86-64 Windows workstation with Docker Desktop: a fresh `git clone` of the working branch from a local repository into an empty folder, then the Quickstart commands of that day with the project name `cohors-cleanroom` (`-p cohors-cleanroom`) and the standard ports. The Quickstart had no `.env` command yet. Source: reference run of 2026-11-24; the raw output is not published.
 
 | Step | Duration or value, measured 2026-11-24 |
 |---|---|
@@ -795,7 +795,7 @@ Facts found while writing this page; proposals for fixes are tracked outside thi
 - Microsoft Learn, "Virtual network data gateways capacity consumption": [learn.microsoft.com](https://learn.microsoft.com/en-us/data-integration/vnet/data-gateway-business-model), accessed 2026-11-24.
 - Microsoft Learn, "Pause and resume your Fabric capacity": [learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/enterprise/pause-resume), accessed 2026-11-24.
 - Microsoft Learn, "Tutorial: Configure Microsoft Fabric Mirrored Databases From Azure SQL Database": [learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/mirroring/azure-sql-database-tutorial), accessed 2026-11-24.
-- Reference run by the author, 2026-11-24: measured values in [Reference run](#reference-run).
+- Reference run, 2026-11-24: measured values in [Reference run](#reference-run).
 - New installation in Azure with the release state, 2026-11-25: durations and first-deployment behaviour in [step 5](#5-deploy-with-azd-up).
 - Code and templates of this repository, branch state of 2026-11-24; file and line in each table.
 

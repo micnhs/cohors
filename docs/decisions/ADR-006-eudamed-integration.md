@@ -24,9 +24,9 @@ See [Post-market surveillance](../post-market-surveillance.md).
 |---|---|
 | Status | Accepted |
 | Date | 2026-11-19 (separate gateway with pilot schemas, AS4 client and access-point simulator) |
-| Last amended | 2026-11-24 (machine-to-machine authentication: shared key on the gateway interface, signed acknowledgement callback; follow-up decided by Michael Niehues: replay protection and a plausibility check of the acknowledgement time, open). Earlier amendment: 2026-11-20 (legacy certificate rule aligned with the backend pre-check; read-only master-data connector to the public EUDAMED data API) |
+| Last amended | 2026-11-24 (machine-to-machine authentication: shared key on the gateway interface, signed acknowledgement callback; follow-up decided: replay protection and a plausibility check of the acknowledgement time, open). Earlier amendment: 2026-11-20 (legacy certificate rule aligned with the backend pre-check; read-only master-data connector to the public EUDAMED data API) |
 | Priority | Must |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 
@@ -218,7 +218,7 @@ flowchart LR
   check again within the 300-second tolerance, as there is no replay cache; the backend ignores a repeat only if the
   submission already has a final status with the same acknowledgement code. The backend does not compare the time an
   acknowledgement carries with its own record of the submission, and that time closes the open reporting deadline
-  ([ADR-007](ADR-007-deadline-clock.md)). **Follow-up decided on 2026-11-24 (Michael Niehues):** replay protection and
+  ([ADR-007](ADR-007-deadline-clock.md)). **Follow-up decided on 2026-11-24:** replay protection and
   a plausibility check of the acknowledgement time, implemented after 2026-11-25, open; until then both remain known
   limits.
 - The public entry point also routes the gateway's paths and the backend's endpoint for acknowledgement callbacks

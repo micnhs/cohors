@@ -12,6 +12,33 @@ Cohors supports post-market surveillance (PMS) and vigilance for class III impla
 
 The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Version identifiers use the syntax of [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html); the suffix `-capstone` marks the release submitted for the capstone review, and later releases have no suffix.
 
+## v1.0.2 – 2026-11-28
+
+Documentation follow-up release to v1.0.1: the production decisions ADR-013 and ADR-014, one target architecture in the production architecture concept, the rejected Fabric-only variant as a separate rejected design and consistency fixes in the change concept for data and identity.
+
+### Added
+
+**Decisions (not implemented)**
+
+- [ADR-013](docs/decisions/ADR-013-azure-sql-as-production-system-of-record.md): Azure SQL stays the system of record in production, and Fabric serves analysis; the switch to Fabric only that ADR-005 planned is rejected. Accepted on 2026-11-27, not implemented.
+- [ADR-014](docs/decisions/ADR-014-sql-ledger-for-tamper-evidence.md): SQL Ledger, not a hash chain anchored in Azure Confidential Ledger with WORM storage, makes the production records tamper-evident. Accepted on 2026-11-27, not implemented.
+
+### Changed
+
+**Documentation**
+
+- The [production architecture concept](docs/production-architecture/README.md) describes one target architecture: Azure SQL as the system of record and Fabric for analysis. Variant B (Fabric only), the comparison and recommendation, and diagrams 04 and 05 moved to [`docs/rejected-designs/fabric-only/`](docs/rejected-designs/fabric-only/README.md); they are marked as a rejected design and are not maintained, and text of the production pages that applied only to variant B is kept there as verbatim extracts. The page on variant A is now `target-architecture.md`, and diagrams 02 and 03 are now `02-target-overview` and `03-target-network`.
+- The other production diagrams no longer distinguish variants A and B. Diagram 10 shows Azure SQL Database Hyperscale as the system of record and the SQL Ledger digests in Azure Blob Storage with a locked immutability policy as the integrity anchor; Azure Confidential Ledger follows only after approval by the security organisation.
+- ADR-004 and ADR-005 are amended on 2026-11-27: ADR-004 anchors the digests in Azure Confidential Ledger at go-live only if the security organisation approves its endpoint (ADR-014), and ADR-005 records that ADR-013 rejected its planned switch to Fabric only.
+- The limitations page and phase 2 of the infrastructure README follow ADR-014 and the amended ADR-004: the SQL Ledger digests in Azure Blob Storage with a locked immutability policy are the integrity anchor, and anchoring in Azure Confidential Ledger follows only if the security organisation approves its endpoint.
+- Next step 2 of the README no longer plans a switch to Fabric only; it keeps PLM and ERP in the case analysis. The pilot target architecture names the switch as rejected.
+- The decision index, its decision map and the documentation index list ADR-013 and ADR-014; the documentation index and the repository map of the README also list the rejected design.
+- The change concept for data and identity (section 12) and the OneLake integration page follow the data contract: the correlation role receives T1 free text only on explicit request (table T18); read rights are set per agent role in the section `agent_roles` of the contract, not per entity; a freshness contract per entity is marked as an assumption of the target, not as content of the contract; and the derived artefacts are listed as in the contract, including the agent and Data Agent instructions.
+- The notice for the Microsoft architecture icons counts the 73 icons per diagram set: 71 in the eleven diagrams of the target architecture and two more in the two diagrams of the rejected variant.
+- The documentation describes decisions and approvals with their date, without naming individuals, and measurements, test runs and deployments without referring to a person; the production architecture concept is framed by its purpose and scope and, like the ADRs and the ADR template, names the role "Project owner".
+- Release metadata: `CITATION.cff` names version 1.0.2 and the [security policy](SECURITY.md) lists `v1.0.2` as supported. In the [test results](docs/evaluation/test-results.md) and [limitations](docs/evaluation/limitations.md), measured and dated statements about v1.0.1 name v1.0.1 instead of "this release"; the test results state that v1.0.2 changes only documentation.
+- The [publication manifest](docs/evaluation/artifacts/r10-r11/publication_manifest.json) keeps the SHA-256 of the v1.0.1 version of the [r10/r11 report](docs/evaluation/agent-quality-r10-r11.md); v1.0.2 removes only the approver's name from that report.
+
 ## v1.0.1 – 2026-11-28
 
 Follow-up release to v1.0.0-capstone: English agent instructions and documentation, the production architecture as a concept, corrected IMDRF codes in the gold set and a cleanroom evaluation of the agents with the prompts of this release.

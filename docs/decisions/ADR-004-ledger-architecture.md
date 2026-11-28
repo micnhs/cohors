@@ -21,9 +21,9 @@ system writes every record. See [Regulatory requirements](../regulatory-requirem
 |---|---|
 | Status | Accepted |
 | Date | 2026-11-19 (ledger tables, hash chain and verification; digest storage) |
-| Last amended | 2026-11-24 (integrity check fails closed; why the hash chain also runs on Azure SQL; working tables outside the ledger named as a gap). Earlier amendment: 2026-11-20 (concurrency fixes) |
+| Last amended | 2026-11-27 (anchoring of the digests in Azure Confidential Ledger at go-live made conditional on the approval of its endpoint by the security organisation, [ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md)). Earlier amendments: 2026-11-24 (integrity check fails closed; why the hash chain also runs on Azure SQL; working tables outside the ledger named as a gap); 2026-11-20 (concurrency fixes) |
 | Priority | Must |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 
@@ -91,13 +91,17 @@ Notes on the ratings:
 
 - **Option 1, D3 and D5 Partial:** in the pilot, the digest container keeps digests for 365 days under an unlocked
   policy, so an administrator could still remove it, and the digests stay in the operator's own subscription.
-  Locking the policy is irreversible and is planned for go-live, together with external anchoring (see Decision).
+  Locking the policy is irreversible and is planned for go-live, together with external anchoring if the security
+  organisation approves the endpoint of Azure Confidential Ledger (see Decision and
+  [ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md)).
 - **Option 1, D1 Strong** holds for the tables declared as ledger tables. Four working tables are not declared, which
   leaves a gap for agent runs and trend signals (see the negative consequences).
 - **Option 2:** Microsoft documents the confidential ledger as a trusted store for the digests of Azure SQL ledger
   tables and as stronger against privileged administrators than immutable blob storage. As the primary audit store,
   however, every decision would need a second write to a second system, outside the transaction of the case change
-  (D4 Weak), and the records could not be queried together with the case data (D2 Partial).
+  (D4 Weak), and the records could not be queried together with the case data (D2 Partial). In production,
+  [ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md) uses it only as a storage location for the digests, and only
+  if the security organisation approves access to its public endpoint.
 - **Option 3** makes the change and the record the same thing (D4 Strong), but an event store is append-only by
   convention, not by cryptography, and it would mean rebuilding every service around events (D1 and D6 Weak).
 - **Option 4** gives the strongest retention once a policy is locked, but cannot hold a record and a case change in
@@ -149,7 +153,7 @@ flowchart TD
   BIZ --> COMMIT["Commit, lock released"]
   COMMIT --> DIG["Database ledger digest"]
   DIG --> WORM["Immutable blob container,<br/>365 days, unlocked in the pilot"]
-  WORM -.->|planned for go-live| ACL["External anchor in<br/>Azure Confidential Ledger"]
+  WORM -.->|"go-live, only if Security<br/>approves the endpoint, ADR-014"| ACL["External anchor in<br/>Azure Confidential Ledger"]
   VER["Integrity check on demand"] --> CHK["Recompute chain and verify<br/>ledger tables against digests"]
   WORM --> CHK
   CHK --> RES["Valid, fork warning,<br/>tampering error or not verified"]
@@ -163,7 +167,9 @@ verification (D5): the digests are only as safe as the storage that holds them. 
 the combination Microsoft documents for it: lock the immutability policies, set the retention to the device lifetime
 and at least 15 years for implantable devices, run the verification on a schedule and anchor the digests in Azure
 Confidential Ledger ([infra README](../../infra/README.md), "Phase 2"). Options 2 and 4 are therefore not
-rejected but placed where they are strong: as anchors for digests, not as the record system.
+rejected but placed where they are strong: as anchors for digests, not as the record system. Since 2026-11-27, the
+anchoring in Azure Confidential Ledger depends on the approval of its public endpoint by the security organisation
+([ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md)).
 
 The application chain also runs where the engine ledger does not exist: the local mode and, by default, the tests use
 SQLite and emulate the ledger with the same chain ([architecture concept](../architecture-concept-pms-pilot.md);
@@ -191,7 +197,8 @@ other:
 - Immutability is enforced by the database engine, not only by application discipline: an update on an append-only
   table fails (see Evidence).
 - Record and change cannot diverge, because they commit or roll back together.
-- The external anchor can be added at go-live without changing the data model.
+- The external anchor can be added at go-live without changing the data model, if the security organisation
+  approves the endpoint of Azure Confidential Ledger ([ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md)).
 
 **Negative**
 
@@ -248,13 +255,15 @@ other:
 | Long-term database backups, the yearly ones kept for 10 years, deployed only if automatic pause of the database is switched off, which is not the default | Infrastructure code | `infra/modules/sql.bicep`, `infra/main.bicep` | 2026-11-19 |
 | Integrity check in the user interface: "Ledger-Integrität prüfen" (verify ledger integrity) with the result "Ledger verifiziert" (ledger verified) | Screenshot | [24-ui-audit-ledger-verify.png](../screenshots/24-ui-audit-ledger-verify.png) | 2026-11-20 |
 | Go-live hardening: lock policies, MDR retention, scheduled verification, Confidential Ledger anchoring | Plan | [infra README](../../infra/README.md), "Phase 2" | 2026-11-19 |
+| SQL Ledger as the mechanism of tamper evidence in production; anchoring in Azure Confidential Ledger only if the security organisation approves its endpoint | Decision record | [ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md) | 2026-11-27 |
 
 ## Revisit when
 
 - A load test or production volume shows lock waits near the 60-second timeout or failed appends. Then consider one
   chain per case or batched appends with periodic anchoring.
 - Go-live is prepared: lock the immutability policies, set retention per device lifetime, switch on long-term
-  database backups, schedule the verification and anchor digests in Azure Confidential Ledger.
+  database backups, schedule the verification and, if the security organisation approves its endpoint, anchor
+  digests in Azure Confidential Ledger ([ADR-014](ADR-014-sql-ledger-for-tamper-evidence.md)).
 - Before real data enter the system or go-live: declare the tables for agent assessments, IMDRF codes, trend signals
   and links between cases and signals as ledger tables, or let the integrity check compare them with their audit
   events.
@@ -283,6 +292,8 @@ other:
 
 - [Decision index](README.md)
 - [ADR-002: Orchestration](ADR-002-orchestration.md), [ADR-003: Human in the loop](ADR-003-human-in-the-loop.md),
-  [ADR-006: EUDAMED integration](ADR-006-eudamed-integration.md)
+  [ADR-006: EUDAMED integration](ADR-006-eudamed-integration.md),
+  [ADR-013: Azure SQL as production system of record](ADR-013-azure-sql-as-production-system-of-record.md),
+  [ADR-014: SQL Ledger for tamper evidence](ADR-014-sql-ledger-for-tamper-evidence.md)
 - [Regulatory requirements](../regulatory-requirements.md)
 - [Architecture concept of the PMS pilot](../architecture-concept-pms-pilot.md), requirement A9 and §6

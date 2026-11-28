@@ -20,7 +20,7 @@
 </defs>
 <rect x="0" y="0" width="1760" height="1080" fill="#FFFFFF"/>
 <text x="24" y="34" font-size="18" font-weight="bold" fill="#323130">First pass, structural check, second round and weekly search</text>
-<text x="24" y="54" font-size="12" fill="#605E5C">Applies to variants A and B · the first pass keeps its order · new with DI9 to DI11 (sections 12.19 to 12.21)</text>
+<text x="24" y="54" font-size="12" fill="#605E5C">The first pass keeps its order · new with DI9 to DI11 (sections 12.19 to 12.21)</text>
 <rect x="20" y="160" width="520" height="690" rx="6" fill="#F5FAFE" stroke="#0078D4" stroke-width="1" stroke-dasharray="6 4"/>
 <text x="30.0" y="181.4" font-size="12" fill="#323130" text-anchor="start" font-weight="bold">First pass – order unchanged</text>
 <rect x="1130" y="80" width="610" height="380" rx="6" fill="#F5FAFE" stroke="#0078D4" stroke-width="1" stroke-dasharray="6 4"/>
@@ -187,5 +187,5 @@
 <text x="1105.0" y="753.5" font-size="10" fill="#323130" text-anchor="middle">Met</text>
 <rect x="774.5" y="898.0" width="121.0" height="14.0" fill="#FFFFFF" fill-opacity="0.92"/>
 <text x="835.0" y="908.5" font-size="10" fill="#323130" text-anchor="middle">Supplement or review task</text>
-<text x="24.0" y="1067.5" font-size="10" fill="#8A8886" text-anchor="start">As of 2026-11-27 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)</text>
+<text x="24.0" y="1067.5" font-size="10" fill="#8A8886" text-anchor="start">As of 2026-11-28 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)</text>
 </svg>

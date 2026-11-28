@@ -1,11 +1,11 @@
 <mxfile host="Electron" type="device" version="24.7.17">
- <diagram id="02-variant-a-overview" name="02-variant-a-overview">
+ <diagram id="02-target-overview" name="02-target-overview">
   <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1830" pageHeight="1040" math="0" shadow="0" background="#FFFFFF">
    <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
-    <mxCell id="title" value="Variant A – Overview: Azure SQL as system of record, Fabric for analysis and serving" style="text;html=0;align=left;verticalAlign=top;fontSize=18;fontStyle=1;fontColor=#323130;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
-     <mxGeometry x="24.00" y="20.00" width="724.02" height="24.00" as="geometry" />
+    <mxCell id="title" value="Target architecture – Overview: Azure SQL as system of record, Fabric for analysis and serving" style="text;html=0;align=left;verticalAlign=top;fontSize=18;fontStyle=1;fontColor=#323130;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
+     <mxGeometry x="24.00" y="20.00" width="808.02" height="24.00" as="geometry" />
     </mxCell>
     <mxCell id="subtitle" value="Logical view; numbers = data flows in the text (section 6.2)" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontColor=#605E5C;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="24.00" y="46.00" width="318.00" height="16.00" as="geometry" />
@@ -359,7 +359,7 @@
     <mxCell id="k10" value="11" style="ellipse;html=0;fillColor=#0078D4;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
      <mxGeometry x="629.00" y="274.00" width="22.00" height="22.00" as="geometry" />
     </mxCell>
-    <mxCell id="footer" value="As of 2026-11-27 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)" style="text;html=0;align=left;verticalAlign=top;fontSize=10;fontColor=#8A8886;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
+    <mxCell id="footer" value="As of 2026-11-28 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)" style="text;html=0;align=left;verticalAlign=top;fontSize=10;fontColor=#8A8886;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="24.00" y="1018.00" width="756.00" height="14.00" as="geometry" />
     </mxCell>
    </root>

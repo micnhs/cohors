@@ -28,7 +28,7 @@ See [Post-market surveillance](../post-market-surveillance.md).
 | Date | 2026-11-19 (deadlines counted from the awareness date with periods from versioned rule packs; deterministic deadline watch) |
 | Last amended | 2026-11-23 (deadline guard; basis of the awareness date and requests for information; incomplete initial report, linked follow-up reports and SPHT check) |
 | Priority | Must |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 
@@ -253,7 +253,7 @@ flowchart LR
 - The time an acknowledgement carries becomes the time the deadline was met or missed, and the backend does not compare
   it with its own record of the submission ([ADR-006](ADR-006-eudamed-integration.md)). Since the authentication change
   of 2026-11-24 the backend accepts the acknowledgement callback only with the gateway's signature, implemented and
-  tested in the repository. **Follow-up decided on 2026-11-24 (Michael Niehues):** a plausibility check of the
+  tested in the repository. **Follow-up decided on 2026-11-24:** a plausibility check of the
   acknowledgement time, implemented after 2026-11-25 together with replay protection, open; until then this is a
   known limit.
 - A case closed as not reportable cannot be reopened: the workflow has no transition out of that state. New

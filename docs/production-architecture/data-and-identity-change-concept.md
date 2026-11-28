@@ -26,7 +26,7 @@ The review "Cohors – concept revision: data access, agent identity and prompt 
   - Agents reach knowledge in three ways: the hosted AI Search tool, a Foundry IQ knowledge base via MCP and the backend search with fallback levels. The hosted calls don't appear in the ledger.
   - Agents are called in two ways: through the Responses API with `agent_reference`, and through Chat Completions without tools in the medical stages.
 - **The concept of 2026-11-25 contradicted itself in two places.** The replacement texts resolve both (section 12.16).
-  - Table T10 (D1) named a semantic model "for agents", while [section 4.2](identity-and-agent-365.md) excluded OneLake access by agents.
+  - Table T10 (D1, now in the [rejected design variant](../rejected-designs/fabric-only/comparison-and-recommendation.md)) named a semantic model "for agents", while [section 4.2](identity-and-agent-365.md) excluded OneLake access by agents.
   - [Section 4.1](onelake-integration.md) took the PSUR aggregates from the semantic model, while the worker read Gold through the SQL analytics endpoint.
 - **A third contradiction doesn't come from the review.** The decision paper "Cohors – MCP access by agents to satellite systems" (draft of 2026-11-26, not in the repository; section 12.12) found it in the concept of 2026-11-25. Layer 3 in [section 4.4](llm-security.md) allowed only read-only function tools that the worker executes itself, and the next sentence allowed internal MCP with `allowed_tools`. The worker doesn't execute a Foundry MCP tool and can't check its results in advance. The replacement text of section 4.4 resolves this.
 - **The Agent ID is unused for data.** No agent reads data with its Agent ID. Reads run under the identity of the worker or, with the hosted AI Search tool, according to Learn under a key or the managed identity of the Foundry account or project (section 12.7). Which agent may see which data is defined only in code, and the audit can't attribute a read to an agent.
@@ -56,7 +56,7 @@ Data access splits into a fixed decision track and a free but bounded investigat
 
 ![Two tracks of data access: the system of record, PLM metadata, ERP, QMS and LIMS deliver into Bronze, Silver and materialized Gold in OneLake; the metrics engine and the data-state stamp belong to Gold; on the decision track the case worker reads Gold through the SQL analytics endpoint in user identity mode and stores snapshots in the case file; on the investigation track the Data MCP reads the same endpoint for the Foundry agents and audits every query; the semantic model on Direct Lake on OneLake and the Data Agent serve the business units; the data contract spans all components](diagrams/11-two-tracks.png)
 
-*Diagram 11 – Two tracks of data access on one data contract, applies to variants A and B. Source: [11-two-tracks.drawio](diagrams/11-two-tracks.drawio), [SVG](diagrams/11-two-tracks.svg).*
+*Diagram 11 – Two tracks of data access on one data contract. Source: [11-two-tracks.drawio](diagrams/11-two-tracks.drawio), [SVG](diagrams/11-two-tracks.svg).*
 
 ## 12.3 Data MCP
 
@@ -87,7 +87,7 @@ The Data MCP is an internal MCP server on Azure Container Apps, with internal in
 The domain model (the ontology) becomes a versioned, machine-readable contract in the repository: [`contracts/cohors-data-contract.yaml`](../../contracts/cohors-data-contract.yaml). Changes go through a pull request with four-eyes review. The contract version is part of every snapshot and audit entry [assumption].
 
 - **Basis.** The 13 views of `pms_ontology`, the canonical model of the pilot and target entities for the satellite systems. The pilot draft (version 1.0.0 of 2026-11-26) describes 24 Gold tables and 26 relationships [pilot state].
-- **Per entity.** Key, source, Gold table, fields with type and trust tier, owner, freshness contract and the roles that may read it [assumption].
+- **Per entity.** Key, source, Gold table, fields with type and trust tier, owner and freshness contract [assumption]. Read rights are not set per entity but per agent role, in the section `agent_roles` of the contract (table T18 in section 12.7).
 
 **Table T16 – Core entities of the data contract**
 
@@ -106,7 +106,7 @@ The domain model (the ontology) becomes a versioned, machine-readable contract i
 | MDR Art. 88 trend metric | product, period, method version | metrics engine | `kpi_trend_art88` | T0 |
 
 - **Relationships.** The contract declares the relationships that `follow_relationships` may follow, among them `case_concerns_lot`, `lot_contains_component_lot`, `component_lot_supplied_by`, `change_effective_for_product` (with `effective_from`), `case_coded_with_imdrf_code`, `imdrf_code_child_of` and `complaint_leads_to_capa`. `case_similar_to_case` applies only from a similarity of 0.80 ([rule 4](requirements-and-assumptions.md)) and can't be followed in the pilot draft.
-- **Derived artefacts.** The tool schemas of the Data MCP, the contract tests in CI, the descriptions and synonyms of the semantic model, and the instructions and sample questions of the Data Agent follow from the contract [assumption]. The pilot change plan sets which of them are generated first.
+- **Derived artefacts.** The tool schemas of the Data MCP, the Gold contract tests, the descriptions and synonyms of the semantic model, the agent instructions and Data Agent instructions, and the Gold documentation follow from the contract [assumption]. The contract lists them with the status "Described for release 1.0.1, not generated." [pilot state]; the pilot change plan sets which of them are generated first.
 - **Ontology in Fabric.** The contract can be imported into a Fabric IQ ontology as RDF/OWL if section 12.9 ever allows that.
 - **Why a contract.** In a benchmark on an enterprise SQL database, GPT-4 answered 16 % of the questions correctly zero-shot on SQL and 54 % over a knowledge graph of the same data (Sequeda, Allemang and Jacob 2023, arXiv:2311.07509; [section 11.2](sources-and-icons.md)). That is no promise for Cohors; the A/B test in the evaluation gate (step 6 of section 12.15) measures the effect (O82).
 
@@ -179,7 +179,7 @@ The lakehouse and Direct Lake are not alternatives. The lakehouse stores the Del
 | signal_intake | decision | none | – | master data through the worker |
 | medical_assessment, medical_reconciliation | decision | none | – | extracts through the worker |
 | medical_verifier | decision, blinded | none | – | none ([ADR-008](../decisions/ADR-008-blinded-verifier.md)) |
-| correlation | both | all four | `Data.Correlation` | lot, component lot, supplier, change, complaint, CAPA, test result, case, IMDRF code; records only in case scope |
+| correlation | both | all four | `Data.Correlation` | lot, component lot, supplier, change, complaint, CAPA, test result, case, IMDRF code; records only in case scope; T1 free text only on explicit request |
 | risk_criticality | both | `describe_model`, `query_metric`, `follow_relationships` | `Data.Risk` | metrics, exposure, case, IMDRF code; no free text |
 | regulatory_reporting_psur | both | `describe_model`, `query_metric` | `Data.Metrics` | metric tables and exposure, aggregates only |
 | regulatory_reporting, literature_screening | decision | none | – | through the worker |
@@ -210,7 +210,7 @@ The lakehouse and Direct Lake are not alternatives. The lakehouse stores the Del
 
 ![Identity chain in stage 2: the case worker calls the correlation agent in Foundry Agent Service with agent_reference, case ID and trace ID; Agent Service requests an Agent ID token from Microsoft Entra ID with the Data MCP as audience and the app role; the agent calls follow_relationships on the Data MCP, which checks token, app role, case scope and budget, queries the SQL analytics endpoint with its role identity under OneLake security, writes the audit entry, checks free text with Prompt Shields and returns the result with a query ID; the agent returns its finding as JSON with evidence IDs, and the worker fetches the evidence and stores it as a snapshot](diagrams/12-identity-chain.png)
 
-*Diagram 12 – Identity chain of the Data MCP in stage 2 (target path, not released, O88), applies to variants A and B. Source: [12-identity-chain.drawio](diagrams/12-identity-chain.drawio), [SVG](diagrams/12-identity-chain.svg).*
+*Diagram 12 – Identity chain of the Data MCP in stage 2 (target path, not released, O88). Source: [12-identity-chain.drawio](diagrams/12-identity-chain.drawio), [SVG](diagrams/12-identity-chain.svg).*
 
 ## 12.8 Trust tiers (DI6)
 
@@ -227,7 +227,7 @@ Prompt protection is set per field, not per source system. The data owners set t
 - Prompt Shields doesn't determine provenance; the application sets it through the contract.
 - Free text in satellite systems often comes from outside. Complaint texts in the QMS come from customers or field staff, and PLM change texts may contain copied supplier e-mails. Such fields are T2 even though the system is internal.
 - Prompt Shields is trained primarily on English. The eval gate therefore measures the false-block rate for German T1 text (O84, [rule 8](requirements-and-assumptions.md)).
-- **Costs.** In the calculation of [section 4.4](llm-security.md), Prompt Shields in the worker costs €1,683.00 in year 1 (20 records per case [assumption]). That is 0.41 % of the variant A total of €409,285.56 per year (12 × €34,107.13, [table T6](sizing-and-costs.md)). Checking every model call in full would cost €16,072.65 (3.93 %). Exempting internal free text from the check would save only part of the €1,683.00, so T1 fields are checked.
+- **Costs.** In the calculation of [section 4.4](llm-security.md), Prompt Shields in the worker costs €1,683.00 in year 1 (20 records per case [assumption]). That is 0.41 % of the total of €409,285.56 per year (12 × €34,107.13, [table T6](sizing-and-costs.md)). Checking every model call in full would cost €16,072.65 (3.93 %). Exempting internal free text from the check would save only part of the €1,683.00, so T1 fields are checked.
 
 ## 12.9 Fabric IQ outside the case path (DI8)
 
@@ -263,7 +263,7 @@ The Fabric IQ ontology and its agent tool stay outside the case path.
 
 ## 12.11 Decisions
 
-The review numbers its decisions E1 to E8. In this repository, E1 to E8 already denote business decisions of the pilot, so this concept calls them DI1 to DI8. The decision owner (Michael Niehues) accepted DI1 to DI8 with the assignment of 2026-11-26; DI4 is subject to O79 and O80. DI9 to DI13 (section 12.25) were decided on 2026-11-27 by Michael Niehues.
+The review numbers its decisions E1 to E8. In this repository, E1 to E8 already denote business decisions of the pilot, so this concept calls them DI1 to DI8. DI1 to DI8 were decided on 2026-11-26; DI4 is subject to O79 and O80. DI9 to DI13 (section 12.25) were decided on 2026-11-27.
 
 **Table T23 – Decisions DI1 to DI13**
 
@@ -359,7 +359,7 @@ Table T39 in section 12.26 extends steps 1, 2, 4, 5 and 7, adds steps 5a, 5b and
 | Plan management | Dedicated Plan Management, €0.0898 per hour | 1 environment × 730 h | 65.55 |
 | **Total** | | | **671.75** |
 
-- The total is computed from unrounded values; the rounded lines add up to €671.74. The total is 1.97 % of the monthly variant A total of €34,107.13.
+- The total is computed from unrounded values; the rounded lines add up to €671.74. The total is 1.97 % of the monthly total of €34,107.13 in table T6.
 - Levers, without amounts: fewer or smaller nodes after the load test (O78); a Consumption profile instead of Dedicated, where the plan management charge stays because private endpoints incur it on every plan; sharing the environment of the case worker, which gives up the dedicated subnet.
 - The running costs beyond the nodes (logs, stored query results under O87) and the load of the materialization on the capacity are [open].
 
@@ -380,9 +380,8 @@ The [pilot change plan](../pilot-change-plan-data-and-identity.md) applies DI1 t
 | [4.4 Security against prompt injection and other LLM risks](llm-security.md) | trust tiers T0 to T2, layer 3 with the Data MCP (resolves the contradiction), check points of Prompt Shields, no agent rights on AI Search indexes, exception of the medical stages on the call path, emergency stop; diagram 09 |
 | [4.6 Operations, environments and validation](operations-and-validation.md) | service lifecycle: Fabric data agent tool replaced by the Data MCP in the investigation track; change process of the data contract and contract tests, test arms of the evaluation gate, runbook for a Gold outage |
 | [5 Sizing, scaling and costs](sizing-and-costs.md) | nodes of the Data MCP and their list price outside table T6; load of the materialization (O78) and storage of the query results (O87) open |
-| [6 Variant A](variant-a-azure-sql.md) | data flows 4, 5, 6 and 10; "Analytics" workspace reads Gold through a shortcut; case rate context (DI13) in data flow 4, exception of the medical stages in data flow 6; diagram 02 |
-| [7 Variant B](variant-b-fabric-only.md) | data flows as in variant A, including the case rate context; diagram 04 |
-| [8 Comparison and recommendation](comparison-and-recommendation.md) | table T10: D1, context snapshot and semantic layer; exception DI13 in D1 and in the semantic layer |
+| [6 Target architecture](target-architecture.md) | data flows 4, 5, 6 and 10; "Analytics" workspace reads Gold through a shortcut; case rate context (DI13) in data flow 4, exception of the medical stages in data flow 6; diagram 02 |
+| [6.8 Data access of the agents and the semantic layer](target-architecture.md#68-data-access-of-the-agents-and-the-semantic-layer) | context snapshot and semantic layer; exception DI13 in the semantic layer |
 | [9 GA and preview status](ga-preview-status.md) | status of the new building blocks; Fabric data agent tool no longer supported; hosted AI Search tool not used |
 | [10 Open points](open-points.md) | O28 replaced by O79, O33 met for REST API v1, new section 10.12 with O77 to O91 |
 | [11 Sources, icons and files](sources-and-icons.md) | sources, diagrams 11 and 12; data contract patch 1.0.1, ADR index |
@@ -492,7 +491,7 @@ The case worker asks a fixed set of structural questions for every incident case
 
 ![Diagram 13: on the left the first pass with the new structural check; in the middle the blinded medical verifier, Gold and the trigger; on the right the second round and the weekly search with its triage](diagrams/13-structural-check-second-round.png)
 
-*Diagram 13 – First pass with the structural check, second round and weekly search; applies to variants A and B. Source: [13-structural-check-second-round.drawio](diagrams/13-structural-check-second-round.drawio), [SVG](diagrams/13-structural-check-second-round.svg).*
+*Diagram 13 – First pass with the structural check, second round and weekly search. Source: [13-structural-check-second-round.drawio](diagrams/13-structural-check-second-round.drawio), [SVG](diagrams/13-structural-check-second-round.svg).*
 
 ## 12.21 Case-independent weekly search (DI11)
 
@@ -585,7 +584,7 @@ This section replaces the A/B test of step 6 in table T27 and in the pilot chang
 
 - **Its cases contain no hidden link.** The planted clusters S03, S04 and S09 are clusters of one finished-goods lot (L11). All 35 correct pairs of round 2 were similar-case links: 17 in run r7 and 18 in run r8 ([Test results 2.9](../evaluation/test-results.md#29-duplicates-spht-and-similar-cases)). These cases can show whether structural context removes false pairs. They can't show whether Cohors finds links that similarity misses.
 - **It is small.** Recomputed from the published table, the 0.80 threshold leaves about 30 correct pairs, 15 false pairs and 6 missed pairs: precision 66.7 % (95 % confidence interval 51.0–80.0 %) and recall 83.3 % (67.2–93.6 %) [pilot measurement, recomputed; the threshold was chosen on the same data, and O90 measures the new baseline]. With about 45 predicted pairs, the 95 % interval of precision spans about ±13 percentage points (Wilson), so a gain of 10 points can't be shown. With about 180 predicted pairs it shrinks to about ±7 points.
-- **It gates discovery.** If the variant with the Data MCP misses its target, the tools stay off for correlation, and the structural questions go with them (L3). This section calls the variants of the test arms, because there are four; variants A and B remain the two architecture variants.
+- **It gates discovery.** If the variant with the Data MCP misses its target, the tools stay off for correlation, and the structural questions go with them (L3). This section calls the variants of the test arms, because there are four.
 
 **Table T35 – Arms of the test**
 
@@ -649,7 +648,7 @@ If B misses its target, C runs again as S plus the second round before the round
 
 ## 12.25 Decisions DI9 to DI13
 
-DI9 to DI13 were decided on 2026-11-27 by Michael Niehues. They don't anticipate O88.
+DI9 to DI13 were decided on 2026-11-27. They don't anticipate O88.
 
 **Table T38 – Decisions DI9 to DI13**
 

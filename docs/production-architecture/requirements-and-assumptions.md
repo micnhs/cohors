@@ -4,32 +4,32 @@
 
 ## What this page answers
 
-- What did the assignment ask for, and how do variants A and B differ in scope?
+- What is the concept for, and what is the scope of the target architecture?
 - Which assumptions does the concept rest on, and who has to confirm them?
 - Which regulatory requirements, business rules and non-functional targets shape the architecture?
 - Which decisions from the pilot's ADRs carry over into production?
 
-## 1 Assignment, scope and assumptions
+## 1 Purpose, scope and assumptions
 
-### 1.1 Assignment
+### 1.1 Purpose
 
-Michael Niehues commissioned an architecture concept with architecture diagrams (Azure icons) for a future move to production. The requirements from the assignment:
+This architecture concept with architecture diagrams (Azure icons) prepares a future move to production. It answers these requirements:
 
-1. Two variants: the existing architecture (Azure SQL and Fabric) and a Fabric-only solution.
+1. Two variants: the existing architecture (Azure SQL and Fabric) and a Fabric-only solution. [ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md) chose the existing architecture as the target architecture; the rejected design variant "Fabric only" is archived in [docs/rejected-designs/fabric-only](../rejected-designs/fabric-only/README.md).
 2. Scalability for 250,000 signals; this concept reads this as 250,000 signals per year, an assumption of the example scenario.
 3. Connection to the product management system (referred to as PLM in the repository), to ERP systems and to further satellite systems, provided via OneLake; the data is evaluated and used for the analysis of the signals.
 4. Agent 365 with an end-to-end monitoring concept.
 5. Security measures against prompt injection and related risks.
 6. Connection to EUDAMED.
-7. Documentation only: no implementation. (The original assignment also excluded integration into the repository; on 2026-11-25 Michael Niehues decided to add the concept to the repository documentation, still without implementation.)
+7. Documentation only: no implementation.
 
-### 1.2 Scope of the variants
+### 1.2 Scope of the target architecture
 
-**Variant A** expands option 1 of [ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) for production. Azure SQL remains the system of record with ledger protection ([ADR-004](../decisions/ADR-004-ledger-architecture.md)) and the deadline clock ([ADR-007](../decisions/ADR-007-deadline-clock.md)). Fabric and OneLake are the read-only analysis, integration and serving layer. If Fabric fails, case processing continues with a labelled data as-of time; no deadline depends on Fabric (ADR-005, D4 and D5).
+The target architecture expands option 1 of [ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) for production ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)). Azure SQL remains the system of record with ledger protection ([ADR-004](../decisions/ADR-004-ledger-architecture.md)) and the deadline clock ([ADR-007](../decisions/ADR-007-deadline-clock.md)). Fabric and OneLake are the read-only analysis, integration and serving layer. If Fabric fails, case processing continues with a labelled data as-of time; no deadline depends on Fabric (ADR-005, D4 and D5).
 
-**Variant B** implements option 2 of ADR-005 ("Fabric as the system of record"). In this concept, "Fabric only" means: the **data platform** lies entirely in Microsoft Fabric. This includes the system of record, the integration of the enterprise systems, analysis, serving to satellite systems and the operational data of the data platform. Application, agent, integration, security and evidence services remain in place where Fabric has no equivalent GA service:
+Besides the system of record, the application, agent, integration, security and evidence services also run outside Fabric, because Fabric has no equivalent GA service:
 
-| Building block | Service in both variants | Why not in Fabric |
+| Building block | Service | Why not in Fabric |
 |---|---|---|
 | Portal and API, case worker, deadline watch, EUDAMED gateway, Data MCP | Azure Container Apps (apps and jobs) | Fabric is a data platform and offers no hosting for web applications and permanently running services with their own controlled network egress (AS4) |
 | Work items, scheduled deadline messages, ordered reports | Azure Service Bus Premium | Fabric has no message broker with scheduled messages, sessions and duplicate detection. Activator has up to 10 minutes of latency and no alerts from the SQL endpoint (GA, [section 9](ga-preview-status.md)) |
@@ -38,7 +38,6 @@ Michael Niehues commissioned an architecture concept with architecture diagrams 
 | Knowledge index, agent threads | Azure AI Search, Azure Cosmos DB, Azure Storage | Prerequisite of the Standard Agent Setup in Foundry Agent Service |
 | Keys and certificates | Azure Key Vault Premium with HSM-protected keys | Fabric CMK also uses Key Vault |
 | Immutable evidence | Azure Blob Storage with an immutability policy (WORM) | WORM and legal hold are not documented for OneLake and Fabric items ([section 9](ga-preview-status.md)) |
-| Integrity anchor (B only) | Azure Confidential Ledger | SQL database in Fabric offers no ledger ([section 9](ga-preview-status.md)) |
 | Identity, monitoring, security | Microsoft Entra, Agent 365, Azure Monitor, Defender for Cloud, Microsoft Sentinel, Microsoft Purview | Cross-platform; Fabric contributes data (capacity events, audit) |
 | Network | Hub-and-spoke with Azure Firewall, ExpressRoute, DNS Private Resolver | Fabric is connected via Private Link |
 
@@ -111,13 +110,13 @@ Cohors calculates deadlines conservatively: awareness date plus N × 24 hours in
 | Target | Value | Remark |
 |---|---|---|
 | Availability of portal, intake, case processing | 99.9 % per month | Zone-redundant in the primary region |
-| Deadline alarm | At most 1 minute after the threshold is reached (50, 75, 90, 100 %), even if the SoR or the primary region fails | Sections [6.5](variant-a-azure-sql.md), [7.3](variant-b-fabric-only.md) and [7.5](variant-b-fabric-only.md) |
+| Deadline alarm | At most 1 minute after the threshold is reached (50, 75, 90, 100 %), even if the SoR or the primary region fails | [Section 6.5](target-architecture.md) |
 | Signal to case ready | p95 ≤ 15 min in the peak hour | Pilot: p95 726 s with serial processing including waiting time [pilot measurement]. The pilot's own target of p95 ≤ 1 hour at pilot load was set retrospectively on 2026-11-24, after the measurement ([test results](../evaluation/test-results.md)). |
 | RPO / RTO of the SoR | ≤ 5 min / ≤ 4 h | Deadline alarms continue during the RTO |
 | Retention | At least 15 years | MDR Art. 10(8) |
 | Data residency | EU | EU Data Boundary; models as Data Zone Standard (EU) |
 | Scaling | Peak hour 405 cases in year 1 and 815 from year 6, without architecture change | [Table T2](sizing-and-costs.md) |
-| Access | No public access to data PaaS; MFA and Conditional Access for all persons; a separate identity per agent | Sections [4.2](identity-and-agent-365.md) and [4.4](llm-security.md); the only exception is Azure Confidential Ledger in variant B (hash values only, [section 7.4](variant-b-fabric-only.md)) |
+| Access | No public access to data PaaS; MFA and Conditional Access for all persons; a separate identity per agent | Sections [4.2](identity-and-agent-365.md) and [4.4](llm-security.md); the only possible exception is Azure Confidential Ledger as the storage location of the ledger digests (hash values only), if the security organisation approves its public endpoint (O41, [section 6.3](target-architecture.md#63-tamper-evidence)) |
 
 ### 2.5 Architecture principles from the ADRs
 
@@ -126,18 +125,18 @@ Cohors calculates deadlines conservatively: awareness date plus N × 24 hours in
 | [ADR-001](../decisions/ADR-001-multi-agent-design.md) | One specialised agent per PMS step | Nine agents, each with its own Entra Agent ID and its own tool allowlist |
 | ADR-002 | Deterministic orchestration in the backend | The case worker orchestrates; no orchestration by a language model and no Foundry Workflows |
 | ADR-003 | Mandatory human gates with four-eyes approval | Approvals only in the portal, with strong authentication |
-| ADR-004 | Tamper-evident ledger for PMS records | A: ledger, hash chain and digests; B: hash chain, Confidential Ledger and WORM |
-| ADR-005 | Fabric and OneLake as the extension layer | A corresponds to option 1, B corresponds to option 2 |
+| ADR-004 | Tamper-evident ledger for PMS records | Ledger, hash chain and digests ([ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md)) |
+| ADR-005 | Fabric and OneLake as the extension layer | Option 1 ([ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md)) |
 | [ADR-006](../decisions/ADR-006-eudamed-integration.md) | Separate EUDAMED gateway, simulator first | Submission Port with adapters; Playground as the test environment; replay protection and plausibility of the acknowledgement time (addition of 2026-11-24) |
 | ADR-007 | Deadline clock from the awareness date, guarded against relaxation | Deadlines in the SoR; monitoring via scheduled messages and a backstop query |
 | ADR-008 | Blinded verifier, a person resolves dissent | Unchanged; the worker enforces the isolation boundary |
 | ADR-010 | Model profile per agent; learned changes only with four-eyes approval and a passed eval gate | Eval gate as the release criterion for every change to model, prompt and agent definition, extended by red teaming |
-| [ADR-012](../decisions/ADR-012-one-metrics-engine-in-gold.md) | One metrics engine in Gold; every consumer reads the same metric tables | Adopted in both variants: Gold is the only computation of the PMS plan indicators; exception DI13: the worker computes the case rate context at assessment time from the signals on the SoR and the exposure in Gold, with `stats.py`, which stays the reference in CI (sections [12.5](data-and-identity-change-concept.md) and [12.25](data-and-identity-change-concept.md)) |
+| [ADR-012](../decisions/ADR-012-one-metrics-engine-in-gold.md) | One metrics engine in Gold; every consumer reads the same metric tables | Adopted: Gold is the only computation of the PMS plan indicators; exception DI13: the worker computes the case rate context at assessment time from the signals on the SoR and the exposure in Gold, with `stats.py`, which stays the reference in CI (sections [12.5](data-and-identity-change-concept.md) and [12.25](data-and-identity-change-concept.md)) |
 
 ## Related
 
 - [System context](system-context.md)
-- [Shared building blocks of both variants](shared-building-blocks.md)
+- [Shared building blocks](shared-building-blocks.md)
 - [Sizing, scaling and costs](sizing-and-costs.md)
 - [Open points](open-points.md)
 - [Regulatory requirements](../regulatory-requirements.md)

@@ -30,7 +30,7 @@ PRRC, QA}.
 | Date | {YYYY-MM-DD} ({what was first implemented}) |
 | Last amended | {YYYY-MM-DD (what changed), or "not amended"} |
 | Priority | {Must \| Should} |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 

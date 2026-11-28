@@ -7,8 +7,8 @@
     <mxCell id="title" value="Agent 365 – Identity, governance and observability of the agents" style="text;html=0;align=left;verticalAlign=top;fontSize=18;fontStyle=1;fontColor=#323130;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="24.00" y="20.00" width="563.00" height="24.00" as="geometry" />
     </mxCell>
-    <mxCell id="subtitle" value="Applies to variants A and B; each agent acts with its own Agent ID and without approval rights (section 4.2); exception: the Chat Completions calls of the medical stages carry no Agent ID (ADR-010)" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontColor=#605E5C;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
-     <mxGeometry x="24.00" y="46.00" width="1040.00" height="16.00" as="geometry" />
+    <mxCell id="subtitle" value="Each agent acts with its own Agent ID and without approval rights (section 4.2); exception: the Chat Completions calls of the medical stages carry no Agent ID (ADR-010)" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontColor=#605E5C;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
+     <mxGeometry x="24.00" y="46.00" width="893.00" height="16.00" as="geometry" />
     </mxCell>
     <mxCell id="g_m365" value="Microsoft 365" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#F7F4FB;strokeColor=#8661C5;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=3;fontStyle=1;fontSize=12;fontColor=#323130;fontFamily=Segoe UI;container=0;" vertex="1" parent="1">
      <mxGeometry x="20.00" y="90.00" width="1000.00" height="200.00" as="geometry" />
@@ -189,7 +189,7 @@
     <mxCell id="t4" value="People" style="text;html=0;align=left;verticalAlign=top;fontSize=11;fontColor=#323130;fontFamily=Segoe UI;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
      <mxGeometry x="760.00" y="864.00" width="37.00" height="13.20" as="geometry" />
     </mxCell>
-    <mxCell id="footer" value="As of 2026-11-27 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)" style="text;html=0;align=left;verticalAlign=top;fontSize=10;fontColor=#8A8886;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
+    <mxCell id="footer" value="As of 2026-11-28 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)" style="text;html=0;align=left;verticalAlign=top;fontSize=10;fontColor=#8A8886;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="24.00" y="888.00" width="756.00" height="14.00" as="geometry" />
     </mxCell>
    </root>

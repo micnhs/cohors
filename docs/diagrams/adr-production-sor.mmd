@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph PROD["Decided: variant A, Azure SQL as system of record"]
+    CORE["Core services<br/>the only writers"]
+    SOR[("Azure SQL Database Hyperscale<br/>SQL Ledger and hash chain")]
+    GEO[("Geo-secondary replica<br/>failover group")]
+    DIG[("Ledger digests<br/>immutable storage")]
+    FAB["Fabric and OneLake<br/>analysis only"]
+  end
+  subgraph REJ["Rejected: variant B, Fabric only"]
+    FSQL[("SQL database in Fabric<br/>no ledger tables,<br/>no geo-replication")]
+    ACL["Azure Confidential Ledger<br/>anchor of the hash chain"]
+    REP[("Full replica<br/>in OneLake")]
+    JRN[("Event journal and base export<br/>with health data")]
+  end
+  CORE --> SOR
+  SOR -->|"D1: automatic digests"| DIG
+  SOR -->|"D2: failover group"| GEO
+  SOR -->|"D3: pseudonymised<br/>analysis schema only"| FAB
+  FAB -.-x|"no write-back"| SOR
+  FSQL -->|"D1: rebuilt outside<br/>the database"| ACL
+  FSQL -->|"D2: journal and export<br/>for the region switch"| JRN
+  FSQL -->|"D3: whole database"| REP

@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph PROD["Decided: SQL Ledger in Azure SQL"]
+    CORE["Core services<br/>the only writers"]
+    LT[("Ledger tables and<br/>hash chain per case file")]
+    DIG[("Ledger digests<br/>immutable storage,<br/>locked policy")]
+    VER["Verification<br/>recomputes the row hashes"]
+    ACL1["Azure Confidential Ledger<br/>as digest location"]
+  end
+  subgraph REJ["Rejected: hash chain with an external anchor"]
+    EVT[("Event tables<br/>INSERT only, trigger,<br/>temporal tables")]
+    HEAD["Signed chain heads<br/>append-only table and WORM"]
+    ANC["Anchor job<br/>Merkle root every 5 min,<br/>on approval and send attempt"]
+    ACL2["Azure Confidential Ledger<br/>public endpoint, receipts"]
+    ADM["Workspace roles<br/>Admin, Member, Contributor"]
+  end
+  CORE --> LT
+  LT -->|"digest every 30 s<br/>if transactions occurred"| DIG
+  DIG --> VER
+  LT -.->|"only if Security<br/>approves the endpoint"| ACL1
+  EVT --> HEAD
+  HEAD --> ANC
+  ANC --> ACL2
+  ADM -.->|"bypass permissions<br/>and trigger"| EVT

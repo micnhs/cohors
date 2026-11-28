@@ -1,6 +1,6 @@
 # Sources, icons and files
 
-> Part of the [production architecture concept](README.md) (section 11). Status: concept, not implemented. As of 2026-11-27.
+> Part of the [production architecture concept](README.md) (section 11). Status: concept, not implemented. As of 2026-11-28.
 
 ## What this page answers
 
@@ -34,20 +34,22 @@ The documents were read up to 2026-11-27 from several active working versions of
 | [`contracts/cohors-data-contract.yaml`](../../contracts/cohors-data-contract.yaml) | Data contract of the pilot, draft, patch 1.0.1 of 2026-11-27 ([section 12](data-and-identity-change-concept.md)) |
 | [`fabric/sql-endpoint/pms_ontology.sql`](../../fabric/sql-endpoint/pms_ontology.sql), [`backend/app/stats.py`](../../backend/app/stats.py), [`backend/app/config.py`](../../backend/app/config.py), [`foundry/scripts/create_or_update_agents.py`](../../foundry/scripts/create_or_update_agents.py) | Ontology views, reference statistics and data-path settings of the pilot ([section 12](data-and-identity-change-concept.md)) |
 
-**Architecture decisions of the pilot.** Titles in English as in the pilot.
+**Architecture decisions.** ADR-001 to ADR-012 are decisions of the pilot, with their titles in English as in the pilot; ADR-013 and ADR-014 record the decisions of 2026-11-27 for production.
 
 | ADR | Title | Sections |
 |---|---|---|
 | [ADR-001](../decisions/ADR-001-multi-agent-design.md) | One specialised agent per PMS step | [2.5](requirements-and-assumptions.md) |
-| [ADR-002](../decisions/ADR-002-orchestration.md) | Deterministic orchestration in the backend | [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4](shared-building-blocks.md), [4.6](operations-and-validation.md), [5.2](sizing-and-costs.md), [6.1](variant-a-azure-sql.md), [7.1](variant-b-fabric-only.md), [9](ga-preview-status.md), [10.12](open-points.md), [12.20](data-and-identity-change-concept.md), [12.26](data-and-identity-change-concept.md), [12.27](data-and-identity-change-concept.md) |
-| [ADR-003](../decisions/ADR-003-human-in-the-loop.md) | Mandatory human gates with four-eyes approval | [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4.2](identity-and-agent-365.md), [4.6](operations-and-validation.md), [6.2](variant-a-azure-sql.md), [7.2](variant-b-fabric-only.md), [12.1](data-and-identity-change-concept.md) |
-| [ADR-004](../decisions/ADR-004-ledger-architecture.md) | Tamper-evident ledger for PMS records | [1.2](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [6.3](variant-a-azure-sql.md), [7.3](variant-b-fabric-only.md), [7.7](variant-b-fabric-only.md), [8.1](comparison-and-recommendation.md) |
-| [ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) | Fabric and OneLake as the extension layer for external systems | [0](README.md), [1.2](requirements-and-assumptions.md), [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4.1](onelake-integration.md), [4.4](llm-security.md), [4.6](operations-and-validation.md), [6.1](variant-a-azure-sql.md), [7.1](variant-b-fabric-only.md), [7.3](variant-b-fabric-only.md), [8](comparison-and-recommendation.md), [8.1](comparison-and-recommendation.md), [12.1](data-and-identity-change-concept.md) |
+| [ADR-002](../decisions/ADR-002-orchestration.md) | Deterministic orchestration in the backend | [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4](shared-building-blocks.md), [4.6](operations-and-validation.md), [5.2](sizing-and-costs.md), [6.1](target-architecture.md), [9](ga-preview-status.md), [10.12](open-points.md), [12.20](data-and-identity-change-concept.md), [12.26](data-and-identity-change-concept.md), [12.27](data-and-identity-change-concept.md) |
+| [ADR-003](../decisions/ADR-003-human-in-the-loop.md) | Mandatory human gates with four-eyes approval | [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4.2](identity-and-agent-365.md), [4.6](operations-and-validation.md), [6.2](target-architecture.md), [12.1](data-and-identity-change-concept.md) |
+| [ADR-004](../decisions/ADR-004-ledger-architecture.md) | Tamper-evident ledger for PMS records | [1.2](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [6.3](target-architecture.md) |
+| [ADR-005](../decisions/ADR-005-fabric-onelake-extension.md) | Fabric and OneLake as the extension layer for external systems | [0](README.md), [1.2](requirements-and-assumptions.md), [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4.1](onelake-integration.md), [4.4](llm-security.md), [4.6](operations-and-validation.md), [6.1](target-architecture.md), [6.9](target-architecture.md), [12.1](data-and-identity-change-concept.md) |
 | [ADR-006](../decisions/ADR-006-eudamed-integration.md) | EUDAMED integration through a separate gateway, simulator first | [2.5](requirements-and-assumptions.md), [4.5](eudamed-integration.md) |
-| [ADR-007](../decisions/ADR-007-deadline-clock.md) | The deadline clock starts at the awareness date and is guarded against relaxation | [1.2](requirements-and-assumptions.md), [2.1](requirements-and-assumptions.md), [2.2](requirements-and-assumptions.md), [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4.3](monitoring.md), [4.5](eudamed-integration.md), [6.5](variant-a-azure-sql.md), [7.3](variant-b-fabric-only.md) |
-| [ADR-008](../decisions/ADR-008-blinded-verifier.md) | A blinded verifier gives a second medical opinion, and a person resolves the dissent | [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4.1](onelake-integration.md), [4.2](identity-and-agent-365.md), [4.4](llm-security.md), [8.1](comparison-and-recommendation.md), [12.1](data-and-identity-change-concept.md), [12.2](data-and-identity-change-concept.md), [12.7](data-and-identity-change-concept.md), [12.19](data-and-identity-change-concept.md), [12.20](data-and-identity-change-concept.md) |
+| [ADR-007](../decisions/ADR-007-deadline-clock.md) | The deadline clock starts at the awareness date and is guarded against relaxation | [1.2](requirements-and-assumptions.md), [2.1](requirements-and-assumptions.md), [2.2](requirements-and-assumptions.md), [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4.3](monitoring.md), [4.5](eudamed-integration.md), [6.5](target-architecture.md) |
+| [ADR-008](../decisions/ADR-008-blinded-verifier.md) | A blinded verifier gives a second medical opinion, and a person resolves the dissent | [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4.1](onelake-integration.md), [4.2](identity-and-agent-365.md), [4.4](llm-security.md), [6.8](target-architecture.md), [12.1](data-and-identity-change-concept.md), [12.2](data-and-identity-change-concept.md), [12.7](data-and-identity-change-concept.md), [12.19](data-and-identity-change-concept.md), [12.20](data-and-identity-change-concept.md) |
 | [ADR-010](../decisions/ADR-010-model-selection-and-eval-gate.md) | Each agent has its own model profile; learned changes need four-eyes approval and a passed evaluation gate | [0](README.md), [2.3](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [4](shared-building-blocks.md), [4.2](identity-and-agent-365.md), [4.4](llm-security.md), [4.6](operations-and-validation.md), [5.3](sizing-and-costs.md), [5.4](sizing-and-costs.md), [10.12](open-points.md), [12.10](data-and-identity-change-concept.md), [12.20](data-and-identity-change-concept.md), [12.26](data-and-identity-change-concept.md), [12.27](data-and-identity-change-concept.md) |
-| [ADR-012](../decisions/ADR-012-one-metrics-engine-in-gold.md) | One metrics engine in Gold; every consumer reads the same metric tables | [0](README.md), [2.5](requirements-and-assumptions.md), [4.1](onelake-integration.md), [6.2](variant-a-azure-sql.md), [8.1](comparison-and-recommendation.md), [12.1](data-and-identity-change-concept.md), [12.5](data-and-identity-change-concept.md), [12.10](data-and-identity-change-concept.md), [12.11](data-and-identity-change-concept.md), [12.16](data-and-identity-change-concept.md), [12.19](data-and-identity-change-concept.md), [12.21](data-and-identity-change-concept.md), [12.25](data-and-identity-change-concept.md) |
+| [ADR-012](../decisions/ADR-012-one-metrics-engine-in-gold.md) | One metrics engine in Gold; every consumer reads the same metric tables | [0](README.md), [2.5](requirements-and-assumptions.md), [4.1](onelake-integration.md), [6.2](target-architecture.md), [6.8](target-architecture.md), [12.1](data-and-identity-change-concept.md), [12.5](data-and-identity-change-concept.md), [12.10](data-and-identity-change-concept.md), [12.11](data-and-identity-change-concept.md), [12.16](data-and-identity-change-concept.md), [12.19](data-and-identity-change-concept.md), [12.21](data-and-identity-change-concept.md), [12.25](data-and-identity-change-concept.md) |
+| [ADR-013](../decisions/ADR-013-azure-sql-as-production-system-of-record.md) | Azure SQL stays the system of record in production; Fabric serves analysis | [0](README.md), [1.1](requirements-and-assumptions.md), [1.2](requirements-and-assumptions.md), [2.5](requirements-and-assumptions.md), [5.7](sizing-and-costs.md), [6.1](target-architecture.md), [6.3](target-architecture.md), [6.7](target-architecture.md), [6.9](target-architecture.md), [9](ga-preview-status.md), [10](open-points.md), [10.4](open-points.md), [10.6](open-points.md), [10.7](open-points.md), [10.10](open-points.md), [10.11](open-points.md), [10.12](open-points.md) |
+| [ADR-014](../decisions/ADR-014-sql-ledger-for-tamper-evidence.md) | SQL Ledger, not a hash chain anchored in Azure Confidential Ledger, for tamper evidence in production | [0](README.md), [2.5](requirements-and-assumptions.md), [6.1](target-architecture.md), [6.3](target-architecture.md), [6.7](target-architecture.md), [6.9](target-architecture.md), [9](ga-preview-status.md), [10](open-points.md), [10.6](open-points.md), [10.12](open-points.md) |
 
 ADR-009 and ADR-011 are not among the decisions of the pilot; their numbers are not reassigned ([`docs/decisions/README.md`](../decisions/README.md)).
 
@@ -61,13 +63,13 @@ Learn pages are cited in the text with their path and as-of date; [section 9](ga
 
 | Source | Link | Section |
 |---|---|---|
-| Regulation (EU) 2017/745 on medical devices (MDR) of 2017-04-05, OJ L 117 of 2017-05-05; consolidated version of 2026-11-09 | [CELEX 02017R0745-20261109](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20261109) | [2.1](requirements-and-assumptions.md), [2.2](requirements-and-assumptions.md), [2.3](requirements-and-assumptions.md), [2.4](requirements-and-assumptions.md), [3](system-context.md), [4.1](onelake-integration.md), [4.3](monitoring.md), [4.5](eudamed-integration.md), [4.6](operations-and-validation.md), [5.5](sizing-and-costs.md), [6.2](variant-a-azure-sql.md), [7.2](variant-b-fabric-only.md), [7.5](variant-b-fabric-only.md), [8.1](comparison-and-recommendation.md), [8.3](comparison-and-recommendation.md), [10.3](open-points.md), [12.21](data-and-identity-change-concept.md), [12.26](data-and-identity-change-concept.md) |
+| Regulation (EU) 2017/745 on medical devices (MDR) of 2017-04-05, OJ L 117 of 2017-05-05; consolidated version of 2026-11-09 | [CELEX 02017R0745-20261109](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20261109) | [2.1](requirements-and-assumptions.md), [2.2](requirements-and-assumptions.md), [2.3](requirements-and-assumptions.md), [2.4](requirements-and-assumptions.md), [3](system-context.md), [4.1](onelake-integration.md), [4.3](monitoring.md), [4.5](eudamed-integration.md), [4.6](operations-and-validation.md), [5.5](sizing-and-costs.md), [6.2](target-architecture.md), [10.3](open-points.md), [12.21](data-and-identity-change-concept.md), [12.26](data-and-identity-change-concept.md) |
 | Regulation (EU) 2024/1860 of 2024-06-13, OJ L of 2024-07-09: "amending Regulations (EU) 2017/745 and (EU) 2017/746 as regards a gradual roll-out of Eudamed, the obligation to inform in case of interruption or discontinuation of supply, and transitional provisions for certain in vitro diagnostic medical devices" | [ELI reg/2024/1860](http://data.europa.eu/eli/reg/2024/1860/oj) | [4.5](eudamed-integration.md) |
 | Council Regulation (EEC, Euratom) No. 1182/71 of 1971-06-03, OJ L 124 of 1971-06-08: "determining the rules applicable to periods, dates and time limits" | [CELEX 31971R1182](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:31971R1182) | [2.2](requirements-and-assumptions.md), [10.1](open-points.md) |
 | Commission Decision (EU) 2025/2371 of 2025-11-26, OJ L of 2025-11-27: "on the notice regarding the functionality and the fulfilment of the functional specifications of certain electronic systems included in the European Database on Medical Devices referred to in Article 34(1) of Regulation (EU) 2017/745" | [ELI dec/2025/2371](http://data.europa.eu/eli/dec/2025/2371/oj) | [4.5](eudamed-integration.md) |
 | Regulation (EU) 2024/1689 (AI Act) of 2024-06-13, OJ L of 2024-07-12 | [ELI reg/2024/1689](http://data.europa.eu/eli/reg/2024/1689/oj) | [1.4](requirements-and-assumptions.md) |
 | Regulation (EU) 2026/1744 of 2026-07-08, OJ L of 2026-07-24: "amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)" | [CELEX 32026R1744](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744) | [1.4](requirements-and-assumptions.md) |
-| Directive (EU) 2022/2555 (NIS2) of 2022-12-14, OJ L 333 of 2022-12-27 | [CELEX 32022L2555](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555) | [1.3](requirements-and-assumptions.md), [2.1](requirements-and-assumptions.md), [4.3](monitoring.md), [4.6](operations-and-validation.md), [6.5](variant-a-azure-sql.md), [7.5](variant-b-fabric-only.md), [10.1](open-points.md) |
+| Directive (EU) 2022/2555 (NIS2) of 2022-12-14, OJ L 333 of 2022-12-27 | [CELEX 32022L2555](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555) | [1.3](requirements-and-assumptions.md), [2.1](requirements-and-assumptions.md), [4.3](monitoring.md), [4.6](operations-and-validation.md), [6.5](target-architecture.md), [10.1](open-points.md) |
 | German BSI Act (BSIG) as amended by the German NIS2 Implementation Act (NIS2UmsuCG) of 2025-12-02, BGBl. 2025 I No. 301 of 2025-12-05, in force since 2025-12-06 | [BGBl. 2025 I No. 301](https://www.recht.bund.de/bgbl/1/2025/301/VO.html); unofficial version: [BSIG](https://www.gesetze-im-internet.de/bsig_2025/), [Annex 2](https://www.gesetze-im-internet.de/bsig_2025/anlage_2.html) | [1.3](requirements-and-assumptions.md), [2.1](requirements-and-assumptions.md), [4.6](operations-and-validation.md), [10.1](open-points.md) |
 | Regulation (EU) 2016/679 (GDPR) of 2016-04-27, OJ L 119 of 2016-05-04 | [ELI reg/2016/679](http://data.europa.eu/eli/reg/2016/679/oj) | [2.1](requirements-and-assumptions.md), [4.6](operations-and-validation.md), [10.1](open-points.md) |
 | MDCG 2023-3 Rev.2 (January 2025): "Questions and Answers on vigilance terms and concepts as outlined in the Regulation (EU) 2017/745 on medical devices", questions 14 and 15 | [document](https://health.ec.europa.eu/document/download/af1433fd-ed64-4c53-abc7-612a7f16f976_en) | [2.1](requirements-and-assumptions.md), [2.2](requirements-and-assumptions.md) |
@@ -141,87 +143,87 @@ The diagrams use official icons from Microsoft. The terms are worded identically
 
 | Set | Source | Package | Used |
 |---|---|---|---|
-| Azure Architecture Icons V25 | [azure/architecture/icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) (as of 2026-11-05) | `Azure_Public_Service_Icons_V25.zip` (2026-11-05) with Terms of Use and FAQ | 33 icons |
-| Microsoft Fabric | [fabric/fundamentals/icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons) (as of 2026-02-17) | npm package `@fabric-msft/svg-icons` 6.1.0 (MIT) | 8 item icons (64 px), 4 colour icons (48 px) |
+| Azure Architecture Icons V25 | [azure/architecture/icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) (as of 2026-11-05) | `Azure_Public_Service_Icons_V25.zip` (2026-11-05) with Terms of Use and FAQ | 32 icons |
+| Microsoft Fabric | [fabric/fundamentals/icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons) (as of 2026-02-17) | npm package `@fabric-msft/svg-icons` 6.1.0 (MIT) | 7 item icons (64 px), 4 colour icons (48 px) |
 | Microsoft Entra | [entra/architecture/architecture-icons](https://learn.microsoft.com/en-us/entra/architecture/architecture-icons) (as of 2026-06-15) | "Microsoft Entra architecture icons – Oct 2023" | 1 icon |
 | Microsoft 365 | [previous-versions/microsoft-365/solutions/architecture-icons-templates](https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates) (as of 2026-03-13, archived) | Content Icons 2024, variant "Microsoft Blue / 48x48 Dark Blue Icon" | 27 icons |
+
+The counts cover the eleven diagrams of the target architecture. The archived diagrams 04 and 05 of the [rejected design variant](../rejected-designs/fabric-only/README.md) use the same sets under the same terms, plus two icons that the target architecture no longer shows: "Confidential Ledgers" from the Azure set and "SQL database" from the Fabric set.
 
 **Implementation.**
 
 - The icons are graphically unchanged and embedded in the .drawio files as SVG data URIs. Only the XML declaration, DOCTYPE and comments were removed; missing xmlns or viewBox declarations were added.
-- All 73 icons are square and are displayed with a fixed aspect ratio; none is rotated, flipped or cropped.
+- All 71 icons are square and are displayed with a fixed aspect ratio; none is rotated, flipped or cropped.
 - Every icon carries a label. For icons from the Azure, Fabric and Entra sets, the label (for a group icon, the group header) names the product, for Fabric also the item or feature such as Lakehouse or Mirroring, and where useful the function of the building block. There are no invented logos; boxes without a suitable icon carry text only.
 - The icons from the Microsoft 365 set are concept symbols, not product logos.
-- The Azure set V25 contains no icons for Microsoft Purview and Microsoft Teams. Purview therefore appears with the Microsoft 365 icon "Document Lock" (diagrams [02](variant-a-azure-sql.md), [04](variant-b-fabric-only.md), [07](identity-and-agent-365.md) and [09](llm-security.md)) and in [diagram 06](onelake-integration.md) with the colour icon "purview" from the Fabric set, Teams with the Microsoft 365 icon "Chat" (diagrams [01](system-context.md) and [07](identity-and-agent-365.md)).
+- The Azure set V25 contains no icons for Microsoft Purview and Microsoft Teams. Purview therefore appears with the Microsoft 365 icon "Document Lock" (diagrams [02](target-architecture.md), [07](identity-and-agent-365.md) and [09](llm-security.md)) and in [diagram 06](onelake-integration.md) with the colour icon "purview" from the Fabric set, Teams with the Microsoft 365 icon "Chat" (diagrams [01](system-context.md) and [07](identity-and-agent-365.md)).
 
 **Icons from the Fabric and Entra sets**
 
 | Icon | Set | Diagrams |
 |---|---|---|
-| SQL database | Fabric, item | 01, 04, 05 |
 | Mirrored database | Fabric, item | 02, 03, 06 |
-| Lakehouse | Fabric, item | 02, 03, 04, 05, 06, 11, 12, 13 |
-| Semantic model | Fabric, item | 02, 04, 06, 11 |
-| Data agent | Fabric, item | 02, 04, 06, 11 |
+| Lakehouse | Fabric, item | 02, 03, 06, 11, 12, 13 |
+| Semantic model | Fabric, item | 02, 06, 11 |
+| Data agent | Fabric, item | 02, 06, 11 |
 | Shortcuts (icon "links") | Fabric, item | 06 |
 | Copy job | Fabric, item | 06 |
 | Eventhouse | Fabric, item | 08 |
-| Fabric | Fabric, colour | 02, 03, 04, 05, 08 |
+| Fabric | Fabric, colour | 02, 03, 08 |
 | OneLake | Fabric, colour | 01, 06, 11 |
 | Data Factory | Fabric, colour | 06 |
 | Purview | Fabric, colour | 06 |
-| Microsoft Entra ID | Entra | 02, 03, 04, 05, 07, 09, 12 |
+| Microsoft Entra ID | Entra | 02, 03, 07, 09, 12 |
 
 **Icons from the Azure set.** The column "Shown as" is filled only where the package name differs from the service or building block shown.
 
 | Icon (package name) | Diagrams | Shown as |
 |---|---|---|
-| API Management Services | 02, 03, 04, 05, 09 | |
+| API Management Services | 02, 03, 09 | |
 | Alerts | 08, 10 | Azure Monitor alerts; in 10 for acknowledgement monitoring |
-| Application Gateways | 02, 03, 04, 05, 09 | |
-| Application Insights | 02, 04, 07, 08 | |
-| Azure Cosmos DB | 03, 05 | |
-| Azure Sentinel | 02, 04, 07, 08, 09 | Microsoft Sentinel |
-| Azure Service Bus | 02, 03, 04, 05, 10 | |
+| Application Gateways | 02, 03, 09 | |
+| Application Insights | 02, 07, 08 | |
+| Azure Cosmos DB | 03 | |
+| Azure Sentinel | 02, 07, 08, 09 | Microsoft Sentinel |
+| Azure Service Bus | 02, 03, 10 | |
 | Azure Workbooks | 08 | Dashboards: Azure Workbooks, Azure Managed Grafana and Real-Time Dashboard |
-| Bastions | 03, 05 | |
-| Cognitive Search | 02, 03, 04, 05, 09 | Azure AI Search |
+| Bastions | 03 | |
+| Cognitive Search | 02, 03, 09 | Azure AI Search |
 | Conditional Access | 07 | |
-| Confidential Ledgers | 04, 05, 10 | Azure Confidential Ledger; in 10 the integrity anchor of both variants |
-| Container Apps Environments | 01, 02, 03, 04, 05, 07, 08 | Azure Container Apps: portal and API; in 03, 05 and 08 the environment with portal, workers, jobs and EUDAMED gateway |
+| Container Apps Environments | 01, 02, 03, 07, 08 | Azure Container Apps: portal and API; in 03 and 08 the environment with portal, workers, jobs and EUDAMED gateway |
 | Container Registries | 09 | Azure Container Registry with signed images, in the box "Only approved models and tools" |
-| Content Safety | 02, 04, 09 | |
+| Content Safety | 02, 09 | |
 | Cost Budgets | 09 | Quotas and Cost Management budgets |
 | Cost Management | 08 | |
-| DDoS Protection Plans | 03, 05 | |
-| DNS Private Resolver | 03, 05 | |
-| Firewalls | 03, 05 | |
-| Foundry Agent Service | 01, 02, 03, 04, 05, 07, 08, 09, 11, 12, 13 | |
-| Foundry Models | 02, 03, 04, 05, 13 | in 03 and 05 together with Content Safety |
+| DDoS Protection Plans | 03 | |
+| DNS Private Resolver | 03 | |
+| Firewalls | 03 | |
+| Foundry Agent Service | 01, 02, 03, 07, 08, 09, 11, 12, 13 | |
+| Foundry Models | 02, 03, 13 | in 03 together with Content Safety |
 | Identity Governance | 07 | Microsoft Entra ID Governance |
-| Key Vaults | 02, 03, 04, 05, 10 | |
-| Log Analytics Workspaces | 02, 04 | |
-| Microsoft Defender for Cloud | 02, 04, 07, 08, 09 | |
-| Monitor | 03, 05 | |
-| Policy | 02, 04 | |
-| Private Endpoints | 03, 05, 09 | |
-| SQL Database | 01, 02, 03, 06, 08, 10, 11 | Azure SQL Hyperscale (01 to 03); in 06, 08, 10 and 11 the SoR of both variants |
-| Storage Accounts | 02, 03, 04, 05, 09, 10 | Azure Blob Storage as WORM evidence store |
-| Virtual Network Gateways | 03, 05 | |
-| Worker Container App | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13 | Azure Container Apps (apps and jobs): case worker, Data MCP, deadline watch, EUDAMED gateway and Submission Port, capacity and SoR probe, weekly search job |
+| Key Vaults | 02, 03, 10 | |
+| Log Analytics Workspaces | 02 | |
+| Microsoft Defender for Cloud | 02, 07, 08, 09 | |
+| Monitor | 03 | |
+| Policy | 02 | |
+| Private Endpoints | 03, 09 | |
+| SQL Database | 01, 02, 03, 06, 08, 10, 11 | Azure SQL Database Hyperscale as the system of record |
+| Storage Accounts | 02, 03, 09, 10 | Azure Blob Storage as WORM evidence store; in 10 also the integrity anchor with the SQL Ledger digests |
+| Virtual Network Gateways | 03 | |
+| Worker Container App | 01, 02, 03, 06, 07, 08, 09, 10, 11, 12, 13 | Azure Container Apps (apps and jobs): case worker, Data MCP, deadline watch, EUDAMED gateway and Submission Port, capacity and SoR probe, weekly search job |
 
 **Concept symbols from the Microsoft 365 set**
 
 | Icon | Stands for | Diagrams |
 |---|---|---|
-| Globe | EUDAMED | 01, 02, 03, 04, 05, 10 |
-| Building | Example Hospital and reporters; NCA | 01, 02, 03, 04, 05, 10 |
-| Database | PLM, ERP and satellites; in 06 also the consumers | 01, 02, 03, 04, 05, 06, 11 |
-| Bot | Agent 365 | 01, 02, 04, 07 |
+| Globe | EUDAMED | 01, 02, 03, 10 |
+| Building | Example Hospital and reporters; NCA | 01, 02, 03, 10 |
+| Database | PLM, ERP and satellites; in 06 also the consumers | 01, 02, 03, 06, 11 |
+| Bot | Agent 365 | 01, 02, 07 |
 | Chat | Microsoft Teams | 01, 07 |
-| Document Lock | Microsoft Purview | 02, 04, 07, 09 |
+| Document Lock | Microsoft Purview | 02, 07, 09 |
 | Certificate | Notified body (01); signature, schema and idempotency (09); AS4 access point (10) | 01, 09, 10 |
-| People Team | Business units, vigilance, RA/PRRC; medical review and triage (13) | 01, 02, 03, 04, 05, 07, 08, 10, 13 |
+| People Team | Business units, vigilance, RA/PRRC; medical review and triage (13) | 01, 02, 03, 07, 08, 10, 13 |
 | Person | RA/PRRC | 01 |
 | Signature | Four-eyes approval by QA and comparable approvals | 01, 08, 09, 10 |
 | Heart Pulse | medical assessment (01); SLO of the SoR (08); medical plausibility (13) | 01, 08, 13 |
@@ -244,15 +246,13 @@ The diagrams use official icons from Microsoft. The terms are worded identically
 
 ## 11.4 Files
 
-The concept consists of the 18 pages in `docs/production-architecture/` (entry: [README](README.md)) and the `diagrams/` folder with 39 files: one editable source (.drawio), one vector graphic (.svg) and one raster graphic (.png) per diagram.
+The concept consists of the 16 pages in `docs/production-architecture/` (entry: [README](README.md)) and the `diagrams/` folder with 33 files: one editable source (.drawio), one vector graphic (.svg) and one raster graphic (.png) per diagram.
 
 | File (without extension) | Title | Embedded in section |
 |---|---|---|
 | `01-system-context` | System context | [3](system-context.md) |
-| `02-variant-a-overview` | Variant A, overview | [6.2](variant-a-azure-sql.md) |
-| `03-variant-a-network` | Variant A, network | [6.4](variant-a-azure-sql.md) |
-| `04-variant-b-overview` | Variant B, overview | [7.2](variant-b-fabric-only.md) |
-| `05-variant-b-network` | Variant B, network | [7.4](variant-b-fabric-only.md) |
+| `02-target-overview` | Target architecture, overview | [6.2](target-architecture.md) |
+| `03-target-network` | Target architecture, network | [6.4](target-architecture.md) |
 | `06-onelake-integration` | Integration via OneLake | [4.1](onelake-integration.md) |
 | `07-agent-365` | Agent 365 and agent identities | [4.2](identity-and-agent-365.md) |
 | `08-monitoring` | Monitoring | [4.3](monitoring.md) |
@@ -261,6 +261,8 @@ The concept consists of the 18 pages in `docs/production-architecture/` (entry: 
 | `11-two-tracks` | Two tracks of data access | [12.2](data-and-identity-change-concept.md) |
 | `12-identity-chain` | Identity chain of the Data MCP | [12.7](data-and-identity-change-concept.md) |
 | `13-structural-check-second-round` | Structural check, second round and weekly search | [12.20](data-and-identity-change-concept.md) |
+
+Diagrams 04 and 05 showed the rejected Fabric-only variant. They are kept with the [rejected design variant](../rejected-designs/fabric-only/README.md) in `docs/rejected-designs/fabric-only/diagrams/`, and their numbers are not reassigned.
 
 **Origin.** All three formats are generated from the same diagram definition by a script that is not part of the repository. The .drawio file is the editable source in draw.io format. The script produces the .svg with its own renderer; the .png is rendered from the .svg at double resolution (diagram 01: 3000 × 1760 pixels). Whoever changes a .drawio file re-exports .svg and .png with draw.io afterwards.
 

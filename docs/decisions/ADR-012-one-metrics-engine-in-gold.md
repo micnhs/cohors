@@ -24,10 +24,10 @@ See [Post-market surveillance](../post-market-surveillance.md).
 | Field | Value |
 |---|---|
 | Status | Accepted |
-| Date | 2026-11-26 (decided by Michael Niehues; not implemented before publication, *open*) |
+| Date | 2026-11-26 (not implemented before publication, *open*) |
 | Last amended | 2026-11-27 (reference to exception DI13) |
 | Priority | Should |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 
@@ -81,7 +81,7 @@ A review of the data and identity architecture on 2026-11-26 rated this as redun
 method, two semantic layers on two sets of views, and a freshness gate that exists only because Fabric delivers
 figures that also lie in Azure SQL ([lessons learned](../lessons-learned.md);
 [production change concept for data and identity](../production-architecture/data-and-identity-change-concept.md)).
-Michael Niehues decided on 2026-11-26 to compute the indicators once, in Gold. The pilot pauses its Fabric capacity
+It was decided on 2026-11-26 to compute the indicators once, in Gold. The pilot pauses its Fabric capacity
 on a schedule (`infra/modules/fabric-schedule.bicep`); that is a cost measure of the pilot and plays no part in the
 ratings below.
 

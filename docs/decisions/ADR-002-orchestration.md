@@ -20,7 +20,7 @@ gates; the system for all other transitions.
 | Date | 2026-11-19 (state machine and pipeline) |
 | Last amended | 2026-11-20 (asynchronous processing; fail-safe state `AI_FAILED` and stale-work recovery) |
 | Priority | Must |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 

@@ -19,7 +19,7 @@ person responsible for regulatory compliance (PRRC) ensures that the reporting o
 | Date | 2026-11-19 (agent definitions, backend pipeline) |
 | Last amended | 2026-11-20 (per-agent model profiles and medical verifier); 2026-11-23 (per-agent tool allowlist) |
 | Priority | Must |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 

@@ -7,8 +7,8 @@
     <mxCell id="title" value="Identity chain of the Data MCP in stage 2" style="text;html=0;align=left;verticalAlign=top;fontSize=18;fontStyle=1;fontColor=#323130;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="24.00" y="20.00" width="360.00" height="24.00" as="geometry" />
     </mxCell>
-    <mxCell id="subtitle" value="Example: the correlation agent follows a lot relationship · target path, not released (O88) · applies to variants A and B (section 12.7)" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontColor=#605E5C;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
-     <mxGeometry x="24.00" y="46.00" width="692.00" height="16.00" as="geometry" />
+    <mxCell id="subtitle" value="Example: the correlation agent follows a lot relationship · target path, not released, O88 (section 12.7)" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontColor=#605E5C;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
+     <mxGeometry x="24.00" y="46.00" width="539.00" height="16.00" as="geometry" />
     </mxCell>
     <mxCell id="ll0" value="" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;dashed=1;dashPattern=4 4;strokeColor=#A19F9D;strokeWidth=1.2;">
      <mxGeometry relative="1" as="geometry">
@@ -169,7 +169,7 @@
     <mxCell id="t2" value="Response" style="text;html=0;align=left;verticalAlign=top;fontSize=11;fontColor=#323130;fontFamily=Segoe UI;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
      <mxGeometry x="270.00" y="1063.00" width="51.00" height="13.20" as="geometry" />
     </mxCell>
-    <mxCell id="footer" value="As of 2026-11-26 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)" style="text;html=0;align=left;verticalAlign=top;fontSize=10;fontColor=#8A8886;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
+    <mxCell id="footer" value="As of 2026-11-28 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)" style="text;html=0;align=left;verticalAlign=top;fontSize=10;fontColor=#8A8886;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="24.00" y="1108.00" width="756.00" height="14.00" as="geometry" />
     </mxCell>
    </root>

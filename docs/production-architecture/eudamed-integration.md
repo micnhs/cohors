@@ -11,9 +11,9 @@
 
 ![EUDAMED integration – reporting route with acknowledgements, idempotency and evidence](diagrams/10-eudamed.png)
 
-*Diagram 10 – EUDAMED integration, applies to variants A and B. Source: [10-eudamed.drawio](diagrams/10-eudamed.drawio), [SVG](diagrams/10-eudamed.svg).*
+*Diagram 10 – EUDAMED integration. Source: [10-eudamed.drawio](diagrams/10-eudamed.drawio), [SVG](diagrams/10-eudamed.svg).*
 
-The Submission Port is the only way out ([rule 2](requirements-and-assumptions.md); [ADR-006](../decisions/ADR-006-eudamed-integration.md), decision 1). It serves three routes: the competent authority (NCA), EUDAMED and the notified body. The requirements apply to both variants; only the SoR differs (A: Azure SQL Database, B: SQL database in Fabric). Diagram 10 shows the target route via EUDAMED with an own access point (options 1 and 2 below); with option 3, a service provider operates it.
+The Submission Port is the only way out ([rule 2](requirements-and-assumptions.md); [ADR-006](../decisions/ADR-006-eudamed-integration.md), decision 1). It serves three routes: the competent authority (NCA), EUDAMED and the notified body. The SoR is Azure SQL Database ([section 6](target-architecture.md)). Diagram 10 shows the target route via EUDAMED with an own access point (options 1 and 2 below); with option 3, a service provider operates it.
 
 **Status of the vigilance module.** Sources retrieved from 2026-11-22 to 2026-11-24; references in [section 11.2](sources-and-icons.md).
 
@@ -50,7 +50,7 @@ The pilot also contains national rule packs, including for countries outside the
 **Outbox and inbox.**
 
 1. Cohors generates the XML and validates it against the official XSD **before** RA/PRRC approves. The approval applies to the SHA-256 of this XML.
-2. Report version, approval and outbox entry are created in one transaction in the SoR (A: Azure SQL Database; B: SQL database in Fabric).
+2. Report version, approval and outbox entry are created in one transaction in the SoR.
 3. A relay transfers the entry to Service Bus Premium. SessionId is the dossier, so that a PUT runs only after the POST that returns the DossierCode. MessageId is the submission ID.
 4. The gateway checks the hash against the approval and inserts the module's EUDAMED security key. It base64-encodes the entire XML message, wraps it in SOAP, adds attachments as a base64-encoded ZIP attachment and hands it over to the access point.
 5. The inbox is idempotent: each incoming message receives a unique ID in the SoR; only then does the status change.
@@ -171,7 +171,7 @@ If an acknowledgement violates a rule, the report moves to ACK_REVIEW: the deadl
 
 - Stored are the payload XML with SHA-256, the original AS4 receipt, the business acknowledgement, the response files of the bulk upload and the proofs of sending of the NCA route.
 - The storage is Blob Storage with a locked time-based retention policy at container level (WORM, GA†), at least 15 years [assumption]. A locked policy cannot be deleted or shortened; it can be extended at most five times.
-- The hashes are in the SoR (A: ledger tables with digests; B: hash chain with chain heads, anchored in Azure Confidential Ledger, [section 7.3](variant-b-fabric-only.md)).
+- The hashes are in the SoR (ledger tables with digests and the hash chain per case file with signed chain heads, [section 6.3](target-architecture.md#63-tamper-evidence)).
 
 **Monitoring.** SLOs and alerts are set out in [section 4.3](monitoring.md). Also monitored are the age of the oldest outbox entry, the dead-letter queue, the number of reports in state UNKNOWN, the status of the access point per message and the expiry of certificates and keys.
 
@@ -182,7 +182,7 @@ If an acknowledgement violates a rule, the report moves to ACK_REVIEW: the deadl
   1. M2M disrupted: after a hash check, RA/PRRC uploads the approved XML from WORM storage by bulk upload in the EUDAMED user interface [assumption: same format]. The response file goes into WORM storage; only objects with ERROR are resent.
   2. EUDAMED unavailable: report to the NCA under the emergency procedure that the Commission and the NCAs provide for this case [open].
 - If nothing has been delivered at 90 % of the deadline, RA/PRRC decides on the fallback route [assumption]; the deadline alarms follow ADR-007.
-- The fallback routes work from WORM storage and do not need the SoR (important for variant B, [section 7.3](variant-b-fabric-only.md)).
+- The fallback routes work from WORM storage and do not need the SoR.
 
 **Access.** Agents have no access to EUDAMED, the NCA routes or the outbox ([section 4.4](llm-security.md), layer 6). Sending requires the RA/PRRC role, four-eyes approval and the status "report approved" (ADR-006, decision 1).
 
@@ -199,7 +199,7 @@ If an acknowledgement violates a rule, the report moves to ACK_REVIEW: the deadl
 ## Related
 
 - [System context](system-context.md)
-- [Shared building blocks of both variants](shared-building-blocks.md)
+- [Shared building blocks](shared-building-blocks.md)
 - [Monitoring](monitoring.md)
 - [Open points](open-points.md)
 - [ADR-006: EUDAMED integration through a separate gateway, simulator first](../decisions/ADR-006-eudamed-integration.md)

@@ -154,7 +154,7 @@ metric artifacts carry their scoring label and gold hashes. Changing scoring
 gold does not rerun a model or change a recorded answer.
 
 The specified correction followed the approval template F1-F7 and W2-1,
-prepared by the IMDRF check and approved by Michael Niehues on 25 November.
+prepared by the IMDRF check and approved on 25 November.
 It did not re-seed or rebuild the cleanroom. Approval of this mapping is not
 expert validation of the whole gold set.
 

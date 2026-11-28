@@ -402,8 +402,8 @@ automatically at the weekend; with `FABRIC_PAUSE_MODE=nightly` also at night, wh
 2. **Foundry Standard Agent Setup** (own Cosmos DB, storage and search, BYO VNet) instead of the Basic setup, and agent data
    inside your own tenant perimeter.
 3. **Lock the WORM policies** (`locked`) and align the retention with the MDR periods (lifetime of the product, at least
-   15 years for implants). In addition, ledger verification as a scheduled job and Azure Confidential Ledger for external
-   digest anchoring.
+   15 years for implants). In addition, ledger verification as a scheduled job; the SQL Ledger digests
+   in Azure Blob Storage with a locked immutability policy are the integrity anchor, and anchoring in Azure Confidential Ledger follows only if the security organisation approves its endpoint ([ADR-014](../docs/decisions/ADR-014-sql-ledger-for-tamper-evidence.md)).
 4. **Separate the identities:** a dedicated UAMI per service, separate migration identity (DDL) and runtime identity (DML),
    PIM for admin roles and Conditional Access.
 5. **TLS:** public certificate (Key Vault, auto-rotation), custom domain, minimum version TLS 1.2 (already set) or

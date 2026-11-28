@@ -11,7 +11,7 @@
 
 ![Monitoring – end to end from the signal to the EUDAMED acknowledgement: sources (application, agents, system of record, probe, Fabric, security, costs) feed Application Insights, an Eventhouse, Microsoft Sentinel and Cost Management; Azure Monitor alerts and dashboards route alerts to the on-call team, RA/PRRC, SOC and FinOps; a correlation chain runs from the signal ID to the acknowledgements](diagrams/08-monitoring.png)
 
-*Diagram 08 – Monitoring, applies to variants A and B. Source: [08-monitoring.drawio](diagrams/08-monitoring.drawio), [SVG](diagrams/08-monitoring.svg).*
+*Diagram 08 – Monitoring. Source: [08-monitoring.drawio](diagrams/08-monitoring.drawio), [SVG](diagrams/08-monitoring.svg).*
 
 Monitoring accompanies every signal from intake to the acknowledgement from EUDAMED or the NCA. It covers six layers: technology, agents and models, data, business, security and costs. Evaluation and alerting run around the clock without quiet periods, because the deadlines run in calendar days ([section 2.2](requirements-and-assumptions.md)). Logs are not records under the MDR: case file, deadlines, approvals and report evidence reside in the SoR and in WORM storage. Monitoring holds only identifiers, counters and measured values.
 
@@ -36,7 +36,7 @@ Monitoring accompanies every signal from intake to the acknowledgement from EUDA
 **Availability and probe.**
 
 - Standard availability tests of Application Insights check the public endpoints (portal and intake API). At the default frequency of 5 minutes from 5 locations, an endpoint is checked about every minute. URL ping tests are deprecated (ending on 2028-09-30) and are not used.
-- These tests do not reach internal endpoints. For these, Learn recommends custom code that periodically sends requests, emits an internal health signal and alerts on it. The **capacity and SoR probe**, a Container App in the VNet, performs this task. Every minute, it writes and reads its own probe table in the SoR (outside the ledger tables and the hash chain), queries a Gold view via the SQL analytics endpoint and reports latency and result to Application Insights. In variant B, it thereby also measures the SoR capacity ([section 7.3](variant-b-fabric-only.md)).
+- These tests do not reach internal endpoints. For these, Learn recommends custom code that periodically sends requests, emits an internal health signal and alerts on it. The **capacity and SoR probe**, a Container App in the VNet, performs this task. Every minute, it writes and reads its own probe table in the SoR (outside the ledger tables and the hash chain), queries a Gold view via the SQL analytics endpoint and reports latency and result to Application Insights.
 - Fabric sends capacity events (GA) about every 30 seconds, without a delivery guarantee; `Capacity.State` reports, among other things, an overload. A paused capacity sends no summary. No alert therefore relies on these events alone: the check job reads the latest capacity state from the Eventhouse and reports it to Application Insights, and the probe measures independently from outside.
 - Eventstream and Eventhouse reside in a separate "Operations" workspace, which contains only operational data and no health data. It has neither Workspace Private Link nor Outbound Access Protection: according to Learn, under Workspace Private Link, Eventstream supports neither an Eventhouse with direct ingestion nor Activator as a destination (as of 2026-11-24), and the "Real-Time Events" connector under Outbound Access Protection is Preview. Access only with Entra ID and Conditional Access.
 
@@ -44,7 +44,7 @@ Monitoring accompanies every signal from intake to the acknowledgement from EUDA
 
 - Deadline watch additionally reports every threshold reached as an event to Application Insights; a log alert notifies RA/PRRC via the action group, with the ingestion delay.
 - Deadline watch and the probe send a heartbeat every minute. If it fails to arrive, a log alert evaluated every minute alerts the on-call team and RA/PRRC so that open deadlines are monitored manually until recovery.
-- To guard against the outage of a region, deadline watch runs in both regions (sections [6.5](variant-a-azure-sql.md), [7.3](variant-b-fabric-only.md) and [7.5](variant-b-fabric-only.md)).
+- To guard against the outage of a region, deadline watch runs in both regions ([section 6.5](target-architecture.md)).
 
 **Alerting.** Action groups (GA†) are created regionally, one per region: processing stays in the selected geography and is zone-redundant. Global action groups exist only for Service Health alerts, which require them. Severity levels [assumption]:
 
@@ -103,7 +103,7 @@ Monitoring accompanies every signal from intake to the acknowledgement from EUDA
 
 ## Related
 
-- [Shared building blocks of both variants](shared-building-blocks.md)
+- [Shared building blocks](shared-building-blocks.md)
 - [Integration via OneLake](onelake-integration.md)
 - [Agent 365 and agent identities](identity-and-agent-365.md)
 - [EUDAMED integration](eudamed-integration.md)

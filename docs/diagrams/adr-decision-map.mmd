@@ -15,7 +15,13 @@ flowchart LR
   end
   A5["ADR-005<br/>Fabric analytics extension"]
   A12["ADR-012<br/>One metrics engine in Gold"]
+  subgraph production["In production"]
+    A13["ADR-013<br/>Azure SQL stays system of record"]
+    A14["ADR-014<br/>SQL Ledger for tamper evidence"]
+  end
   proposes -->|proposals| decides
   decides -->|decisions and evidence| proves
   proves -->|read-only mirror| A5
   A5 -->|metrics once, in Gold| A12
+  A5 -->|record stays in Azure SQL| A13
+  A4 -->|carried into production| A14

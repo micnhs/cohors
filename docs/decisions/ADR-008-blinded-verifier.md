@@ -26,7 +26,7 @@ See [Post-market surveillance](../post-market-surveillance.md).
 | Date | 2026-11-20 (blinded medical verifier as its own agent with its own model; dissent recorded and sent to human review) |
 | Last amended | 2026-11-23 (tool allowlist and blind context in backend, agent provider, evaluation gate and provisioning; directed dissent, protective deadline and human resolution; verifier agent definition updated) |
 | Priority | Should |
-| Decision owner | Michael Niehues |
+| Decision owner | Project owner |
 
 ## Context
 

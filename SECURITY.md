@@ -14,6 +14,7 @@ Cohors supports the post-market surveillance (PMS) of a medical device manufactu
 
 | Version | Supported |
 |---|---|
+| `v1.0.2` | Yes, on a best-effort basis without a fixed support period |
 | `v1.0.1` | Yes, on a best-effort basis without a fixed support period |
 | `v1.0.0-capstone` | Yes, on a best-effort basis without a fixed support period |
 | Any other commit or branch | No |

@@ -7,8 +7,8 @@
     <mxCell id="title" value="First pass, structural check, second round and weekly search" style="text;html=0;align=left;verticalAlign=top;fontSize=18;fontStyle=1;fontColor=#323130;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="24.00" y="20.00" width="521.02" height="24.00" as="geometry" />
     </mxCell>
-    <mxCell id="subtitle" value="Applies to variants A and B · the first pass keeps its order · new with DI9 to DI11 (sections 12.19 to 12.21)" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontColor=#605E5C;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
-     <mxGeometry x="24.00" y="46.00" width="550.00" height="16.00" as="geometry" />
+    <mxCell id="subtitle" value="The first pass keeps its order · new with DI9 to DI11 (sections 12.19 to 12.21)" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontColor=#605E5C;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
+     <mxGeometry x="24.00" y="46.00" width="402.00" height="16.00" as="geometry" />
     </mxCell>
     <mxCell id="g_fp" value="First pass – order unchanged" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#F5FAFE;strokeColor=#0078D4;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=3;fontStyle=1;fontSize=12;fontColor=#323130;fontFamily=Segoe UI;container=0;" vertex="1" parent="1">
      <mxGeometry x="20.00" y="160.00" width="520.00" height="690.00" as="geometry" />
@@ -280,7 +280,7 @@
     <mxCell id="t6" value="Supplement, review task" style="text;html=0;align=left;verticalAlign=top;fontSize=11;fontColor=#323130;fontFamily=Segoe UI;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
      <mxGeometry x="760.00" y="1001.00" width="122.00" height="13.20" as="geometry" />
     </mxCell>
-    <mxCell id="footer" value="As of 2026-11-27 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)" style="text;html=0;align=left;verticalAlign=top;fontSize=10;fontColor=#8A8886;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
+    <mxCell id="footer" value="As of 2026-11-28 · Concept diagram without environment data · Icons: Microsoft Azure Architecture Icons, Microsoft Fabric, Microsoft Entra and Microsoft 365 (official sets)" style="text;html=0;align=left;verticalAlign=top;fontSize=10;fontColor=#8A8886;fontFamily=Segoe UI;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="24.00" y="1058.00" width="756.00" height="14.00" as="geometry" />
     </mxCell>
    </root>

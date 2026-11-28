@@ -9,7 +9,7 @@ flowchart TD
   BIZ --> COMMIT["Commit, lock released"]
   COMMIT --> DIG["Database ledger digest"]
   DIG --> WORM["Immutable blob container,<br/>365 days, unlocked in the pilot"]
-  WORM -.->|planned for go-live| ACL["External anchor in<br/>Azure Confidential Ledger"]
+  WORM -.->|"go-live, only if Security<br/>approves the endpoint, ADR-014"| ACL["External anchor in<br/>Azure Confidential Ledger"]
   VER["Integrity check on demand"] --> CHK["Recompute chain and verify<br/>ledger tables against digests"]
   WORM --> CHK
   CHK --> RES["Valid, fork warning,<br/>tampering error or not verified"]
