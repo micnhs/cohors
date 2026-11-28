@@ -1,4 +1,4 @@
-"""SPHT check (API contract docs/API_Vertrag_Eval2_MDR87.md section 4, M4).
+"""SPHT check (API contract docs/api-contract-eval2-mdr87.md section 4, M4).
 
 Only the deterministic rule criteria (positive SPHT indicators, same-lot cluster at the rule-pack threshold, learned
 rules) set the category SPHT (``CONFIRMED_BY_RULE``). An SPHT proposal that rests on agent output alone – positive

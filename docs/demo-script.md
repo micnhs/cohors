@@ -1,20 +1,20 @@
-# Demo-Skript – PMS-Pilot Klasse-III-Implantate
+# Demo script – PMS prototype for Class III implants
 
-Dieses Skript führt durch die Demo-Szenarien aus Konzept Kapitel 12. Alle Daten sind fiktiv; Hersteller, SRN und
-Benannte Stelle stammen aus den fiktiven Stammdaten (`backend/app/seed_data/actors.json`).
+This script walks through the demo scenarios from the concept, section 12. All data are fictional; the manufacturer, SRN and
+notified body come from the fictional master data (`backend/app/seed_data/actors.json`).
 
-## 0. Vorbereitung
+## 0. Preparation
 
-| Schritt | Befehl / Aktion |
+| Step | Command / action |
 |---|---|
-| Umgebung starten | Einmalig `.env` anlegen ([Installation.md §2.1](Installation.md#21-docker-compose-empfohlen)), dann `docker compose up --build`. Ohne Docker: Backend lokal starten (siehe README) und Gateway/Frontend separat |
-| Frontend | http://localhost:5173. Oben rechts den Demo-Benutzer wählen (`X-Demo-User`) |
-| API-Doku | http://localhost:8000/api/docs |
-| Zurücksetzen | `docker compose down -v`. Lokal: `backend/data/` löschen |
+| Start the environment | Create `.env` once ([Installation.md §2.1](Installation.md#21-docker-compose-recommended)), then `docker compose up --build`. Without Docker: start the backend locally (see README) and the gateway/frontend separately |
+| Frontend | http://localhost:5173. Select the demo user at the top right (`X-Demo-User`) |
+| API docs | http://localhost:8000/api/docs |
+| Reset | `docker compose down -v`. Locally: delete `backend/data/` |
 
-Die Demo-Benutzer und ihre Rollen sind fest vorgegeben (Header `X-Demo-User` bei `AUTH_MODE=demo`):
+The demo users and their roles are fixed (header `X-Demo-User` with `AUTH_MODE=demo`):
 
-| Benutzer | Rolle |
+| User | Role |
 |---|---|
 | `dr.mueller`, `dr.fischer` | MedicalReviewer |
 | `s.schmidt` | RAReviewer |
@@ -23,146 +23,162 @@ Die Demo-Benutzer und ihre Rollen sind fest vorgegeben (Header `X-Demo-User` bei
 | `k.becker` | Auditor |
 | `admin` | Admin |
 
-Beim Start werden die Seed-Daten geladen: Akteure, Produkte, Lose, Exposition, 8 Quartale historischer Signale,
-Zertifikate, PMS-Plan-Indikatoren und IMDRF-Codes. Signale spielen Sie mit `samples/inject.py` ein
-(siehe `samples/README.md`). Die Datumswerte werden relativ zu heute berechnet, damit die Fristen immer aktuell sind.
+At startup the seed data are loaded: actors, devices, lots, exposure, 8 quarters of historical signals,
+certificates, PMS plan indicators and IMDRF codes. You inject signals with `samples/inject.py`
+(see `samples/README.md`). The dates are calculated relative to today, so the deadlines are always current.
 
 ---
 
-## Szenario 1 – TAVI-Klappenthrombose aus einem Arztbrief (IE, 15 Tage)
+## Scenario 1 – TAVI valve thrombosis from a physician's letter (IE, 15 days)
 
 ```bash
-python samples/inject.py S01-TAVI-THROMBOSE --as-document      # lädt samples/documents/S01_arztbrief_tavi.pdf hoch
+python samples/inject.py S01-TAVI-THROMBOSE --as-document      # uploads samples/documents/S01_arztbrief_tavi.pdf
 ```
 
-1. **Signale**: Das PDF ist eingegangen. Die **Extraktionsmethode `llm`** wird angezeigt, weil das PDF eine Textebene hat;
-   Content Understanding wird nur für Scans genutzt. Für jedes Feld (UDI-DI, Lot, Implantationsdatum, Ereignis,
-   Outcome, Alter) zeigt die Oberfläche Konfidenz und Textzitat. Personenbezogene Daten sind pseudonymisiert.
-2. **Fall-Detail** (`dr.mueller`):
-   - Die medizinische Bewertung enthält Schaden, Schweregrad, IMDRF-Codes (Anhang A/E/F) und die Kausalität nach MDCG 2023-3.
-   - Die **ausführliche medizinisch-technische Begründung** gliedert sich in 9 Abschnitte, mit Zitaten aus der Wissensbasis.
-   - Korrelation: historische Signale desselben Loses bzw. derselben Produktfamilie.
-   - Statistik: Rate pro 1.000 Implantate mit 95-%-KI, Poisson-Test gegen die Baseline und CUSUM.
-   - Kritikalitätsvorschlag: **SERIOUS_INCIDENT, 15 Tage** (Art. 87 Abs. 3 MDR), Kanal **HPRA**.
-3. **Medical Review**: Wählen Sie `ACCEPT_WITH_CHANGES`, ergänzen Sie die Begründung um einen Satz und geben Sie eine
-   Rechtfertigung an. Der Diff (Feld `rationale`) erscheint unter „Review-Entscheidungen“.
-4. **RA Review** (`s.schmidt`): `REPORTABLE`, Berichtstyp MIR, Jurisdiktion IE, Kanal HPRA. Damit wird ein MIR-Entwurf
-   (MIR 7.3.1) erzeugt.
-5. **Bericht**: Prüfen Sie die Sektionen und passen Sie sie bei Bedarf an (PUT).
-   - **Vier-Augen-Prinzip**: Versuchen Sie, den Bericht als Autor freizugeben. Das wird mit **403** abgelehnt.
-   - Danach gibt `dr.weber` (PRRC) frei.
-6. **Submit**: Vor der Übermittlung prüft das System Akteurs-, Produkt- und Zertifikatsdaten. Danach geht der Bericht über
-   das Gateway/AS4 an den Simulator.
-   - Der Status wechselt von `SUBMITTED` zu `ACKNOWLEDGED`, die Referenz hat das Format `HPRA-VIG-2026-…`.
-   - Der Processing Report wird angezeigt, und die Evidence-Hashes sind im Audit-Trail abgelegt.
+1. **Signals**: The PDF has arrived. The **extraction method `llm`** is shown because the PDF has a text layer;
+   Content Understanding is only used for scans. For each field (UDI-DI, lot, implantation date, event,
+   outcome, age) the interface shows the confidence and a text quote. Personal data are pseudonymised.
+2. **Case detail** (`dr.mueller`):
+   - The medical assessment contains harm, severity, IMDRF codes (Annex A/E/F) and the causality according to MDCG 2023-3.
+   - The **detailed medical-technical rationale** is divided into 9 sections, with citations from the knowledge base.
+   - Correlation: historical signals of the same lot or of the same device family.
+   - Statistics: rate per 1,000 implants with 95 % CI, Poisson test against the baseline and CUSUM.
+   - Criticality proposal: **SERIOUS_INCIDENT, 15 days** (MDR Art. 87(3)), channel **HPRA**.
+3. **Medical Review**: Select `ACCEPT_WITH_CHANGES`, add a sentence to the rationale and give a
+   justification. The diff (field `rationale`) appears under "Decisions".
+4. **RA Review** (`s.schmidt`): `REPORTABLE`, report type MIR, jurisdiction IE, channel HPRA. This creates an MIR draft
+   (MIR 7.3.1).
+5. **Report**: Check the sections and adjust them if necessary (PUT).
+   - **Four-eyes principle**: Try to approve the report as its author. This is rejected with **403**.
+   - Then `dr.weber` (PRRC) approves it.
+6. **Submit**: Before the submission the system checks actor, device and certificate data. Then the report goes via
+   the gateway/AS4 to the simulator.
+   - The status changes from `SUBMITTED` to `ACKNOWLEDGED`; the reference has the format `HPRA-VIG-2026-…`.
+   - The Processing Report is shown, and the evidence hashes are stored in the audit trail.
 
-## Szenario 2 – Todesfall nach Stent-Thrombose und Duplikat (EU, 10 Tage)
+## Scenario 2 – Death after stent thrombosis and duplicate (EU, 10 days)
 
 ```bash
 python samples/inject.py --scenario stent      # S02 + S11
 ```
 
-- S02 wird als **DEATH_OR_SERIOUS_DETERIORATION** mit **10 Tagen** und Kanal EUDAMED eingestuft.
-- S11 ist dasselbe Ereignis, gemeldet über einen Händler. Es wird als **DUPLICATE** erkannt und mit dem Fall von S02 verknüpft.
-- Der Deadline-Watch-Agent prüft die Frist und eskaliert bei 50/75/90 % (Dashboard → Alerts). Manuell auslösen:
-  `POST /api/deadlines/watch` bzw. `python -m app.jobs.deadline_watch`.
+- S02 is classified as **DEATH_OR_SERIOUS_DETERIORATION** with **10 days** and channel EUDAMED.
+- S11 is the same event, reported via a distributor. It is recognised as a **DUPLICATE** and linked to the case of S02.
+- The Deadline Watch agent checks the deadline and escalates at 50/75/90 % (Dashboard → Alerts). To trigger it manually:
+  `POST /api/deadlines/watch` or `python -m app.jobs.deadline_watch`.
 
-## Szenario 3 – ICD-Batterie-Cluster → SPHT (2 Tage) und FSCA
-
-```bash
-python samples/inject.py --scenario icd-cluster      # S03a, S03b, S03c (gleiches Lot DVL-2505-033)
-```
-
-- S03a und S03b werden jeweils mit 10 Tagen eingestuft.
-- Mit S03c erkennt die Korrelation die Häufung im Los. Das Ergebnis ist **SPHT – 2 Tage** (Art. 87 Abs. 4) mit
-  FSCA-Empfehlung.
-- RA Review: `REPORTABLE` mit Berichtstyp FSCA. Daraus entsteht ein FSCA-Bericht inkl. FSN-Bezug.
-
-## Szenario 4 – QS-Befund korreliert mit einem Feldereignis (Hüfte)
+## Scenario 3 – ICD battery cluster → SPHT (2 days) and FSCA
 
 ```bash
-python samples/inject.py --scenario hip-fracture      # S04a (QS-Ermüdungsbruch), S04b (Feld-Bruch)
+python samples/inject.py --scenario icd-cluster      # S03a, S03b, S03c (same lot DVL-2505-033)
 ```
 
-- S04a ist ein interner Qualitätstest und wird als NOT_AN_INCIDENT eingestuft.
-- S04b (Feldereignis) wird als SERIOUS_INCIDENT mit 15 Tagen eingestuft. Die Korrelation verweist auf S04a (gleiches Lot).
+- S03a and S03b are each classified with 10 days.
+- With S03c the correlation detects the cluster in the lot. The result is **SPHT – 2 days** (Art. 87(4)) with
+  an FSCA recommendation.
+- RA Review: `REPORTABLE` with report type FSCA. This produces an FSCA report incl. an FSN reference.
 
-## Szenario 5 – Trend nicht schwerwiegender Lockerungen → MTR (Art. 88)
+## Scenario 4 – QA finding correlates with a field event (hip)
+
+```bash
+python samples/inject.py --scenario hip-fracture      # S04a (QA fatigue fracture), S04b (field fracture)
+```
+
+- S04a is an internal quality test and is classified as NOT_AN_INCIDENT.
+- S04b (field event) is classified as SERIOUS_INCIDENT with 15 days. The correlation refers to S04a (same lot).
+
+## Scenario 5 – Trend of non-serious loosenings → MTR (Art. 88)
 
 ```bash
 python samples/inject.py --scenario hip-trend      # S09a–d
 ```
 
-- Die einzelnen Lockerungen werden als NON_SERIOUS eingestuft.
-- Die Serie überschreitet den PMS-Plan-Schwellenwert (Poisson/CUSUM). Daraus entsteht ein **Trendfall `TRD-…`**.
-- Unter „PMS-Berichte → Trend“ legen Sie einen MTR an: `POST /api/reports/trend` mit `{deviceFamily, periodFrom, periodTo}`.
-  Der Bericht wird freigegeben und übermittelt.
-- Analog dazu: **PSR** (Sammelmeldung) und **PSUR**. Die PSUR geht nur an EUDAMED; Referenz `PSUR-9901-2026-…`.
+- The individual loosenings are classified as NON_SERIOUS.
+- The series exceeds the PMS plan threshold (Poisson/CUSUM). This produces a **trend case `TRD-…`**.
+- Under "PMS reports → Trend analysis (MTR, Art. 88)" you create an MTR: `POST /api/reports/trend` with `{deviceFamily, periodFrom, periodTo}`.
+  The report is approved and submitted.
+- Likewise: **PSR** (periodic summary report) and **PSUR**. The PSUR goes to EUDAMED only; reference `PSUR-9901-2026-…`.
 
-## Szenario 6 – GB und Nordirland (MHRA MORE)
+## Scenario 6 – GB and Northern Ireland (MHRA MORE)
 
 ```bash
 python samples/inject.py --scenario gb-ni
 ```
 
-- S10a (GB, Wirbelsäule) wird als SERIOUS_INCIDENT mit 15 Tagen eingestuft, Kanal **MHRA_MORE** (UK MDR 2002 / PMS SI 2024).
-- S10b (NI, TAVI) wird als DEATH_OR_SERIOUS_DETERIORATION mit 10 Tagen eingestuft. Kanal ist MHRA_MORE mit dem EU-MIR-Formular
-  (Windsor Framework). Die Referenz hat das Format `YYYY/MM/DD/XXX/XXX`.
+- S10a (GB, spine) is classified as SERIOUS_INCIDENT with 15 days, channel **MHRA_MORE** (UK MDR 2002 / PMS SI 2024).
+- S10b (NI, TAVI) is classified as DEATH_OR_SERIOUS_DETERIORATION with 10 days. The channel is MHRA_MORE with the EU MIR form
+  (Windsor Framework). The reference has the format `YYYY/MM/DD/XXX/XXX`.
 
-## Szenario 7 – Human Gates: Zurückstellen, Rückfrage, nicht meldepflichtig
+## Scenario 7 – Human gates: defer, request information, not reportable
 
-| Signal | Aktion |
+| Signal | Action |
 |---|---|
-| `S08-SOCIAL-GERUECHT` | Social-Media-Gerücht ohne Gerätedaten. Medical Review: **DEFER** (Zurückstellen) |
-| `S14-STENT-INFO-FEHLT` | Unvollständige Meldung. Medical Review: **REQUEST_INFO**. Ein Follow-up-Signal setzt den Fall fort |
-| `S12-KNIE-INFEKTION-NICHT-PRODUKT` | Nicht produktbezogen. Im Medical Review erscheint der Hinweis **„Dissens“**: Der Verifier (Zweitmeinung) bewertet die Kausalität abweichend (`POSSIBLE`). RA Review: **NOT_REPORTABLE** mit Begründung |
-| `S05-KNIE-LITERATUR`, `S06-FSN-WETTBEWERBER`, `S07-PATIENT-SCHMERZ` | Input für Trend/PSUR, Korrelation zum Material |
+| `S08-SOCIAL-GERUECHT` | Social media rumour without device data. Medical Review: **DEFER** ("Defer (not directly relevant)") |
+| `S14-STENT-INFO-FEHLT` | Incomplete report. Medical Review: **REQUEST_INFO**. A follow-up signal continues the case |
+| `S12-KNIE-INFEKTION-NICHT-PRODUKT` | Not device-related. In the Medical Review the notice **"Dissent"** appears: the verifier (second opinion) assesses the causality differently (`POSSIBLE`). RA Review: **NOT_REPORTABLE** with a rationale |
+| `S05-KNIE-LITERATUR`, `S06-FSN-WETTBEWERBER`, `S07-PATIENT-SCHMERZ` | Input for trend/PSUR, correlation with the material |
 
-Falsche Statusübergänge liefern **409**, fehlende Rollen **403** (z. B. RA Review als `dr.mueller`).
+Invalid status transitions return **409**, missing roles **403** (e.g. RA Review as `dr.mueller`).
 
-## Szenario 8 – Pre-Check mit abgelaufenem Zertifikat (Legacy-MDD)
+## Scenario 8 – Pre-check with an expired certificate (legacy MDD)
 
 ```bash
 python samples/inject.py S13-ICD-LEGACY-MDD
 ```
 
-- Das Zertifikat `NB9901-MDD-2019-0042` ist abgelaufen und hat keine Übergangsverlängerung nach Art. 120 MDR. Beim
-  Submit schlägt der Pre-Check fehl (**422**, mit Liste der Prüfungen). Backend-Pre-Check, Gateway-Pre-Check und
-  Simulator wenden dieselbe Regel an: Legacy-Gerät mit abgelaufenem Zertifikat ergibt nur dann eine **WARNING**, wenn
-  `transitionExtendedUntil` in der Zukunft liegt und das Zertifikat nicht zurückgezogen oder ausgesetzt ist.
-- `NB9901-TE-2021-0077` (SpinaDisc C) läuft in 45 Tagen ab und erzeugt eine **WARNING**.
+- The certificate `NB9901-MDD-2019-0042` has expired and has no transition extension under MDR Art. 120. On
+  submit the pre-check fails (**422**, with a list of the checks). The backend pre-check, the gateway pre-check and the
+  simulator apply the same rule: a legacy device with an expired certificate only yields a **WARNING** if
+  `transitionExtendedUntil` lies in the future and the certificate has not been withdrawn or suspended.
+- `NB9901-TE-2021-0077` (SpinaDisc C) expires in 45 days and produces a **WARNING**.
 
-## Szenario 9 – Scan ohne Textebene (Extraktionsstrategie)
+## Scenario 9 – Scan without a text layer (extraction strategy)
 
 ```bash
 python samples/inject.py --file <scan>.png --source HOSPITAL --jurisdiction IE
 ```
 
-- Mit `CU_ENABLED=false` (Standard ohne `CONTENT_UNDERSTANDING_ENDPOINT`) ist die Methode `manual`. Die Konfidenz ist
-  niedrig (≤ 0,1), und der Fall erhält **„Manuelle Prüfung erforderlich“** (fail-safe) mit vorläufiger 10-Tage-Frist.
-- Mit Content Understanding (`CU_ENABLED=true`) ist die Methode `cu`. Analyzer und Version werden im Fall und im Ledger
-  angezeigt.
+- With `CU_ENABLED=false` (the default without `CONTENT_UNDERSTANDING_ENDPOINT`) the method is `manual`. The confidence is
+  low (≤ 0.1), and the case gets **"Manual review required"** (fail-safe) with a provisional 10-day deadline.
+- With Content Understanding (`CU_ENABLED=true`) the method is `cu`. The case and the ledger
+  show the analyzer and version.
 
-## Szenario 10 – Audit und Ledger (`k.becker`)
+## Scenario 10 – Audit and ledger (`k.becker`)
 
-- **Audit-Trail eines Falls**: Er enthält jede Transition, jeden Agentenlauf mit Agent-, Modell-, Prompt- und
-  Regelwerk-Version und `trace_id`, jede menschliche Entscheidung inklusive Diff und Begründung sowie die
-  Gateway-Evidence (sha256).
-- **Ledger prüfen**: `GET /api/audit/verify`.
-  - Mit Digest-Ablage (Azure SQL): Die Prüfung läuft gegen die gespeicherten Digests
-    (`sp_verify_database_ledger_from_digest_storage`). Schlägt sie fehl, meldet die API „Ledger nicht verifiziert“
-    mit dem Fehlertext und weicht nicht auf einen frisch erzeugten Digest aus.
-  - Ohne Digest-Ablage (lokaler SQL-Server-Container): Die Prüfung läuft gegen einen frisch erzeugten Digest
-    (`sp_verify_database_ledger`). Die Meldung kennzeichnet das: kein externer Anker (`freshDigest: true`).
-  - Lokal mit SQLite wird die Hash-Kette geprüft.
-- **Manipulationsnachweis** (nur lokal): Ändern Sie ein Payload-Feld direkt in `backend/data/pms.db`. `verify` meldet
-  dann den Bruch (siehe Test `test_ledger_tamper_detected`).
+- **Audit trail of a case**: It contains every transition, every agent run with agent, model, prompt and
+  rule set version and `trace_id`, every human decision including diff and rationale, and the
+  gateway evidence (sha256).
+- **Verify the ledger**: `GET /api/audit/verify`.
+  - With digest storage (Azure SQL): The check runs against the stored digests
+    (`sp_verify_database_ledger_from_digest_storage`). If it fails, the API reports "Ledger nicht verifiziert" (German program output; English: "Ledger not verified")
+    with the error text and does not fall back to a freshly generated digest.
+  - Without digest storage (local SQL Server container): The check runs against a freshly generated digest
+    (`sp_verify_database_ledger`). The message indicates this: no external anchor (`freshDigest: true`).
+  - Locally with SQLite, the hash chain is verified.
+- **Tamper detection** (local only): Change a payload field directly in `backend/data/pms.db`. `verify` then reports
+  the break (see test `test_ledger_tamper_detected`).
 
 ## Observability
 
-Wenn `APPLICATIONINSIGHTS_CONNECTION_STRING` gesetzt ist, enthält Application Insights:
+If `APPLICATIONINSIGHTS_CONNECTION_STRING` is set, Application Insights contains:
 
-- die Spans `invoke_agent <name>` mit `gen_ai.agent.name`
-- die Metriken `signal_to_decision_seconds`, `ai_override_total`, `deadline_escalations_total`, `gateway_ack_total` und
+- the spans `invoke_agent <name>` with `gen_ai.agent.name`
+- the metrics `signal_to_decision_seconds`, `ai_override_total`, `deadline_escalations_total`, `gateway_ack_total` and
   `agent_failures_total`
-- die durchgängige `trace_id` vom Backend über das Gateway bis zum Ack
+- the end-to-end `trace_id` from the backend via the gateway to the ack
+
+## Next planned step: pilot target architecture
+
+The scenarios above show the pilot as it runs today. The next planned step is the [pilot target architecture](pilot-target-architecture.md), a concept for the pilot after all steps of the [pilot change plan](pilot-change-plan-data-and-identity.md). It is not implemented, and the start date is *open*.
+
+Today the pilot computes the Art. 88 indicators three times and keeps them equal only with tests and a consistency check, reaches Fabric with workspace rights, checks no untrusted text for prompt attacks, runs hosted search tools whose calls don't appear in the ledger and gives agents only precomputed cuts, so links across lots, components and changes stay hidden. The target closes these gaps with one computation in Gold, item Read plus exactly one OneLake security role per identity, a Prompt Shields check by trust tier, a fixed structural check per case, typed Data MCP tools that the worker runs and a case-independent weekly search.
+
+| Scenario | What the target changes |
+|---|---|
+| Scenario 1, statistics | The worker computes the case rate context at assessment time on the system of record with the versioned `stats.py` (DI13), in every profile. If the computation fails, the rate criterion of the SPHT check is recorded as not evaluated, never as not met; whether it then counts as open or only flags the case, RA and QA decide (O106). |
+| Scenario 3, lot cluster | The same-lot rule stays as it is. A fixed structural check per incident case adds questions such as other lots that share a component lot and changes effective for the lot at manufacture (DI9). A match is not a positive SPHT finding and changes no category, deadline or SPHT criterion by itself. A match or a link to another case triggers a second round by rule, which only tightens and delays no deadline (DI10). |
+| Scenario 5, trend | The trend evaluation, the trend report, the PSR and the PSUR read the indicators from Gold, computed once and stamped with their data state. Fabric becomes a required part of the trend evaluation ([ADR-012, Negative](decisions/ADR-012-one-metrics-engine-in-gold.md#negative)): profiles L and C, which run without Fabric, record it as not evaluated, so the scenario reaches the trend case only in profile F. |
+| Scenario 10, audit | Agent versions are pinned from CI, and the run record holds the definition hash. The run record adds snapshots with a hash of the Gold values and of cited Data MCP results. The hosted search tools, whose calls don't appear in the ledger, are no longer used. |
+| New: weekly search | A weekly job writes scan candidates across cohorts such as component lots, suppliers and changes for triage by QA and RA (DI11). A scan candidate is not a case and starts no deadline by itself; as soon as the manufacturer is aware of a potentially reportable incident, the regular deadlines run. |
+
+The deadline clock, the human gates, the ledger and the blinded verifier stay, and missing information holds no deadline (MDR Art. 87(6) and (7)). Until the target is implemented, the scenarios above and the [deployment profiles](architecture/system-overview.md#deployment-profiles) describe today's pilot. The concept page shows the target in a [diagram](pilot-target-architecture.md#diagram) in the style of today's pilot diagram.

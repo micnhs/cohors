@@ -124,9 +124,9 @@ def create_app() -> FastAPI:
     s = get_settings()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     setup_observability(s.service_name)
-    app = FastAPI(title="Cohors – PMS-Pilot API", version="0.2.0", lifespan=lifespan,
-                  description="Cohors – post-market surveillance pilot for class III implants (EU/IE/GB/NI), "
-                              "see docs/Architekturkonzept_PMS_Pilot.md.",
+    app = FastAPI(title="Cohors – PMS prototype API", version="0.2.0", lifespan=lifespan,
+                  description="Cohors – post-market surveillance prototype for class III implants (EU/IE/GB/NI), "
+                              "see docs/architecture-concept-pms-pilot.md.",
                   docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
     from starlette.exceptions import HTTPException as StarletteHTTPException
 

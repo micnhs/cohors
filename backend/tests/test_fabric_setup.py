@@ -9,7 +9,7 @@ The Fabric REST API is replaced by an in-memory fake that follows the documented
 continuationToken/continuationUri, long-running operations via x-ms-operation-id or Location, item definitions as
 InlineBase64 parts, getMirroringStatus, startMirroring, getTablesMirroringStatus). The tests prove the script's logic
 against these contracts. They are no evidence that the live service behaves that way; that needs the live activation
-run (docs/Fabric_FoundryIQ_Zielarchitektur.md, section 8).
+run (docs/fabric-foundry-iq-target-architecture.md, section 8).
 """
 from __future__ import annotations
 

@@ -23,7 +23,7 @@ See [Post-market surveillance](../post-market-surveillance.md).
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; decision item 2 (one calculation basis with a fallback) and the "no notebooks, no lakehouses" part of item 1 superseded by [ADR-012](ADR-012-one-metrics-engine-in-gold.md) (decided 2026-11-26, not implemented, *open*) |
 | Date | 2026-11-21 (Fabric analytics layer with SQL fallback) |
 | Last amended | 2026-11-24 (activation stops before the data-agent stage because the service-principal test of the same day failed, observed; a complete switch to Fabric only is planned). Earlier amendment: 2026-11-23 (extension stage for PLM and ERP; gated activation) |
 | Priority | Must |
@@ -39,7 +39,7 @@ trend signal with the observed numbers and opens a trend case.
 
 What the agents cannot see is what changed in design, process and supply chain of a lot. Without that, a root-cause
 hypothesis such as a fracture after a process deviation stays without technical evidence
-([Ausbaustufe Fabric-Zugriffsschicht](../Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md) (German), §1). The decision
+([Fabric access layer extension stage](../fabric-access-layer-plm-erp.md), §1). The decision
 owner framed the topic as Fabric and OneLake as the connection point for external systems, built as an extension.
 
 The decision took shape in five steps:
@@ -61,11 +61,11 @@ The decision took shape in five steps:
 | ID | Driver | Origin |
 |---|---|---|
 | D1 | One calculation basis: agents, dashboards, trend reports and periodic reports use the same definition of each indicator | MDR Art. 88(1); Annex III Section 1(b) |
-| D2 | PLM, ERP and further sources can be added without changing the case core for each source | Decision owner's requirement; extension stage §1 (German) |
+| D2 | PLM, ERP and further sources can be added without changing the case core for each source | Decision owner's requirement; extension stage §1 |
 | D3 | Azure SQL stays the system of record; evidence that enters a decision is stored there and can be reproduced later | ISO 13485 §4.2.5; MDR Art. 10(8); [ADR-004](ADR-004-ledger-architecture.md) |
 | D4 | No deadline and no case step depends on an optional component | MDR Art. 87; [ADR-007](ADR-007-deadline-clock.md) |
-| D5 | Stale data are never used silently; every result states where it was computed | Extension stage, principle P2 and §10 (German) |
-| D6 | Least privilege: only agents that need statistics or PLM context get them; the blinded verifier gets none; PLM delivers metadata and references, no design files or document contents | [ADR-008](ADR-008-blinded-verifier.md); extension stage P3 and P6 (German) |
+| D5 | Stale data are never used silently; every result states where it was computed | Extension stage, principle P2 and §10 |
+| D6 | Least privilege: only agents that need statistics or PLM context get them; the blinded verifier gets none; PLM delivers metadata and references, no design files or document contents | [ADR-008](ADR-008-blinded-verifier.md); extension stage P3 and P6 |
 | D7 | Operating effort and cost proportionate to a pilot | Pilot scope; [Cost model](../implementation/cost-model.md) |
 
 ## Considered options
@@ -122,7 +122,7 @@ Notes on the ratings:
   that OneLake shortcuts can connect external sources to OneLake without copying their data (decision owner's
   rationale, given on 2026-11-24; OneLake shortcuts, Microsoft Learn, see Sources). The pilot itself mirrors and does
   not use shortcuts yet; the extension concept names them for PLM or ERP data that already lie in a data lake
-  ([extension concept](../Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md), German). The repository records no
+  ([extension concept](../fabric-access-layer-plm-erp.md)). The repository records no
   comparison with Azure Databricks or Azure Data Explorer; the ratings of option 4 are expectations.
 - **Option 5** is not hypothetical: it is the fallback path, and a test simulates a capacity outage and checks that
   every value then comes from Azure SQL. Its weakness is D2. External sources would have to be copied into the
@@ -137,13 +137,14 @@ only is planned as future development ([Planned: Fabric only](#planned-fabric-on
 
 1. **Mirror only.** Azure SQL is mirrored continuously into OneLake through a virtual network data gateway, without
    opening the database to public access (`infra/modules/network.bicep`;
-   [agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md), German, section 1.3). There are no notebooks, no
+   [agent overview](../ai-agents-tasks-methods-data-basis.md), section 1.3). There are no notebooks, no
    lakehouses and no copy of the ledger history.
 2. **One calculation basis with a fallback.** Analytics views compute the indicator statistics; the same definitions
    exist on Azure SQL. With `FABRIC_ANALYTICS_ENABLED` on, the backend reads Fabric only when the mirror is provably
-   current (row and change watermarks, optional heartbeat) and no recent error has opened the circuit breaker.
+   current (row and change watermarks) and no recent error has opened the circuit breaker.
    Otherwise it recomputes on Azure SQL and marks the result `calc_source = sql_fallback` with a reason such as
-   `mirror_stale`. With the flag off, every value comes from Azure SQL.
+   `mirror_stale`. With the flag off, every value comes from Azure SQL. The optional mirror heartbeat plays no part
+   in this; it only feeds the freshness display of dashboards and the data agent.
 3. **Who may read.** Only the correlation and risk agents query analytics, through one audited backend tool. The
    medical verifier has no statistics or history tools ([ADR-008](ADR-008-blinded-verifier.md)). Dashboards, the
    ontology and the data agent serve people with the last mirrored state.
@@ -229,7 +230,7 @@ built. Before the switch, three points are decided anew:
 - Two calculation paths must stay identical. A change to a metric touches the backend, the SQL views, the ontology rule
   and the semantic model; the review of 2026-11-22 had to align denominator and rounding across all four.
 - Only the backend has a fallback. During a mirroring outage, dashboards and the data agent show the last mirrored
-  state and its date ([Fabric README](../../fabric/README.md), German).
+  state and its date ([Fabric README](../../fabric/README.md)).
 - Whether the smallest capacity size carries the PLM queries is open (measurement M5 of the extension stage).
 - The ontology is a preview feature (Microsoft Learn, page dated 2026-10-16). The data agent is generally available
   according to Microsoft Learn (page dated 2026-05-11). Service-principal authentication for the data agent is in
@@ -256,15 +257,15 @@ built. Before the switch, three points are decided anew:
 | What it shows | Kind | Where | Date |
 |---|---|---|---|
 | Fabric as single calculation basis behind a flag, SQL fallback, audited analytics tool, consistency tests and live consistency job | Code | `backend/app/fabric_analytics.py`, `backend/app/agents/fabric_retrieval.py` | 2026-11-21 |
-| Mirror only; ledger history stays in Azure SQL; behaviour during a mirroring outage | Code, document | `backend/app/fabric_analytics.py`; [Fabric README](../../fabric/README.md) (German) | 2026-11-21 |
+| Mirror only; ledger history stays in Azure SQL; behaviour during a mirroring outage | Code, document | `backend/app/fabric_analytics.py`; [Fabric README](../../fabric/README.md) | 2026-11-21 |
 | One denominator and rounding across backend, views, ontology and semantic model; freshness gate | Code | `backend/app/fabric_analytics.py`, `fabric/sql-endpoint/`, `fabric/ontology/`, `fabric/semantic-model/` | 2026-11-22 |
-| Extension stage with PLM simulation and ERP sketch | Document | [Ausbaustufe](../Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md) (German) | 2026-11-23 |
+| Extension stage with PLM simulation and ERP sketch | Document | [Extension stage](../fabric-access-layer-plm-erp.md) | 2026-11-23 |
 | Fabric is an optional add-on: the capacity is off by default in the infrastructure code, and a separate template adds the Fabric prerequisites to a running environment | Infrastructure code | `infra/main.bicep`, `infra/main.parameters.json`, `infra/fabric-addon.bicep` | 2026-11-21; add-on template 2026-11-23 |
 | Gated activation of analytics and data agent | Code | `fabric/scripts/setup_fabric.py` | 2026-11-23 |
 | Service-principal test of the data-agent stage: token issued; data-agent item and Assistants call 401; MCP initialize and tools/list JSON-RPC error -32600; semantic model, mirrored database and SQL view readable; ontology schema refused (observed) | Test run | Pilot environment, not recorded in the repository | 2026-11-24, 12:13 UTC |
 | A complete switch to Fabric only (option 2) is planned as future development and has not been implemented yet for reasons of time | Decision owner's statement | Review comment on this page | 2026-11-24 |
 | Trend evaluation reads Fabric only when the mirror is current, otherwise Azure SQL with a reason | Code | `backend/app/services/trend.py`, `backend/app/fabric_analytics.py` | 2026-11-22 |
-| Fabric is the analytical layer, not the operational one; the case assessment works without Fabric because every number for a case comes from Azure SQL and the statistics code; the semantic model gives one KPI definition for report and agent | Design document | [Agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md) (German), section 3.5 | 2026-11-23 |
+| Fabric is the analytical layer, not the operational one; the case assessment works without Fabric because every number for a case comes from Azure SQL and the statistics code; the semantic model gives one KPI definition for report and agent | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), section 3.5 | 2026-11-23 |
 | Fallback when Fabric is down; every value from Azure SQL during a capacity outage; stale mirror served from Azure SQL until caught up | Test | `backend/tests/test_fabric_consistency.py` (27 tests), among them `test_fallback_to_sql_when_fabric_down`, `test_capacity_outage_every_value_from_sql_fallback`, `test_stale_mirror_served_from_sql_until_caught_up` | 2026-11-21 |
 | The verifier is denied history and statistics tools | Test | `backend/tests/test_agent_isolation.py::test_restricted_tools_deny_history_and_statistics_for_verifier` | 2026-11-23 |
 | Consistency and isolation tests: 34 of 34 passed in a local run (measured) | Test run | `backend/tests/test_fabric_consistency.py`, `backend/tests/test_agent_isolation.py` | 2026-11-24 |
@@ -313,5 +314,5 @@ built. Before the switch, three points are decided anew:
 - [ADR-004: Ledger](ADR-004-ledger-architecture.md), [ADR-007: Deadline clock](ADR-007-deadline-clock.md),
   [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md)
 - [System overview](../architecture/system-overview.md), [Cost model](../implementation/cost-model.md)
-- [Ausbaustufe Fabric-Zugriffsschicht, PLM und ERP](../Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md) (German),
-  [Fabric und Foundry IQ Zielarchitektur](../Fabric_FoundryIQ_Zielarchitektur.md) (German)
+- [Fabric as a shared access layer for PLM and ERP](../fabric-access-layer-plm-erp.md),
+  [Fabric and Foundry IQ target architecture](../fabric-foundry-iq-target-architecture.md)

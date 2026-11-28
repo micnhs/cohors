@@ -9,7 +9,7 @@
 
 **PMS relation.** *Process step:* each sample is one signal at signal intake. Cohors then runs triage, case assessment and the reportability decision, sets the deadline from the awareness date (the day the manufacturer became aware of the event), and prepares an initial report or contributes to a trend report. *Obligation:* the manufacturer's PMS system (Art. 83); reporting of serious incidents and field safety corrective actions (FSCA) to the competent authorities (Art. 87(1)) within the deadlines of Art. 87(3) to (5); trend reporting (Art. 88(1)). *Role:* MedicalReviewer (medical review; `dr.mueller` is the default sender), RAReviewer (regulatory affairs (RA) review: reportable or not), PRRC (person responsible for regulatory compliance, Art. 15; approves reports), QA (quality assurance; approves precedents) and Auditor (read-only). Legal source: Regulation (EU) 2017/745, consolidated version of 10 January 2025, [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20250110), accessed 2026-11-23.
 
-> Cohors is a reference architecture, not a medical device. It is not validated under ISO 13485 or IEC 62304, it is not legal advice, and it ships with synthetic data only. The manufacturer in all samples, Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), is fictional.
+> Cohors is a prototype, not a medical device. It is not validated under ISO 13485 or IEC 62304, it is not legal advice, and it ships with synthetic data only. The manufacturer in all samples, Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), is fictional.
 
 ## How to run a scenario
 
@@ -26,7 +26,7 @@ python samples/inject.py --candidates                 # send the four precedent 
 
 - Defaults: `--base-url http://localhost:8000/api` and `--user dr.mueller`, a MedicalReviewer (demo authentication only). Only MedicalReviewer, RAReviewer, PRRC and Admin users may send signals.
 - Each sample stores its awareness date, and usually its event date, as a number of days before today. `inject.py` turns them into dates on every run, so the deadlines stay current whenever you run it.
-- `python samples/inject.py S01-TAVI-THROMBOSE --as-document` uploads the discharge letter as a PDF instead of the structured data (JSON). `--file <path>` uploads any PDF, text (TXT) or saved e-mail (EML) file as a new signal; see the [upload test README (German)](./documents/upload-test/README.md).
+- `python samples/inject.py S01-TAVI-THROMBOSE --as-document` uploads the discharge letter as a PDF instead of the structured data (JSON). `--file <path>` uploads any PDF, text (TXT) or saved e-mail (EML) file as a new signal; see the [upload test README](./documents/upload-test/README.md).
 - If you send the same samples again into the same database, for example on the same day, Cohors can treat them as duplicates of the first run. To start from a clean database, run `docker compose down -v` (this deletes all local data) and start the stack again.
 
 ## Scenario groups
@@ -43,7 +43,7 @@ python samples/inject.py --candidates                 # send the four precedent 
 
 ## Signals
 
-The table lists all 21 signals in the order of `--scenario all`. "Expected outcome" restates the sample's `expected` block: case category (`criticality`), deadline in days (`deadlineDays`), reporting channel (`channel`) and the sample's note. These are expectations of the sample, not measured results. Most sample texts are German; the narratives of S10a and S10b are English. Section numbers (§) refer to the [API (application programming interface) contract for the reportability classification (German)](../docs/API_Vertrag_Eval2_MDR87.md).
+The table lists all 21 signals in the order of `--scenario all`. "Expected outcome" restates the sample's `expected` block: case category (`criticality`), deadline in days (`deadlineDays`), reporting channel (`channel`) and the sample's note. These are expectations of the sample, not measured results. Most sample texts are German; the narratives of S10a and S10b are English. Section numbers (§) refer to the [API (application programming interface) contract for the reportability classification](../docs/api-contract-eval2-mdr87.md).
 
 Codes used in the table:
 
@@ -90,7 +90,7 @@ All three reports name the same Dunvoral ICD lot and come from Ireland, Germany 
 - **S03a and S03b** are each expected in the 10-day class (Art. 87(5)). With S03b, the risk agent can already propose `SPHT` because of a significant rate signal. That proposal comes from an artificial intelligence (AI) agent alone, so it does not change the category: a provisional 2-day protective deadline runs until the medical reviewer confirms or rejects the proposal (§4).
 - **S03c** is the third report of the same failure from the lot. The same-lot cluster reaches the threshold of the rule pack, three reports within 90 days (`backend/app/rules/packs/EU.yaml:41-42`, which the GB pack inherits). Cohors therefore sets `SPHT` by a deterministic rule, without a human decision on the category, and as a precaution the 2-day deadline of the GB rule pack. The pack names its legal basis as "UK MDR 2002 Part 4A (PMS Regulations 2024) – serious public health threat" (`GB.yaml:15`) and its channel as `MHRA_MORE` (`GB.yaml:9`). The category asks for an FSCA review (`EU.yaml:54`).
 
-The cluster can be a serious public health threat; the rule does not establish that it is one. RA confirms reportability, and the PRRC approves the report. In the [demo script (German)](../docs/demo-script.md), RA decides `REPORTABLE` with report type FSCA. The test `test_s03_series_rate_signal_then_rule_cluster` in [`backend/tests/test_spht_check.py`](../backend/tests/test_spht_check.py) checks this sequence.
+The cluster can be a serious public health threat; the rule does not establish that it is one. RA confirms reportability, and the PRRC approves the report. In the [demo script](../docs/demo-script.md), RA decides `REPORTABLE` with report type FSCA. The test `test_s03_series_rate_signal_then_rule_cluster` in [`backend/tests/test_spht_check.py`](../backend/tests/test_spht_check.py) checks this sequence.
 
 For a signal with EU or Irish jurisdiction, the 2-day class rests on Art. 87(4) (`EU.yaml:18`; the IE pack inherits it): the report is due "not later than 2 days after the manufacturer becomes aware of that threat". This page does not interpret UK law.
 
@@ -108,7 +108,7 @@ S13 is a serious incident with an ICD certified under the old Medical Devices Di
 
 ### Not device-related: S12
 
-The hospital reports a wound infection after knee surgery and sees no relation to the implant. The sample expects `NOT_AN_INCIDENT` (no incident in the sense of Art. 2(64)) and RA closing the case as `NOT_REPORTABLE`, with a written justification under the four-eyes principle. In the demo, medical review shows a dissent note (*Dissens*): a second AI opinion, the verifier, rates the causality differently, as possible (`POSSIBLE`). RA still decides `NOT_REPORTABLE` with a justification.
+The hospital reports a wound infection after knee surgery and sees no relation to the implant. The sample expects `NOT_AN_INCIDENT` (no incident in the sense of Art. 2(64)) and RA closing the case as `NOT_REPORTABLE`, with a written justification under the four-eyes principle. In the demo, medical review shows a dissent note (*Dissent*): a second AI opinion, the verifier, rates the causality differently, as possible (`POSSIBLE`). RA still decides `NOT_REPORTABLE` with a justification.
 
 ### Missing information: S14
 
@@ -132,7 +132,7 @@ A woman writes via the patient portal about recurring mild pain since her knee s
 
 ## Precedent candidates
 
-`python samples/inject.py --candidates` sends the four signals from [`precedent_candidates/`](./precedent_candidates/); `python samples/inject.py --candidates <name>` sends only the named ones (`docs/Lernkreislauf_Praezedenzfaelle.md:217`). They belong to no scenario group, and `--candidates` cannot be combined with `--scenario` or `--file`. Their `expected` block holds only a note with the learning goal. There is no reference answer ("gold"); the reviewers decide in the regular workflow (`:188`). `inject.py` prints the note as `Hinweis`.
+`python samples/inject.py --candidates` sends the four signals from [`precedent_candidates/`](./precedent_candidates/); `python samples/inject.py --candidates <name>` sends only the named ones (`docs/learning-loop-precedents.md:217`). They belong to no scenario group, and `--candidates` cannot be combined with `--scenario` or `--file`. Their `expected` block holds only a note with the learning goal. There is no reference answer ("gold"); the reviewers decide in the regular workflow (`:188`). `inject.py` prints the note as `Hinweis`.
 
 | Candidate | Source | Device | Question for the reviewers |
 |---|---|---|---|
@@ -143,9 +143,9 @@ A woman writes via the patient portal about recurring mild pain since her knee s
 
 The notes of PC1, PC3 and PC4 also say where the local mock AI agent gets the case wrong; the reviewer is expected to correct it.
 
-Why these signals exist: Cohors has a learning loop. A reviewed, closed case can become a precedent that the medical AI agent compares new cases with. The rules ([learning loop and precedents (German)](../docs/Lernkreislauf_Praezedenzfaelle.md)):
+Why these signals exist: Cohors has a learning loop. A reviewed, closed case can become a precedent that the medical AI agent compares new cases with. The rules ([learning loop and precedents](../docs/learning-loop-precedents.md)):
 
-- Only QA-approved precedents are used (`docs/Lernkreislauf_Praezedenzfaelle.md:18`). The candidates are signals, not precedents; one takes effect only after regular closure and QA approval (`:168`).
+- Only QA-approved precedents are used (`docs/learning-loop-precedents.md:18`). The candidates are signals, not precedents; one takes effect only after regular closure and QA approval (`:168`).
 - Only a case in status `CLOSED`, `CLOSED_NOT_REPORTABLE` or `ACKNOWLEDGED` (report submitted and receipt confirmed) can be proposed (`:73`, `:218`). In the demo, a medical or RA reviewer proposes it with a justification, and it becomes `CANDIDATE` (`:219`).
 - QA approves it, and it becomes `APPROVED`. The approver must not be the proposer (four-eyes principle; `:75`). In the demo, `qa.horgan` approves (`:220`).
 - Hard rules win: reportability, category and deadline come only from the rule set; precedents may change only discretionary fields (`:89`). The learning loop changes no reporting obligation and can only shorten deadlines, never extend them (`:159`).
@@ -185,9 +185,9 @@ Measured on 2026-11-24: `python samples/inject.py --scenario all` sent all 21 si
 - Regulation (EU) 2017/745 on medical devices (MDR), consolidated version of 10 January 2025, Art. 2(64), 2(65), 15, 83, 86, 87 and 88: [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20250110), accessed 2026-11-23.
 - MHRA, Manufacturer's Online Reporting Environment (MORE), guidance page: [GOV.UK](https://www.gov.uk/guidance/manufacturers-online-reporting-environment-more), accessed 2026-11-24. Used only for the name of the portal.
 - Sample files: [`scenarios.json`](./scenarios.json), [`signals/`](./signals/), [`precedent_candidates/`](./precedent_candidates/) and [`inject.py`](./inject.py).
-- [API contract for the reportability classification (German)](../docs/API_Vertrag_Eval2_MDR87.md): introduction, §1.1, §1.2, §3.3 to §3.6, §4, §10, §12 no. 6, §16 no. 8 and §18 no. 4.
-- [Learning loop and precedents (German)](../docs/Lernkreislauf_Praezedenzfaelle.md): lines 18, 73, 75, 89, 159, 168, 188 and 217 to 222.
-- [Demo script (German)](../docs/demo-script.md): scenarios 1 to 8.
+- [API contract for the reportability classification](../docs/api-contract-eval2-mdr87.md): introduction, §1.1, §1.2, §3.3 to §3.6, §4, §10, §12 no. 6, §16 no. 8 and §18 no. 4.
+- [Learning loop and precedents](../docs/learning-loop-precedents.md): lines 18, 73, 75, 89, 159, 168, 188 and 217 to 222.
+- [Demo script](../docs/demo-script.md): scenarios 1 to 8.
 - Code: [rule packs](../backend/app/rules/packs/), [SPHT check](../backend/app/services/spht.py) and its [tests](../backend/tests/test_spht_check.py), [pre-check](../backend/app/services/submissions.py), [duplicate detection](../backend/app/agents/tools.py), [roles per endpoint](../backend/app/api.py) and [demo users](../backend/app/auth.py).
 
 ## Related
@@ -200,5 +200,5 @@ Measured on 2026-11-24: `python samples/inject.py --scenario all` sent all 21 si
 - [Post-market surveillance](../docs/post-market-surveillance.md)
 - [Regulatory requirements](../docs/regulatory-requirements.md)
 - [Adapting Cohors](../docs/adapting-cohors.md) (other jurisdictions)
-- [Samples README (German)](./README.md)
-- [Demo script (German)](../docs/demo-script.md)
+- [Samples README](./README.md)
+- [Demo script](../docs/demo-script.md)

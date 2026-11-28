@@ -1,0 +1,31 @@
+flowchart LR
+  subgraph TODAY["Pilot today: three computations"]
+    PY["stats.py<br/>binding, stats-1.0.0"]
+    VIEWS["Analytics views<br/>same method in T-SQL"]
+    DAX["Semantic model<br/>Poisson and CUSUM again in DAX"]
+    KEEP["Kept equal by 27 tests,<br/>a live job and a measure"]
+    GATE{"Freshness gate<br/>watermarks over 10 tables,<br/>circuit breaker"}
+  end
+  subgraph DECIDED["Decided: one computation in Gold"]
+    PLAN[("Versioned PMS plan<br/>method, threshold, window")]
+    GOLD[("Gold metric tables<br/>materialized, data-state stamp")]
+    MCP["Data MCP proof of concept<br/>stage 1: the worker calls it"]
+    WORKER["Case worker<br/>snapshot with Delta version and hash"]
+    SEM["Semantic model<br/>Direct Lake on OneLake,<br/>sums and display only"]
+    OUT["Reports, PSUR tables,<br/>Data Agent of the business units"]
+    ORACLE["stats.py<br/>test oracle in CI"]
+    VER["Medical verifier<br/>no metrics"]
+  end
+  VIEWS --> DAX
+  PY --- KEEP
+  VIEWS --- KEEP
+  DAX --- KEEP
+  GATE -->|"mirror current"| VIEWS
+  GATE -->|"stale or down"| PY
+  PLAN --> GOLD
+  GOLD -->|"SQL analytics endpoint"| WORKER
+  GOLD --> MCP --> WORKER
+  GOLD -->|"shortcut"| SEM --> OUT
+  ORACLE -.->|"same results under one rounding rule"| GOLD
+  VER -.-x|"no access"| GOLD
+  TODAY ==>|"pilot change plan,<br/>after publication"| DECIDED

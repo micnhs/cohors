@@ -1,11 +1,11 @@
 # Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
 name: pms-regulatory-reporting-psur
 backend_name: regulatory_reporting_psur
-version: 1.1.0
+version: 1.2.0
 model: ${AGENT_MODEL_REPORTING_PSUR:-gpt-6.1-sol}
 reasoning_effort: ${AGENT_REASONING_REPORTING_PSUR:-high}
 description: >-
-  PSUR-Schlussfolgerung (Art. 86 MDR: Nutzen-Risiko, Ergebnisse/Schlussfolgerungen der PMS-Daten) - gleiche Instruktionen wie pms-regulatory-reporting, eigenes Reasoning-Modell.
+  PSUR conclusion (Art. 86 MDR: benefit-risk, results/conclusions of the PMS data) - same instructions as pms-regulatory-reporting, separate reasoning model.
 instructions_file: ../prompts/regulatory_reporting.md
 response_format: json_object
 tools:

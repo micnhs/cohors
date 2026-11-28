@@ -10,7 +10,7 @@ import { fmtDiffValue } from '../labels';
 import { changeFieldLabel } from '../review';
 import { DissentResolutionField, ServerMessageText, sphtConflict } from '../components/Eval2Panels';
 
-// Eval2/MDR – Backend-Vertrag v1 (docs/API_Vertrag_Eval2_MDR87.md); UI-Pflichtaktionen gegen den Mock.
+// Eval2/MDR – Backend-Vertrag v1 (docs/api-contract-eval2-mdr87.md); UI-Pflichtaktionen gegen den Mock.
 
 async function as<T>(user: string, fn: () => Promise<T>) {
   setCurrentDemoUser(user);

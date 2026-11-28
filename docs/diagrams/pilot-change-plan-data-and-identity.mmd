@@ -1,0 +1,41 @@
+flowchart TD
+  SOR[("System of record<br/>Azure SQL with ledger tables")]
+  SAT[/"PLM, ERP, QMS, LIMS<br/>target state"/]
+  CON["Data contract<br/>entities, keys, metrics, trust tiers"]
+  GOLD[("Gold in OneLake<br/>materialized tables with data-state stamp")]
+  SEM["Semantic model<br/>Direct Lake on OneLake,<br/>sums and display only"]
+  OUT[/"Reports, PSUR tables,<br/>Data Agent of the business units"/]
+  WORKER["Case worker<br/>stamp check, Prompt Shields by tier,<br/>snapshot with Delta version and SHA-256"]
+  MCP["Data MCP proof of concept<br/>four read tools, budget, audit"]
+  DEC(["Decision-track agents<br/>intake, medical, reporting, literature"])
+  VER(["Medical verifier<br/>blinded"])
+  INV(["Correlation, risk and<br/>PSUR reporting agents"])
+  PEOPLE{{"Medical, RA and PRRC<br/>decide"}}
+
+  SOR -->|"mirroring, materialization"| GOLD
+  SAT -.->|"replication, target state"| GOLD
+  CON -->|"defines"| GOLD
+  GOLD -->|"SQL analytics endpoint,<br/>user identity mode"| WORKER
+  GOLD -->|"shortcut"| SEM
+  SEM --> OUT
+  WORKER -->|"precomputed context"| DEC
+  WORKER -->|"precomputed context"| INV
+  WORKER -->|"case input,<br/>no OneLake context"| VER
+  INV -->|"function tool request"| WORKER
+  WORKER -->|"stage 1"| MCP
+  MCP -->|"one managed identity per role"| GOLD
+  INV -.->|"stage 2: agent identity,<br/>target path, not released (O88)"| MCP
+  VER -.-x|"no access"| GOLD
+  WORKER -->|"proposals, snapshots,<br/>adopted evidence"| SOR
+  PEOPLE -->|"decide through the case API"| SOR
+
+  classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#0b1f4d
+  classDef core fill:#e5e7eb,stroke:#374151,color:#111827
+  classDef human fill:#fde68a,stroke:#b45309,color:#422006
+  classDef ext fill:#ffffff,stroke:#6b7280,color:#111827,stroke-dasharray:4 3
+  classDef ledger fill:#dcfce7,stroke:#15803d,color:#052e16
+  class DEC,VER,INV agent
+  class CON,SEM,WORKER,MCP,GOLD core
+  class PEOPLE human
+  class SAT,OUT ext
+  class SOR ledger

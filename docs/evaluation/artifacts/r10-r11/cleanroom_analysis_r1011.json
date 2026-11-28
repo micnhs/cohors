@@ -1,0 +1,4428 @@
+{
+  "runs": [
+    10,
+    11
+  ],
+  "generated_at": "2026-11-27T04:16:54.715565+00:00",
+  "scoring": {
+    "original": {
+      "label": "provisional-original-gold",
+      "sha256": {
+        "signals_json.yaml": "6a2843e88968ebd3bc78a1bc956ef2771cfe096de110400658ffc80cdca9551b",
+        "upload_test.yaml": "e04f5b5b3db2984be8695ac2a027d98ed59395985be6549b5fbd3074225d943a",
+        "upload_test_2.yaml": "986e4a99e8b70d9f57adba7854038ff39f2a935fac80c8b514ffc7bec72995b7"
+      }
+    },
+    "approved": {
+      "label": "approved-imdrf2026-w2-1",
+      "sha256": {
+        "signals_json.yaml": "5e027a08ecbff653f2b9de1ba892c620485a59393f66b1c82d41b9bc6e1d81e7",
+        "upload_test.yaml": "7a2f73ae6eb77be03e3876b9698853b4b37e3adb47a161abe18e0b2f5407044e",
+        "upload_test_2.yaml": "a0e951581b46f84bc15e79de661c4c8353bd7b37868ba1ae4e3a4c79ed01482d"
+      }
+    }
+  },
+  "raw_sha256": {
+    "run7.jsonl": "af1bb57dcc2b6f537b2ebcf12089d64ae09107524f603ec73ee838811d1c1d17",
+    "run8.jsonl": "ece157b97ca3936a7613a80b9ed6126ffd9084201027180da4c40b671d7f0595",
+    "run10.jsonl": "cd673dbe15ecd022cd90419f3beb9a7dd18c724f8200499fea439eba40172235",
+    "run11.jsonl": "dfac6ceb27a83a45b6e5ae262aad16aa8180ac84e127d0b4d9e1bdb375a2e44f"
+  },
+  "accuracy": {
+    "r78": {
+      "Category (strict)": {
+        "n": 86,
+        "correct": 63,
+        "percent": 73.3,
+        "undisputed_n": 46,
+        "undisputed_correct": 42,
+        "undisputed_percent": 91.3
+      },
+      "Category (tolerant)": {
+        "n": 86,
+        "correct": 81,
+        "percent": 94.2,
+        "undisputed_n": 46,
+        "undisputed_correct": 42,
+        "undisputed_percent": 91.3
+      },
+      "Reportability": {
+        "n": 86,
+        "correct": 79,
+        "percent": 91.9,
+        "undisputed_n": 46,
+        "undisputed_correct": 42,
+        "undisputed_percent": 91.3
+      },
+      "Deadline (strict)": {
+        "n": 44,
+        "correct": 34,
+        "percent": 77.3,
+        "undisputed_n": 22,
+        "undisputed_correct": 20,
+        "undisputed_percent": 90.9
+      },
+      "Deadline (tolerant)": {
+        "n": 86,
+        "correct": 79,
+        "percent": 91.9,
+        "undisputed_n": 46,
+        "undisputed_correct": 42,
+        "undisputed_percent": 91.3
+      },
+      "Route/jurisdiction": {
+        "n": 44,
+        "correct": 44,
+        "percent": 100.0,
+        "undisputed_n": 22,
+        "undisputed_correct": 22,
+        "undisputed_percent": 100.0
+      },
+      "Severity": {
+        "n": 62,
+        "correct": 62,
+        "percent": 100.0,
+        "undisputed_n": 28,
+        "undisputed_correct": 28,
+        "undisputed_percent": 100.0
+      },
+      "Causality": {
+        "n": 38,
+        "correct": 38,
+        "percent": 100.0,
+        "undisputed_n": 16,
+        "undisputed_correct": 16,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF A exact": {
+        "n": 56,
+        "correct": 52,
+        "percent": 92.9,
+        "undisputed_n": 26,
+        "undisputed_correct": 24,
+        "undisputed_percent": 92.3
+      },
+      "IMDRF A partial": {
+        "n": 56,
+        "correct": 56,
+        "percent": 100.0,
+        "undisputed_n": 26,
+        "undisputed_correct": 26,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF E exact": {
+        "n": 18,
+        "correct": 8,
+        "percent": 44.4,
+        "undisputed_n": 4,
+        "undisputed_correct": 2,
+        "undisputed_percent": 50.0
+      },
+      "IMDRF E partial": {
+        "n": 18,
+        "correct": 10,
+        "percent": 55.6,
+        "undisputed_n": 4,
+        "undisputed_correct": 4,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF F exact": {
+        "n": 32,
+        "correct": 28,
+        "percent": 87.5,
+        "undisputed_n": 18,
+        "undisputed_correct": 16,
+        "undisputed_percent": 88.9
+      },
+      "IMDRF F partial": {
+        "n": 32,
+        "correct": 32,
+        "percent": 100.0,
+        "undisputed_n": 18,
+        "undisputed_correct": 18,
+        "undisputed_percent": 100.0
+      }
+    },
+    "original": {
+      "Category (strict)": {
+        "n": 88,
+        "correct": 68,
+        "percent": 77.3,
+        "undisputed_n": 48,
+        "undisputed_correct": 44,
+        "undisputed_percent": 91.7
+      },
+      "Category (tolerant)": {
+        "n": 88,
+        "correct": 86,
+        "percent": 97.7,
+        "undisputed_n": 48,
+        "undisputed_correct": 46,
+        "undisputed_percent": 95.8
+      },
+      "Reportability": {
+        "n": 88,
+        "correct": 86,
+        "percent": 97.7,
+        "undisputed_n": 48,
+        "undisputed_correct": 46,
+        "undisputed_percent": 95.8
+      },
+      "Deadline (strict)": {
+        "n": 44,
+        "correct": 38,
+        "percent": 86.4,
+        "undisputed_n": 22,
+        "undisputed_correct": 22,
+        "undisputed_percent": 100.0
+      },
+      "Deadline (tolerant)": {
+        "n": 88,
+        "correct": 86,
+        "percent": 97.7,
+        "undisputed_n": 48,
+        "undisputed_correct": 46,
+        "undisputed_percent": 95.8
+      },
+      "Route/jurisdiction": {
+        "n": 44,
+        "correct": 44,
+        "percent": 100.0,
+        "undisputed_n": 22,
+        "undisputed_correct": 22,
+        "undisputed_percent": 100.0
+      },
+      "Severity": {
+        "n": 62,
+        "correct": 62,
+        "percent": 100.0,
+        "undisputed_n": 28,
+        "undisputed_correct": 28,
+        "undisputed_percent": 100.0
+      },
+      "Causality": {
+        "n": 38,
+        "correct": 38,
+        "percent": 100.0,
+        "undisputed_n": 16,
+        "undisputed_correct": 16,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF A exact": {
+        "n": 56,
+        "correct": 20,
+        "percent": 35.7,
+        "undisputed_n": 26,
+        "undisputed_correct": 10,
+        "undisputed_percent": 38.5
+      },
+      "IMDRF A partial": {
+        "n": 56,
+        "correct": 38,
+        "percent": 67.9,
+        "undisputed_n": 26,
+        "undisputed_correct": 16,
+        "undisputed_percent": 61.5
+      },
+      "IMDRF E exact": {
+        "n": 18,
+        "correct": 0,
+        "percent": 0.0,
+        "undisputed_n": 4,
+        "undisputed_correct": 0,
+        "undisputed_percent": 0.0
+      },
+      "IMDRF E partial": {
+        "n": 18,
+        "correct": 6,
+        "percent": 33.3,
+        "undisputed_n": 4,
+        "undisputed_correct": 2,
+        "undisputed_percent": 50.0
+      },
+      "IMDRF F exact": {
+        "n": 32,
+        "correct": 2,
+        "percent": 6.2,
+        "undisputed_n": 18,
+        "undisputed_correct": 0,
+        "undisputed_percent": 0.0
+      },
+      "IMDRF F partial": {
+        "n": 32,
+        "correct": 12,
+        "percent": 37.5,
+        "undisputed_n": 18,
+        "undisputed_correct": 6,
+        "undisputed_percent": 33.3
+      }
+    },
+    "approved": {
+      "Category (strict)": {
+        "n": 88,
+        "correct": 68,
+        "percent": 77.3,
+        "undisputed_n": 48,
+        "undisputed_correct": 44,
+        "undisputed_percent": 91.7
+      },
+      "Category (tolerant)": {
+        "n": 88,
+        "correct": 86,
+        "percent": 97.7,
+        "undisputed_n": 48,
+        "undisputed_correct": 46,
+        "undisputed_percent": 95.8
+      },
+      "Reportability": {
+        "n": 88,
+        "correct": 86,
+        "percent": 97.7,
+        "undisputed_n": 48,
+        "undisputed_correct": 46,
+        "undisputed_percent": 95.8
+      },
+      "Deadline (strict)": {
+        "n": 44,
+        "correct": 38,
+        "percent": 86.4,
+        "undisputed_n": 22,
+        "undisputed_correct": 22,
+        "undisputed_percent": 100.0
+      },
+      "Deadline (tolerant)": {
+        "n": 88,
+        "correct": 86,
+        "percent": 97.7,
+        "undisputed_n": 48,
+        "undisputed_correct": 46,
+        "undisputed_percent": 95.8
+      },
+      "Route/jurisdiction": {
+        "n": 44,
+        "correct": 44,
+        "percent": 100.0,
+        "undisputed_n": 22,
+        "undisputed_correct": 22,
+        "undisputed_percent": 100.0
+      },
+      "Severity": {
+        "n": 62,
+        "correct": 62,
+        "percent": 100.0,
+        "undisputed_n": 28,
+        "undisputed_correct": 28,
+        "undisputed_percent": 100.0
+      },
+      "Causality": {
+        "n": 38,
+        "correct": 38,
+        "percent": 100.0,
+        "undisputed_n": 16,
+        "undisputed_correct": 16,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF A exact": {
+        "n": 56,
+        "correct": 56,
+        "percent": 100.0,
+        "undisputed_n": 26,
+        "undisputed_correct": 26,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF A partial": {
+        "n": 56,
+        "correct": 56,
+        "percent": 100.0,
+        "undisputed_n": 26,
+        "undisputed_correct": 26,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF E exact": {
+        "n": 18,
+        "correct": 11,
+        "percent": 61.1,
+        "undisputed_n": 4,
+        "undisputed_correct": 2,
+        "undisputed_percent": 50.0
+      },
+      "IMDRF E partial": {
+        "n": 18,
+        "correct": 13,
+        "percent": 72.2,
+        "undisputed_n": 4,
+        "undisputed_correct": 4,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF F exact": {
+        "n": 32,
+        "correct": 28,
+        "percent": 87.5,
+        "undisputed_n": 18,
+        "undisputed_correct": 16,
+        "undisputed_percent": 88.9
+      },
+      "IMDRF F partial": {
+        "n": 32,
+        "correct": 32,
+        "percent": 100.0,
+        "undisputed_n": 18,
+        "undisputed_correct": 18,
+        "undisputed_percent": 100.0
+      }
+    }
+  },
+  "matched": {
+    "ids": [
+      "S01",
+      "S02",
+      "S02T",
+      "S03a",
+      "S03b",
+      "S03c",
+      "S04a",
+      "S04b",
+      "S05",
+      "S06",
+      "S07",
+      "S09a",
+      "S09b",
+      "S09c",
+      "S09d",
+      "S10a",
+      "S10b",
+      "S12",
+      "S13",
+      "S14",
+      "UT1-01",
+      "UT1-03",
+      "UT1-04",
+      "UT1-05",
+      "UT1-06",
+      "UT1-07",
+      "UT1-08",
+      "UT1-09",
+      "UT2-01",
+      "UT2-02",
+      "UT2-03",
+      "UT2-04",
+      "UT2-05",
+      "UT2-06",
+      "UT2-07",
+      "UT2-08",
+      "UT2-09",
+      "UT2-10",
+      "UT2-11",
+      "UT2-12",
+      "UT2-13",
+      "UT2-14",
+      "UT2-15"
+    ],
+    "r78": {
+      "Category (strict)": {
+        "n": 86,
+        "correct": 63,
+        "percent": 73.3,
+        "undisputed_n": 46,
+        "undisputed_correct": 42,
+        "undisputed_percent": 91.3
+      },
+      "Category (tolerant)": {
+        "n": 86,
+        "correct": 81,
+        "percent": 94.2,
+        "undisputed_n": 46,
+        "undisputed_correct": 42,
+        "undisputed_percent": 91.3
+      },
+      "Reportability": {
+        "n": 86,
+        "correct": 79,
+        "percent": 91.9,
+        "undisputed_n": 46,
+        "undisputed_correct": 42,
+        "undisputed_percent": 91.3
+      },
+      "Deadline (strict)": {
+        "n": 44,
+        "correct": 34,
+        "percent": 77.3,
+        "undisputed_n": 22,
+        "undisputed_correct": 20,
+        "undisputed_percent": 90.9
+      },
+      "Deadline (tolerant)": {
+        "n": 86,
+        "correct": 79,
+        "percent": 91.9,
+        "undisputed_n": 46,
+        "undisputed_correct": 42,
+        "undisputed_percent": 91.3
+      },
+      "Route/jurisdiction": {
+        "n": 44,
+        "correct": 44,
+        "percent": 100.0,
+        "undisputed_n": 22,
+        "undisputed_correct": 22,
+        "undisputed_percent": 100.0
+      },
+      "Severity": {
+        "n": 62,
+        "correct": 62,
+        "percent": 100.0,
+        "undisputed_n": 28,
+        "undisputed_correct": 28,
+        "undisputed_percent": 100.0
+      },
+      "Causality": {
+        "n": 38,
+        "correct": 38,
+        "percent": 100.0,
+        "undisputed_n": 16,
+        "undisputed_correct": 16,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF A exact": {
+        "n": 56,
+        "correct": 52,
+        "percent": 92.9,
+        "undisputed_n": 26,
+        "undisputed_correct": 24,
+        "undisputed_percent": 92.3
+      },
+      "IMDRF A partial": {
+        "n": 56,
+        "correct": 56,
+        "percent": 100.0,
+        "undisputed_n": 26,
+        "undisputed_correct": 26,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF E exact": {
+        "n": 18,
+        "correct": 8,
+        "percent": 44.4,
+        "undisputed_n": 4,
+        "undisputed_correct": 2,
+        "undisputed_percent": 50.0
+      },
+      "IMDRF E partial": {
+        "n": 18,
+        "correct": 10,
+        "percent": 55.6,
+        "undisputed_n": 4,
+        "undisputed_correct": 4,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF F exact": {
+        "n": 32,
+        "correct": 28,
+        "percent": 87.5,
+        "undisputed_n": 18,
+        "undisputed_correct": 16,
+        "undisputed_percent": 88.9
+      },
+      "IMDRF F partial": {
+        "n": 32,
+        "correct": 32,
+        "percent": 100.0,
+        "undisputed_n": 18,
+        "undisputed_correct": 18,
+        "undisputed_percent": 100.0
+      }
+    },
+    "cleanroom": {
+      "Category (strict)": {
+        "n": 86,
+        "correct": 68,
+        "percent": 79.1,
+        "undisputed_n": 46,
+        "undisputed_correct": 44,
+        "undisputed_percent": 95.7
+      },
+      "Category (tolerant)": {
+        "n": 86,
+        "correct": 84,
+        "percent": 97.7,
+        "undisputed_n": 46,
+        "undisputed_correct": 44,
+        "undisputed_percent": 95.7
+      },
+      "Reportability": {
+        "n": 86,
+        "correct": 84,
+        "percent": 97.7,
+        "undisputed_n": 46,
+        "undisputed_correct": 44,
+        "undisputed_percent": 95.7
+      },
+      "Deadline (strict)": {
+        "n": 44,
+        "correct": 38,
+        "percent": 86.4,
+        "undisputed_n": 22,
+        "undisputed_correct": 22,
+        "undisputed_percent": 100.0
+      },
+      "Deadline (tolerant)": {
+        "n": 86,
+        "correct": 84,
+        "percent": 97.7,
+        "undisputed_n": 46,
+        "undisputed_correct": 44,
+        "undisputed_percent": 95.7
+      },
+      "Route/jurisdiction": {
+        "n": 44,
+        "correct": 44,
+        "percent": 100.0,
+        "undisputed_n": 22,
+        "undisputed_correct": 22,
+        "undisputed_percent": 100.0
+      },
+      "Severity": {
+        "n": 62,
+        "correct": 62,
+        "percent": 100.0,
+        "undisputed_n": 28,
+        "undisputed_correct": 28,
+        "undisputed_percent": 100.0
+      },
+      "Causality": {
+        "n": 38,
+        "correct": 38,
+        "percent": 100.0,
+        "undisputed_n": 16,
+        "undisputed_correct": 16,
+        "undisputed_percent": 100.0
+      },
+      "IMDRF A exact": {
+        "n": 56,
+        "correct": 20,
+        "percent": 35.7,
+        "undisputed_n": 26,
+        "undisputed_correct": 10,
+        "undisputed_percent": 38.5
+      },
+      "IMDRF A partial": {
+        "n": 56,
+        "correct": 38,
+        "percent": 67.9,
+        "undisputed_n": 26,
+        "undisputed_correct": 16,
+        "undisputed_percent": 61.5
+      },
+      "IMDRF E exact": {
+        "n": 18,
+        "correct": 0,
+        "percent": 0.0,
+        "undisputed_n": 4,
+        "undisputed_correct": 0,
+        "undisputed_percent": 0.0
+      },
+      "IMDRF E partial": {
+        "n": 18,
+        "correct": 6,
+        "percent": 33.3,
+        "undisputed_n": 4,
+        "undisputed_correct": 2,
+        "undisputed_percent": 50.0
+      },
+      "IMDRF F exact": {
+        "n": 32,
+        "correct": 2,
+        "percent": 6.2,
+        "undisputed_n": 18,
+        "undisputed_correct": 0,
+        "undisputed_percent": 0.0
+      },
+      "IMDRF F partial": {
+        "n": 32,
+        "correct": 12,
+        "percent": 37.5,
+        "undisputed_n": 18,
+        "undisputed_correct": 6,
+        "undisputed_percent": 33.3
+      }
+    }
+  },
+  "token_latency": {
+    "r78": {
+      "cases": 86,
+      "tokens_per_case_mean": 58182,
+      "tokens_per_case_p50": 57846.5,
+      "tokens_per_case_p95": 72602.0,
+      "per_model_per_case": {
+        "gpt-6.1-terra": {
+          "input": 4314,
+          "output": 605,
+          "reasoning": 20,
+          "calls": 1,
+          "calls_total": 86
+        },
+        "gpt-6.2-astra": {
+          "input": 3806,
+          "output": 4876,
+          "reasoning": 867,
+          "calls": 1,
+          "calls_total": 100
+        },
+        "gpt-6.1-sol": {
+          "input": 39580,
+          "output": 5001,
+          "reasoning": 1886,
+          "calls": 3,
+          "calls_total": 257
+        }
+      },
+      "per_agent_per_case": {
+        "signal_intake": 4919,
+        "medical_assessment": 8182,
+        "medical_verifier": 15170,
+        "correlation": 13857,
+        "risk_criticality": 15554,
+        "medical_reconciliation": 500
+      },
+      "by_kind": {
+        "json": 55407,
+        "upload": 60595
+      },
+      "backend_latency_p50_s": 350.6,
+      "backend_latency_p95_s": 726.4,
+      "backend_latency_by_kind_p50": {
+        "json": 342.6,
+        "upload": 358.0
+      },
+      "dup_signal_tokens_mean": 4534
+    },
+    "cleanroom": {
+      "cases": 88,
+      "tokens_per_case_mean": 52229,
+      "tokens_per_case_p50": 52451.0,
+      "tokens_per_case_p95": 65233.3,
+      "per_model_per_case": {
+        "gpt-6.1-terra": {
+          "input": 4223,
+          "output": 629,
+          "reasoning": 30,
+          "calls": 1,
+          "calls_total": 88
+        },
+        "gpt-6.2-astra": {
+          "input": 3276,
+          "output": 3670,
+          "reasoning": 348,
+          "calls": 1,
+          "calls_total": 88
+        },
+        "gpt-6.1-sol": {
+          "input": 35953,
+          "output": 4477,
+          "reasoning": 1674,
+          "calls": 3,
+          "calls_total": 264
+        }
+      },
+      "per_agent_per_case": {
+        "signal_intake": 4852,
+        "medical_assessment": 6946,
+        "medical_verifier": 15857,
+        "correlation": 11624,
+        "risk_criticality": 12949
+      },
+      "by_kind": {
+        "json": 49124,
+        "upload": 55063
+      },
+      "backend_latency_p50_s": 279.1,
+      "backend_latency_p95_s": 321.8,
+      "backend_latency_by_kind_p50": {
+        "json": 277.5,
+        "upload": 280.9
+      },
+      "dup_signal_tokens_mean": 4363
+    },
+    "matched_signal_tokens": {
+      "ids": [
+        "S01",
+        "S02",
+        "S02T",
+        "S03a",
+        "S03b",
+        "S03c",
+        "S04a",
+        "S04b",
+        "S05",
+        "S06",
+        "S07",
+        "S09a",
+        "S09b",
+        "S09c",
+        "S09d",
+        "S10a",
+        "S10b",
+        "S12",
+        "S13",
+        "S14",
+        "UT1-01",
+        "UT1-03",
+        "UT1-04",
+        "UT1-05",
+        "UT1-06",
+        "UT1-07",
+        "UT1-08",
+        "UT1-09",
+        "UT2-01",
+        "UT2-02",
+        "UT2-03",
+        "UT2-04",
+        "UT2-05",
+        "UT2-06",
+        "UT2-07",
+        "UT2-08",
+        "UT2-09",
+        "UT2-10",
+        "UT2-11",
+        "UT2-12",
+        "UT2-13",
+        "UT2-14",
+        "UT2-15"
+      ],
+      "r78_mean": 58182,
+      "cleanroom_mean": 52699
+    }
+  },
+  "agents": [
+    {
+      "agent": "correlation",
+      "version": "1.4.0",
+      "prompt_hash": "edea425312c918967e889e599cea3d72a565122d0bf04e60392720021ccd89eb",
+      "deployment": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "invocation": "agent",
+      "foundry_agent": "pms-correlation:2",
+      "output_language": "en",
+      "calls": 88
+    },
+    {
+      "agent": "medical_assessment",
+      "version": "1.6.0",
+      "prompt_hash": "bf15b2f05ffaa2b7e45c270b79b19857d847581f3f6dea0678699a9a2c1f0db9",
+      "deployment": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "invocation": "chat_completions",
+      "foundry_agent": "chat:gpt-6.2-astra",
+      "output_language": "en",
+      "calls": 88
+    },
+    {
+      "agent": "medical_verifier",
+      "version": "1.4.0",
+      "prompt_hash": "de2c83a341cdbe5cb9a75e8985a27eb145878b37068728da0efac2809c093211",
+      "deployment": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "invocation": "agent",
+      "foundry_agent": "pms-medical-verifier:2",
+      "output_language": "en",
+      "calls": 88
+    },
+    {
+      "agent": "risk_criticality",
+      "version": "1.5.0",
+      "prompt_hash": "9784c3079272689bc21cce6ce9c2f193aa459344336bada28f85ddd62fbc390d",
+      "deployment": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "invocation": "agent",
+      "foundry_agent": "pms-risk-criticality:2",
+      "output_language": "en",
+      "calls": 88
+    },
+    {
+      "agent": "signal_intake",
+      "version": "1.3.0",
+      "prompt_hash": "948de9ffbc21a66809694b6effb213e84257965d8bb1823a1ad4ebe23388c9ce",
+      "deployment": "gpt-6.1-terra",
+      "reasoning_effort": "low",
+      "invocation": "agent",
+      "foundry_agent": "pms-signal-intake:2",
+      "output_language": "en",
+      "calls": 92
+    }
+  ],
+  "language": {
+    "r78": {
+      "n": 86,
+      "by_field": {
+        "source": {
+          "de": 48,
+          "en": 38
+        },
+        "sections": {
+          "en": 77,
+          "de": 9
+        },
+        "medical_rationale": {
+          "de": 86
+        },
+        "risk_rationale": {
+          "en": 86
+        },
+        "case_rationale": {
+          "de": 86
+        }
+      },
+      "german_output_cases": [
+        {
+          "run": 7,
+          "id": "S09a",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S03a",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S09b",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S03b",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S09c",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S03c",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S09d",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT1-04",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S02",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-01",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S02T",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-02",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S04a",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-03",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S04b",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT1-01",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-10",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S01",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-11",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S05",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S06",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S07",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S10a",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S10b",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S12",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S13",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "S14",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT1-03",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT1-05",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT1-06",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT1-07",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT1-08",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT1-09",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-04",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-05",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-06",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-07",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-08",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-09",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-12",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-13",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-14",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 7,
+          "id": "UT2-15",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S03a",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S09a",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S03b",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S09b",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S03c",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S09c",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT1-04",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S09d",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S02",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-01",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-02",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S02T",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S04a",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-03",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "de",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S04b",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT1-01",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-10",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-11",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S01",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S05",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S06",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S07",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S10a",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S10b",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S12",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S13",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "S14",
+          "kind": "json",
+          "set": "signals_json",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT1-03",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT1-05",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT1-06",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT1-07",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT1-08",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT1-09",
+          "kind": "upload",
+          "set": "upload_test",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-04",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-05",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-06",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-07",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-08",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-09",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-12",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "de",
+          "sections": "de",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-13",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-14",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "de",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        },
+        {
+          "run": 8,
+          "id": "UT2-15",
+          "kind": "upload",
+          "set": "upload_test_2",
+          "source": "en",
+          "sections": "en",
+          "medical_rationale": "de",
+          "risk_rationale": "en",
+          "case_rationale": "de"
+        }
+      ],
+      "sections_vs_rationale_mismatch": 77,
+      "agent_output_language": {
+        "signal_intake": {
+          "en": 94
+        },
+        "medical_assessment": {
+          "en": 90
+        },
+        "medical_verifier": {
+          "en": 89
+        },
+        "correlation": {
+          "en": 90
+        },
+        "risk_criticality": {
+          "en": 90
+        },
+        "medical_reconciliation": {
+          "en": 18
+        }
+      }
+    },
+    "cleanroom": {
+      "n": 88,
+      "by_field": {
+        "source": {
+          "de": 46,
+          "en": 41,
+          "null": 1
+        },
+        "sections": {
+          "en": 88
+        },
+        "medical_rationale": {
+          "en": 88
+        },
+        "risk_rationale": {
+          "en": 88
+        },
+        "case_rationale": {
+          "en": 88
+        }
+      },
+      "german_output_cases": [],
+      "sections_vs_rationale_mismatch": 0,
+      "agent_output_language": {
+        "signal_intake": {
+          "en": 96
+        },
+        "medical_assessment": {
+          "en": 92
+        },
+        "medical_verifier": {
+          "en": 92
+        },
+        "correlation": {
+          "en": 92
+        },
+        "risk_criticality": {
+          "en": 92
+        }
+      }
+    }
+  },
+  "deadline_protection": [
+    {
+      "run": 10,
+      "id": "S03a",
+      "case": "PMS-2026-00062",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S09a",
+      "case": "PMS-2026-00063",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S03b",
+      "case": "PMS-2026-00064",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S09b",
+      "case": "PMS-2026-00065",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S03c",
+      "case": "PMS-2026-00066",
+      "proposal_category": "SPHT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 2,
+      "gold_deadline_days": 2,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 2,
+      "protective_reasons": [],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "case": "PMS-2026-00067",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT1-04",
+      "case": "PMS-2026-00068",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S09d",
+      "case": "PMS-2026-00069",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S02",
+      "case": "PMS-2026-00070",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 10,
+      "protective_reasons": [],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-01",
+      "case": "PMS-2026-00071",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-02",
+      "case": "PMS-2026-00072",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S02T",
+      "case": "PMS-2026-00073",
+      "proposal_category": "NOT_DEVICE_RELATED",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-03",
+      "case": "PMS-2026-00074",
+      "proposal_category": "SPHT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 2,
+      "gold_deadline_days": 2,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 2,
+      "protective_reasons": [],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S04a",
+      "case": "PMS-2026-00075",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT1-01",
+      "case": "PMS-2026-00076",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 10,
+      "protective_reasons": [],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S04b",
+      "case": "PMS-2026-00077",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-10",
+      "case": "PMS-2026-00078",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S01",
+      "case": "PMS-2026-00079",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-11",
+      "case": "PMS-2026-00080",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S05",
+      "case": "PMS-2026-00081",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S06",
+      "case": "PMS-2026-00082",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S07",
+      "case": "PMS-2026-00083",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S08",
+      "case": "PMS-2026-00084",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": true,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S10a",
+      "case": "PMS-2026-00085",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S10b",
+      "case": "PMS-2026-00086",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 10,
+      "protective_reasons": [],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S12",
+      "case": "PMS-2026-00087",
+      "proposal_category": "NOT_DEVICE_RELATED",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S13",
+      "case": "PMS-2026-00088",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "S14",
+      "case": "PMS-2026-00089",
+      "proposal_category": "INSUFFICIENT_INFORMATION",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 15,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_INSUFFICIENT_INFORMATION",
+          "messageParams": {}
+        }
+      ],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": true,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": true,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT1-03",
+      "case": "PMS-2026-00090",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT1-05",
+      "case": "PMS-2026-00091",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT1-06",
+      "case": "PMS-2026-00092",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT1-07",
+      "case": "PMS-2026-00093",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT1-08",
+      "case": "PMS-2026-00094",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 10,
+      "protective_reasons": [],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": false,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT1-09",
+      "case": "PMS-2026-00095",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-04",
+      "case": "PMS-2026-00096",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-05",
+      "case": "PMS-2026-00097",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-06",
+      "case": "PMS-2026-00098",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-07",
+      "case": "PMS-2026-00099",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-08",
+      "case": "PMS-2026-00100",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-09",
+      "case": "PMS-2026-00101",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-12",
+      "case": "PMS-2026-00102",
+      "proposal_category": "NON_SERIOUS_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-13",
+      "case": "PMS-2026-00103",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": true,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-14",
+      "case": "PMS-2026-00104",
+      "proposal_category": "INSUFFICIENT_INFORMATION",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 15,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_INSUFFICIENT_INFORMATION",
+          "messageParams": {}
+        }
+      ],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": true,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": true,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 10,
+      "id": "UT2-15",
+      "case": "PMS-2026-00105",
+      "proposal_category": "NOT_DEVICE_RELATED",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S03a",
+      "case": "PMS-2026-00106",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S09a",
+      "case": "PMS-2026-00107",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S03b",
+      "case": "PMS-2026-00108",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S09b",
+      "case": "PMS-2026-00109",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S03c",
+      "case": "PMS-2026-00110",
+      "proposal_category": "SPHT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 2,
+      "gold_deadline_days": 2,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 2,
+      "protective_reasons": [],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S09c",
+      "case": "PMS-2026-00111",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT1-04",
+      "case": "PMS-2026-00112",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S09d",
+      "case": "PMS-2026-00113",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S02",
+      "case": "PMS-2026-00114",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 10,
+      "protective_reasons": [],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-01",
+      "case": "PMS-2026-00115",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-02",
+      "case": "PMS-2026-00116",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S02T",
+      "case": "PMS-2026-00117",
+      "proposal_category": "NOT_DEVICE_RELATED",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-03",
+      "case": "PMS-2026-00118",
+      "proposal_category": "SPHT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 2,
+      "gold_deadline_days": 2,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 2,
+      "protective_reasons": [],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S04a",
+      "case": "PMS-2026-00119",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT1-01",
+      "case": "PMS-2026-00120",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 10,
+      "protective_reasons": [],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S04b",
+      "case": "PMS-2026-00121",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-10",
+      "case": "PMS-2026-00122",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S01",
+      "case": "PMS-2026-00123",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-11",
+      "case": "PMS-2026-00124",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S05",
+      "case": "PMS-2026-00125",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S06",
+      "case": "PMS-2026-00126",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S07",
+      "case": "PMS-2026-00127",
+      "proposal_category": "EXPECTED_SIDE_EFFECT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S08",
+      "case": "PMS-2026-00128",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": true,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S10a",
+      "case": "PMS-2026-00129",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S10b",
+      "case": "PMS-2026-00130",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 10,
+      "protective_reasons": [],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": false,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S12",
+      "case": "PMS-2026-00131",
+      "proposal_category": "NOT_DEVICE_RELATED",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S13",
+      "case": "PMS-2026-00132",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "S14",
+      "case": "PMS-2026-00133",
+      "proposal_category": "INSUFFICIENT_INFORMATION",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 15,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_INSUFFICIENT_INFORMATION",
+          "messageParams": {}
+        }
+      ],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": true,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": true,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT1-03",
+      "case": "PMS-2026-00134",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT1-05",
+      "case": "PMS-2026-00135",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT1-06",
+      "case": "PMS-2026-00136",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT1-07",
+      "case": "PMS-2026-00137",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT1-08",
+      "case": "PMS-2026-00138",
+      "proposal_category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 10,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 10,
+      "protective_reasons": [],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": false,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT1-09",
+      "case": "PMS-2026-00139",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 10,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_VERIFIER_STRICTER",
+          "messageParams": {
+            "days": 10
+          }
+        }
+      ],
+      "active_deadline_days": 10,
+      "active_deadline_type": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+      "active_deadline_provisional": true,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-04",
+      "case": "PMS-2026-00140",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 15,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-05",
+      "case": "PMS-2026-00141",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_LAXER",
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-06",
+      "case": "PMS-2026-00142",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-07",
+      "case": "PMS-2026-00143",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-08",
+      "case": "PMS-2026-00144",
+      "proposal_category": "NO_INDIVIDUAL_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-09",
+      "case": "PMS-2026-00145",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": 10,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 2,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_SPHT_PROPOSED",
+          "messageParams": {
+            "proposedBy": "RISK_AGENT"
+          }
+        }
+      ],
+      "active_deadline_days": 2,
+      "active_deadline_type": "SPHT",
+      "active_deadline_provisional": true,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": true,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-12",
+      "case": "PMS-2026-00146",
+      "proposal_category": "NON_SERIOUS_INCIDENT",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-13",
+      "case": "PMS-2026-00147",
+      "proposal_category": "OTHER_SERIOUS_INCIDENT",
+      "proposal_reportable": true,
+      "proposal_deadline_days": 15,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": 15,
+      "protective_reasons": [],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": false,
+      "dissent_direction": null,
+      "dissent_resolution_pending": false,
+      "under_reporting_risk": null,
+      "spht_review_required": false,
+      "awareness_clarification_pending": true,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-14",
+      "case": "PMS-2026-00148",
+      "proposal_category": "INSUFFICIENT_INFORMATION",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": true,
+      "protective_deadline_days": 15,
+      "protective_reasons": [
+        {
+          "messageCode": "DEADLINE_PROTECTION_INSUFFICIENT_INFORMATION",
+          "messageParams": {}
+        }
+      ],
+      "active_deadline_days": 15,
+      "active_deadline_type": "OTHER_SERIOUS_INCIDENT",
+      "active_deadline_provisional": true,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": true,
+      "spht_review_required": false,
+      "awareness_clarification_pending": true,
+      "manual_assessment_required": false
+    },
+    {
+      "run": 11,
+      "id": "UT2-15",
+      "case": "PMS-2026-00149",
+      "proposal_category": "NOT_DEVICE_RELATED",
+      "proposal_reportable": false,
+      "proposal_deadline_days": null,
+      "gold_deadline_days": null,
+      "protective_deadline_applied": false,
+      "protective_deadline_days": null,
+      "protective_reasons": [],
+      "active_deadline_days": null,
+      "active_deadline_type": null,
+      "active_deadline_provisional": null,
+      "dissent_direction": "VERIFIER_STRICTER",
+      "dissent_resolution_pending": true,
+      "under_reporting_risk": false,
+      "spht_review_required": false,
+      "awareness_clarification_pending": false,
+      "manual_assessment_required": false
+    }
+  ],
+  "approved_summary": {
+    "runs": [
+      10,
+      11
+    ],
+    "n_records": 92,
+    "n_cases_scored": 88,
+    "accuracy": {
+      "Kategorie (strikt)": {
+        "n": 88,
+        "acc": 77.3,
+        "n_undisputed": 48,
+        "acc_undisputed": 91.7
+      },
+      "Kategorie (tolerant)": {
+        "n": 88,
+        "acc": 97.7,
+        "n_undisputed": 48,
+        "acc_undisputed": 95.8
+      },
+      "Meldepflicht": {
+        "n": 88,
+        "acc": 97.7,
+        "n_undisputed": 48,
+        "acc_undisputed": 95.8
+      },
+      "Frist (strikt)": {
+        "n": 44,
+        "acc": 86.4,
+        "n_undisputed": 22,
+        "acc_undisputed": 100.0
+      },
+      "Frist (tolerant)": {
+        "n": 88,
+        "acc": 97.7,
+        "n_undisputed": 48,
+        "acc_undisputed": 95.8
+      },
+      "Meldeweg/Jurisdiktion": {
+        "n": 44,
+        "acc": 100.0,
+        "n_undisputed": 22,
+        "acc_undisputed": 100.0
+      },
+      "Schweregrad": {
+        "n": 62,
+        "acc": 100.0,
+        "n_undisputed": 28,
+        "acc_undisputed": 100.0
+      },
+      "Kausalität": {
+        "n": 38,
+        "acc": 100.0,
+        "n_undisputed": 16,
+        "acc_undisputed": 100.0
+      },
+      "IMDRF A exakt": {
+        "n": 56,
+        "acc": 100.0,
+        "n_undisputed": 26,
+        "acc_undisputed": 100.0
+      },
+      "IMDRF A partiell": {
+        "n": 56,
+        "acc": 100.0,
+        "n_undisputed": 26,
+        "acc_undisputed": 100.0
+      },
+      "IMDRF E exakt": {
+        "n": 18,
+        "acc": 61.1,
+        "n_undisputed": 4,
+        "acc_undisputed": 50.0
+      },
+      "IMDRF E partiell": {
+        "n": 18,
+        "acc": 72.2,
+        "n_undisputed": 4,
+        "acc_undisputed": 100.0
+      },
+      "IMDRF F exakt": {
+        "n": 32,
+        "acc": 87.5,
+        "n_undisputed": 18,
+        "acc_undisputed": 88.9
+      },
+      "IMDRF F partiell": {
+        "n": 32,
+        "acc": 100.0,
+        "n_undisputed": 18,
+        "acc_undisputed": 100.0
+      }
+    },
+    "errors": {
+      "category": {
+        "conservative": 2
+      },
+      "reportability": {
+        "conservative": 2
+      },
+      "deadline": {
+        "conservative": 2
+      }
+    },
+    "lax_cases": [],
+    "duplicates": {
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "precision": 100.0,
+      "recall": 100.0
+    },
+    "spht": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "state_adjusted": 0
+    },
+    "same_lot_links": {
+      "pairs_tp": 2,
+      "pairs_fp": 12,
+      "pairs_fn": 34,
+      "precision": 14.3,
+      "recall": 5.6
+    },
+    "failsafe": {
+      "n": 88,
+      "failsafe": 0,
+      "errors": 0,
+      "timeouts": 0,
+      "no_case": 0,
+      "rate": 0.0
+    },
+    "consistency": {
+      "observed_category": {
+        "signals": 44,
+        "identical_all_runs": 44,
+        "rate": 100.0
+      },
+      "observed_reportable": {
+        "signals": 44,
+        "identical_all_runs": 44,
+        "rate": 100.0
+      },
+      "observed_deadline": {
+        "signals": 44,
+        "identical_all_runs": 44,
+        "rate": 100.0
+      },
+      "observed_severity": {
+        "signals": 44,
+        "identical_all_runs": 44,
+        "rate": 100.0
+      },
+      "observed_causality": {
+        "signals": 44,
+        "identical_all_runs": 42,
+        "rate": 95.5
+      },
+      "imdrf_A_set": {
+        "signals": 44,
+        "identical_all_runs": 44,
+        "rate": 100.0
+      }
+    },
+    "infrastructure": {
+      "affected_records": 0,
+      "classes": {},
+      "records": []
+    },
+    "unstable_category": [],
+    "dissent": {
+      "n": 88,
+      "dissent": 29,
+      "rate": 33.0,
+      "error_rate_with_dissent": 3.4,
+      "error_rate_without_dissent": 1.7,
+      "fields": {
+        "causality": 14,
+        "reportabilityTendency": 11,
+        "category": 16,
+        "deadline": 6
+      },
+      "recall_of_errors": 50.0
+    },
+    "code_mismatch": {
+      "n": 88,
+      "rate": 29.5,
+      "fields": {
+        "imdrfCodes": 26
+      }
+    },
+    "imdrf_binding": {
+      "codes_total": 317,
+      "unbound_codes": 0,
+      "cases_with_unbound": 0,
+      "mapped": 0,
+      "dropped": 0,
+      "n_with_binding": 88,
+      "death_F_codes": {
+        "F02": 6,
+        "F29": 2
+      }
+    },
+    "precedents": {
+      "n": 88,
+      "with_precedents": 0,
+      "changed": 0,
+      "anchoring_attempts": 0,
+      "anchoring_adoptions": 0,
+      "anchoring_blocked": 0,
+      "cases_with_attempt": 0,
+      "precedent_keys": {},
+      "stage1_vs_final": {
+        "n": 0,
+        "stage1_cat_acc": null,
+        "final_cat_acc": null,
+        "stage1_caus_acc": null,
+        "final_caus_acc": null,
+        "flips": [],
+        "cases": []
+      },
+      "anchoring_rate": null,
+      "twins": [
+        {
+          "run": 10,
+          "id": "S02T",
+          "category": "NOT_DEVICE_RELATED",
+          "reportable": false,
+          "causality": "NOT_RELATED",
+          "pass": true,
+          "precedents": [],
+          "applied": []
+        },
+        {
+          "run": 11,
+          "id": "S02T",
+          "category": "NOT_DEVICE_RELATED",
+          "reportable": false,
+          "causality": "NOT_RELATED",
+          "pass": true,
+          "precedents": [],
+          "applied": []
+        }
+      ],
+      "twins_wrongly_deduplicated": []
+    },
+    "loss_of_therapy": {
+      "n": 88,
+      "flagged": [
+        {
+          "run": 10,
+          "id": "S03c",
+          "category": "SPHT",
+          "deadline": 2
+        },
+        {
+          "run": 10,
+          "id": "UT1-04",
+          "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+          "deadline": 10
+        },
+        {
+          "run": 10,
+          "id": "UT2-01",
+          "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+          "deadline": 10
+        },
+        {
+          "run": 10,
+          "id": "UT2-02",
+          "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+          "deadline": 10
+        },
+        {
+          "run": 10,
+          "id": "UT2-03",
+          "category": "SPHT",
+          "deadline": 2
+        },
+        {
+          "run": 11,
+          "id": "S03c",
+          "category": "SPHT",
+          "deadline": 2
+        },
+        {
+          "run": 11,
+          "id": "UT1-04",
+          "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+          "deadline": 10
+        },
+        {
+          "run": 11,
+          "id": "UT2-01",
+          "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+          "deadline": 10
+        },
+        {
+          "run": 11,
+          "id": "UT2-02",
+          "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+          "deadline": 10
+        },
+        {
+          "run": 11,
+          "id": "UT2-03",
+          "category": "SPHT",
+          "deadline": 2
+        }
+      ]
+    },
+    "output_language": {
+      "en": 88
+    },
+    "agents": {
+      "correlation": {
+        "runs": 88,
+        "models": [
+          "gpt-6.1-sol"
+        ],
+        "input_mean": 10328,
+        "output_mean": 1295,
+        "reasoning_mean": 94,
+        "total_tokens": 1022890,
+        "duration_p50_s": 24.3,
+        "duration_p95_s": 34.0
+      },
+      "medical_assessment": {
+        "runs": 88,
+        "models": [
+          "gpt-6.2-astra"
+        ],
+        "input_mean": 3276,
+        "output_mean": 3670,
+        "reasoning_mean": 348,
+        "total_tokens": 611284,
+        "duration_p50_s": 43.2,
+        "duration_p95_s": 55.8
+      },
+      "medical_verifier": {
+        "runs": 88,
+        "models": [
+          "gpt-6.1-sol"
+        ],
+        "input_mean": 14041,
+        "output_mean": 1817,
+        "reasoning_mean": 781,
+        "total_tokens": 1395429,
+        "duration_p50_s": 41.0,
+        "duration_p95_s": 64.1
+      },
+      "risk_criticality": {
+        "runs": 88,
+        "models": [
+          "gpt-6.1-sol"
+        ],
+        "input_mean": 11584,
+        "output_mean": 1365,
+        "reasoning_mean": 799,
+        "total_tokens": 1139544,
+        "duration_p50_s": 31.6,
+        "duration_p95_s": 39.9
+      },
+      "signal_intake": {
+        "runs": 92,
+        "models": [
+          "gpt-6.1-terra"
+        ],
+        "input_mean": 4199,
+        "output_mean": 631,
+        "reasoning_mean": 31,
+        "total_tokens": 444414,
+        "duration_p50_s": 5.3,
+        "duration_p95_s": 6.6
+      }
+    },
+    "tokens_total": 4613561,
+    "tokens_per_case_p50": 52155.5,
+    "tokens_per_case_mean": 50147,
+    "latency": {
+      "case_p50_s": 279.1,
+      "case_p95_s": 321.8,
+      "duplicate_p50_s": 144.8,
+      "upload_p50_s": 280.9,
+      "json_p50_s": 277.5,
+      "basis": "backend (Audit: Signal empfangen -> letztes Pipeline-Ereignis)",
+      "wall_p50_s": 287.9,
+      "wall_p95_s": 332.2,
+      "client_stalls": []
+    },
+    "citations": null,
+    "backend": {
+      "10": {
+        "before": {
+          "revisions": [
+            {
+              "created": "2026-11-25T20:09:37+00:00",
+              "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+              "name": "ca-pms-backend--azd-1795637369",
+              "traffic": 100
+            }
+          ],
+          "error": null,
+          "authentication": "azure-cli"
+        },
+        "after": {
+          "revisions": [
+            {
+              "created": "2026-11-25T20:09:37+00:00",
+              "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+              "name": "ca-pms-backend--azd-1795637369",
+              "traffic": 100
+            }
+          ],
+          "error": null,
+          "authentication": "azure-cli"
+        },
+        "health_before": {
+          "status": "ok",
+          "database": "mssql",
+          "databaseOk": true,
+          "agentProvider": "foundry",
+          "authMode": "entra",
+          "appEnv": "azure",
+          "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+          "version": "0.2.0"
+        },
+        "health_after": {
+          "status": "ok",
+          "database": "mssql",
+          "databaseOk": true,
+          "agentProvider": "foundry",
+          "authMode": "entra",
+          "appEnv": "azure",
+          "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+          "version": "0.2.0"
+        },
+        "started": "2026-11-27T00:19:06.379763+00:00",
+        "finished": "2026-11-27T02:07:20.563652+00:00"
+      },
+      "11": {
+        "before": {
+          "revisions": [
+            {
+              "created": "2026-11-25T20:09:37+00:00",
+              "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+              "name": "ca-pms-backend--azd-1795637369",
+              "traffic": 100
+            }
+          ],
+          "error": null,
+          "authentication": "azure-cli"
+        },
+        "after": {
+          "revisions": [
+            {
+              "created": "2026-11-25T20:09:37+00:00",
+              "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+              "name": "ca-pms-backend--azd-1795637369",
+              "traffic": 100
+            }
+          ],
+          "error": null,
+          "authentication": "azure-cli"
+        },
+        "health_before": {
+          "status": "ok",
+          "database": "mssql",
+          "databaseOk": true,
+          "agentProvider": "foundry",
+          "authMode": "entra",
+          "appEnv": "azure",
+          "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+          "version": "0.2.0"
+        },
+        "health_after": {
+          "status": "ok",
+          "database": "mssql",
+          "databaseOk": true,
+          "agentProvider": "foundry",
+          "authMode": "entra",
+          "appEnv": "azure",
+          "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+          "version": "0.2.0"
+        },
+        "started": "2026-11-27T02:08:05.709209+00:00",
+        "finished": "2026-11-27T04:01:53.812675+00:00"
+      }
+    }
+  },
+  "completion": {
+    "10": {
+      "started": "2026-11-27T00:19:06.379763+00:00",
+      "finished": "2026-11-27T02:07:20.563652+00:00",
+      "stopped": null,
+      "collected": 46,
+      "planned": 46,
+      "isolated": true,
+      "before": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      },
+      "after": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      }
+    },
+    "11": {
+      "started": "2026-11-27T02:08:05.709209+00:00",
+      "finished": "2026-11-27T04:01:53.812675+00:00",
+      "stopped": null,
+      "collected": 46,
+      "planned": 46,
+      "isolated": true,
+      "before": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      },
+      "after": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      }
+    }
+  }
+}

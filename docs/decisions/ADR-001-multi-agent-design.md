@@ -32,14 +32,14 @@ corrective action (FSCA) report, a trend report or a periodic safety update repo
 
 These steps differ in their inputs, their tools, the data they may see and the depth of reasoning they need. The
 architecture concept defines the agent roles and lets intake and correlation act automatically, while the medical and
-risk agents only propose ([Architekturkonzept](../Architekturkonzept_PMS_Pilot.md) (German), §4 and principle A8).
+risk agents only propose ([Architecture concept](../architecture-concept-pms-pilot.md), §4 and principle A8).
 
 ## Decision drivers
 
 | ID | Driver | Origin |
 |---|---|---|
 | D1 | Every analysis step is attributable and reproducible in the record: which agent, model, reasoning effort and prompt version produced which proposal | MDR Art. 83(2); ISO 13485 §4.2.5 (records are controlled and retrievable) |
-| D2 | Each step sees only the data and tools it needs; an independent second opinion stays independent | Principle A8 and §4 of the architecture concept (German); API contract §2 (German) |
+| D2 | Each step sees only the data and tools it needs; an independent second opinion stays independent | Principle A8 and §4 of the architecture concept; API contract §2 |
 | D3 | A change to one step can be evaluated and released without revalidating the whole chain | ISO 13485 §4.1.6 (validation of software used in the QMS), §7.3.9 (control of design changes) |
 | D4 | Free-text narratives, literature and documents are read and coded, not only structured fields | MDR Art. 83(2), 87; MDCG 2023-3 rev.2 (causality and severity concepts) |
 | D5 | Reasoning depth, latency and cost fit the step | Operating cost, see the [cost model](../implementation/cost-model.md) |
@@ -134,7 +134,7 @@ Defaults come from `backend/app/agents/profiles.py` and can be changed per agent
 | What it shows | Kind | Where | Date |
 |---|---|---|---|
 | Ten agent definitions with instructions and evaluation data | Document | `foundry/agents/`, `foundry/scripts/evals.py` | 2026-11-19 |
-| Task, process step, model and reasoning effort, data sources and recipient per agent; the backend calls each agent on its own and checks its result; agents never talk to each other; numbers and deadlines come from code, not from a model | Design document | [Agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md) (German), sections 1.1 and 1.2 | 2026-11-23 |
+| Task, process step, model and reasoning effort, data sources and recipient per agent; the backend calls each agent on its own and checks its result; agents never talk to each other; numbers and deadlines come from code, not from a model | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), sections 1.1 and 1.2 | 2026-11-23 |
 | Fixed order of the steps, fail-safe on any failed agent | Code | `backend/app/services/pipeline.py` (`assess_case`, `activate_failsafe`) | 2026-11-19; fail-safe 2026-11-20 |
 | Model and reasoning effort per agent, overridable by configuration | Test | `backend/tests/test_models_consensus.py::test_profiles_defaults_and_env_override` | 2026-11-20 |
 | Tool allowlist per agent enforced for hosted and local calls | Test (mock agents) | `backend/tests/test_agent_isolation.py` (7 tests, e.g. `test_foundry_invoke_refuses_tool_outside_allowlist`) | 2026-11-23 |
@@ -170,4 +170,4 @@ Defaults come from `backend/app/agents/profiles.py` and can be changed per agent
   [ADR-010: Model selection and evaluation gate](ADR-010-model-selection-and-eval-gate.md)
 - [Agent orchestration](../architecture/agent-orchestration.md)
 - [Test results](../evaluation/test-results.md)
-- [Architekturkonzept PMS-Pilot](../Architekturkonzept_PMS_Pilot.md) (German), §4
+- [Architecture concept of the PMS pilot](../architecture-concept-pms-pilot.md), §4

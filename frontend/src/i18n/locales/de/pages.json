@@ -14,7 +14,7 @@
   },
   "dashboard": {
     "welcomeTitle": "Willkommen bei Cohors",
-    "welcomeText": "PMS-Pilot für Klasse-III-Implantate – Signale, Vigilanzfälle, Fristen und Berichte an einem Ort.",
+    "welcomeText": "PMS-Prototyp für Klasse-III-Implantate – Signale, Vigilanzfälle, Fristen und Berichte an einem Ort.",
     "title": "Dashboard",
     "subtitle": "Überblick über Vigilanzfälle, Fristen und Übermittlungen (EU MDR 2017/745, UK MDR 2002)",
     "kpiOpenCases": "Offene Fälle",

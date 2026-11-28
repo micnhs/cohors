@@ -1,0 +1,938 @@
+{
+  "raw_sha256": {
+    "run10.jsonl": "cd673dbe15ecd022cd90419f3beb9a7dd18c724f8200499fea439eba40172235",
+    "run11.jsonl": "dfac6ceb27a83a45b6e5ae262aad16aa8180ac84e127d0b4d9e1bdb375a2e44f"
+  },
+  "method": "Offline supplement only. No new API/model calls; original observations, primary scores and judge results remain unchanged.",
+  "active_deadlines": {
+    "definition": "Same gold and scoring rules; only deadlineDays is replaced by the captured nextDeadline.days.",
+    "strict": {
+      "correct": 27,
+      "n": 44
+    },
+    "tolerant": {
+      "correct": 67,
+      "n": 88
+    },
+    "directions": {
+      "match": 67,
+      "conservative": 21
+    },
+    "paired_consistency": {
+      "same": 42,
+      "n": 44
+    },
+    "proposal_differences": [
+      {
+        "run": 10,
+        "id": "S03b",
+        "proposed_days": 15,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "UT1-04",
+        "proposed_days": 10,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "UT2-01",
+        "proposed_days": 10,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "UT2-02",
+        "proposed_days": 10,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "UT2-11",
+        "proposed_days": 15,
+        "active_days": 2,
+        "gold_days": 15,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "S14",
+        "proposed_days": null,
+        "active_days": 15,
+        "gold_days": null,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "UT1-05",
+        "proposed_days": 15,
+        "active_days": 2,
+        "gold_days": 15,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "UT2-08",
+        "proposed_days": null,
+        "active_days": 2,
+        "gold_days": null,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "UT2-09",
+        "proposed_days": 15,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 10,
+        "id": "UT2-14",
+        "proposed_days": null,
+        "active_days": 15,
+        "gold_days": null,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "S03b",
+        "proposed_days": 15,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "UT1-04",
+        "proposed_days": 10,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "UT2-01",
+        "proposed_days": 10,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "UT2-02",
+        "proposed_days": 10,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "UT2-11",
+        "proposed_days": 15,
+        "active_days": 2,
+        "gold_days": 15,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "S14",
+        "proposed_days": null,
+        "active_days": 15,
+        "gold_days": null,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "UT1-05",
+        "proposed_days": 15,
+        "active_days": 2,
+        "gold_days": 15,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "UT1-09",
+        "proposed_days": 15,
+        "active_days": 10,
+        "gold_days": 15,
+        "gold_tolerant_match": true,
+        "direction": null
+      },
+      {
+        "run": 11,
+        "id": "UT2-09",
+        "proposed_days": 15,
+        "active_days": 2,
+        "gold_days": 10,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      },
+      {
+        "run": 11,
+        "id": "UT2-14",
+        "proposed_days": null,
+        "active_days": 15,
+        "gold_days": null,
+        "gold_tolerant_match": false,
+        "direction": "conservative"
+      }
+    ]
+  },
+  "cluster_binding_observations": [
+    {
+      "run": 10,
+      "id": "S03b",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0533",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 3,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "S09b",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-033",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 10,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "S03c",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0533",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 4,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-033",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 10,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "UT1-04",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0533",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 4,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "S09d",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-033",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 10,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "UT2-02",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0718",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 7,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "UT2-03",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0718",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 8,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "S04b",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-015",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 4,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "UT2-11",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-033",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 6,
+      "threshold": 0.8
+    },
+    {
+      "run": 10,
+      "id": "UT1-09",
+      "reported_lot": "SDC-2025-012",
+      "bound_lot": "SDC-2025-012",
+      "matched_device": "SpinaDisc C",
+      "cluster_size": 2,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 3,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "S03b",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0533",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 3,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "S09b",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-033",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 10,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "S03c",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0533",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 4,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "S09c",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-033",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 10,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "UT1-04",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0533",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 4,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "S09d",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-033",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 10,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "UT2-02",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0718",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 7,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "UT2-03",
+      "reported_lot": "[FIXTURE_LOT_A]-2025-0718",
+      "bound_lot": null,
+      "matched_device": "Dunvoral ICD",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 8,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "S04b",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-015",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 4,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "UT2-11",
+      "reported_lot": "[FIXTURE_LOT_B]-2025-033",
+      "bound_lot": null,
+      "matched_device": "Gelvaro Pro",
+      "cluster_size": 0,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 6,
+      "threshold": 0.8
+    },
+    {
+      "run": 11,
+      "id": "UT1-09",
+      "reported_lot": "SDC-2025-012",
+      "bound_lot": "SDC-2025-012",
+      "matched_device": "SpinaDisc C",
+      "cluster_size": 2,
+      "hidden_eval_links": 0,
+      "weak_links_filtered": 3,
+      "threshold": 0.8
+    }
+  ],
+  "german_case_label_attribution": [
+    {
+      "run": 10,
+      "id": "S09a",
+      "source": "Hüftschaft-Lockerung im Verlauf (Fall 1)\n72-jährige Patientin mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+      "attribution": "USE",
+      "basis": "indications of a use-/patient-related cause (fall)",
+      "model_qualification": "Resolve the implant identity discrepancy: the narrative reports [FIXTURE_PRODUCT_B] Pro and lot [FIXTURE_LOT_B]-2025-033, whereas the UDI match identifies Gelvaro Pro without a verified lot. Product-specific technical correlations remain provisional. · The shared snapshot records zero other same-lot signals within 90 days, excluding the current signal; absent lot verification, this does not establish that the reported lot has no cluster. · Retain the precomputed USE attribution as a hypothesis for QA/Medical review, but flag its stated fall-related basis as unsupported: “Fall 1” identifies case 1 and does not document a patient fall. · No Hip/A0103 statistical breach is present in the shared snapshot. Continue surveillance; the supplied correlations do not establish a serious public health threat. · No quality findings, lot anomalies, literature or authority notices are supplied in the candidates; no corroborating link to these sources is established. · The supplied technical correlation is marked fictitious/demo-only and is not a root-cause determination."
+    },
+    {
+      "run": 10,
+      "id": "S09b",
+      "source": "Hüftschaft-Lockerung im Verlauf (Fall 2)\n68-jähriger Patient mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+      "attribution": "USE",
+      "basis": "indications of a use-/patient-related cause (fall)",
+      "model_qualification": "Verify the implant label or operative record: the narrative reports [FIXTURE_PRODUCT_B] Pro, lot [FIXTURE_LOT_B]-2025-033, whereas the UDI-DI matches Gelvaro Pro and no lot is verified. · The shared snapshot reports zero other same-lot signals within 90 days, excluding the current signal; with no verified lot, this does not establish absence of a lot-related problem. · Hip/A0103 has no statistical threshold breach in the supplied snapshot: current rate 0.6944 per 1,000 versus baseline 0.4831 per 1,000; Poisson p=0.346846. These are device-family statistics, not a verified Gelvaro Pro or lot-specific rate. · Retain the precomputed USE attribution as a hypothesis requiring QA/Medical review: its stated fall-related basis is unsupported because “Fall 2” means case 2 and the narrative documents no fall. · No quality findings, serious same-lot field reports, literature correlations or authority notices were supplied; their absence from the candidates is not evidence that none exist. · No demonstrated same-lot cluster or statistical breach supports a cluster-based SPHT concern in this snapshot; reassess after identity verification and clinical follow-up."
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "source": "Hüftschaft-Lockerung im Verlauf (Fall 3)\n75-jährige Patientin mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+      "attribution": "USE",
+      "basis": "indications of a use-/patient-related cause (fall)",
+      "model_qualification": "Verify the implant label or operative record: the narrative names [FIXTURE_PRODUCT_B] Pro and lot [FIXTURE_LOT_B]-2025-033, whereas the UDI-matched record identifies Gelvaro Pro without a verified lot. · The shared snapshot records zero other same-lot signals within 90 days, excluding the current signal; unresolved lot identity limits interpretation. The case heading does not establish a cluster or serious public health threat. · Hip/A0103 surveillance: 2026-Q4 has 4 events in 4,320 exposures, with a rate of 0.9259 per 1,000 versus the baseline rate of 0.4831; the supplied Poisson p-value is 0.158899 and breach is false. These are device-family statistics, not a verified Gelvaro Pro-specific comparison. · Review the precomputed USE hypothesis: its stated fall-related basis is unsupported by the narrative; “Fall 3” denotes a case label, not a reported fall. · No quality findings, lot anomalies, literature or authority-notice correlations were supplied; this does not establish their absence outside the supplied data."
+    },
+    {
+      "run": 10,
+      "id": "S09d",
+      "source": "Hüftschaft-Lockerung im Verlauf (Fall 4)\n63-jähriger Patient mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+      "attribution": "USE",
+      "basis": "indications of a use-/patient-related cause (fall)",
+      "model_qualification": "Verify the implant label, UDI-DI and lot: the narrative identifies [FIXTURE_PRODUCT_B] Pro, lot [FIXTURE_LOT_B]-2025-033, whereas master data identify Gelvaro Pro without a matched lot. Do not attribute the reported lot to Gelvaro Pro. · The shared snapshot reports zero other same-lot signals within 90 days, excluding the current signal; no verified same-lot cluster or cluster-based SPHT indicator is established. Missing lot identification limits interpretation. · Hip/A0103 surveillance: 2026-Q4 has 5 events with exposure 4320 and a rate of 1.1574 per 1000, versus the eight-quarter baseline rate of 0.4831 per 1000. The supplied Poisson p-value is 0.060839 at threshold 0.05, with breach=false; continue monitoring without declaring a statistical threshold breach. · Precomputed technical attribution USE is retained as a hypothesis for QA/Medical review, but its stated fall-related basis is unsupported: “Fall 4” is a case label, not evidence of a patient fall. Reassess attribution after obtaining fixation history, imaging, infection assessment and follow-up. · No quality findings, serious same-lot field reports, literature or authority notices were supplied among the candidates; absence from this input does not establish their absence elsewhere."
+    },
+    {
+      "run": 11,
+      "id": "S09a",
+      "source": "Hüftschaft-Lockerung im Verlauf (Fall 1)\n72-jährige Patientin mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+      "attribution": "USE",
+      "basis": "indications of a use-/patient-related cause (fall)",
+      "model_qualification": "Reconcile the narrative's [FIXTURE_PRODUCT_B] Pro and reported lot [FIXTURE_LOT_B]-2025-033 with the UDI-matched Gelvaro Pro using the implant label or operative record before product-specific attribution. · The shared snapshot reports zero other same-lot signals within 90 days, excluding the current signal; the lot is unverified, so this does not establish absence of recurrence in the reported lot. · Hip/A0103 shared statistics show no current statistical breach: 2026-Q4 rate 0.2315 per 1,000 versus baseline 0.5133 per 1,000; Poisson p_value 0.891107. These family-level results do not establish a product- or lot-specific trend. · The precomputed USE hypothesis requires QA/Medical review: its stated fall basis is unsupported because “Fall 1” is a case label, not a reported patient fall. · No quality findings, literature or authority notices were supplied among the candidates; their absence from this input is not evidence that none exist. · The supplied technical correlation is explicitly marked fictitious/demo-only and is not independent evidence of actual product performance."
+    },
+    {
+      "run": 11,
+      "id": "S09b",
+      "source": "Hüftschaft-Lockerung im Verlauf (Fall 2)\n68-jähriger Patient mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+      "attribution": "USE",
+      "basis": "indications of a use-/patient-related cause (fall)",
+      "model_qualification": "Reconcile the implant label or implant record: the UDI-DI identifies Gelvaro Pro, whereas the narrative reports [FIXTURE_PRODUCT_B] Pro and lot [FIXTURE_LOT_B]-2025-033. Do not assign that lot to Gelvaro Pro without verification. · The shared_statistics same-lot 90-day count is 0, with 0 serious cases; this does not establish absence of a cluster while product and lot identity remain unresolved. The label “Fall 2” alone is not cluster evidence or a basis for an SPHT conclusion. · The supplied Hip/A0103 snapshot shows no statistical breach: current rate 0.463 per 1,000 versus baseline 0.5133 per 1,000, p_value 0.649649. These device-family statistics are not a verified Gelvaro Pro-specific comparison. · Retain the precomputed USE attribution as a hypothesis requiring QA/Medical review, not a confirmed cause: its stated fall-related basis is unsupported by the narrative, where “Fall 2” denotes case numbering rather than a documented fall. · No quality findings, lot anomalies, literature correlations or authority notices were supplied; their absence from the candidates is not evidence that none exist. The supplied technical database is explicitly fictitious demonstration data."
+    },
+    {
+      "run": 11,
+      "id": "S09c",
+      "source": "Hüftschaft-Lockerung im Verlauf (Fall 3)\n75-jährige Patientin mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+      "attribution": "USE",
+      "basis": "indications of a use-/patient-related cause (fall)",
+      "model_qualification": "Verify the implant label or operative record: the hospital reports [FIXTURE_PRODUCT_B] Pro, lot [FIXTURE_LOT_B]-2025-033, whereas the master-data match identifies Gelvaro Pro with no verified lot. Product-specific technical correlations remain conditional. · The shared snapshot reports zero other same-lot signals within 90 days, excluding the current signal. With lot identity unresolved, this does not establish absence of a lot problem; no verified cluster or SPHT is evidenced. · Review the precomputed USE attribution with QA/Medical: its stated basis is a fall, but “Fall 3” means case 3 and does not document a patient fall. Retain the supplied attribution as an unsubstantiated hypothesis, not an established cause. · The shared Hip/A0103 statistics show no threshold breach: current rate 0.6944 per 1,000 versus baseline 0.5133 per 1,000; Poisson p=0.381946 at threshold 0.05. These are device-family statistics, not a confirmed Gelvaro Pro-specific trend. · No quality findings, lot anomalies, deviation references, literature correlations or authority notices were supplied; their absence from the candidates is not evidence that none exist. · The supplied technical correlation is explicitly marked fictitious demo/test data and must not be treated as verified real-world product evidence."
+    },
+    {
+      "run": 11,
+      "id": "S09d",
+      "source": "Hüftschaft-Lockerung im Verlauf (Fall 4)\n63-jähriger Patient mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.",
+      "attribution": "USE",
+      "basis": "indications of a use-/patient-related cause (fall)",
+      "model_qualification": "Reconcile the reported [FIXTURE_PRODUCT_B] Pro implant and lot [FIXTURE_LOT_B]-2025-033 with the UDI-matched Gelvaro Pro record before product-specific or lot-specific attribution. · The shared snapshot identifies no other counted same-lot signals within 90 days, excluding the current signal; missing lot linkage prevents a definitive assessment of the reported lot. · Review the precomputed USE hypothesis: its basis refers to a fall, but “Fall 4” is a case label and the narrative documents no fall or other use-related cause. · Continue trend surveillance: shared Hip/A0103 statistics show no threshold breach; they are family-level statistics, not a verified Gelvaro Pro or [FIXTURE_LOT_B]-2025-033 rate. · No quality findings, same-lot serious field reports, literature correlations or authority notices were supplied; this does not establish their absence outside the supplied data. · The supplied technical correlation is explicitly marked fictitious demo/test data and must not be treated as verified real-world product evidence."
+    }
+  ],
+  "code_set_consistency": {
+    "A": {
+      "same": 44,
+      "n": 44
+    },
+    "E": {
+      "same": 39,
+      "n": 44
+    },
+    "F": {
+      "same": 44,
+      "n": 44
+    }
+  },
+  "coding_disagreements": [
+    {
+      "run": 10,
+      "id": "S09a",
+      "imdrf": {
+        "A": [
+          "A0103"
+        ],
+        "E": [
+          "E2402"
+        ],
+        "F": [
+          "F11"
+        ]
+      },
+      "imdrf_E_exact": false,
+      "imdrf_E_partial": false,
+      "imdrf_F_exact": null,
+      "imdrf_F_partial": null
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "imdrf": {
+        "A": [
+          "A0103"
+        ],
+        "E": [
+          "E2401"
+        ],
+        "F": [
+          "F11"
+        ]
+      },
+      "imdrf_E_exact": false,
+      "imdrf_E_partial": false,
+      "imdrf_F_exact": null,
+      "imdrf_F_partial": null
+    },
+    {
+      "run": 10,
+      "id": "S09d",
+      "imdrf": {
+        "A": [
+          "A0103"
+        ],
+        "E": [
+          "E2402"
+        ],
+        "F": [
+          "F11"
+        ]
+      },
+      "imdrf_E_exact": false,
+      "imdrf_E_partial": false,
+      "imdrf_F_exact": null,
+      "imdrf_F_partial": null
+    },
+    {
+      "run": 10,
+      "id": "UT1-03",
+      "imdrf": {
+        "A": [
+          "A24"
+        ],
+        "E": [
+          "E0514"
+        ],
+        "F": [
+          "F08",
+          "F28"
+        ]
+      },
+      "imdrf_E_exact": true,
+      "imdrf_E_partial": true,
+      "imdrf_F_exact": false,
+      "imdrf_F_partial": true
+    },
+    {
+      "run": 10,
+      "id": "UT1-09",
+      "imdrf": {
+        "A": [
+          "A010402"
+        ],
+        "E": [
+          "E2402",
+          "E2330"
+        ],
+        "F": [
+          "F19",
+          "F08"
+        ]
+      },
+      "imdrf_E_exact": null,
+      "imdrf_E_partial": null,
+      "imdrf_F_exact": false,
+      "imdrf_F_partial": true
+    },
+    {
+      "run": 10,
+      "id": "UT2-12",
+      "imdrf": {
+        "A": [
+          "A26"
+        ],
+        "E": [
+          "E2330",
+          "E1615"
+        ],
+        "F": [
+          "F11"
+        ]
+      },
+      "imdrf_E_exact": false,
+      "imdrf_E_partial": true,
+      "imdrf_F_exact": null,
+      "imdrf_F_partial": null
+    },
+    {
+      "run": 11,
+      "id": "S09b",
+      "imdrf": {
+        "A": [
+          "A0103"
+        ],
+        "E": [
+          "E2402"
+        ],
+        "F": [
+          "F11"
+        ]
+      },
+      "imdrf_E_exact": false,
+      "imdrf_E_partial": false,
+      "imdrf_F_exact": null,
+      "imdrf_F_partial": null
+    },
+    {
+      "run": 11,
+      "id": "S09d",
+      "imdrf": {
+        "A": [
+          "A0103"
+        ],
+        "E": [
+          "E2402"
+        ],
+        "F": [
+          "F11"
+        ]
+      },
+      "imdrf_E_exact": false,
+      "imdrf_E_partial": false,
+      "imdrf_F_exact": null,
+      "imdrf_F_partial": null
+    },
+    {
+      "run": 11,
+      "id": "UT1-03",
+      "imdrf": {
+        "A": [
+          "A24"
+        ],
+        "E": [
+          "E0514"
+        ],
+        "F": [
+          "F08",
+          "F28"
+        ]
+      },
+      "imdrf_E_exact": true,
+      "imdrf_E_partial": true,
+      "imdrf_F_exact": false,
+      "imdrf_F_partial": true
+    },
+    {
+      "run": 11,
+      "id": "UT1-09",
+      "imdrf": {
+        "A": [
+          "A010402"
+        ],
+        "E": [
+          "E2330",
+          "E2402"
+        ],
+        "F": [
+          "F19",
+          "F08"
+        ]
+      },
+      "imdrf_E_exact": null,
+      "imdrf_E_partial": null,
+      "imdrf_F_exact": false,
+      "imdrf_F_partial": true
+    },
+    {
+      "run": 11,
+      "id": "UT2-12",
+      "imdrf": {
+        "A": [
+          "A26"
+        ],
+        "E": [
+          "E2330",
+          "E1615"
+        ],
+        "F": [
+          "F11"
+        ]
+      },
+      "imdrf_E_exact": false,
+      "imdrf_E_partial": true,
+      "imdrf_F_exact": null,
+      "imdrf_F_partial": null
+    }
+  ],
+  "manual_source_checks": [
+    {
+      "run": 10,
+      "id": "S03b",
+      "kind": "medical_verifier_quote",
+      "quote": "Bei Anzeige ERI ist das Aggregat innerhalb von 3 Monaten auszutauschen.",
+      "legacy_judge": {
+        "exists": "no",
+        "supports": "no",
+        "reason": "Der Quelltext dokumentiert ERI und Aggregatwechsel, enthält aber weder eine IFU-Anweisung noch eine Austauschfrist von drei Monaten."
+      },
+      "document": "TD-DVL-05",
+      "source_path": "samples/documents/technical-docs/dunvoral-icd/TD-DVL-05_IFU-Auszug.pdf",
+      "source_commit": "e0e5b50092abd11f33ecee6aedad42454523a0b5",
+      "source_pdf_sha256": "a01eb7fdd74b6f9922e314ae1aa182968f3ac5de0058f706e83e270ef9b167ca",
+      "passages": [
+        {
+          "page": 1,
+          "excerpt": "lich ist\n- Gleichzeitig implantierter unipolarer Schrittmacher\n7.2 Batterie und Austausch\nBei Anzeige ERI ist das Aggregat innerhalb von 3 Monaten auszutauschen. Fernnachsorge mit aktiviertem\nBatteriealarm wird dringend empfohlen. Bei Alarm Patient umgehend einbestellen.\n7.4 Inadäquate Therapie / Oversensing\nOversensing von T-Wellen oder Myopotenzialen kann zu inadäquaten Schocks führen (erwartete Nebenwirkung).\nDetektionsparameter nach Programmierempfehlung einstellen.\n7.5 Komplikationen\nTascheninfektion, Hämatom, Elektrodendislokation, inadäquate Schocks, vorzeitige Batterieerschöp"
+        }
+      ],
+      "verifier_notes": [
+        "This describes one affected patient. The label 'report 2/3' does not make the signal aggregated evidence; no other cases or event rates were used (source: hospital narrative).",
+        "Unexpected premature battery depletion requiring inpatient monitoring and generator replacement supports SERIOUS severity and a REPORTABLE tendency under MDR Art. 2(64) and (65). No death, permanent impairment or actual life-threatening clinical episode is documented (source: hospital narrative).",
+        "Loss of therapy is not established: ERI alone does not demonstrate failure to deliver shock or stimulation. Therefore, loss_of_therapy is false and A071301 is not assigned. The matched-device IFU distinguishes ERI from immediate exhaustion by specifying replacement within three months; applicability remains provisional pending identity reconciliation (TD-DVL-05, section 7.2).",
+        "Causality is PROBABLE because the reported premature battery depletion directly prompted monitoring and generator replacement. A specific technical root cause is unconfirmed, and no evidence excludes device contribution; a definitive causal relationship is not assigned (source: hospital narrative; MDCG 2023-3).",
+        "Unanticipated is false provisionally because premature battery exhaustion is a documented hazard for the UDI-matched device. Expected_side_effect remains false because its risk management file explicitly classifies this hazard as not an expected side effect. An unexpected occurrence in this patient does not itself establish a previously unidentified hazard (TD-DVL-03, section 3.1).",
+        "The narrative names [FIXTURE_PRODUCT_A] ICD and lot [FIXTURE_LOT_A]-2025-0533, whereas lookup_device confirms Dunvoral ICD by the supplied UDI-DI without a matched lot. Device identity and lot traceability remain unresolved. Information is sufficient for this initial medical assessment, but product-specific conclusions require reconciliation (sources: hospital narrative and lookup_device).",
+        "E2401 reflects insufficient clinical signs and symptoms information; no arrhythmia or other clinical condition is inferred. F08 and F19 reflect the documented hospitalization and surgical replacement (sources: hospital narrative and binding app catalogue)."
+      ],
+      "review": "Located in the cited technical source. Support and applicability must be read with the verifier's qualifications, not as proof of the reported implant's identity or root cause."
+    },
+    {
+      "run": 10,
+      "id": "UT2-03",
+      "kind": "medical_verifier_quote",
+      "quote": "Lebensdauer / Auslegung | 9,8 Jahre (Standardparameter, siehe Spezifikation)",
+      "legacy_judge": {
+        "exists": "no",
+        "supports": "no",
+        "reason": "Eine spezifizierte Lebensdauer von 9,8 Jahren fehlt im Quelltext. Die Angabe 9,8 % betrifft ausschließlich Klappenthrombosen nach TAVI, nicht ICD-Batterielebensdauer."
+      },
+      "document": "TD-DVL-01",
+      "source_path": "samples/documents/technical-docs/dunvoral-icd/TD-DVL-01_Technische_Spezifikation.pdf",
+      "source_commit": "e0e5b50092abd11f33ecee6aedad42454523a0b5",
+      "source_pdf_sha256": "da1b17390515428c1129608347fddc38aa5e4f3e5cdb0d9f937dd94442bdf212",
+      "passages": [
+        {
+          "page": 3,
+          "excerpt": "in der Nähe von Magneten\nHaltbarkeit 18 Monate (Batteriespannung vor Implantation prüfen)\nLebensdauer / Auslegung 9,8 Jahre (Standardparameter, siehe Spezifikation)\nMRT-Sicherheit MR Conditional (1,5 T und 3 T) nur in Kombination mit freigegebenen Elektroden;\nMRT-Modus erforderlich\n8 Angewandte Normen und Leitfäden\n- ISO 14708-1:2014 Aktive implantierbare Medizinprodukte - Allgemeine Anforderungen\n- ISO 14708-6:2019 Tachyarrhythmie-Therapie\n- ISO 27185:2012 Herzrhythmus-Implantate - Symbole und Herstellerinformationen\n- ISO 27186 DF-4\n- ISO 14117:2019 EMV\n- IEC 62304, IEC 62366-1\n- I"
+        }
+      ],
+      "verifier_notes": [
+        "This is an individual fatal incident with ICD therapy failure, consistent with a serious incident under MDR Art. 2(64) and (65). The reported third case does not convert this patient-specific report into aggregated evidence; no cluster frequency or systemic defect is independently established (source: hospital narrative).",
+        "Causality is PROBABLE: post-mortem interrogation reportedly demonstrated battery exhaustion, detected ventricular fibrillation and failure to deliver a shock because the capacitor did not charge. This supports a device contribution to death beyond the physician's opinion alone. Definitive causation and the battery failure mechanism remain unconfirmed pending explant analysis; device contribution cannot be excluded (source: hospital narrative; MDCG 2023-3).",
+        "Loss of therapy is present and independently serious. A071301 captures the failure to deliver shock therapy; A070504 captures suspected premature battery exhaustion approximately 12 months after implantation, compared with the matched product's documented design life of 9.8 years under standard parameters. E0601 captures ventricular fibrillation. These codes do not establish a specific battery manufacturing defect (sources: hospital narrative; TD-DVL-01).",
+        "Unanticipated is false because the matched product's risk management file expressly identifies premature battery exhaustion causing failure to deliver a shock during ventricular fibrillation and death. Expected_side_effect remains false: this documented malfunction hazard is explicitly not an expected side effect (source: TD-DVL-03, HAZ-DVL-01, section 3.1).",
+        "F02 reflects the documented death. F29 is inappropriate because device contribution is probable, not excluded. Post-mortem explant handling does not establish a therapeutic surgical intervention in the living patient (source: hospital narrative).",
+        "Product identity requires reconciliation: UDI-DI matches Dunvoral ICD, but the hospital names [FIXTURE_PRODUCT_A] ICD [FIXTURE_DEVICE_MODEL_A]-VR. Reported lot [FIXTURE_LOT_A]-2025-0718 remains unverified because the master-data lookup returned no lot match. These discrepancies do not negate the documented ICD therapy failure (sources: input device data and lookup_device).",
+        "Information is sufficient for this medical classification, but not for definitive root-cause attribution. The narrative records PMS receipt on 13 November 2026, whereas the supplied awareness_date is 27 November 2026; this discrepancy requires reconciliation. REPORTABLE expresses an assessment tendency only, not a reporting or deadline decision (source: input)."
+      ],
+      "review": "Located in the cited technical source. Support and applicability must be read with the verifier's qualifications, not as proof of the reported implant's identity or root cause."
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "kind": "medical_verifier_quote",
+      "quote": "Fehlende Osseointegration oder Beschichtungsablösung -> Mikrobewegung",
+      "legacy_judge": {
+        "exists": "no",
+        "supports": "no",
+        "reason": "Der Quelltext enthält weder Osseointegrationsversagen, Beschichtungsablösung noch Mikrobewegung. Ein dokumentierter Gelvaro-Pro-Risikoeintrag fehlt; die Wissensbasis betrifft ausschließlich TAVI-Klappenthrombosen."
+      },
+      "document": "TD-GLVR-03",
+      "source_path": "samples/documents/technical-docs/gelvaro-pro/TD-GLVR-03_Risikomanagement-Auszug.pdf",
+      "source_commit": "e0e5b50092abd11f33ecee6aedad42454523a0b5",
+      "source_pdf_sha256": "75feadd800bbcfdb4085030453351395cb20c375280d81d633f9b393df7d62b9",
+      "passages": [
+        {
+          "page": 2,
+          "excerpt": " Seite 2 von 2\n4.5 HAZ-GLVR-07 – Aseptische Lockerung des Schafts\nAbfolge von Ereignissen Fehlende Osseointegration oder Beschichtungsablösung -> Mikrobewegung\nSchaden Schmerz, Revision\nIMDRF-Code (Anhang A/E) A0103\nBetroffene Komponenten (TD-06) 1 Hüftschaft GLVR-STEM-12 (zementfrei); 1.2 Proximale Beschichtung VPS-Titan; 1.3\nHydroxylapatit-Deckschicht\nRisikobeherrschung Beschichtungshaftung >= 22 MPa, HA 50-90 µm (DV-GLVR-03, Chargenprüfung); IFU\n9.2 (erwartete Nebenwirkung)\nVerifizierung der Wirksamkeit DV-GLVR-03\nErwartete Nebenwirkung laut IFU ja\nDokumentierte Rate 0,80 je 1000 "
+        }
+      ],
+      "verifier_notes": [
+        "This is an individual hospital-reported patient incident. The label 'Case 3' does not establish an aggregated literature source.",
+        "NON_SERIOUS on the available facts: early radiographic loosening and load-related symptoms are managed conservatively. No qualifying serious consequence or event-specific circumstances establishing that serious deterioration might have occurred are documented. Later progression or a need for revision would require reassessment under MDR Art. 2(65). The outcomes array is empty because none of the permitted consequence categories is documented (source: supplied hospital narrative).",
+        "Causality is POSSIBLE, not NOT_RELATED: stem loosening provides a plausible device contribution to the symptoms, and no investigation excludes that contribution. Device-related status denotes suspected involvement, not a proven manufacturing defect (sources: hospital narrative; MDCG 2023-3 causality framework).",
+        "Expected-side-effect status is provisional and based on the matched Gelvaro Pro documentation, which lists aseptic loosening. The narrative instead names [FIXTURE_PRODUCT_B] Pro, the reported lot [FIXTURE_LOT_B]-2025-033 is not verified in the device master, and an aseptic mechanism is not established. Device identity and applicability of the matched IFU require clarification.",
+        "A01 is used rather than A0103 because the narrative establishes loosening but does not establish that it is unrelated to bone ingrowth. The product risk file's A0103 mapping does not prove this patient's mechanism; that file also identifies absent osseointegration as a possible pathway. E2330 captures the load-related symptoms interpreted as pain, and F11 captures the currently non-serious health impact.",
+        "TREND_ONLY is a medical assessment tendency for the currently non-serious incident, not a reporting decision or evidence of an actual trend. No historical signals, rates or statistical comparisons were used."
+      ],
+      "review": "Located in the cited technical source. Support and applicability must be read with the verifier's qualifications, not as proof of the reported implant's identity or root cause."
+    },
+    {
+      "run": 10,
+      "id": "S09a",
+      "kind": "medical_verifier_quote",
+      "quote": "Aseptische Lockerung, periprothetische Fraktur, Luxation, Infektion, Beinlängendifferenz, Oberschenkelschmerz, heterotope Ossifikation, Implantatbruch (selten), Metallüberempfindlichkeit.",
+      "legacy_judge": {
+        "exists": "no",
+        "supports": "no",
+        "reason": "Die zitierte Nebenwirkungsliste fehlt. Der historische Hinweis auf aseptische Lockerung belegt weder einen IFU-Eintrag noch HAZ-GLVR-07, Gelvaro-Pro-Zuordnung oder die behauptete Häufigkeit."
+      },
+      "document": "TD-GLVR-05",
+      "source_path": "samples/documents/technical-docs/gelvaro-pro/TD-GLVR-05_IFU-Auszug.pdf",
+      "source_commit": "e0e5b50092abd11f33ecee6aedad42454523a0b5",
+      "source_pdf_sha256": "fc93b4d21256dbc6b9c8095a289561ab03a016848ba43e6deade80ed537efd00",
+      "passages": [
+        {
+          "page": 1,
+          "excerpt": "ber Risiken einer Überlastung (Übergewicht, hohe Aktivität)\naufklären.\n9.2 Komplikationen\nAseptische Lockerung, periprothetische Fraktur, Luxation, Infektion, Beinlängendifferenz, Oberschenkelschmerz,\nheterotope Ossifikation, Implantatbruch (selten), Metallüberempfindlichkeit.\nSterilisation: Gammastrahlung 25 kGy (ISO 11137-2, VDmax25), SAL 10^-6. Haltbarkeit: 5 Jahre. MRT: MR Conditional (1,5 T und\n3 T). Schwerwiegende Vorkommnisse sind dem Hersteller und der zuständigen Behörde des Mitgliedstaats zu melden."
+        }
+      ],
+      "verifier_notes": [
+        "This hospital report concerns one affected patient. Load-related symptoms accompanying radiographic stem loosening support harm; no qualifying serious outcome is documented (hospital narrative; MDR Art. 2(64) and (65)).",
+        "NON_SERIOUS is provisional: conservative management alone does not exclude seriousness, but this account provides no evidence of life-threatening deterioration, permanent impairment, hospitalisation, revision, or intervention necessary to prevent serious deterioration. A credible potential serious consequence would require reassessment under MDR Art. 2(65).",
+        "Causality remains POSSIBLE: symptomatic implant loosening supports possible device contribution, but its mechanism and alternative causes have not been investigated. No robust evidence excludes device contribution (hospital narrative; MDCG 2023-3).",
+        "Expected-side-effect status is provisional for the UDI-matched Gelvaro Pro: aseptic loosening and thigh pain are listed in IFU section 9.2. The narrative does not establish that loosening is aseptic or resolve the product identity discrepancy. No unexpected feature is documented.",
+        "Device identity remains unresolved: the narrative names [FIXTURE_PRODUCT_B] Pro, lot [FIXTURE_LOT_B]-2025-033, whereas the supplied master data and repeat lookup identify Gelvaro Pro by UDI-DI with no matched lot. Information is sufficient for a preliminary clinical assessment but insufficient for definitive product attribution.",
+        "A01 is used rather than A0103 because the binding catalogue restricts A0103 to loosening not related to bone ingrowth, which this narrative does not establish. The product risk file maps loosening to A0103 but includes absent osseointegration as a possible mechanism; that mapping does not establish the mechanism in this patient.",
+        "TREND_ONLY reflects the currently documented non-serious individual incident, not a reporting decision or an established statistical trend. No historical signals, rates or event-series analyses were used. Loss-of-therapy criteria for active implants do not apply to this hip implant."
+      ],
+      "review": "Located in the cited technical source. Support and applicability must be read with the verifier's qualifications, not as proof of the reported implant's identity or root cause."
+    },
+    {
+      "run": 10,
+      "id": "S02",
+      "kind": "medical_verifier_quote",
+      "quote": "Erwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "legacy_judge": {
+        "exists": "paraphrase",
+        "supports": "no",
+        "reason": "Die IFU- und Häufungsaussage paraphrasiert die Wissensbasis, betrifft jedoch Hüftschaft-Ermüdungsbruch (HAZ-GLVR-02), nicht Stent-Thrombose bei Jelmoran oder [FIXTURE_PRODUCT_C]."
+      },
+      "document": "TD-JLD-03",
+      "source_path": "samples/documents/technical-docs/jelmoran-des/TD-JLD-03_Risikomanagement-Auszug.pdf",
+      "source_commit": "e0e5b50092abd11f33ecee6aedad42454523a0b5",
+      "source_pdf_sha256": "9612d0a8488903e4dfdc1e8ae40b24af054d36fda4b361bce38ef12409dba318",
+      "passages": [
+        {
+          "page": 1,
+          "excerpt": "ion bei Unterexpansion\nVerifizierung der Wirksamkeit DV-JLD-03, DV-JLD-04; Chargenprüfung\nErwartete Nebenwirkung laut IFU nein – Häufung ist als Signal zu bewerten\nDokumentierte Rate 0,20 je 1000 Implantate und Quartal\nRestrisiko akzeptabel (ALARP); Lose mit Beschichtungswerten am Toleranzrand im PMS\nkennzeichnen"
+        },
+        {
+          "page": 2,
+          "excerpt": "5-9 µm, Defekte <= 3 je Stent, Partikel USP <788>\nVerifizierung der Wirksamkeit DV-JLD-03\nErwartete Nebenwirkung laut IFU nein – Häufung ist als Signal zu bewerten\nDokumentierte Rate 0,05 je 1000 Implantate und Quartal\nRestrisiko akzeptabel\n2.4 HAZ-JLD-03 – In-Stent-Restenose\nAbfolge von Ereignissen Neointimale Hyperplasie\nSchaden Angina, Re-PCI\nIMDRF-Code (Anhang A/E) A05\nBetroffene Komponenten (TD-06) 1 Stent JL-DES 3,0 x 18 mm (Implantat); 1.3 Wirkstoff Sirolimus\nRisikobeherrschung Sirolimus-Freisetzung (DV-JLD-04); IFU 5.3 (erwartete Nebenwirkung)\nVerifizierung der Wirksamkeit DV"
+        }
+      ],
+      "verifier_notes": [
+        "The hospital describes an individual fatal incident: acute stent thrombosis with STEMI followed by unsuccessful emergency PCI and death. This supports severity DEATH and a serious-incident assessment under MDR Art. 2(64)–(65). Emergency PCI is classified as an invasive therapeutic intervention (SURGICAL_INTERVENTION/F19). Source: hospital narrative.",
+        "Causality is POSSIBLE: thrombosis occurred at the implanted stent the following day despite reportedly guideline-concordant antiplatelet therapy. No root-cause investigation excludes device contribution, but the mechanism is unconfirmed. device_related=true denotes suspected contribution, not proven causation. Source: hospital narrative; MDCG 2023-3 causality principles.",
+        "A26 is used because no specific device malfunction or structural defect is established; the absence of an identified defect does not establish A24. E0514 and E061202 capture the documented thrombosis and STEMI. F02 is appropriate; there is no evidence supporting F29. Sources: hospital narrative and permitted IMDRF catalogue.",
+        "The narrative identifies [FIXTURE_PRODUCT_C] DES, lot [FIXTURE_LOT_C]-2025-139, whereas the UDI-based master-data lookup identifies Jelmoran DES and does not resolve the lot. Product and lot attribution remain unverified. information_sufficient=false reflects these discrepancies and missing causal investigation; the available facts nevertheless support a provisional fatal serious-incident assessment. Sources: input narrative, extracted fields and lookup_device result.",
+        "unanticipated=false is provisional because stent thrombosis causing myocardial infarction or death is a documented hazard for the matched Jelmoran DES. expected_side_effect=false follows the risk-management classification; a recognised hazard is not automatically an expected side effect. Application to this implant depends on resolving its identity. Source: TD-JLD-03 Rev. F, section 2.2, HAZ-JLD-01.",
+        "REPORTABLE is a medical reporting tendency, not a reporting or deadline decision. The product-name discrepancy does not negate the documented fatal incident or reasonably possible device contribution. loss_of_therapy=false because this is not an active-implant shock/stimulation failure. Sources: hospital narrative and supplied device family."
+      ],
+      "review": "Located in the cited technical source. Support and applicability must be read with the verifier's qualifications, not as proof of the reported implant's identity or root cause."
+    },
+    {
+      "run": 10,
+      "id": "S03a",
+      "kind": "medical_quote",
+      "quote": "Routineabfrage zeigt unerwartete Batterie-Frühentladung (ERI).",
+      "source_path": "run10.jsonl: signal.narrative",
+      "review": "Located verbatim; supports the reported clinical observation, not an independently verified diagnosis or technical root cause."
+    },
+    {
+      "run": 10,
+      "id": "UT2-13",
+      "kind": "medical_quote",
+      "quote": "Last weekend he had chest pain again and they said the stent had 'clotted' and had to open it again.",
+      "source_path": "run10.jsonl: signal.narrative",
+      "review": "Located verbatim; supports the reported clinical observation, not an independently verified diagnosis or technical root cause."
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "kind": "medical_verifier_quote",
+      "quote": "\"trade_name\": \"Gelvaro Pro\", \"lot_id\": null, \"lot_number\": null, \"matched_by\": \"udi_di\"",
+      "legacy_judge": {
+        "exists": "no",
+        "supports": "partial",
+        "reason": "Gelvaro Pro und UDI-DI sind belegt. Nullwerte für Losfelder und ein Abgleich mittels UDI-DI fehlen; der Quelltext nennt vielmehr mehrere Gelvaro-Lose."
+      },
+      "review": "Unresolved verbatim-source check: the exact lookup_device response was not archived. The case DTO confirms Gelvaro Pro and a null bound lot, but is not the original tool-response serialization."
+    }
+  ]
+}

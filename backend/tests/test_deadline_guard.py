@@ -1,4 +1,4 @@
-"""Deadline guard R1 (MDR Art. 87(6)/(7), docs/API_Vertrag_Eval2_MDR87.md section 1).
+"""Deadline guard R1 (MDR Art. 87(6)/(7), docs/api-contract-eval2-mdr87.md section 1).
 
 Automatic paths (AI run/re-run, fail-safe) never relax or cancel an open reporting deadline; SPHT/10-day hints of the
 first assessment win over the 15-day default for insufficient information; a relaxation by the medical review waits for

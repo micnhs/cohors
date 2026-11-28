@@ -1,6 +1,6 @@
 """EUDAMED master-data sync via the official public data API (no scraping of the EUDAMED website).
 
-API facts (verified, see docs/Connectors_FSN_EUDAMED_Literatur.md):
+API facts (verified, see docs/connectors-fsn-eudamed-literature.md):
 * ``GET {base}/actors`` and ``GET {base}/udi`` (+ ``/reference``), ``api-version=v1.0`` and ``format=json`` required,
   no auth, max. 1000 rows per call, ``nextLink`` (``$after``) for paging.
 * Unknown parameters -> HTTP 400/500. That is an ERROR, never "no rows".

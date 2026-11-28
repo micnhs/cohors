@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "PMS Pilot – EUDAMED Gateway",
-    "description": "\nSubmission gateway of the PMS pilot (Class III implants, EU/IE/GB/NI).\n\n* **/gateway** – canonical JSON → EUDAMED XML (pilot schema `pms-pilot-v0`), AS4/M2M Push, asynchronous Acknowledge,\n  master-data PullRequest/PullResponse, pre-submission check (MDR Art. 123(3)(ec)), national interim channels (HPRA, MHRA MORE),\n  evidence with SHA-256 for the backend ledger. Machine-to-machine API: every route, including the AS4 inbound endpoint\n  `/gateway/as4/inbound`, requires the header `X-API-Key` (`GATEWAY_API_KEY`). Callbacks to the backend are signed\n  (HMAC-SHA256, `GATEWAY_ACK_SECRET`).\n* **/sim** – simulated EUDAMED access point (`/sim/as4/msh`, also `X-API-Key`) and admin API (`/sim/admin`, called by the\n  web app, no key) for fault injection. The admin API is off by default (404); demos switch it on with\n  `SIM_ADMIN_ENABLED=true`. Not mounted when `EUDAMED_MODE=PRODUCTION`.\n",
+    "title": "PMS Prototype – EUDAMED Gateway",
+    "description": "\nSubmission gateway of the PMS prototype (Class III implants, EU/IE/GB/NI).\n\n* **/gateway** – canonical JSON → EUDAMED XML (pilot schema `pms-pilot-v0`), AS4/M2M Push, asynchronous Acknowledge,\n  master-data PullRequest/PullResponse, pre-submission check (MDR Art. 123(3)(ec)), national interim channels (HPRA, MHRA MORE),\n  evidence with SHA-256 for the backend ledger. Machine-to-machine API: every route, including the AS4 inbound endpoint\n  `/gateway/as4/inbound`, requires the header `X-API-Key` (`GATEWAY_API_KEY`). Callbacks to the backend are signed\n  (HMAC-SHA256, `GATEWAY_ACK_SECRET`).\n* **/sim** – simulated EUDAMED access point (`/sim/as4/msh`, also `X-API-Key`) and admin API (`/sim/admin`, called by the\n  web app, no key) for fault injection. The admin API is off by default (404); demos switch it on with\n  `SIM_ADMIN_ENABLED=true`. Not mounted when `EUDAMED_MODE=PRODUCTION`.\n",
     "version": "0.1.0"
   },
   "paths": {

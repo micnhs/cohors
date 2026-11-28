@@ -10,7 +10,7 @@
 
 **PMS relation.** *Process step:* electronic submission of vigilance and post-market surveillance (PMS) reports after the case decision. *Obligation:* serious incidents and field safety corrective actions (FSCA) are reported "through the electronic system referred to in Article 92" (MDR Art. 87(1)), together with trend reports (Art. 88) and periodic summary reports (Art. 87(9)). For class III and implantable devices the periodic safety update report (PSUR) goes to the notified body through the electronic system of Art. 92 (Art. 86(2)). Until that system is fully functional, the interim rules of Art. 123(3) apply (see [Interim channels](#interim-channels)). *Role:* the gateway transmits; it decides nothing. The decision whether and what to report stays in the backend case workflow and with the person responsible for regulatory compliance (PRRC, Art. 15). How to obtain the registrations, keys and access point the gateway needs is described in [EUDAMED registration and certificates](eudamed-registration.md).
 
-> Cohors is a reference architecture, not a medical device. It is not validated under ISO 13485 or IEC 62304, it is not legal advice, and it ships with synthetic data only. The manufacturer in all samples, Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), is fictional; so are all devices, certificates and references on this page.
+> Cohors is a prototype, not a medical device. It is not validated under ISO 13485 or IEC 62304, it is not legal advice, and it ships with synthetic data only. The manufacturer in all samples, Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), is fictional; so are all devices, certificates and references on this page.
 
 **Evidence labels.** *measured*: result of a run of the code or tests. *observed*: behaviour seen in the code or in a test, with `path:line`. *configured*: a default or setting in code. *estimated*: an assessment without measurement. *PENDING*: not verifiable at the time of writing. Line numbers refer to the code base at the time of writing. All 73 gateway tests pass (`python -m pytest` in `eudamed-gateway/`, 73 passed; measured, 2026-11-24).
 
@@ -34,7 +34,7 @@ The mapping from report type to schema file is in `eudamed-gateway/app/mapping/v
 
 - The decision whether a report is due, and its deadline. That belongs to the backend ([ADR-007](../decisions/ADR-007-deadline-clock.md)).
 - Registering actors, devices or certificates in EUDAMED. The gateway only reads master data; registration is a manual process ([EUDAMED registration and certificates](eudamed-registration.md)).
-- Reading literature or field safety notices from external sources. That is the read-only connector described in [Connectors: FSN, EUDAMED, literature](../Connectors_FSN_EUDAMED_Literatur.md).
+- Reading literature or field safety notices from external sources. That is the read-only connector described in [Connectors: FSN, EUDAMED, literature](../connectors-fsn-eudamed-literature.md).
 - Clinical investigations and performance studies.
 
 ### Interim channels
@@ -417,5 +417,5 @@ The registrations named here are explained in [EUDAMED registration and certific
 - [Configuration reference](configuration-reference.md#eudamed-gateway-and-simulator)
 - [Deployment guide](deployment-guide.md)
 - [Test cases: gateway](test-cases.md#gateway-cases)
-- [Connectors: FSN, EUDAMED, literature](../Connectors_FSN_EUDAMED_Literatur.md)
+- [Connectors: FSN, EUDAMED, literature](../connectors-fsn-eudamed-literature.md)
 - [Gateway README](../../eudamed-gateway/README.md)

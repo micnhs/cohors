@@ -1,11 +1,11 @@
 # Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
 name: pms-medical-verifier
 backend_name: medical_verifier
-version: 1.3.1
+version: 1.4.0
 model: ${AGENT_MODEL_MEDICAL_VERIFIER:-gpt-6.1-sol}
 reasoning_effort: ${AGENT_REASONING_MEDICAL_VERIFIER:-high}
 description: >-
-  Unabhängige medizinische Zweitmeinung (Schweregrad, IMDRF A/E/F, Kausalität MDCG 2023-3, Melde-Tendenz); Abweichungen vom Medical Assessment Agent werden als Dissens protokolliert.
+  Independent medical second opinion (severity, IMDRF A/E/F, causality per MDCG 2023-3, reporting tendency); deviations from the Medical Assessment Agent are logged as dissent.
 instructions_file: ../prompts/medical_verifier.md
 response_format: json_object
 tools:

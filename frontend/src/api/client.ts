@@ -124,7 +124,7 @@ export interface PmsApi {
   getCaseReportPdf(caseId: string, reportId: string): Promise<BlobDownload>;
   getPeriodicReportPdf(type: PeriodicReportType, reportId: string): Promise<BlobDownload>;
 
-  // ---- Eval2/MDR (Vertrag docs/API_Vertrag_Eval2_MDR87.md v1) ----
+  // ---- Eval2/MDR (Vertrag docs/api-contract-eval2-mdr87.md v1) ----
   /** POST /cases/{id}/awareness-clarification – RA/PRRC; kein Status-/Fristwechsel */
   resolveAwarenessClarification(caseId: string, body: AwarenessClarificationRequest): Promise<CaseDetail>;
   /** POST /cases/{id}/reports/{reportId}/follow-up → 201 neuer Entwurf */

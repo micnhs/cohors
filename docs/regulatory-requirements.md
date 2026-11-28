@@ -10,7 +10,7 @@
 This page is the evidence behind the [post-market surveillance process](post-market-surveillance.md). For each obligation it names the provision, the Cohors mechanism, the code and the tests. MDR provisions are paraphrased from the [consolidated MDR of 2026-11-09](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02017R0745-20261109) and vigilance guidance from [MDCG 2023-3 Rev. 2](https://health.ec.europa.eu/document/download/af1433fd-ed64-4c53-abc7-612a7f16f976_en?filename=mdcg_2023-3_en.pdf) (January 2025), both retrieved 2026-11-23. The paraphrases are not legal text. All other sources, with retrieval dates, are in [References](references.md); terms follow the [Glossary](glossary.md).
 
 > [!IMPORTANT]
-> Cohors is a reference architecture and accelerator. It is not a medical device and has not been validated under ISO 13485 or IEC 62304; no installation, operational or performance qualification (IQ/OQ/PQ) has been performed. This page is not legal advice. **Covered** describes a software mechanism with a test, not compliance: compliance is a property of the manufacturer's QMS, in which Cohors would be one validated tool. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+> Cohors is a prototype. It is not a medical device and has not been validated under ISO 13485 or IEC 62304; no installation, operational or performance qualification (IQ/OQ/PQ) has been performed. This page is not legal advice. **Covered** describes a software mechanism with a test, not compliance: compliance is a property of the manufacturer's QMS, in which Cohors would be one validated tool. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 ## How to read the matrix
 
@@ -23,7 +23,7 @@ This page is the evidence behind the [post-market surveillance process](post-mar
 - Code paths without a prefix are relative to [`backend/app/`](../backend/app/). Other paths start at the repository root.
 - Tests are in [`backend/tests/`](../backend/tests/) unless their name starts with `eudamed-gateway/tests/`.
 - The statuses match the obligations table on the [PMS page](post-market-surveillance.md#pms-obligations-under-the-eu-mdr). This page adds the evidence, the electronic-system provisions and the ISO 13485 view.
-- The tests run with mock agents, deterministic stand-ins for the models. Results with deployed models exist only for the backend of [evaluation round 2](evaluation/test-results.md#2-agent-quality-round-2-measured) (21 November 2026). Mechanisms added on 22–23 November 2026, among them the protective deadline, the second person for closing a case as not reportable, the resolution of dissent, the SPHT check and the list of missing information, are tested with mock agents only.
+- The tests run with mock agents, deterministic stand-ins for the models. Results with deployed models exist for the backend of [evaluation round 2](evaluation/test-results.md#2-agent-quality-round-2-measured) (21 November 2026) and in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision ([Test results §2.16](evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)). Mechanisms added on 22–23 November 2026, among them the protective deadline, the second person for closing a case as not reportable, the resolution of dissent, the SPHT check and the list of missing information, are tested with mock agents; of these, the cleanroom follow-up observed the protective deadline and the SPHT check, while the second person, the resolution of dissent and the list of missing information are not measured with deployed models.
 
 ## Traceability matrix
 
@@ -133,7 +133,7 @@ Art. 123(3)(ec) ties device registration to reports submitted through the vigila
 - The payload follows a pilot schema (`pms-pilot-v0`) modelled on MIR 7.3.1. It has not been validated against the official schema ([gap 2](#known-gaps)).
 - The rule pack fields `eudamed_vigilance_live` and `interim_note` document the interim route; no code reads them.
 
-**What production needs.** An actor registration with a single registration number (SRN); an eDelivery AS4 access point operated by the manufacturer for machine-to-machine (M2M) exchange with EUDAMED; the official EUDAMED schemas; and, until the vigilance module is mandatory, an adapter for the national reporting route of each competent authority. See [Adapting Cohors](adapting-cohors.md) and the [gateway documentation (German)](../eudamed-gateway/README.md).
+**What production needs.** An actor registration with a single registration number (SRN); an eDelivery AS4 access point operated by the manufacturer for machine-to-machine (M2M) exchange with EUDAMED; the official EUDAMED schemas; and, until the vigilance module is mandatory, an adapter for the national reporting route of each competent authority. See [Adapting Cohors](adapting-cohors.md) and the [gateway documentation](../eudamed-gateway/README.md).
 
 ## ISO 13485 and the ledger
 
@@ -241,4 +241,4 @@ Each gap is a deliberate pilot limit or a finding of this review. Proposed chang
 - [ADR-004: Ledger architecture](decisions/ADR-004-ledger-architecture.md) and [ADR-007: Deadline clock](decisions/ADR-007-deadline-clock.md): the decisions behind the ledger and the clock.
 - [Adapting Cohors](adapting-cohors.md): production channels, rule packs and other reporting duties.
 - [Glossary](glossary.md) and [References](references.md): terms and sources with retrieval dates.
-- [API contract Eval2 / MDR Art. 87 (German)](API_Vertrag_Eval2_MDR87.md): the detailed contract for deadlines, dissent and awareness.
+- [API contract Eval2 / MDR Art. 87](api-contract-eval2-mdr87.md): the detailed contract for deadlines, dissent and awareness.

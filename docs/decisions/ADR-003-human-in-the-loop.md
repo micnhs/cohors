@@ -33,7 +33,7 @@ need a report, costs work. A lax error, such as judging a serious incident as no
 deadline, can mean a missing or late report under Art. 87. The architecture concept therefore made human gates
 mandatory for reportability, causality, benefit-risk, corrective and preventive actions (CAPA) and FSCA, conclusions
 of the periodic safety update report (PSUR), submission, closing as not reportable and master-data changes, with
-four-eyes approval for FSCA, PSUR and submission ([Architekturkonzept](../Architekturkonzept_PMS_Pilot.md) (German),
+four-eyes approval for FSCA, PSUR and submission ([Architecture concept](../architecture-concept-pms-pilot.md),
 requirement A8).
 
 ## Decision drivers
@@ -43,7 +43,7 @@ requirement A8).
 | D1 | The manufacturer decides reportability and deadline; the PRRC ensures the reporting obligations are met | MDR Art. 87(1), Art. 15(3)(d); ISO 13485 §8.2.3 |
 | D2 | A confident but lax AI proposal must not lead to a missing or late report | MDR Art. 87(3) to (5); measured lax errors, see Evidence |
 | D3 | Review effort fits the deadlines; asking for missing information never pauses them | MDR Art. 87(6), (7) |
-| D4 | Decisions that end or weaken protection, and report approval, need a second person | ISO 13485 §5.5.1 (independence of those who verify); architecture concept A8 (German) |
+| D4 | Decisions that end or weaken protection, and report approval, need a second person | ISO 13485 §5.5.1 (independence of those who verify); architecture concept A8 |
 | D5 | Every human decision is attributable and justified, and recorded with the AI proposal it accepts or overrides | ISO 13485 §4.2.5; [ADR-004](ADR-004-ledger-architecture.md) |
 | D6 | The AI learns only from human decisions, and changes to its rules and examples are controlled | ISO 13485 §4.1.6 (revalidation after changes) |
 
@@ -108,22 +108,31 @@ Further rules:
   implies a reportable category, a protective deadline opens at once. Keeping the laxer first assessment leaves that
   deadline open until a second person in RA confirms the relaxation. This rule was implemented on 2026-11-23
   and is tested with mock agents only. Its effect with the deployed models is open; it needs a new
-  evaluation run ([ADR-008](ADR-008-blinded-verifier.md)).
+  evaluation run ([ADR-008](ADR-008-blinded-verifier.md)). As of 2026-11-27, in the cleanroom follow-up (r10/r11) on a
+  dated derivative of v1.0.0-capstone, before any human decision, one provisional deadline was stricter than its
+  proposal due to a stricter verifier and 19 of 88 case observations had a pending dissent resolution (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the resolution and
+  the confirmation of a relaxation by RA are not measured with deployed models.
 - **SPHT raised by agents alone.** A serious public health threat (SPHT) that only agents see does not set the
   category. It is a proposal that the medical reviewer confirms or rejects, with a 2-day protective deadline until
-  then ([ADR-007](ADR-007-deadline-clock.md)). Implemented on 2026-11-23 and tested with mock agents only.
+  then ([ADR-007](ADR-007-deadline-clock.md)). Implemented on 2026-11-23 and tested with mock agents only. As of
+  2026-11-27, in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision,
+  15 of 88 case observations required an SPHT review, and 15 provisional deadlines were stricter than their proposals
+  due to an agent-only SPHT proposal (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the confirmation or
+  rejection by the medical reviewer is not measured with deployed models.
 - **Record.** Each human decision is written to the ledger with actor, role, justification, the AI proposal and
   whether it was overridden. Corrections feed the learning loop with reason codes.
 
 Michael Niehues decided on 23.11.2026 how precedent candidates become precedents (decision E7, quoted from the
-[API contract](../API_Vertrag_Eval2_MDR87.md) (German), §10):
+[API contract](../api-contract-eval2-mdr87.md), §10):
 
-> „nur durch QA im bestehenden Pfad (Vorschlag nach Fallabschluss, Freigabe im Vier-Augen-Prinzip); PC4 erst nach der
-> Expertenentscheidung zur Therapieverlust-Schwelle (Eval2 P2 Nr. 5, weiter offen)“
+> "only by QA in the existing path (proposal after case closure, approval under the four-eyes principle); PC4 only
+> after the expert decision on the loss-of-therapy threshold (Eval2 P2 item 5, still open)"
 
-In English: only QA, in the existing path, releases precedents: a proposal after the case is closed, approval under
-the four-eyes principle. The fourth sample candidate waits for the open expert decision on the loss-of-therapy
-threshold. A candidate therefore never becomes a precedent automatically.
+In other words: only QA, in the existing path, releases precedents: a proposal after the case is closed, approval
+under the four-eyes principle. The fourth sample candidate waits for the open expert decision on the
+loss-of-therapy threshold. A candidate therefore never becomes a precedent automatically.
 
 Two neighbouring rules in the same table are interim rules, marked provisional until a domain decision: RA may confirm
 a relaxation after a medical downgrade under four-eyes approval (E1), and only "not reportable", not "not aware", ends
@@ -164,7 +173,14 @@ flowchart LR
   2026-11-21), dissent was recorded and sent to review, but nothing forced a resolution and no protective deadline
   opened. The dissent resolution and the protective deadline added on 2026-11-23 are tested with mock agents only;
   whether they remove the lax errors is open until a new run. Recomputing round 2 with the stricter verifier category
-  gives 0 lax errors and 96.5 % correct reportability instead of 91.9 % (estimated, evaluation report of 2026-11-22).
+  gives 0 lax errors and 96.5 % correct reportability instead of 91.9 % (estimated, evaluation report of 2026-11-22). As
+  of 2026-11-27, in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human
+  decision, the four historical lax observations (UT1-05 and UT2-04 in both runs) had correct reportable proposals, the
+  proposals had 2 conservative and 0 lax discrepancies for category, reportability and deadline, and the captured active
+  deadlines had 21 conservative discrepancies in the day component and none lax (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); this comparison is
+  not an A/B test and does not isolate the effect of a prompt or safeguard, and the dissent resolution is not measured
+  with deployed models.
 - Four-eyes approval needs at least two qualified people in each decision chain. A micro or small enterprise, which
   may have its PRRC available externally (MDR Art. 15(2)), must make sure that person can approve within 2 days.
 - Not every AI output reaches a person: literature hits that the screening agent classifies as irrelevant with a
@@ -178,7 +194,7 @@ flowchart LR
 | What it shows | Kind | Where | Date |
 |---|---|---|---|
 | Human gates with their roles; the AI cannot pass them | Code | `backend/app/services/workflow.py` (`HUMAN_GATES`) | 2026-11-19 |
-| Every case ends in medical review; RA decides on reportability; the PRRC releases reports under four eyes, and only then does a report go to the gateway | Design document | [Agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md) (German), section 1.1 | 2026-11-23 |
+| Every case ends in medical review; RA decides on reportability; the PRRC releases reports under four eyes, and only then does a report go to the gateway | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), section 1.1 | 2026-11-23 |
 | Approval only by the PRRC, not by the author or last editor; incomplete report only with acknowledgement | Code | `backend/app/services/submissions.py` (`approve_report`) | 2026-11-19; acknowledgement 2026-11-23 |
 | "Not reportable" and deadline relaxation need a second person | Code | `backend/app/services/reviews.py` | 2026-11-23 |
 | Report author cannot approve their own report | Test | `backend/tests/test_samples.py::test_four_eyes_prrc_author_cannot_self_approve` | 2026-11-19 |
@@ -189,7 +205,7 @@ flowchart LR
 | Precedents need QA approval by a second person | Test | `backend/tests/test_learning.py::test_precedent_four_eyes_and_two_stage_reconciliation` | 2026-11-21 |
 | The user interface blocks self-approval | Test | `frontend/src/test/reviewFlows.test.tsx` | 2026-11-19 |
 | 4 lax reportability errors in 86 cases; the verifier was stricter in all 4; undirected dissent 2 of 30 against 3 of 56 | Measurement (measured) | [Test results](../evaluation/test-results.md#28-dissent-and-human-review-effort); evaluation round 2, two repeated runs over 43 signals, pilot deployment of 2026-11-21 | 2026-11-21 |
-| Decision E7 and the provisional rules E1 to E8 | Decision record | [API contract](../API_Vertrag_Eval2_MDR87.md) (German), §10 | 2026-11-23 |
+| Decision E7 and the provisional rules E1 to E8 | Decision record | [API contract](../api-contract-eval2-mdr87.md), §10 | 2026-11-23 |
 
 ## Revisit when
 
@@ -218,4 +234,4 @@ flowchart LR
   [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md),
   [ADR-010: Evaluation gate](ADR-010-model-selection-and-eval-gate.md)
 - [Regulatory requirements](../regulatory-requirements.md)
-- [Lernkreislauf Präzedenzfälle](../Lernkreislauf_Praezedenzfaelle.md) (German)
+- [Learning loop and precedents](../learning-loop-precedents.md)

@@ -9,11 +9,11 @@
 This page protects the evidence and the deadlines of the [vigilance](../glossary.md#vigilance) process (MDR Art. 87–89), the approval of reports by the [person responsible for regulatory compliance (PRRC)](../glossary.md#person-responsible-for-regulatory-compliance-prrc) (MDR Art. 15), and the records that the manufacturer's [quality management system (QMS)](../glossary.md#quality-management-system-qms) must control (ISO 13485 §4.2.5). A forged acknowledgement can stop a [deadline clock](../glossary.md#deadline-clock), and an altered [ledger](../glossary.md#ledger) entry destroys evidence. The process itself is described in [Post-market surveillance](../post-market-surveillance.md).
 
 > [!IMPORTANT]
-> Cohors is a reference architecture and accelerator. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+> Cohors is a prototype. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 ## Threat model
 
-Status: **In place** = mitigated in the reference implementation; **Partial** = gaps named; **Open** = not mitigated. † = added after the measured evaluation: implemented and covered by tests with mock agents (status 2026-11-23); not yet measured with deployed models.
+Status: **In place** = mitigated in the prototype; **Partial** = gaps named; **Open** = not mitigated. † = added after the measured evaluation: implemented and covered by tests with mock agents (status 2026-11-23); not yet measured with deployed models.
 
 | Threat | What could happen in PMS | Mitigation in Cohors | Status | What an adopter must add |
 |---|---|---|---|---|
@@ -133,7 +133,7 @@ The apps authenticate to SQL, Blob storage, Key Vault, AI Search, Foundry and th
 ## Network
 
 - **Single entry.** The Application Gateway is the only public endpoint of the apps. It ends TLS with the `AppGwSslPolicy20220101` policy and redirects HTTP to HTTPS ([`appgw.bicep`](../../infra/modules/appgw.bicep)). Without your own certificate it uses a self-signed bootstrap certificate ([`main.bicep`](../../infra/main.bicep)).
-- **WAF.** Prevention mode by default, with the Microsoft Default Rule Set 2.1 and the Bot Manager rule set 1.1. Free-text fields such as narratives, rationales and comments are excluded from the SQL-injection rule groups ([`appgw.bicep`](../../infra/modules/appgw.bicep)).
+- **WAF.** Prevention mode by default, with the Microsoft Default Rule Set 2.1 and the Bot Manager rule set 1.1. Free-text fields such as narratives, rationales and comments are excluded from the SQL-injection rule groups ([`appgw.bicep`](../../infra/modules/appgw.bicep)). The signal title is not one of these fields. For the request argument `title`, only two rules of the Default Rule Set 2.1 are excluded: 942110 (rule group SQLI) and 99031001 (rule group MS-ThreatIntel-SQLI). Signal titles can quote text in single quotes; the pair of quotes matched both rules and blocked a legitimate social-media signal (sample S08).
 - **Internal Container Apps environment.** The environment has no public address ([`aca-environment.bicep`](../../infra/modules/aca-environment.bicep)). App ingress is marked external, which inside an internal environment means reachable from the virtual network only; plain HTTP is refused ([`container-app.bicep`](../../infra/modules/container-app.bicep)).
 
 | Path on the gateway | Target | Authentication |
@@ -232,4 +232,4 @@ ISO 13485 §7.3.9 (design changes) concerns the manufacturer's device design and
 - [ADR-008: Blinded verifier](../decisions/ADR-008-blinded-verifier.md): why the verifier works without the first assessment.
 - [Deployment guide](../implementation/deployment-guide.md): parameters and hooks named here.
 - [Glossary](../glossary.md): terms used here.
-- [EUDAMED gateway and simulator (German)](../../eudamed-gateway/README.md): interfaces of the gateway.
+- [EUDAMED gateway and simulator](../../eudamed-gateway/README.md): interfaces of the gateway.

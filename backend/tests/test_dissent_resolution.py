@@ -1,4 +1,4 @@
-"""M1 directed verifier dissent and its human resolution (docs/API_Vertrag_Eval2_MDR87.md section 2).
+"""M1 directed verifier dissent and its human resolution (docs/api-contract-eval2-mdr87.md section 2).
 
 The server computes the direction of a dissent; a dissent in category, deadline or reportability needs an explicit
 resolution by the Medical Reviewer (no "second model wins"); its deadline effect goes through the deadline guard R1

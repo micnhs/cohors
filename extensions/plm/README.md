@@ -1,104 +1,104 @@
-# PLM-Simulation (geplante Ausbaustufe) – SYNTHETISCHE DATEN
+# PLM simulation (planned extension) – SYNTHETIC DATA
 
-> **Status: geplant / Simulation.** Dieses Verzeichnis gehört zur geplanten Ausbaustufe aus
-> [docs/Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md](../../docs/Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md).
-> Es ist **kein** Teil des laufenden Pilots: Backend, Agenten, Fabric-Setup und Infra greifen nicht darauf zu.
-> Alle Daten sind **synthetisch und fiktiv** (`data_origin = SYNTHETIC`). Sie stammen aus keinem realen PLM-System.
+> **Status: planned / simulation.** This directory belongs to the planned extension from
+> [docs/fabric-access-layer-plm-erp.md](../../docs/fabric-access-layer-plm-erp.md).
+> It is **not** part of the running pilot: the backend, agents, Fabric setup and Infra do not access it.
+> All data is **synthetic and fictional** (`data_origin = SYNTHETIC`). It does not come from any real PLM system.
 
-## Zweck
+## Purpose
 
-Ein herstellerneutraler PLM-Auszug für **Gelvaro Pro (GLVR-STEM-12)** wird als
-**Open-Mirroring-Landing-Zone** für OneLake erzeugt. Damit lässt sich die erste Zusatzquelle der Ausbaustufe
-ohne echtes PLM-System durchspielen. Ziel ist die Prüffrage
-„Gab es für Los **GLVR-2025-015** eine wirksame Konstruktions- oder Prozessänderung an einem Merkmal,
-das die Gefährdung *Ermüdungsbruch Schaft* (HAZ-GLVR-02) beherrscht?“
+A vendor-neutral PLM extract for **Gelvaro Pro (GLVR-STEM-12)** is generated as an
+**Open Mirroring landing zone** for OneLake. This makes it possible to play through the first additional source of the extension
+without a real PLM system. The goal is the test question
+"Was there an effective design or process change for lot **GLVR-2025-015** to a feature
+that controls the hazard *stem fatigue fracture* (HAZ-GLVR-02)?"
 
-Die Daten machen diese Hypothese **prüfbar**. Sie **beweisen sie nicht**. Ob ein Kausalzusammenhang besteht,
-bewerten Medical/RA und das QM-System (CAPA-2025-0117), nicht die Daten.
+The data makes this hypothesis **testable**. It **does not prove it**. Whether a causal relationship exists
+is assessed by Medical/RA and the QM system (CAPA-2025-0117), not by the data.
 
-## Inhalt
+## Contents
 
-| Datei | Zweck |
+| File | Purpose |
 |---|---|
-| `generate_plm_testdata.py` | Erzeugt den Datensatz deterministisch (nur Standardbibliothek; `--seed`, Standard 20251114). Schreibt `landing_zone_out/`. |
-| `landing_zone_out/` | Erzeugte Landing Zone (27 Dateien, 85 Zeilen, ca. 32 KB), inklusive `manifest.json` mit SHA-256 je Datei. Wird eingecheckt; ein Test prüft die Übereinstimmung mit dem Generator. |
-| `upload_landing_zone.py` | Upload nach OneLake. **Standard ist ein Dry-Run**; hochgeladen wird nur mit `--execute`. Nie überschreiben, Manifest- und Prüfsummenkontrolle. |
-| [`UPLOAD.md`](UPLOAD.md) | Kurzanleitung für Infra: Upload erst nach grünem Fabric-Nachweis. |
-| `tests/test_plm_testdata.py` | 16 Integritätstests (Format, referenzielle Integrität, Wirksamkeit, Negativkontrollen, Determinismus, Upload-Schutz). |
-| [`ontology/`](ontology/README.md) | Entwurf der Ontologie-Erweiterung (Part, PartRevision, ChangeOrder …) und ihrer Beziehungen zu Lot/Device/Signal. |
+| `generate_plm_testdata.py` | Generates the data set deterministically (standard library only; `--seed`, default 20251114). Writes `landing_zone_out/`. |
+| `landing_zone_out/` | Generated landing zone (27 files, 85 rows, approx. 32 KB), including `manifest.json` with SHA-256 per file. Is checked in; a test checks that it matches the generator. |
+| `upload_landing_zone.py` | Upload to OneLake. **The default is a dry run**; files are uploaded only with `--execute`. Never overwrites; manifest and checksum verification. |
+| [`UPLOAD.md`](UPLOAD.md) | Quick guide for Infra: upload only after a green Fabric proof. |
+| `tests/test_plm_testdata.py` | 16 integrity tests (format, referential integrity, effectivity, negative controls, determinism, upload protection). |
+| [`ontology/`](ontology/README.md) | Draft of the ontology extension (Part, PartRevision, ChangeOrder …) and its relationships to Lot/Device/Signal. |
 
 ```powershell
-python extensions\plm\generate_plm_testdata.py           # Landing Zone neu erzeugen
-python -m pytest extensions\plm\tests -q                 # Integritätstests
-python extensions\plm\upload_landing_zone.py --workspace-id <GUID> --mirrored-db-id <GUID>   # Dry-Run
+python extensions\plm\generate_plm_testdata.py           # regenerate the landing zone
+python -m pytest extensions\plm\tests -q                 # integrity tests
+python extensions\plm\upload_landing_zone.py --workspace-id <GUID> --mirrored-db-id <GUID>   # dry run
 ```
 
-## Herstellerneutrales PLM-Modell (Schema `plm`)
+## Vendor-neutral PLM model (schema `plm`)
 
-| Tabelle | Schlüssel | Inhalt |
+| Table | Key | Content |
 |---|---|---|
-| `part` | `part_id` | Teile, Baugruppen, Merkmale und Arbeitspläne (`part_type` ASSEMBLY/COMPONENT/FEATURE/PROCESS_PLAN), Material, Lieferant, Zeichnung; `basic_udi_di` nur bei ASSEMBLY als Brücke zu `DeviceMaster` |
-| `part_revision` | `revision_id` | Revisionen mit Lebenszyklus (IN_REVIEW → RELEASED → SUPERSEDED), Freigabedatum, freigebende Änderung |
-| `bom_line` | `bom_line_id` | eBOM (Konstruktion) und mBOM (Fertigung mit Arbeitsgang M10–M40) |
-| `process_parameter` | `parameter_id` | Sollwerte und Grenzen je Arbeitsplanrevision, z. B. Übergangsradius 2,00 mm (1,80–2,20), Werkzeugwechsel 1000 Teile, Alpha-Case ≤ 5 µm |
-| `change_item` | `change_id` | ECR, ECO, befristete Abweichung (DEVIATION), Lieferantenänderung (SUPPLIER_CHANGE); Status, CAPA-Bezug |
-| `change_effectivity` | `effectivity_id` | Wirksamkeit nach **Los** (`lot_number`) oder **Datum** (`date_from`/`date_to`, bezogen auf das Herstelldatum des Loses) |
-| `change_affected_item` | `affected_id` | Betroffene Teile, Revisionen und Parameter einer Änderung |
-| `material`, `supplier` | `material_id`, `supplier_id` | Werkstoffe (Normbezug) und Lieferanten (Qualifikationsstatus) |
-| `design_verification` | `dv_result_id` | Ergebnisse der Design-Verifikation (DV-GLVR-01 Schaftermüdung ISO 7206-4, DV-GLVR-02 Halsbereich ISO 7206-6) und Rückstellmuster-Prüfung |
-| `document_ref` | `doc_ref_id` | Verweise auf die technische Dokumentation TD-GLVR-01…06 (MDR Anhang II/III); Dokumentinhalte bleiben im Dokumentensystem |
-| `risk_ref` | `risk_ref_id` | Verweise auf die Risikoakte (ISO 14971, TD-GLVR-03): welches Teil, welcher Parameter und welche Änderung welche Gefährdung beherrscht oder berührt |
+| `part` | `part_id` | Parts, assemblies, features and process plans (`part_type` ASSEMBLY/COMPONENT/FEATURE/PROCESS_PLAN), material, supplier, drawing; `basic_udi_di` only for ASSEMBLY as a bridge to `DeviceMaster` |
+| `part_revision` | `revision_id` | Revisions with life cycle (IN_REVIEW → RELEASED → SUPERSEDED), release date, releasing change |
+| `bom_line` | `bom_line_id` | eBOM (design) and mBOM (manufacturing with operations M10–M40) |
+| `process_parameter` | `parameter_id` | Nominal values and limits per process plan revision, e.g. transition radius 2.00 mm (1.80–2.20), tool change 1000 parts, alpha case ≤ 5 µm |
+| `change_item` | `change_id` | ECR, ECO, temporary deviation (DEVIATION), supplier change (SUPPLIER_CHANGE); status, CAPA reference |
+| `change_effectivity` | `effectivity_id` | Effectivity by **lot** (`lot_number`) or **date** (`date_from`/`date_to`, relative to the manufacturing date of the lot) |
+| `change_affected_item` | `affected_id` | Affected parts, revisions and parameters of a change |
+| `material`, `supplier` | `material_id`, `supplier_id` | Materials (standard reference) and suppliers (qualification status) |
+| `design_verification` | `dv_result_id` | Results of the design verification (DV-GLVR-01 stem fatigue ISO 7206-4, DV-GLVR-02 neck region ISO 7206-6) and retained-sample test |
+| `document_ref` | `doc_ref_id` | References to the technical documentation TD-GLVR-01…06 (MDR Annex II/III); document contents remain in the document system |
+| `risk_ref` | `risk_ref_id` | References to the risk management file (ISO 14971, TD-GLVR-03): which part, which parameter and which change controls or affects which hazard |
 
-Alle Tabellen haben die Spalten `data_origin` (immer `SYNTHETIC`) und `source_modified_at`.
-Diese Spalte trägt den Quellzeitstempel für den Frische-Vertrag.
+All tables have the columns `data_origin` (always `SYNTHETIC`) and `source_modified_at`.
+This column carries the source timestamp for the freshness contract.
 
-## Szenario und Kontrollen
+## Scenario and controls
 
-Wiederverwendet werden die fiktiven IDs aus dem Cohors-Seed (`backend/app/seed_data/devices.json`, `technical_data.json`):
-Lose, Herstelldaten, Gefährdungen HAZ-GLVR-02/-07, DV-Tests, TD-Dokumente und CAPA-2025-0117.
-Ein Test prüft die Übereinstimmung mit dem Seed.
+The fictional IDs from the Cohors seed are reused (`backend/app/seed_data/devices.json`, `technical_data.json`):
+lots, manufacturing dates, hazards HAZ-GLVR-02/-07, DV tests, TD documents and CAPA-2025-0117.
+A test checks that they match the seed.
 
-| Los / Produkt | PLM-Befund (synthetisch) | Rolle im Test |
+| Lot / device | PLM finding (synthetic) | Role in the test |
 |---|---|---|
-| **GLVR-2025-015** | `DEV-GLVR-2025-002`: befristete Abweichung „Werkzeugwechsel M20 nach 1400 statt 1000 Teilen“, wirksam nur für dieses Los; berührt Parameter `PP-GLVR-B-04`, der HAZ-GLVR-02 beherrscht. Rückstellmuster-Prüfung FAIL (Bruch bei 4,1 Mio. Zyklen). | Hypothese **prüfbar** |
-| GLVR-2024-077 | keine wirksame Änderung | Negativkontrolle (sauberes Los) |
-| GLVR-2025-033 | `CR-GLVR-2025-012`: Plasmabrennerwechsel Beschichtung; betrifft HAZ-GLVR-07 (Lockerung), nicht HAZ-GLVR-02 | Störfaktor/Negativkontrolle für die Bruch-Hypothese |
-| Lorvinta LRV-CR-4 (3 Lose) | Teile und Revisionen, keine Änderungen | Negativkontrolle (Produkt ohne Änderung) |
-| `ECO-GLVR-2025-011` (CAPA-Folge) | Arbeitsplan Rev. C, wirksam ab 2025-12-01 | Prüft, dass die CAPA-Änderung **nicht rückwirkend** auf alte Lose wirkt |
+| **GLVR-2025-015** | `DEV-GLVR-2025-002`: temporary deviation (tool change M20 after 1400 instead of 1000 parts), effective only for this lot; affects parameter `PP-GLVR-B-04`, which controls HAZ-GLVR-02. Retained-sample test FAIL (fracture at 4.1 million cycles). | Hypothesis **testable** |
+| GLVR-2024-077 | no effective change | Negative control (clean lot) |
+| GLVR-2025-033 | `CR-GLVR-2025-012`: plasma torch change for the coating; concerns HAZ-GLVR-07 (loosening), not HAZ-GLVR-02 | Confounder/negative control for the fracture hypothesis |
+| Lorvinta LRV-CR-4 (3 lots) | Parts and revisions, no changes | Negative control (device without change) |
+| `ECO-GLVR-2025-011` (CAPA follow-up) | Process plan Rev. C, effective from 2025-12-01 | Checks that the CAPA change does **not retroactively** affect old lots |
 
-Die im Seed genannte verkürzte Beizzeit liegt bewusst **nicht** im PLM-Auszug.
-Die Ist-Prozessdaten gehören zu ERP/MES (siehe ERP-Skizze im Konzept). Das zeigt, dass PLM allein die Ursache nicht vollständig belegt.
+The shortened pickling time mentioned in the seed is deliberately **not** in the PLM extract.
+The actual process data belongs to ERP/MES (see the ERP sketch in the concept). This shows that PLM alone does not fully prove the cause.
 
-Die Landing Zone enthält eine Erstladung `00000000000000000001.csv`, ohne `__rowMarker__`; laut Learn wird die Datei dann als Insert behandelt.
-Für `change_item` und `part_revision` folgt eine inkrementelle Datei `00000000000000000002.csv` mit `__rowMarker__ = 1` (Update) als letzter Spalte.
-Sie bildet die Freigabe von ECO-GLVR-2025-011 ab.
+The landing zone contains an initial load `00000000000000000001.csv`, without `__rowMarker__`; according to Learn, the file is then treated as an insert.
+For `change_item` and `part_revision`, an incremental file `00000000000000000002.csv` follows, with `__rowMarker__ = 1` (update) as the last column.
+It represents the release of ECO-GLVR-2025-011.
 
-## Abbildung auf kommerzielle PLM-Systeme `[verify]`
+## Mapping to commercial PLM systems `[verify]`
 
-Diese Zuordnung dient nur der Orientierung und ist **nicht gegen eine konkrete Installation geprüft**.
-Objektnamen hängen von Version, Datenmodell-Anpassung und Lizenz ab. Vor einem echten Anschluss gilt:
-Mapping mit dem PLM-Team und der Hersteller-Dokumentation verifizieren.
+This mapping is for orientation only and is **not checked against a specific installation**.
+Object names depend on version, data model customisation and licence. Before a real connection, the following applies:
+Verify the mapping with the PLM team and the vendor documentation.
 
 | Neutral | Siemens Teamcenter | PTC Windchill | Dassault 3DEXPERIENCE | Aras Innovator |
 |---|---|---|---|---|
 | `part` / `part_revision` | Item / Item Revision `[verify]` | WTPart (Iteration/Version) `[verify]` | Physical Product / VPMReference `[verify]` | Part (Generation/Revision) `[verify]` |
 | `bom_line` | BOM Line (BOM View Revision) `[verify]` | WTPartUsageLink `[verify]` | Instance (Product Structure) `[verify]` | Part BOM `[verify]` |
 | `change_item` (ECR/ECO) | Change Request / Change Notice `[verify]` | Change Request / Change Notice / Change Task `[verify]` | Change Request / Change Order / Change Action `[verify]` | ECR / ECN / Express ECO `[verify]` |
-| `change_item` (Deviation) | Deviation/Waiver (konfigurationsabhängig) `[verify]` | Variance (Deviation/Waiver) `[verify]` | konfigurationsabhängig `[verify]` | konfigurationsabhängig `[verify]` |
-| `change_effectivity` | Effectivity (Unit/Date) `[verify]` | Effectivity (Date/Lot/Serial) `[verify]` | Effectivity (Configuration) `[verify]` | Effectivity (Lösungsabhängig) `[verify]` |
+| `change_item` (Deviation) | Deviation/Waiver (configuration-dependent) `[verify]` | Variance (Deviation/Waiver) `[verify]` | configuration-dependent `[verify]` | configuration-dependent `[verify]` |
+| `change_effectivity` | Effectivity (Unit/Date) `[verify]` | Effectivity (Date/Lot/Serial) `[verify]` | Effectivity (Configuration) `[verify]` | Effectivity (solution-dependent) `[verify]` |
 | `document_ref` | Dataset / Document Revision `[verify]` | WTDocument `[verify]` | Document `[verify]` | Document `[verify]` |
 
-## Grenzen
+## Limitations
 
-- Nur synthetische Daten. Kein IP-Schutz nötig, aber **echte PLM-Daten** brauchen Klassifizierung,
-  Zugriffsmodell und Labels in Fabric (siehe Konzept, Abschnitt Governance).
-- Das CSV-Format und `_metadata.json` folgen
+- Synthetic data only. No IP protection needed, but **real PLM data** needs classification,
+  an access model and labels in Fabric (see the concept, Governance section).
+- The CSV format and `_metadata.json` follow
   [Open mirroring landing zone requirements](https://learn.microsoft.com/fabric/mirroring/open-mirroring-landing-zone-format).
-  Noch nicht live geprüft (`[verify]` beim ersten Upload):
-  - Annahme der CSV-Variante mit `SchemaDefinition`.
-  - Spaltenreihenfolge der Erstladung ohne `__rowMarker__`.
-  - Typzuordnung `IDate`/`DateTime`.
-- Kein Agent und kein Backend-Pfad nutzt diese Daten. Für eine Nutzung gelten die Prinzipien des Konzepts:
+  Not yet checked live (`[verify]` at the first upload):
+  - Acceptance of the CSV variant with `SchemaDefinition`.
+  - Column order of the initial load without `__rowMarker__`.
+  - Type mapping `IDate`/`DateTime`.
+- No agent and no backend path uses this data. For any use, the principles of the concept apply:
   - Snapshot in SQL.
-  - Kein PLM-Zugriff für den Medical Verifier.
-  - Fristen nie von PLM abhängig.
+  - No PLM access for the Medical Verifier.
+  - Deadlines never dependent on PLM.

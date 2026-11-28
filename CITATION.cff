@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "Cohors: AI-assisted post-market surveillance and vigilance for class III implants"
 abstract: >-
-  Cohors is a pilot for post-market surveillance (PMS) and vigilance of class III
+  Cohors is a prototype for post-market surveillance (PMS) and vigilance of class III
   implants in the EU, Ireland, Great Britain and Northern Ireland. AI agents in
   Microsoft Foundry prepare signals, assess them medically, correlate them and draft
   reports. People make every regulatory decision. Deadlines, workflow, rules and
@@ -13,7 +13,7 @@ abstract: >-
 authors:
   - given-names: Michael
     family-names: Niehues
-version: "1.0.0-capstone"
+version: "1.0.1"
 license: MIT
 repository-code: "https://github.com/micnhs/cohors"
 keywords:
@@ -25,4 +25,4 @@ keywords:
   - AI agents
   - human oversight
   - audit trail
-date-released: "2026-11-25"
+date-released: "2026-11-28"

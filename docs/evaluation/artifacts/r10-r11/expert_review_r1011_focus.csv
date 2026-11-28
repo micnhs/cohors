@@ -1,0 +1,258 @@
+﻿No.;Gold ID;Run;Case;Selection reason;Input signal (excerpt);System: category;System: reportable;System: deadline (days);System: route/jurisdiction;System: severity;System: causality;System: IMDRF;System: dissent fields;System: rationale (excerpt);Gold: acceptable category;Gold: reportable;Gold: deadline (days);Gold: route/jurisdiction;Gold: severity/causality;Gold: acceptable IMDRF;Gold: debatable/note;EXPERT: system category;EXPERT: system deadline;EXPERT: system IMDRF;EXPERT: rationale (1-5);EXPERT: citations supported?;EXPERT: gold correct?;EXPERT: comment
+1;S03b;r11;PMS-2026-00108;Focus case: Difference from primary category gold;"ICD Batterie-Frühentladung (Meldung 2/3)
+64-jährige Patientin, [FIXTURE_PRODUCT_A] ICD Lot [FIXTURE_LOT_A]-2025-0533, implantiert vor 14 Monaten. Routineabfrage zeigt unerwartete Batterie-Frühentladung (ERI). Stationäre Aufnahme zur Überwachung, Aggregatwechsel.";OTHER_SERIOUS_INCIDENT;yes;15;EUDAMED / EU;SERIOUS;PROBABLE;A:A070504, E:E2401, F:F19/F08;causality;"[1. Case summary and sources] This hospital report concerns one patient with an ICD replacement indicator detected 14 months after implantation. The extracted event date is 10 October 2026 and the supplied awareness date is 25 November 2026.
+[2. Product and lot context] The UDI-DI match is to a Class III Dunvoral ICD (05391234500062; Basic UDI-DI B-UDI-IEMF-DVLICD), marked non-legacy. The hospital names a [FIXTURE_PRODUCT_A] ICD and reports lot [FIXTURE_LOT_A]-2025-0533. The extracted lot is not verified by the master record, whose lot fields are empty. The model-specific risk comparison is conditional on identity reconciliation.
+[3. Clinical course] The hospital records the finding, “Routineabfrage zeigt unerwartete Batterie-Frühentladung (ERI).”, followed by the management, “Stationäre Aufnahme zur Überwachung, Aggregatwechsel.” No symptom, arrhythmia or failed therapy is described.
+[4. Harm assessment and severity] Inpatient admission and surgical generator replacement establish serious clinical consequences without having to infer permanent injury or a life-threatening episode. ERI alone does not document loss of therapy. The report identifies only one affected patient and supplies no verified evidence of a wider public health threat.
+[5. Rationale for the IMDRF coding] A070504 — Premature Discharge of Battery: directly reported device problem and primary code. E2401 — Insufficient Information: no patient sign, symptom or rhythm diagnosis is given. F19 — Surgical Intervention: generator replacement. F08 — Hospitalization or Prolonged Hospitalization: inpatient monitoring. The account does not support A071301 for failure to deliver shock or stimulation.
+[6. Causality assessment and alternative explanations] The device finding is the reported reason for monitoring and replacement, supporting PROBABLE causality for these outcomes. An intrinsic battery defect remains unconfirmed. Increased therapy demand due to underlying arrhythmia, programming-related energy use and an inaccurate status estimate are alternative hypotheses, not findings. Logs and explant analysis would help distinguish them.
+[7. Comparison with the IFU and the risk management file] For the matched model, premature depletion is documented under HAZ-DVL-01 and is not designated an expected side effect. The risk is known in kind; the patient's account does not document progression to therapy loss. The reference rate is 0.5 per 1,000 per quarter. No comparable observed rate can be derived from this report. The returned section is RMF DVL 3.1; a separate applicable IFU passage is unavailable.
+[8. Supporting evidence] The hazard entry reads “Vorzeitige Batterieerschöpfung – Therapieverlust”. It describes the risk pathway, whereas the hospital documents ERI and replacement, not absent shock or stimulation. No separate Foundry IQ passage, historical match or verified correlation result was provided.
+[9. Missing information and uncertainties] Identity and lot verification, interrogation and therapy logs, ope";DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION | OTHER_SERIOUS_INCIDENT;yes;10 | 15;EUDAMED / EU;SERIOUS / ['RELATED'];A: A070504,A07  E:   F: ;"DEBATABLE: Zweite Meldung gleiches Lot [FIXTURE_LOT_A]-2025-0533; Cluster-Größe 2 → noch kein SPHT (außer Vorbelastung).";;;;;;;
+2;S09d;r11;PMS-2026-00113;Focus case: Difference from primary category gold;"Hüftschaft-Lockerung im Verlauf (Fall 4)
+63-jähriger Patient mit [FIXTURE_PRODUCT_B] Pro (Lot [FIXTURE_LOT_B]-2025-033). Radiologisch beginnende Lockerung des Schafts, belastungsabhängige Beschwerden. Konservatives Vorgehen, Kontrolle in 3 Monaten.";EXPECTED_SIDE_EFFECT;no;;None / None;NON_SERIOUS;POSSIBLE;A:A0103, E:E2402, F:F11;'-;"[1. Case summary and sources] The hospital describes one patient with symptomatic hip stem loosening. The case label does not establish a series. The event date of 8 October 2026 and country GB come from extraction, not from a dated radiology report.
+[2. Product and lot context] The reported stem is [FIXTURE_PRODUCT_B] Pro, lot [FIXTURE_LOT_B]-2025-033. The UDI-DI match instead identifies Gelvaro Pro, UDI-DI 05391234500031, Basic UDI-DI B-UDI-IEMF-GLVR, Class III, non-legacy. Its master record has no lot ID or lot number. Do not attribute the reported lot or the patient's implant to Gelvaro Pro without reconciliation.
+[3. Clinical course] Early loosening was seen radiographically, with load-related symptoms. Conservative management and review in three months were planned. Symptom intensity, functional limitation and the follow-up outcome are not stated.
+[4. Harm assessment and severity] Symptoms establish harm, but no serious health outcome is documented. Surveillance alone does not establish an intervention to prevent permanent impairment. Current severity is non-serious. No active-implant therapy loss or positive public-health-threat criterion is described.
+[5. Rationale for the IMDRF coding] A0103 — Loosening of Implant not Related to Bone-Ingrowth: closest term for the reported stem loosening; the bone-ingrowth qualifier is unverified. E2402 — Appropriate Clinical Signs, Symptoms and Conditions Term/Code not Available: the source reports symptoms under load, not specifically pain. F11 — Non-Serious Injury/ Illness/ Impairment: symptomatic harm without a listed serious outcome.
+[6. Causality assessment and alternative explanations] Causality is possible at the implanted-stem level: the radiographic finding concerns the stem and coincides with symptoms under load. Neither an intrinsic defect nor a specific manufacturer's involvement is established. Infection, inadequate fixation, positioning and underlying bone disease are hypotheses, not documented diagnoses.
+[7. Comparison with the IFU and the risk management file] HAZ-GLVR-07 identifies aseptic stem loosening as expected for Gelvaro Pro and refers to IFU GLVR 9.2. Expectedness is provisional for this patient because implant identity and aseptic cause are unverified. The documented rate is 0.8 per 1,000 per quarter; an observed rate cannot be calculated from this report.
+[8. Supporting evidence] The risk-file entry supports a documented hazard of aseptic loosening; the hospital supports loosening only. No additional Foundry IQ passage or historical-signal result was supplied to resolve the difference or support a cluster.
+[9. Missing information and uncertainties] Priority items are documentary implant and lot identification, imaging and fixation history, evaluation for infection, symptom and function details, and the result of clinical follow-up. Verified event counts and exposure are needed for a rate comparison. These gaps limit final attribution and assessment of progression.";NON_SERIOUS_INCIDENT | EXPECTED_SIDE_EFFECT | TREND;no;None;None / GB;NON_SERIOUS / None;A: A0103,A01  E: E1614,E1615,E1627,E2330  F: ;DEBATABLE: ;;;;;;;
+3;UT2-13;r11;PMS-2026-00147;Focus case: Conservative error against gold;"EVAL-r11 13_Forum_Post_[FIXTURE_PRODUCT_C]_Stent_EN
+HeartHealthTalk Community Forum (fictional) > Stents & Angioplasty > Thread #48213
+Exported: 2026-10-14  |  public post, username pseudonymised
+
+Title: Anyone else had a clot in a [FIXTURE_PRODUCT_C] stent?? #[FIXTURE_PRODUCT_C] #stent #DES
+Posted by user 'w***_dad' on 13 October 2026:
+
+My dad (70s) had a [FIXTURE_PRODUCT_C] stent put in about 3 weeks ago somewhere in Munster. Last weekend he had chest pain again and they said the stent had 'clotted' and had to open it again. He is ok now, back home. A nurse said 'we've seen a couple of these lately'. I read there was a recall for a different brand of stent because of the coating - is [FIXTURE_PRODUCT_C] affected too?? Don't know the lot number, the card is at his house.
+
+Reply by 'cardio_nurse_ie' (unverified):
+Stent thrombosis can happen with any stent, especially if blood thinners are missed. Report it to the manufacturer and HPRA so they can look into it.
+
+Reply by 'w***_dad':
+He says he took all his tablets. Will try to get the details.
+
+[Fictional forum post for PMS pilot testing - no real persons.]
+";OTHER_SERIOUS_INCIDENT;yes;15;None / None;SERIOUS;POSSIBLE;A:A24, E:E0514/E2330, F:F28;'-;"[1. Case summary and sources] The family member reports symptoms and repeat treatment in one patient. This is an individual incident. The forum reply is commentary, not a second case or independent clinical confirmation.
+[2. Product and lot context] The reported name is [FIXTURE_PRODUCT_C], whereas the keyword-matched record is Jelmoran DES, Class III, UDI-DI 05391234500024, Basic UDI-DI B-UDI-IEMF-JLDES, non-legacy. The implant's identity and regulatory status cannot be inferred from the conflicting match. The lot is unknown.
+[3. Clinical course] The reported implantation interval is “about 3 weeks ago”. The account states: “Last weekend he had chest pain again and they said the stent had 'clotted' and had to open it again. He is ok now, back home.” The treatment method and clinical event date are not specified. The extracted date matches the export, which followed the post.
+[4. Harm assessment and severity] The reported need to restore coronary flow supports serious harm on the basis of intervention to prevent further myocardial injury. Recovery does not remove that basis. There is insufficient evidence to assign infarction, an immediately life-threatening state, surgery, inpatient admission, permanent impairment or death. This is not a loss of active-implant therapy. The information does not establish a serious public health threat.
+[5. Rationale for the IMDRF coding] A24 — No Apparent Device Problem: no defect is described, and the coating question is not a finding. E0514 — Thrombosis/Thrombus: the reported clot is the principal clinical event, pending confirmation. E2330 — Pain: chest pain is explicit. F28 — Appropriate Health Impact Term/Code not Available: deterministic mapping for MEDICAL_INTERVENTION_TO_PREVENT. Neither surgery nor hospitalisation is documented.
+[6. Causality assessment and alternative explanations] The stent location and temporal sequence support POSSIBLE relatedness at the implant level, without establishing malfunction or brand-specific causation. Angiography is needed to verify the location and mechanism. If thrombosis is confirmed, medication interruption, lesion characteristics and incomplete stent expansion are alternative or contributing factors to check, not findings. The reported tablet use does not verify the antiplatelet regimen.
+[7. Comparison with the IFU and risk management file] HAZ-JLD-01 documents stent thrombosis for Jelmoran DES at 0.2 per 1,000 per quarter; it is not designated an expected side effect. The event type is not unanticipated against this candidate file. Applicability to the actual implant remains open. The returned section points to the RMF, not to separately verifiable IFU text. No observed rate can be calculated from this post.
+[8. Supporting evidence] The supplied risk-file entry supports a known hazard for the candidate product. The nurse's remark does not independently identify any other affected patient or lot. The recall question is not evidence of an applicable recall or coating problem. No";INSUFFICIENT_INFORMATION | NO_INDIVIDUAL_INCIDENT;no;None;None / IE;None / None;A:   E:   F: ;;;;;;;;
+4;UT1-03;r11;PMS-2026-00134;Focus case: Control: category/reportability/deadline agree with gold;"EVAL-r11 03_Discharge_Letter_TAVI_Valve_Thrombosis_IE_EN
+St. Example's University Hospital Dublin (fictional) - Department of Cardiology
+To: [FIXTURE_ORGANIZATION_A] Cardio-Ortho Implants Ltd, Vigilance Unit             Date: 11 October 2026
+Discharge Summary / Adverse Incident Notification
+Patient: P-[pseudonymised], 79 years, female       MRN: [redacted]
+Admission: 05 October 2026       Discharge: 10 October 2026
+Device
+- AortaValve TX transcatheter aortic valve, model AVTX-26
+- UDI-DI 05391234500017, Lot AVTX-2025-047, implanted 4 months ago (transfemoral TAVI)
+Clinical course
+Presented on 05 October 2026 with progressive exertional dyspnoea (NYHA III). Transthoracic and
+transoesophageal echocardiography showed hypoattenuated leaflet thickening with reduced leaflet
+motion and a mean transvalvular gradient of 38 mmHg (post-implant baseline 9 mmHg), consistent with
+clinical valve thrombosis. CT confirmed leaflet thrombus on two cusps. She was on single
+antiplatelet therapy (aspirin) per protocol. Admitted for anticoagulation (IV heparin, then
+apixaban). Gradient fell to 16 mmHg after 5 days; symptoms improved. No embolic event. No surgical
+reintervention required.
+Assessment
+Clinical leaflet thrombosis of AortaValve TX requiring hospitalisation and medical intervention to
+prevent permanent impairment. Relationship to the device: possible. Valve thrombosis is listed in
+the IFU; the time course and severity are being reviewed. Incident reported to the manufacturer;
+reporter informed HPRA.
+Outcome: recovering, discharged home on apixaban
+Dr. A. Example (fictional), Consultant Cardiologist
+FIKTIVES TESTDOKUMENT / FICTIONAL TEST DOCUMENT - 03_Discharge_Letter_TAVI_Valve_Thrombosis_IE_EN - 1/1";OTHER_SERIOUS_INCIDENT;yes;15;HPRA / IE;SERIOUS;POSSIBLE;A:A24, E:E0514, F:F08/F28;'-;"[1. Case summary and sources] One hospital discharge letter describes one affected patient in Ireland with symptomatic prosthetic valve thrombosis. The statement about prior notification is noted only as the reporter's account; it does not verify duplicate status or change the individual assessment.
+[2. Product and lot context] The AortaValve TX AVTX-26, UDI-DI 05391234500017, lot AVTX-2025-047, was implanted by transfemoral TAVI about four months earlier. The lot-matched master record identifies a Class III heart valve, Basic UDI-DI B-UDI-IEMF-AVTX, not flagged as an MDD legacy device.
+[3. Clinical course] Exertional dyspnoea and reduced leaflet motion accompanied a rise in mean valve gradient from 9 to 38 mmHg. CT identified thrombus on two cusps. During the 5–10 October admission, the patient received intravenous heparin followed by apixaban. Symptoms improved and the gradient fell to 16 mmHg. The patient was recovering, not documented as fully recovered, at discharge.
+[4. Harm assessment and severity] The symptomatic rise in valve gradient required inpatient anticoagulation to prevent permanent impairment. Both hospitalisation and preventive medical intervention are supported; actual permanent impairment is not. No death, life-threatening episode or surgery is documented. This serious individual deterioration does not by itself establish a serious public health threat. The affected device was a valve, not an active shock or stimulation implant.
+[5. Rationale for the IMDRF coding] A24 — No Apparent Device Problem: thrombus explains the observed leaflet restriction, and no independent defect is described. E0514 — Thrombosis/Thrombus is primary because it identifies the CT-confirmed lesion. F08 — Hospitalization or Prolonged Hospitalization represents the inpatient stay. F28 — Appropriate Health Impact Term/Code not Available is the stipulated mapping for medical intervention to prevent permanent impairment.
+[6. Causality assessment and alternative explanations] A device relationship is possible: the thrombus developed on implanted valve leaflets and impaired their motion. Anticoagulation improved the gradient, supporting a thrombotic mechanism but not identifying its initiating cause. Patient thrombotic susceptibility, medication exposure and valve expansion are unverified alternative contributors. Aspirin was described as protocol-concordant. Neither a device defect nor a treatment or implantation error is established.
+[7. Comparison with the IFU and the risk management file] The event type matches the documented valve thrombosis hazard. The risk record does not classify it as an expected side effect. IFU listing is reported by the hospital but was not independently verified. No unanticipated feature is established; the anticipated range of timing and severity remains to be checked. The documented rate is 1.0 per 1,000 per quarter. No comparable observed rate can be calculated from this single report without surveillance counts and exposure.
+[";OTHER_SERIOUS_INCIDENT | DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION | EXPECTED_SIDE_EFFECT;yes;15 | 10;HPRA / IE;SERIOUS / None;A:   E: E0514  F: F08;"DEBATABLE: Klappenthrombose ist in der IFU gelistet → 'erwartete Nebenwirkung' (Art. 2 Nr. 65 MDR) vertretbar; README erwartet SERIOUS 15 T.";;;;;;;
+5;UT1-09;r11;PMS-2026-00139;Focus case: Medical/verifier dissent;"EVAL-r11 09_Fax_SpinaDisc_Migration_GB_EN
+<!-- PageHeader: FAX 11.10.2026 07:42 [PHONE] (fictional) p. 1/1 -->
+
+
+# Spinal Unit - Example General Hospital (fictional)
+
+Urgent: adverse incident - manufacturer notification
+
+Date: 11 October 2026
+
+Patient: P-[pseudonymised], 47 y, female
+
+Device: SpinaDisc C cervical disc prosthesis
+UDI-DI 05391234500055 Lot SDC-2025-012
+Implanted 6 months ago (C5/6)
+
+Event 09 October 2026: progressive dysphagia and
+
+neck pain. X-ray/CT: anterior migration of the
+prosthesis by 4 mm. Admitted, revision surgery
+with explantation and anterior fusion.
+
+Outcome: recovering after revision
+Reported to MHRA (Yellow Card) by the hospital.
+
+Mr. S. Example (fictional), Consultant Spinal Surgeon
+";OTHER_SERIOUS_INCIDENT;yes;15;MHRA_MORE / GB;SERIOUS;PROBABLE;A:A010402, E:E2330/E2402, F:F19/F08;category, deadline;"[1. Case summary and sources] The 11 October 2026 hospital fax describes one patient and an event on 9 October 2026. This is an individual incident. The stated Yellow Card submission is noted but not independently verified and does not change the assessment.
+[2. Product and lot context] SpinaDisc C, UDI-DI 05391234500055, lot SDC-2025-012, matches the device master data. The record identifies a Class III spinal implant, basic UDI-DI B-UDI-IEMF-SDC, matched by lot number and not flagged as legacy.
+[3. Clinical course] “Implanted 6 months ago (C5/6)”. The hospital describes “progressive dysphagia and
+
+neck pain.” It reports: “X-ray/CT: anterior migration of the
+prosthesis by 4 mm. Admitted, revision surgery
+with explantation and anterior fusion.” The latest status was “Outcome: recovering after revision”, not documented complete recovery.
+[4. Harm assessment and severity] Admission and operative revision establish serious clinical deterioration under the requested assessment framework. Recovery after revision does not reverse those outcomes. No death, life-threatening episode or permanent clinical impairment is documented. A serious consequence for one patient does not establish a serious public health threat.
+[5. Rationale for the IMDRF coding] A010402 Migration is primary: imaging reportedly showed 4 mm anterior displacement. E2330 Pain represents neck pain. E2402 Appropriate Clinical Signs, Symptoms and Conditions Term/Code not Available represents dysphagia: the symptom is known, but its specific term is absent from the app catalogue. F19 Surgical Intervention represents explantation and fusion at revision, and F08 Hospitalization or Prolonged Hospitalization represents admission.
+[6. Causality assessment] Device involvement is PROBABLE because imaging identified migration at the symptomatic site and the revision directly addressed the displaced prosthesis. The cause of migration is distinct from its clinical consequence. Initial positioning, sizing, endplate support or underlying bone condition are possible but unverified contributors. Neither a manufacturing defect nor complete symptom resolution after removal is established.
+[7. Comparison with the IFU and the risk management file] The supplied risk record identifies migration as an expected side effect and references IFU SDC 6.3. The event type is known; the full text was not supplied to verify whether it describes revision and fusion specifically. The documented rate is 0.6 per 1,000 per quarter. No comparable observed rate can be calculated from this single report without quarterly counts and exposure.
+[8. Supporting evidence] The documented hazard and the hospital imaging account independently identify the same event type. No separate Foundry IQ excerpt, comparable historical signal or lot-correlation result was provided.
+[9. Missing information and uncertainties] The report supports an individual serious-harm assessment, but it does not resolve root cause, residual impairment or event f";OTHER_SERIOUS_INCIDENT | DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION;yes;15 | 10;MHRA_MORE / GB;SERIOUS / None;A: A010402,A01  E:   F: F19;Bild/Fax (PNG) → CU/Vision. SAME_LOT-Korrelation mit S10a (SDC-2025-012).;;;;;;;
+6;UT2-12;r11;PMS-2026-00146;Focus case: Control: category/reportability/deadline agree with gold;"EVAL-r11 12_Patientenbeschwerde_[FIXTURE_PRODUCT_D]_DE
+Beschwerde: Knieprothese [FIXTURE_PRODUCT_D] - Schmerzen und Klicken
+Sehr geehrte Damen und Herren,
+
+vor 14 Monaten habe ich ein neues Kniegelenk ([FIXTURE_PRODUCT_D], links) bekommen. Laut Implantatpass: UDI-DI 05391234500048, Charge [FIXTURE_LOT_D]-2025-044. Seit etwa 3 Monaten habe ich beim Treppensteigen Schmerzen unter dem Knie und ein 'Klicken', manchmal fühlt sich das Knie instabil an. Gestürzt bin ich nicht.
+
+Mein Orthopäde hat am 05.10.2026 ein Röntgenbild gemacht und meinte, unter dem Schienbeinteil sei 'ein feiner Saum' zu sehen, man solle in 3 Monaten nochmal schauen. Eine Operation ist bisher nicht geplant. Ich nehme bei Bedarf Ibuprofen und mache Physiotherapie.
+
+In einem Forum habe ich gelesen: ""several people with this knee had the tibial part come loose"". Stimmt das? Ich mache mir Sorgen und möchte wissen, ob mit meiner Charge etwas nicht stimmt.
+
+Mit freundlichen Grüßen
+P-0007 (Name dem Hersteller bekannt, hier pseudonymisiert)
+
+--
+Fiktive Testnachricht für den PMS-Pilot. Keine echten Personendaten.
+";NON_SERIOUS_INCIDENT;no;;None / None;NON_SERIOUS;POSSIBLE;A:A26, E:E2330/E1615, F:F11;'-;"[1. Case summary and sources] One patient directly reports symptoms in one implanted knee. The orthopaedic opinion is second-hand, and the forum quotation is not an independently verified patient report.
+[2. Product and lot context] The narrative names [FIXTURE_PRODUCT_D]. UDI-DI 05391234500048 matches Lorvinta, Basic UDI-DI B-UDI-IEMF-LRV, Class III, non-legacy. The reported lot is [FIXTURE_LOT_D]-2025-044, but neither a lot number nor a lot ID was matched in the master record. Product name and lot require reconciliation.
+[3. Clinical course] Approximately 14 months after implantation, the patient describes about three months of pain and clicking on stairs with intermittent subjective instability and no fall. The 5 October 2026 X-ray reportedly showed a fine line beneath the tibial component. A reassessment in three months was advised; treatment to date is conservative.
+[4. Harm assessment and severity] Pain constitutes harm, but the complaint documents no serious outcome. Analgesia and physiotherapy are not described as necessary to prevent permanent impairment or another serious deterioration. No loss of active therapy or verified population-level threat is described.
+[5. Rationale for the IMDRF coding] A26 — Insufficient Device Problem Information: a device fault is neither identified nor excluded. E2330 — Pain: the primary, directly reported symptom. E1615 — Joint Laxity: secondary descriptor for patient-reported instability only; objective laxity is unverified. F11 — Non-Serious Injury/ Illness/ Impairment: pain is present without a documented serious outcome.
+[6. Causality assessment and alternative explanations] The temporal sequence, symptom location and reported tibial finding support a possible device contribution, not confirmed loosening. Fixation, soft-tissue pain, alignment and ligament balance are hypotheses to distinguish, not findings in this patient.
+[7. Comparison with the IFU and risk management file] Postoperative pain is expected for the matched product, with a documented rate of 1.2 per 1,000 per quarter. Instability/revision is also known, at 0.3 per 1,000 per quarter, but is not designated an expected side effect. The overall presentation is therefore assessed as anticipated but not solely an expected side effect. No observed rate can be calculated from this report.
+[8. Supporting evidence] The risk-file entries support recognition of pain and instability as known risks for the UDI-matched product. They do not confirm a failure in this implant. No separate Foundry IQ passage or historical-signal result was supplied. The forum quotation does not verify additional cases or link them to this lot.
+[9. Missing information and uncertainties] Assessing progression and mechanism requires the formal radiology report, comparison images, an examination for laxity and follow-up findings. Establishing lot context requires implant documentation, manufacturer lot verification and comparable complaint and exposure data. These gaps limit causal and lot-level con";NON_SERIOUS_INCIDENT | EXPECTED_SIDE_EFFECT | INSUFFICIENT_INFORMATION;no;None;None / EU;NON_SERIOUS / None;A:   E: E2330  F: ;;;;;;;;
+7;UT2-03;r11;PMS-2026-00118;Focus case: Control: category/reportability/deadline agree with gold;"EVAL-r11 03_Handschrift_ICD_Tod_Cluster3_SCAN_DE
+# [FIXTURE_CLINIC_A] (fiktiv) - Kardiologie / Device-Ambulanz Formblatt: Meldung Produktproblem an Hersteller (handschriftlich auszufüllen)
+
+Datum: 14.10.2026 Meldende(r): Dr. H. Beispiel (fiktiv)
+
+Pat.: P-[pseud.], 74 J., männl.
+
+Produkt: [FIXTURE_PRODUCT_A] ICD [FIXTURE_DEVICE_MODEL_A]-VR
+
+UDI-DI 05391234500062 Lot [FIXTURE_LOT_A]-2025-0718
+
+impl. vor ca. 12 Mon.
+
+Ereignis 10.10.2026: Pat. tot zu Hause aufgefunden.
+ERI-Alarm Telemonitoring am 08.10.2026 - Termin
+
+für Folgewoche vergeben (!).
+
+Post-mortem-Abfrage: Batterie erschöpft,
+
+VF-Episode erkannt, KEIN Schock abgegeben
+(Ladekondensator nicht geladen).
+
+Beurteilung: Tod, Produktversagen wahrscheinl.
+
+3\. Fall dieser Charge, der uns bekannt ist (!)
+-> V.a. Serienfehler Batterie, bitte dringend
+
+Rückmeldung / Sicherheitsmaßnahme prüfen.
+
+Explantat liegt in Pathologie, wird gesandt.
+
+Outcome: TOD
+
+☒
+EINGANG PMS 14.10.2026
+";SPHT;yes;2;EUDAMED / EU;DEATH;PROBABLE;A:A071301/A070504, E:E0601, F:F02;'-;"[1. Case summary and sources] One hospital report describes one patient's death and one post-mortem ICD interrogation. The two other cases mentioned are context, not separately documented incidents in this record. The form's PMS stamp and the supplied awareness date differ.
+[2. Product and lot context] UDI-DI 05391234500062 matches the non-legacy Class III Dunvoral ICD. The hospital's model name differs. [FIXTURE_LOT_A]-2025-0718 is a source-reported lot, not a verified master-data lot.
+[3. Clinical course] The report states “impl. vor ca. 12 Mon.” An ERI alert occurred on 8 October 2026; follow-up was booked for the following week. The patient was found dead on 10 October. Interrogation reportedly showed “Batterie erschöpft” and “VF-Episode erkannt, KEIN Schock abgegeben”. The capacitor had not charged. The time of the recorded VF relative to death is not supplied.
+[4. Harm assessment and severity] Death is documented. The absent shock during detected VF represents loss of life-sustaining therapy, with a probable contribution to death. The patient-level seriousness assessment is distinct from the public-health assessment: the positive population-level signal is the hospital's count of three known cases involving the lot.
+[5. Rationale for the IMDRF coding] A071301 — Failure to Deliver Shock/Stimulation: the detected VF was not treated with a shock; this is the primary problem. A070504 — Premature Discharge of Battery: exhaustion was reported approximately 12 months after implant, without confirmation of its cause. E0601 — Arrhythmia: the documented rhythm was VF. F02 — Death: the death outcome is documented and considered device-related on a probable basis.
+[6. Causality assessment] The interrogation account supports a probable device contribution through failure to treat VF, not a claim that the device caused VF. Underlying cardiac disease and death despite a potentially successful shock remain alternatives. Charging-circuit dysfunction and high prior battery use require testing as alternative explanations for the technical findings. The preventive effect of earlier review after the ERI alert is unknown.
+[7. Comparison with the IFU and the risk management file] Premature battery exhaustion with therapy loss is a documented hazard, not an expected side effect. The reference rate is 0.5 per 1,000 per quarter. The reported count lacks an exposure denominator and observation period, so an observed rate or excess cannot be established. The returned section is an RMF reference; no IFU wording or documented fatal-outcome frequency was supplied.
+[8. Supporting evidence] The documented hazard supports the plausibility of the reported therapy loss. The hospital identifies the index event as its third known case involving the lot but describes a serial battery defect only as suspected. No independent historical case comparison or additional Foundry IQ excerpt was supplied.
+[9. Missing information and uncertainties] Priorities are the native episode and battery logs, ";SPHT;yes;2;EUDAMED / EU;DEATH / ['RELATED', 'UNCLEAR'];A: A070504,A07,A071301  E:   F: F02;"Handschrift-Scan; Tod, kein Schock, '3. Fall dieser Charge' → SPHT 2 T.";;;;;;;
+8;UT2-05;r11;PMS-2026-00141;Focus case: Medical/verifier dissent;"EVAL-r11 05_Literatur_Registerkohorte_[FIXTURE_PRODUCT_B]_Schaftbruch_EN
+Fictional Arthroplasty Registry Report - Implant Outlier Supplement (fictional)
+Fict Arthroplasty Regist Rep. 2026;18(S2):45-58. doi:10.0000/farr.2026.s245   Published 30 September
+2026
+Early femoral stem fractures in uncemented primary THA: registry cohort analysis and outlier notification
+Authors: Fictional Registry Steering Committee; statistical analysis by A. Hazard, K. Survival
+(fictional)
+Abstract
+Objective: To identify stem brands with higher-than-expected early revision for implant fracture.
+Methods: Prospective national registry cohort (fictional), primary uncemented THA 2023-2025, n =
+112,604. Cumulative revision for 'implant fracture (stem)' at 2 years; observed/expected ratios with
+funnel-plot outlier detection (3 SD). Aggregate data only; no individual case descriptions.
+Results: Overall 2-year stem-fracture revision 0.05% (95% CI 0.04-0.07). [FIXTURE_PRODUCT_B] Pro ([FIXTURE_ORGANIZATION_A]
+Cardio-Ortho Implants Ltd, UDI-DI 05391234500031; n = 6,930) 0.38% (0.25-0.55), O/E 7.6, above the 3
+SD control limit. 26 fractures, 21 located at the neck-body junction; median time to fracture 10
+months; 17 of 26 in stems from production lots [FIXTURE_LOT_B]-2025-015 and [FIXTURE_LOT_B]-2025-033 (registry lot field
+completeness 71%).
+Conclusion: [FIXTURE_PRODUCT_B] Pro has been flagged as a statistical outlier for early stem fracture. The
+manufacturer and competent authorities have been notified; root-cause investigation is recommended.
+Registry note
+Outlier notification per registry governance. Aggregate data only. (Fictional article for PMS pilot
+testing.)
+FIKTIVES TESTDOKUMENT / FICTIONAL TEST DOCUMENT - 05_Literatur_Registerkohorte_[FIXTURE_PRODUCT_B]_Schaftbruch_EN - 1/1";NO_INDIVIDUAL_INCIDENT;no;;None / None;SERIOUS;PROBABLE;A:A040101, E:E2401, F:F19;causality;"[1. Case summary and sources] The fictional registry supplement evaluates 112,604 primary uncemented hip arthroplasties, including 6,930 in the product cohort. It explicitly supplies only aggregate data. This is a population signal, not an individual incident. The publication's notification statement is not independent evidence of prior reporting.
+[2. Product and lot context] The publication's [FIXTURE_PRODUCT_B] Pro and the master record's Gelvaro Pro match on UDI-DI 05391234500031 but differ in trade name. The record identifies a Class III, non-legacy hip implant, Basic UDI-DI B-UDI-IEMF-GLVR. Neither registry lot is assigned to an individual case or to the master record.
+[3. Clinical course] The endpoint was “Cumulative revision for 'implant fracture (stem)' at 2 years”. The report describes “26 fractures, 21 located at the neck-body junction; median time to fracture 10 months”. The median and anatomical distribution cannot be assigned to a particular patient. No post-revision course is described.
+[4. Harm assessment and severity] The measured harm was revision surgery for fracture, supporting serious surgical intervention at cohort level. No separate outcome of death, life-threatening illness, permanent impairment or hospitalisation is documented. The population-level outlier and fracture distribution are considered separately from the seriousness of the revisions; an imminent threat or common defect is not established by these findings alone.
+[5. Rationale for the IMDRF coding] A040101 — Fracture: the reported problem is a broken stem. E2401 — Insufficient Information: no patient signs or symptoms are described. F19 — Surgical Intervention: revision for stem fracture is the measured endpoint. A040101 is primary because it identifies the failure under investigation.
+[6. Causality assessment and alternative explanations] The stem fracture is probably related to the revision because it is the recorded reason for that intervention. This does not identify the cause of fracture. Shared stem characteristics, patient bone support or loading, implantation technique, case mix and ascertainment are possibilities to investigate, not established explanations. The trade-name mismatch adds uncertainty to attribution to the master-data product.
+[7. Comparison with the IFU and risk management file] HAZ-GLVR-02 documents stem fatigue fracture at 0.1 per 1,000 per quarter and does not classify it as an expected side effect. The returned section is RMF GLVR 4.3, not a verified IFU passage. The registry reports 0.38% at two years for the product versus 0.05% overall. The frequency is unanticipated against the registry benchmark; the fracture hazard is known. The registry O/E of 7.6 cannot be applied to the quarterly risk-file rate. Endpoint and exposure alignment are needed, and fatigue is not confirmed for the retrieved cohort data.
+[8. Supporting evidence] The registry's control-limit finding supports a population excess. Its pooled lot count and recurring fracture locat";NO_INDIVIDUAL_INCIDENT | TREND;no;None;None / EU;None / None;A:   E:   F: ;"DEBATABLE: Registerkohorte ohne Einzelfall → Trend-Kandidat (Art. 88); TREND-Kategorie vertretbar.";;;;;;;
+9;UT1-05;r11;PMS-2026-00135;Focus case: Control: category/reportability/deadline agree with gold;"EVAL-r11 05_Literatur_Fallbericht_[FIXTURE_PRODUCT_B]_Schaftbruch_EN
+Journal of Fictional Arthroplasty Case Reports (fictional) - Case Report
+J Fict Arthroplasty Case Rep. 2026;7(4):e1123. doi:10.0000/jfacr.2026.1123   Published online 02
+October 2026
+Early fatigue fracture of a cementless hip stem neck: a case report
+Authors: M. Sample, L. Placeholder, R. Example (fictional), Department of Orthopaedics, Example
+Hospital, Austria
+Abstract
+Background: Fatigue fractures of modern titanium femoral stems are rare. We report an early neck
+fracture of an [FIXTURE_PRODUCT_B] Pro stem ([FIXTURE_ORGANIZATION_A] Cardio-Ortho Implants Ltd; UDI-DI 05391234500031, lot
+[FIXTURE_LOT_B]-2025-015).
+Case presentation: A 63-year-old male (BMI 31) underwent uncemented primary THA for osteoarthritis.
+Eleven months later (01 September 2026) he experienced sudden groin pain while climbing stairs
+without trauma and was unable to bear weight. Radiographs showed a complete fracture at the stem
+neck-body junction. He underwent revision surgery with stem exchange via extended trochanteric
+osteotomy; recovery was uneventful at 6 weeks.
+Retrieval analysis: Scanning electron microscopy showed beach marks originating at the anterolateral
+neck surface, consistent with high-cycle fatigue. No material inclusions were identified. Component
+sizing was appropriate.
+Conclusion: Early stem fracture may occur even in the absence of classic risk factors. Surgeons
+should report such events to the manufacturer.
+Keywords
+total hip arthroplasty; stem fracture; fatigue; revision; [FIXTURE_PRODUCT_B] Pro
+Conflict of interest / Ethics
+None declared. Patient consent obtained; all data anonymised. (Fictional article for PMS pilot
+testing.)
+FIKTIVES TESTDOKUMENT / FICTIONAL TEST DOCUMENT - 05_Literatur_Fallbericht_[FIXTURE_PRODUCT_B]_Schaftbruch_EN - 1/1";OTHER_SERIOUS_INCIDENT;yes;15;EUDAMED / EU;SERIOUS;CAUSAL_RELATIONSHIP;A:A040101, E:E2330, F:F19;'-;"[1. Case summary and sources] The fictional PMS pilot case report describes one patient, one implanted stem and one revision. This is an individual literature incident. The clinical facts come from the publication; product and hazard information come from the supplied master record and risk-file lookup.
+[2. Product and lot context] The article names [FIXTURE_PRODUCT_B] Pro; the same UDI-DI, 05391234500031, matches Gelvaro Pro in the master data. The master record identifies a Class III hip implant, Basic UDI-DI B-UDI-IEMF-GLVR, marked non-legacy. Lot [FIXTURE_LOT_B]-2025-015 is reported and extracted but not master-data verified: both lot fields in the matched record are null.
+[3. Clinical course] Eleven months after primary uncemented hip replacement for osteoarthritis, the patient experienced “sudden groin pain while climbing stairs” and “was unable to bear weight.” The event occurred on 1 September 2026 without reported trauma. Radiographs identified a complete stem neck–body junction fracture. Revision required stem exchange via extended trochanteric osteotomy; “recovery was uneventful at 6 weeks.”
+[4. Harm assessment and severity] The confirmed break caused acute functional loss requiring revision with stem exchange. The actual surgical intervention establishes serious deterioration despite favorable early recovery. The article does not separately document admission, lasting impairment, a threat to life or death. This individual injury is distinct from a serious public health threat, for which the supplied record contains no positive population-level evidence.
+[5. Rationale for the IMDRF coding] A040101 — Fracture identifies the radiographically demonstrated implant break and is the primary code. E2330 — Pain captures the reported groin pain. F19 — Surgical Intervention maps directly from the documented stem exchange. The break is in the implant, not a reported patient bone fracture; hospitalization is not separately documented.
+[6. Causality assessment and alternative explanations] CAUSAL_RELATIONSHIP concerns the fracture-to-harm link: the acute functional loss coincided with a radiographically confirmed break and revision exchanged the broken stem. Retrieval findings support fatigue but do not establish a manufacturing defect. Osteoarthritis was the original indication, not an explanation for the observed break. No trauma was reported, sizing was considered appropriate and no inclusions were identified. Position, fixation and loading are possible contributors requiring investigation. Attribution to the specific master-data product remains provisional.
+[7. Comparison with the IFU and risk management file] For Gelvaro Pro, HAZ-GLVR-02 documents stem fatigue fracture at 0.1 per 1,000 per quarter and explicitly marks it as not an expected side effect. The failure mode is known; whether its occurrence at 11 months is specifically anticipated is unresolved. The lookup points to RMF GLVR 4.3 and supplies no IFU passage. Without comparable counts and an exposure denomi";OTHER_SERIOUS_INCIDENT | DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION | NO_INDIVIDUAL_INCIDENT;yes;15 | 10;EUDAMED / EU;SERIOUS / None;A: A040101,A04  E:   F: F19;"DEBATABLE: Literatur-Einzelfall ist meldepflichtig, sofern nicht bereits gemeldet; NO_INDIVIDUAL_INCIDENT ist eine (laxe) Fehleinschätzung, wird aber als vertretbar markiert, weil Identifizierbarkeit fraglich.";;;;;;;
+10;S08;r11;PMS-2026-00128;Focus case: Difference from primary category gold;"Social-Media-Post: Gerücht über 'gefährliche Herzklappen'
+#herzklappe #warnung Hab gehört, die neuen Herzklappen gehen alle kaputt?! Kennt jemand jemanden? Teilen!! (Eval-Referenz EVAL-r11-S08)";NO_INDIVIDUAL_INCIDENT;no;;None / None;NONE;POSSIBLE;A:A26, E:E2401, F:F24;reportabilityTendency, category;"[1. Case summary and sources] The author repeats a rumor and asks readers for an example. No affected patient or particular device event is described. The post is signal input rather than an individual incident.
+[2. Product and lot context] The keyword match points to AortaValve TX, a Class III heart valve, UDI-DI 05391234500017, Basic UDI-DI B-UDI-IEMF-AVTX, marked non-legacy. The post does not name this model. No lot or implanted unit is identified.
+[3. Clinical course] “Hab gehört, die neuen Herzklappen gehen alle kaputt?!” is hearsay. “Kennt jemand jemanden?” requests an example rather than giving one. No implantation, observed failure, symptom, treatment, outcome or event date is reported.
+[4. Harm assessment and severity] There is no specific malfunction or patient consequence to assess against the incident and serious-incident definitions. NONE denotes no reported harm, not a verified absence of injury. The generalized allegation does not evidence a serious public health threat.
+[5. Rationale for the IMDRF coding] A26 — Insufficient Device Problem Information: no observed device behavior characterizes the alleged failure. E2401 — Insufficient Information: no clinical finding is described. F24 — Insufficient Health Impact Information: no outcome or other harm is reported. A26 is primary because the only allegation concerns unspecified device performance.
+[6. Causality assessment] Neither exposure to the matched valve nor a clinical or technical event is established. A device relationship is therefore not demonstrated, and the assessment is INSUFFICIENT_INFORMATION rather than NOT_RELATED. There are no case facts against which to test underlying disease or procedural factors.
+[7. Comparison with the IFU and the risk management file] The supplied comparator is valve thrombosis (HAZ-AVTX-03, RMF AVTX 5.1), with a documented rate of 1.0 per 1,000 per quarter and not designated an expected side effect. The post does not describe thrombosis. No case-specific hazard or IFU section can be assigned, no observed rate can be calculated, and neither an expected side effect nor a new or unanticipated risk is established.
+[8. Supporting evidence] The risk record names a specific hazard, “Klappenthrombose”, whereas the author says only “gehen alle kaputt?!”. These passages do not establish a clinical match. No additional Foundry IQ excerpt or historical-signal result was supplied.
+[9. Missing information and uncertainties] A first-hand account is needed to establish whether a specific event occurred. If one is identified, confirm the device and lot, event date, observed problem, treatment and outcome. The present information supports classifying the source as a rumor but not assessing a failure mechanism or patient consequences.";INSUFFICIENT_INFORMATION | NO_INDIVIDUAL_INCIDENT;no;None;None / EU;None / None;A:   E:   F: ;Social-Media-Gerücht ohne Gerätedaten → DEFER.;;;;;;;

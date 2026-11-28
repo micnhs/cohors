@@ -10,7 +10,79 @@ Cohors supports post-market surveillance (PMS) and vigilance for class III impla
 
 > **Not a medical device. No real data.** All data in this repository is fictitious. EUDAMED, HPRA and MHRA are simulated.
 
-The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Version identifiers use the syntax of [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html); the suffix `-capstone` marks the pilot release submitted for the capstone review.
+The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Version identifiers use the syntax of [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html); the suffix `-capstone` marks the release submitted for the capstone review, and later releases have no suffix.
+
+## v1.0.1 – 2026-11-28
+
+Follow-up release to v1.0.0-capstone: English agent instructions and documentation, the production architecture as a concept, corrected IMDRF codes in the gold set and a cleanroom evaluation of the agents with the prompts of this release.
+
+### Added
+
+**Concepts (not implemented)**
+
+- [Production architecture concept](docs/production-architecture/README.md): variant A with Azure SQL as the system of record and Fabric for analysis and serving, variant B with Fabric only, their comparison and a recommendation. Variant A is recommended for the first go-live and variant B as the target state once its six exit criteria are met. The concept is a draft for expert review.
+- [Change concept for data and identity](docs/production-architecture/data-and-identity-change-concept.md), section 12 of the production architecture: a fixed decision track and a bounded investigation track, an internal Data MCP with four typed tools, a data contract as code, one metrics engine in Gold and an agent identity chain in two stages. Stage 2, in which agents call the Data MCP under their own agent identity, is a target path and not released. Addendum 1 of 2026-11-27 adds sections 12.18 to 12.27 with decision items DI9 to DI13 and diagram 13: a fixed structural check per case (DI9), a conditional second analysis round (DI10), a weekly case-independent search (DI11) and contract 1.1.0 with the case scope of the Data MCP (DI12). DI13 is an exception to ADR-012 for the rate context of a case: the worker computes it at assessment time, with the signals counted on the system of record and, in production, the exposure read from Gold; Gold stays the only computation of the PMS plan indicators. The other pages of the production architecture now describe the target data and identity state directly and link to the change concept for the reasons. Like the rest of the concept, addendum 1 is not implemented.
+- [ADR-012](docs/decisions/ADR-012-one-metrics-engine-in-gold.md): one metrics engine in Gold; every consumer reads the same metric tables. Accepted, not implemented.
+- Draft 1.0.0 of the [data contract](contracts/README.md). `backend/tests/test_data_contract.py` checks it against the pilot ontology, the SQL views and the backend; it has no effect at runtime.
+- Patch 1.0.1 of the data contract of 2026-11-27, still a draft, changes descriptions and notes: the worker checks free text from its function tools and the Data MCP checks free text in its own results, and the worker computes the rate context of a case on the system of record (DI13, an exception to ADR-012). The contract records decision items DI2, DI3, DI5, DI6 and DI13 and open items O81, O84 and O106. Contract 1.1.0 (DI12) is planned and not part of this release.
+- [Pilot change plan for data and identity](docs/pilot-change-plan-data-and-identity.md) in steps 1 to 8, with steps 5a and 5b; for the agent identity it covers stage 1 only. Nothing in it is implemented.
+- [Pilot target architecture](docs/pilot-target-architecture.md): the pilot after all steps of the pilot change plan, with a target diagram; the README and the demo script name it as the next planned step. Nothing in it is implemented; its start date is open.
+- [Lessons learned](docs/lessons-learned.md) from the review of the data and identity architecture.
+
+**Evaluation**
+
+- [Cleanroom evaluation r10/r11](docs/evaluation/agent-quality-r10-r11.md) of the agents with the prompts of this release: two runs, 92 accepted inputs and 88 case observations. Resolved category and reportability proposals each agreed with tolerant gold in 86/88 observations (97.7%), the captured active deadlines in 67/88 (76.1%); no discrepancy is lax. All signals are synthetic, agreement with the project gold is not clinical or regulatory validation, and expert grading is open. The 34 artifact files are in `docs/evaluation/artifacts/r10-r11/`; the test results, methodology and limitations are updated.
+- In the published r10/r11 report and artifacts, retired fixture labels (product, lot and device-model labels, one organization and one clinic) are replaced by neutral `[FIXTURE_...]` placeholders, as described in the [projection mapping](docs/evaluation/artifacts/r10-r11/projection-mapping.md). The measured numbers are unchanged.
+
+**Repository**
+
+- Notices for the Microsoft architecture icons in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#microsoft-architecture-icons) and the MIT license of the `@fabric-msft/svg-icons` package in `licenses/MIT-fabric-msft-svg-icons.txt`.
+- Eleven screenshots in `docs/screenshots/`, newly added on 2026-11-27 and captured with the Foundry agents, the English user interface, English AI texts and fictitious personas.
+
+### Changed
+
+**Agents**
+
+- The instructions of the Foundry agents (the nine prompt files `foundry/prompts/*.md`, synced to `backend/app/agents/prompts/`) are now in English. The translation is faithful: structure, rules, JSON keys, enum values, tool names, thresholds and the IMDRF code catalogue are unchanged. Language directives say "in the output language", so the `agent_output_language` setting alone decides the language of free-text fields. MDR citations use the style `Art. 2(65) MDR`.
+- Further German model inputs (the JSON response instruction, tool-result and retrieval labels, the Foundry IQ and Fabric retrieval instructions, the released learning-note suffix, the vision transcription instruction and the Foundry agent descriptions) are now in English; RMF hazard names, counting rules and some tool error texts remain German.
+- Prompt versions in this release: `signal_intake` 1.3.0, `medical_assessment` 1.6.0, `medical_verifier` 1.4.0, `medical_reconciliation` 1.1.0, `correlation` 1.4.0, `risk_criticality` 1.5.0, `regulatory_reporting` 1.2.0 (also for PSUR drafts), `deadline_watch` 1.1.0 and `literature_screening` 1.1.0. The cleanroom runs r10 and r11 used these prompts.
+
+**Gold set**
+
+- The IMDRF codes of three gold samples now match the case content: GS-S01 (A0103, A010402, A0601, A06 and E05 removed, A01 added), GS-S02 (A01 added) and GS-S13 (A071301 removed). The correction was approved under the four-eyes principle on 2026-11-25. The seed version stays 1.0.0; the change note `1.0.0+imdrf2026-s01-s13` in `backend/app/seed_data/gold_seed.json` records the correction.
+
+**Documentation**
+
+- All Markdown files except `docs/README.de.md` are in English.
+- The comments and placeholders in `fabric/config.sample.json` are in English.
+- Seven German-named documents in `docs/` have English file names: `API_Vertrag_Eval2_MDR87.md` → `api-contract-eval2-mdr87.md`, `Architekturkonzept_PMS_Pilot.md` → `architecture-concept-pms-pilot.md`, `Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md` → `fabric-access-layer-plm-erp.md`, `Connectors_FSN_EUDAMED_Literatur.md` → `connectors-fsn-eudamed-literature.md`, `Fabric_FoundryIQ_Zielarchitektur.md` → `fabric-foundry-iq-target-architecture.md`, `KI_Agenten_Aufgaben_Methoden_Datenbasis.md` → `ai-agents-tasks-methods-data-basis.md`, `Lernkreislauf_Praezedenzfaelle.md` → `learning-loop-precedents.md`.
+- Diagram references use the English diagram names.
+- Agent version statements refer to the English prompts of this release.
+- The test results and limitations assign the test counts of 2026-11-25 to v1.0.0-capstone, add the local test counts of this release of 2026-11-27 (566 tests: 565 passed, 0 failed, 1 skipped) and name the parts of this release that the cleanroom runs did not include.
+- Statements that only round 2 was measured with deployed models are aligned with the cleanroom follow-up r10/r11.
+- The installation guide shows `AZURE_TOKEN_CREDENTIALS=AzureDeveloperCliCredential` for when `postprovision` stops at the 10-second timeout of `AzureCliCredential`.
+- The production architecture concept is linked from the README and the documentation index.
+- The diagrams have English labels, and the diagram files and their `.mmd` and `.drawio` sources have English names.
+- Pilot diagrams: the product name stands at every icon, repurposed Azure icons are replaced, the mirrored database carries the Fabric icon and the Azure Developer CLI the generic developer console icon, and the Foundry frame is named Microsoft Foundry. The production diagrams also name the product at every icon.
+- README.md, including its opening note, and docs/README.de.md state that Cohors is not an official Microsoft product and is not supported by Microsoft.
+- Cohors is called a prototype in the documentation and in user-facing strings: the web app title, brand, header, footer and dashboard, the OpenAPI titles, the report PDF, and the gateway description and two of its limit messages. Identifiers such as `pms-pilot-v0` are unchanged, and "pilot" still names the operated environment.
+- README.md, `docs/README.de.md` and further documents are revised editorially.
+- The five design principles in the README are restated: each gives the rule, then what Cohors implements, where it differs and what is not built.
+- The README title, introduction, case study and roles follow `docs/README.de.md`.
+- The Fabric documentation describes the data path as mirroring into OneLake and uses the item names of the Fabric code, such as the semantic model `PmsAnalytics` and the mirrored database `mdb_pms_sql`.
+
+### Fixed
+
+- A failed master-data pre-check now lists its findings in English in the API error, with the German text kept in `detailDe`; the manufacturer and unidentified-device findings now have English translations.
+- WAF: Signal titles quoting text in single quotes (e.g. a social-media rumour, sample S08) are no longer blocked; the policy exempts only rules 942110 (SQLI) and 99031001 (MS-ThreatIntel-SQLI) for the request argument `title` (infra/modules/appgw.bicep).
+- The test of the Art. 120(2) certificate pre-check takes the UTC date, as the pre-check does, so it no longer fails between 00:00 and 01:00 CET. The production code is unchanged.
+- Line citations of `backend/app/services/submissions.py` in six documents point to the current lines again.
+
+### Known limitations
+
+See [Limitations](docs/evaluation/limitations.md), which now include the limits of the cleanroom evaluation, and the known gaps in the [security policy](SECURITY.md#known-gaps-in-the-demo-configuration). The technical limits of v1.0.0-capstone remain: acknowledgement callbacks have no replay protection within their 5-minute window, the backend takes the acknowledgement time without a plausibility check, and on SQL Server the audit chain lock is held while a literature import runs the agent pipeline and while a submission calls the gateway ([Technical limits](docs/evaluation/limitations.md#3-technical-limits)).
+
+Known issue: the agent definitions `foundry/agents/correlation.yaml` and `foundry/agents/risk_criticality.yaml` still contain hosted `fabric_dataagent` tool entries, although the Data Agent tool in Foundry Agent Service is deprecated from 6 November 2026. They remain in this release and are off by default (`fabricDataAgentOboEnabled` = false); the [pilot change plan](docs/pilot-change-plan-data-and-identity.md#step-7-foundry-adjustments-and-prompt-protection) removes them as its first change, before step 2; its start date is open.
 
 ## v1.0.0-capstone – 2026-11-25
 

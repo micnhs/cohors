@@ -1,0 +1,44 @@
+%% Planned extension stage: Fabric as a shared analytical access layer (overview)
+flowchart LR
+  classDef plan fill:#fff4e5,stroke:#d97706,stroke-dasharray:5 3,color:#111
+  classDef sim fill:#e8f5e9,stroke:#2e7d32,color:#111
+  classDef now fill:#e3f2fd,stroke:#1565c0,color:#111
+  classDef guard fill:#fdecea,stroke:#c62828,color:#111
+
+  subgraph SRC["Sources"]
+    PLM["PLM<br/>(simulated, synthetic)"]:::sim
+    ERP["ERP<br/>(sketch)"]:::plan
+  end
+
+  subgraph OPS["Operations and audit"]
+    SQL[("Azure SQL Ledger<br/>Case state, deadlines,<br/>evidence snapshots")]:::now
+  end
+
+  subgraph FAB["Fabric / OneLake · F2, weekdays (paused Fri 20 – Mon 06)"]
+    MIR["mdb_pms_sql<br/>Database Mirroring"]:::now
+    PLMI["PlmSimulation<br/>Open Mirroring"]:::sim
+    ERPI["ERP item<br/>SAP / D365 (planned)"]:::plan
+    VIEWS["SQL views pms_ontology<br/>+ PLM views (draft)"]:::plan
+    ONT["Ontology + Data Agent"]:::now
+  end
+
+  subgraph APP["Cohors Backend"]
+    TOOL["query_pms_analytics<br/>+ freshness contract per source"]:::now
+    CR["Correlation /<br/>Risk Criticality"]:::now
+    VER["Medical Verifier<br/>no PLM / Fabric (target)"]:::guard
+    DW["Deadline Watch<br/>SQL only"]:::guard
+  end
+
+  SQL -- "1 Mirroring" --> MIR
+  PLM -- "2 Landing Zone (CSV + _metadata.json)" --> PLMI
+  ERP -. "3 Datasphere / Link to Fabric" .-> ERPI
+  MIR --> VIEWS
+  PLMI --> VIEWS
+  ERPI -.-> VIEWS
+  VIEWS --> ONT
+  ONT -- "4 Query" --> TOOL
+  TOOL -- "5 Context (hint)" --> CR
+  TOOL -. "Outage / stale:<br/>sql_fallback" .-> SQL
+  CR -- "6 Evidence snapshot" --> SQL
+  DW --> SQL
+  VER --> SQL

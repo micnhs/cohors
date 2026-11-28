@@ -2,25 +2,25 @@
 
 # Cohors – KI-gestützte Post-Market-Surveillance und Vigilanz für Klasse-III-Implantate
 
-Cohors ist ein **Pilot** für die Marktüberwachung (Post-Market Surveillance, PMS) und Vigilanz von Klasse-III-Implantaten in
+Cohors ist ein **Prototyp** für die Marktüberwachung (Post-Market Surveillance, PMS) und Vigilanz von Klasse-III-Implantaten in
 den Märkten **EU, Irland (IE), Großbritannien (GB) und Nordirland (NI)**. KI-Agenten in Microsoft Foundry bereiten Signale
 auf, bewerten sie medizinisch, korrelieren sie und entwerfen Berichte. **Menschen treffen jede regulatorische Entscheidung.**
 Fristen, Workflow, Regeln und Statistik sind deterministisch. Jede Entscheidung landet in einem Audit-Trail auf Basis von
 Azure-SQL-Ledger-Tabellen.
 
 > **Abgrenzung.** Alle Daten im Repository sind fiktiv. Cohors ist weder ein zugelassenes Medizinprodukt noch eine validierte
-> Vigilanz-Software und auch keine produktive Behördenanbindung. EUDAMED, HPRA und MHRA werden im Pilot **simuliert**.
-> Dieses Dokument beschreibt Konzept und Ist-Stand. Es ist keine Rechtsberatung und keine Zusicherung regulatorischer
-> Konformität.
+> Vigilanz-Software und auch keine produktive Behördenanbindung. Cohors ist kein offizielles Microsoft-Produkt und wird von
+> Microsoft nicht unterstützt. EUDAMED, HPRA und MHRA werden im Pilot **simuliert**. Dieses Dokument beschreibt Konzept und
+> Ist-Stand. Es ist keine Rechtsberatung und keine Zusicherung regulatorischer Konformität.
 
 **Weiterführend:** Installation und Deployment → **[docs/Installation.md](Installation.md)** ·
-Architekturkonzept → [docs/Architekturkonzept_PMS_Pilot.md](Architekturkonzept_PMS_Pilot.md) ·
-KI-Agenten im Detail → [docs/KI_Agenten_Aufgaben_Methoden_Datenbasis.md](KI_Agenten_Aufgaben_Methoden_Datenbasis.md) ·
-Fabric und Foundry IQ → [docs/Fabric_FoundryIQ_Zielarchitektur.md](Fabric_FoundryIQ_Zielarchitektur.md), [fabric/README.md](../fabric/README.md) ·
-Marktquellen → [docs/Connectors_FSN_EUDAMED_Literatur.md](Connectors_FSN_EUDAMED_Literatur.md) ·
-Lernkreislauf → [docs/Lernkreislauf_Praezedenzfaelle.md](Lernkreislauf_Praezedenzfaelle.md) ·
+Architekturkonzept → [docs/architecture-concept-pms-pilot.md](architecture-concept-pms-pilot.md) ·
+KI-Agenten im Detail → [docs/ai-agents-tasks-methods-data-basis.md](ai-agents-tasks-methods-data-basis.md) ·
+Fabric und Foundry IQ → [docs/fabric-foundry-iq-target-architecture.md](fabric-foundry-iq-target-architecture.md), [fabric/README.md](../fabric/README.md) ·
+Marktquellen → [docs/connectors-fsn-eudamed-literature.md](connectors-fsn-eudamed-literature.md) ·
+Lernkreislauf → [docs/learning-loop-precedents.md](learning-loop-precedents.md) ·
 Demo → [docs/demo-script.md](demo-script.md) ·
-**Geplante Ausbaustufe** (Fabric-Zugriffsschicht, PLM, ERP) → [docs/Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md](Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md)
+**Geplante Ausbaustufe** (Fabric-Zugriffsschicht, PLM, ERP) → [docs/fabric-access-layer-plm-erp.md](fabric-access-layer-plm-erp.md)
 
 ## Inhalt
 
@@ -30,9 +30,8 @@ Demo → [docs/demo-script.md](demo-script.md) ·
 4. [Verbindliches Fristprinzip (MDR Art. 87 Abs. 6/7)](#4-verbindliches-fristprinzip-mdr-art-87-abs-67)
 5. [Architektur](#5-architektur)
 6. [Umsetzungsstand](#6-umsetzungsstand)
-7. [Abgleich mit dem Blogartikel „PMS Multi-Agent“](#7-abgleich-mit-dem-blogartikel-pms-multi-agent)
-8. [Schnellstart, Agenten, Rollen und Funktionen](#8-schnellstart-agenten-rollen-und-funktionen)
-9. [Repository-Struktur](#9-repository-struktur)
+7. [Schnellstart, Agenten, Rollen und Funktionen](#7-schnellstart-agenten-rollen-und-funktionen)
+8. [Repository-Struktur](#8-repository-struktur)
 
 ---
 
@@ -58,9 +57,10 @@ prüfbar begründet sein. Manuelle Recherche über mehrere Systeme kostet die Ze
 | PRRC (Art. 15 MDR) | Gibt Berichte frei (Vier-Augen-Prinzip) und erhält Fristeskalationen ab 75 % |
 | QA | Steuert den Lernkreislauf: Präzedenzfälle, Gold-Set und Änderungsvorschläge |
 | Auditor | Hat Lesezugriff auf Audit-Trail und Ledger-Verifikation |
+| Admin | Verwaltet Einstellungen und den Stammdatenabgleich und startet Jobs manuell |
 | Architekten und Betrieb | Betreiben die Azure-Plattform, Foundry, AI Search und optional Fabric |
 
-**Ziele des Piloten.**
+**Ziele des Prototyps.**
 
 - Signale aus heterogenen Quellen strukturiert erfassen und Produkt und Charge zuordnen.
 - Eine nachvollziehbare medizinische Bewertung mit unabhängiger Zweitmeinung liefern, als **Vorschlag**.
@@ -168,7 +168,7 @@ Stammdatenkorrektur.
    öffentliche Gesundheit, 10 Tage bei Tod oder unerwarteter schwerwiegender Verschlechterung), darf Unsicherheit oder fehlende
    Information diese Frist **nicht** auf einen späteren Standardtermin verschieben.
 
-**Umsetzungsstand (Fristenschutz R1; Vertrag: [API-Vertrag §1](API_Vertrag_Eval2_MDR87.md#1-fristenschutz-r1-stabil-ausnahme-14-vorläufig)):**
+**Umsetzungsstand (Fristenschutz R1; Vertrag: [API-Vertrag §1](api-contract-eval2-mdr87.md#1-deadline-guard-r1-stable-except-14-provisional)):**
 
 | Aspekt | Status |
 |---|---|
@@ -181,7 +181,7 @@ Stammdatenkorrektur.
 | Erstmeldung bei offenem `REQUEST_INFO`: Der Fall muss heute erst von `INFO_REQUESTED` zurück nach `MEDICAL_REVIEW` und dann zu RA. Ein direkter RA-Pfad „unvollständige Erstmeldung“ fehlt. | **offen** (bestätigte Anforderung) |
 | RA/PRRC-Klärung des Kenntnisstands bei vagen Mitteilungen als eigener Workflowschritt | **offen** (bestätigte Anforderung) |
 | Fusion von Duplikaten: Das früheste Kenntnisdatum gewinnt | **nicht nachgewiesen**, fachlich zu prüfen |
-| Verschiebung auf Werktage und Feiertage (MDCG 2023-3 Rev. 2, Frage 14) und MIR-Feld 1.2.d (Kenntnis der Meldepflicht) | **nicht umgesetzt und nicht beauftragt:** Kalendertage ohne Feiertagskalender. Der Blogartikel schlägt das vor; die fachliche Entscheidung steht aus. |
+| Verschiebung auf Werktage und Feiertage (MDCG 2023-3 Rev. 2, Frage 14) und MIR-Feld 1.2.d (Kenntnis der Meldepflicht) | **nicht umgesetzt und nicht beauftragt:** Kalendertage ohne Feiertagskalender. Die fachliche Entscheidung steht aus. |
 
 ---
 
@@ -195,8 +195,8 @@ Stammdatenkorrektur.
 Aufrufpfad. Gestrichelt = unterstützende Verbindung (Identität/Token, Secrets, Telemetrie, Tool-Call-Anfragen an das Backend)
 oder optionaler Pfad; optional sind nur die mit „optional“ beschrifteten Fabric-Verbindungen und der grau gestrichelte
 Fabric-Kasten.
-Ausführliche Azure-Diagramme mit offiziellen Symbolen: [Gesamtbild](diagrams/cohors-architektur.png),
-[Netzwerk](diagrams/cohors-netzwerk.png), [Agenten und Datenfluss](diagrams/cohors-agenten-datenfluss.png) (Quellen `.drawio`
+Ausführliche Azure-Diagramme mit offiziellen Symbolen: [Gesamtbild](diagrams/cohors-architecture.png),
+[Netzwerk](diagrams/cohors-network.png), [Agenten und Datenfluss](diagrams/cohors-agents-dataflow.png) (Quellen `.drawio`
 in `docs/diagrams/`) sowie [docs/architecture/README.md](architecture/README.md).*
 
 | Komponente | Verantwortung | Schnittstelle und Auth |
@@ -224,7 +224,7 @@ Entra/RBAC abgesichert. Details stehen in [infra/README.md](../infra/README.md).
 ![Fabric-Datenfluss](diagrams/readme/fabric-datenfluss.svg)
 
 *Quelle: [fabric-datenfluss.mmd](diagrams/readme/fabric-datenfluss.mmd). Details: [fabric/README.md](../fabric/README.md),
-[docs/Fabric_FoundryIQ_Zielarchitektur.md](Fabric_FoundryIQ_Zielarchitektur.md).*
+[docs/fabric-foundry-iq-target-architecture.md](fabric-foundry-iq-target-architecture.md).*
 
 - **Azure SQL bleibt führend.** Fabric führt keinen operativen Fallzustand und erhält keinen Schreibzugriff. Gespiegelte
   Falldaten können dort als read-only Kopie für Analytik und Kontext liegen.
@@ -236,7 +236,7 @@ Entra/RBAC abgesichert. Details stehen in [infra/README.md](../infra/README.md).
   nicht verfügbar. Nach dem Fortsetzen steht die Spiegelung auf *Paused* und muss im Portal fortgesetzt werden
   („Resume replication“, [Microsoft Learn](https://learn.microsoft.com/fabric/mirroring/troubleshooting#changes-to-fabric-capacity)).
   **Noch nicht automatisiert:** `infra/` enthält keinen Pause-/Fortsetzungs-Job (Bicep beschreibt noch 24/7); bis Infra einen
-  Zeitplan umsetzt, wird manuell pausiert ([Installation §6.1](Installation.md#61-fabric-werktagsbetrieb-pause-am-wochenende)).
+  Zeitplan umsetzt, wird manuell pausiert ([Installation §6.1](Installation.md#61-fabric-working-day-operation-pause-at-the-weekend)).
 - **Frische ist nicht garantiert**, auch nicht während der Laufzeit. Das Backend vergleicht je Tabelle die Watermarks von Quelle
   und Mirror. Weichen sie ab oder tritt ein Fehler auf, rechnet es auf Azure SQL (`calc_source = sql_fallback`); am Montag
   also, bis die Spiegelung aufgeholt hat.
@@ -276,7 +276,7 @@ Entra/RBAC abgesichert. Details stehen in [infra/README.md](../infra/README.md).
 ## 6. Umsetzungsstand
 
 Enthalten sind die Fabric-Korrekturen B1–B6 mit Mirror-Heartbeat und der Fristenschutz R1. Die weiteren Eval2-Maßnahmen
-(M1–M6, [API-Vertrag](API_Vertrag_Eval2_MDR87.md)) sind in Arbeit.
+(M1–M6, [API-Vertrag](api-contract-eval2-mdr87.md)) sind in Arbeit.
 
 | Umgesetzt | Optional/deaktiviert | Geplant / Zielbild |
 |---|---|---|
@@ -287,38 +287,14 @@ Enthalten sind die Fabric-Korrekturen B1–B6 mit Mirror-Heartbeat und der Frist
 | Ledger-Tabellen, Digest-Ablage, Verifikations-API | EUDAMED `PLAYGROUND`/`PRODUCTION` (eigener Domibus-AP nötig) | Gesperrte WORM-Policy mit Produktiv-Retention, Zweitregion |
 | Gateway-Simulator EUDAMED/HPRA/MHRA mit ACK | Fabric-Korrekturen B1–B6 (Ontologie-Quelle am Data Agent bleibt manuell) | Formale Validierung (ISO 13485 4.1.6), AI-Act-Einstufung |
 | Connectors FSN, EUDAMED-Stammdaten, Literatur | Dimensionierung F2 + Gateway; Wochenendpause als Kostenmaßnahme des Piloten (zwei Logic Apps in `infra/modules/fabric-schedule.bicep`) | Produktive Behördenanbindung |
-| Fristenschutz R1: automatische Pfade lockern keine laufende Frist | | **Geplante Ausbaustufe:** Fabric als gemeinsame analytische Zugriffsschicht, PLM als erste Zusatzquelle, ERP-Skizze ([Konzept](Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md)) |
+| Fristenschutz R1: automatische Pfade lockern keine laufende Frist | | **Geplante Ausbaustufe:** Fabric als gemeinsame analytische Zugriffsschicht, PLM als erste Zusatzquelle, ERP-Skizze ([Konzept](fabric-access-layer-plm-erp.md)) |
 | Lernkreislauf mit Präzedenzfällen und Change Control (kein Fine-Tuning) | | Technische Isolation des Medical Verifiers: Tool-Sperre für Historie, Grounding ohne Ereignisreihe/Fabric (Core in Arbeit) |
 
----
-
-## 7. Abgleich mit dem Blogartikel „PMS Multi-Agent“
-
-Der Blogartikel *„From weak signal to EUDAMED“* (Stand 21.11.2026) beschreibt ein **Architekturmuster**, nicht die
-Cohors-Implementierung. Geprüft gegen Code und amtliche Quellen:
-
-| Bloginhalt | Bewertung | Begründung / Quelle |
-|---|---|---|
-| Szenario Keramik-Inlay, Kenntnisdatum ab dem ersten Mitarbeiter | **übernommen** | MDCG 2023-3 Rev. 2 |
-| Pflichtentabelle MDR (Art. 87, 88, 86, 10(8), 15) | **übernommen**, gekürzt | EUR-Lex MDR |
-| „Agents propose, people decide“; Fristen nicht von KI abhängig | **übernommen** | `workflow.py`, `deadline_watch.py` |
-| „Intake ist deterministisch“ | **korrigiert** | In Cohors extrahieren LLM oder Content Understanding, und der Intake-Agent ordnet Produkte zu. Deterministisch sind Workflow und Fristen. |
-| Drei Zonen; Fabric SQL Database hält den Fallzustand | **korrigiert** | Azure SQL (Ledger) ist die operative Quelle; Fabric ist ein optionaler, read-only Mirror |
-| Eigenes Read Gateway; Case API mit Outbox | **teilweise** | Das Backend ist der einzige Schreibpfad. Agenten lesen über Tools, die das Backend ausführt. Ein separates Read Gateway und ein Outbox-Muster gibt es nicht. |
-| Vier Hosted Agents mit eigener Entra-Agent-Identität | **korrigiert** | Cohors nutzt 10 Prompt-Agenten-Definitionen (9 als LLM genutzt) mit Backend-Identität |
-| Zwei WORM-Archive in zwei Regionen, Geo-Barriere `sp_wait_for_database_copy_sync` | **nur Zielbild** | Eine Region, ZRS-Storage, WORM-Policy ungesperrt; keine Geo-Replikation |
-| Unabhängiger kryptografischer Verifier mit HSM-Signatur (Key Vault Premium) | **nicht belegt** | Es gibt Ledger-Verifikation per `sp_verify_database_ledger`, aber keine Signatur. Nicht mit dem Medical Verifier verwechseln. |
-| Domibus-Access-Point | **nur Zielbild** | Gateway mit AS4-Simulator; Domibus erst für `PLAYGROUND`/`PRODUCTION` |
-| Notfallroute: RA meldet manuell am System vorbei | **nicht übernommen** | Cohors umgeht keine Freigaben. Ein manueller Kanal ist eine organisatorische Prozessfrage außerhalb des Piloten. |
-| Werktagsverschiebung und „früheste Frist gewinnt“ (Frage 14) | **nicht umgesetzt, nicht beauftragt** | Blogvorschlag; fachliche Entscheidung offen (Abschnitt 4) |
-| Bedrohungen/Kontrollen, Gesundheitsdaten in Logs, ISO 13485 4.1.6, AI Act | **übernommen**, an Cohors angepasst | Abschnitt 3 |
-| COM(2025) 1023 (30 statt 15 Tage), Plenardatum | **nur als Hinweis** | Vorschlag, nicht in Kraft; Detailinhalt hier nicht abschließend geprüft |
-| BfArM-Statistik, Hosted-Agents-GA, Preview-Tabelle | **nicht übernommen** | Für Cohors nicht tragend bzw. zeitabhängig |
-| Phasenmodell (Shadow → Front Door → Freigabekette → EUDAMED) | **übernommen** als Orientierung | Cohors hat einen Schattenmodus im Lernkreislauf |
+**Nächster geplanter Schritt: Zielarchitektur des Piloten.** Das [Konzept (englisch)](pilot-target-architecture.md) beschreibt den Piloten nach allen Schritten des [Änderungsplans (englisch)](pilot-change-plan-data-and-identity.md); nicht umgesetzt, Startdatum offen. Heute berechnet der Pilot die Art.-88-Indikatoren dreifach und hält sie nur mit Tests und einer Konsistenzprüfung gleich, erreicht Fabric mit Workspace-Rechten, prüft keinen nicht vertrauenswürdigen Text auf Prompt-Angriffe, nutzt gehostete Suchwerkzeuge, deren Aufrufe nicht im Ledger erscheinen, und gibt Agenten nur vorberechnete Ausschnitte, sodass Verbindungen über Chargen, Komponenten und Änderungen verborgen bleiben. Das Zielbild schließt diese Lücken mit einer Berechnung in Gold, Leserecht auf Item-Ebene plus genau einer OneLake-Sicherheitsrolle je Identität, einer Prüfung mit Prompt Shields nach Vertrauensstufe, einer festen Strukturprüfung je Fall, typisierten Data-MCP-Tools, die der Worker ausführt, und einer fallunabhängigen wöchentlichen Suche. Was es in den Demo-Szenarien ändert: [Demo-Skript (englisch)](demo-script.md#next-planned-step-pilot-target-architecture).
 
 ---
 
-## 8. Schnellstart, Agenten, Rollen und Funktionen
+## 7. Schnellstart, Agenten, Rollen und Funktionen
 
 ### Schnellstart lokal
 
@@ -332,7 +308,7 @@ python samples/inject.py --scenario all          # zweites Terminal, sobald die 
 ```
 
 Die zweite Zeile legt einmalig eine `.env` mit zufälligen lokalen Geheimnissen an; Details in
-[docs/Installation.md §2.1](Installation.md#21-docker-compose-empfohlen). Die Seite EUDAMED-Postfach braucht die
+[docs/Installation.md §2.1](Installation.md#21-docker-compose-recommended). Die Seite EUDAMED-Postfach braucht die
 Simulator-Admin-API des Gateways; sie ist standardmäßig aus und wird für Demos mit `SIM_ADMIN_ENABLED=true` in der `.env`
 eingeschaltet.
 
@@ -355,7 +331,7 @@ Azure-Deployment, Voraussetzungen, Fabric, Betrieb und Rückbau: **[docs/Install
 | Deadline Watch | – | **deterministisch** | – | parallel |
 
 Für Deadline Watch gibt es in `foundry/agents/` eine Definition, aber der Job ruft kein Modell auf. Details zu Aufgaben,
-Methoden und Datenbasis stehen in [docs/KI_Agenten_Aufgaben_Methoden_Datenbasis.md](KI_Agenten_Aufgaben_Methoden_Datenbasis.md),
+Methoden und Datenbasis stehen in [docs/ai-agents-tasks-methods-data-basis.md](ai-agents-tasks-methods-data-basis.md),
 Agentendefinitionen und Evals in [foundry/README.md](../foundry/README.md).
 
 ### Rollen
@@ -365,7 +341,7 @@ Agentendefinitionen und Evals in [foundry/README.md](../foundry/README.md).
 | `MedicalReviewer` | Medical Review: `ACCEPT`, `ACCEPT_WITH_CHANGES`, `DEFER`, `REQUEST_INFO`; manuelle Bewertung nach `AI_FAILED` |
 | `RAReviewer` | Entscheidung über die Meldepflicht, Berichte bearbeiten und übermitteln, Änderungsvorschläge prüfen |
 | `PRRC` | Berichte freigeben, nicht für selbst bearbeitete (Vier-Augen-Prinzip); Fristeskalation ab 75 % |
-| `QA` | Lernkreislauf: Präzedenzfälle, Gold-Set, Änderungsvorschläge (App-Rolle derzeit manuell in Entra ergänzen, siehe [Installation](Installation.md#37-administrative-schritte-und-demo-daten-schreibend)) |
+| `QA` | Lernkreislauf: Präzedenzfälle, Gold-Set, Änderungsvorschläge (App-Rolle derzeit manuell in Entra ergänzen, siehe [Installation](Installation.md#37-administrative-steps-and-demo-data-writing)) |
 | `Auditor` | Lesezugriff auf Audit-Trail und Ledger-Verifikation |
 | `Admin` | Alles |
 
@@ -383,14 +359,14 @@ Agentendefinitionen und Evals in [foundry/README.md](../foundry/README.md).
 
 **Lernkreislauf:** Pflicht-Korrekturgründe, Präzedenzfall-Index mit Anti-Anchoring-Guard, Musterjob, Änderungsvorschläge mit
 Vier-Augen-Freigabe und Eval-Gate, versioniertes Gold-Set, Schattenmodus; kein Fine-Tuning
-([Konzept](Lernkreislauf_Praezedenzfaelle.md)).
+([Konzept](learning-loop-precedents.md)).
 
 **Sprachen:** UI, API-Fehler, Agentenausgaben und Berichte gibt es auf Englisch (Standard) und Deutsch (`AGENT_OUTPUT_LANGUAGE`,
 `REPORT_LANGUAGE`, Umschalter in der UI). Regulatorische Begriffe und Codes werden nicht übersetzt.
 
 ---
 
-## 9. Repository-Struktur
+## 8. Repository-Struktur
 
 | Ordner | Inhalt |
 |---|---|

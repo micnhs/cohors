@@ -10,7 +10,7 @@
 This page is for the architect or developer who moves Cohors into another post-market surveillance context. It serves the manufacturer's [PMS system](glossary.md#pms-system) (MDR Art. 83 and Annex III) and its [vigilance](glossary.md#vigilance) duties (Art. 87 to 92). Each swap point below changes how Cohors classifies, times or routes a report. Regulatory affairs (RA) and the [person responsible for regulatory compliance (PRRC)](glossary.md#person-responsible-for-regulatory-compliance-prrc) (Art. 15) should therefore approve every change through the change control of the [quality management system (QMS)](glossary.md#quality-management-system-qms); see [Roles and responsibilities](post-market-surveillance.md#roles-and-responsibilities). The obligations behind each mechanism are in [Regulatory requirements](regulatory-requirements.md); sources with retrieval dates are in [References](references.md).
 
 > [!IMPORTANT]
-> Cohors is a reference architecture and accelerator. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+> Cohors is a prototype. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 ## What stays and what you swap
 
@@ -99,7 +99,7 @@ Decide also whether the new market belongs to the EU family. When the RA reviewe
 
 ## Production reporting channel
 
-Today the gateway reports to a simulator. It runs the same mapping and AS4 message exchange as in production, so a manufacturer can test the whole chain before it has EUDAMED credentials. Three modes exist ([`config.py`](../eudamed-gateway/app/config.py) l. 15, l. 114; [gateway README](../eudamed-gateway/README.md) l. 148–154, German):
+Today the gateway reports to a simulator. It runs the same mapping and AS4 message exchange as in production, so a manufacturer can test the whole chain before it has EUDAMED credentials. Three modes exist ([`config.py`](../eudamed-gateway/app/config.py) l. 15, l. 114; [gateway README](../eudamed-gateway/README.md) l. 148–154):
 
 | `EUDAMED_MODE` | Behaviour |
 |---|---|
@@ -107,7 +107,7 @@ Today the gateway reports to a simulator. It runs the same mapping and AS4 messa
 | `PLAYGROUND` | The gateway talks to your own eDelivery access point, connected to the EUDAMED playground; the simulator routes stay available. |
 | `PRODUCTION` | The gateway talks to your production access point and registers no simulator routes (`eudamed-gateway/tests/test_api.py::test_production_mode_has_no_simulator`). |
 
-Before you switch to production, you need the following (gateway README l. 156–171, German, unless another source is named):
+Before you switch to production, you need the following (gateway README l. 156–171, unless another source is named):
 
 1. **Actor registration and SRN.** The manufacturer is registered in EUDAMED and has a single registration number (SRN), set as `EUDAMED_SRN` ([`config.py`](../eudamed-gateway/app/config.py) l. 136).
 2. **M2M access and module keys.** The local actor administrator requests machine-to-machine access and creates one security key per module (actor, device and UDI, certificate, vigilance, PSUR). Cohors reads them from Key Vault secrets `eudamed-token-<module>` or from `EUDAMED_TOKEN_<module>` ([`config.py`](../eudamed-gateway/app/config.py) l. 115, l. 158–171).
@@ -173,7 +173,7 @@ Cohors already has packs for Great Britain (GB) and Northern Ireland (NI). Both 
 | FSCA and FSN (Art. 87(8), 89(8)) | Partial: draft only | Decision, execution and FSN authoring stay in the QMS |
 | PMCF (Annex XIV Part B) | Not implemented | A new signal source and indicators for study data; ledger and gates stay |
 | Literature (Annex III, Section 1(a)) | Partial: automated screening (swap point 10) | A systematic literature review |
-| Product data from PLM and ERP | Described as an extension: [Fabric access layer for PLM and ERP (German)](Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md) and [PLM extension (German)](../extensions/plm/README.md) | Follow the extension design |
+| Product data from PLM and ERP | Described as an extension: [Fabric access layer for PLM and ERP](fabric-access-layer-plm-erp.md) and [PLM extension](../extensions/plm/README.md) | Follow the extension design |
 
 ## Try it locally
 
@@ -189,7 +189,7 @@ python samples/inject.py --scenario all
 
 Then open http://localhost:5173 and pick a demo user; on macOS/Linux use `python3`. The third command writes `.env` with the three required secrets and stops if `.env` already exists. The Azure profiles are in the [Deployment guide](implementation/deployment-guide.md).
 
-After a change, run the three test suites from the repository root, each in its own shell ([Installation guide](Installation.md), German):
+After a change, run the three test suites from the repository root, each in its own shell ([Installation guide](Installation.md)):
 
 ```
 cd backend && python -m pytest tests -q
@@ -240,5 +240,5 @@ Art. 73 of the AI Act uses the same three periods as MDR Art. 87(3) to (5), 15, 
 - [Security and compliance](architecture/security-and-compliance.md#before-production): what to harden before production.
 - [ADR-006: EUDAMED integration](decisions/ADR-006-eudamed-integration.md) and [ADR-007: Deadline clock](decisions/ADR-007-deadline-clock.md): the decisions behind the gateway and the clock.
 - [Deployment guide](implementation/deployment-guide.md) and [Configuration reference](implementation/configuration-reference.md): deploying and configuring the profiles.
-- [EUDAMED gateway README (German)](../eudamed-gateway/README.md): modes, prerequisites and tests of the gateway.
+- [EUDAMED gateway README](../eudamed-gateway/README.md): modes, prerequisites and tests of the gateway.
 - [Glossary](glossary.md) and [References](references.md): terms and sources with retrieval dates.

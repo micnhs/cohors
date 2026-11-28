@@ -76,7 +76,14 @@ run ([test results, section 7](../evaluation/test-results.md#7-pending-and-open)
 that round 2 measured: in 1 of 86 cases the risk agent alone raised a case to SPHT, and the rule that the stricter
 category wins made it the result (measured, 2026-11-21). The test results leave open whether this reflects variance
 of the system or an artefact of the measurement design
-([test results, section 2.6](../evaluation/test-results.md#26-run-to-run-consistency)).
+([test results, section 2.6](../evaluation/test-results.md#26-run-to-run-consistency)). As of 2026-11-27, in the
+cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, the case that the
+risk agent alone had raised to SPHT in round 2 (UT2-05) had neither a resolved SPHT nor an active deadline in either
+run, 20 provisional deadlines were stricter than their proposals (15 due to an agent-only SPHT proposal, four due to
+insufficient information and one due to a stricter verifier), five observations retained a deadline despite a
+non-reportable proposal, and an awareness clarification was pending in 8 of 88 case observations (measured,
+[test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the correctness of the
+awareness date was not checked, and the incomplete initial report is not measured with deployed models.
 
 ## Decision drivers
 
@@ -228,7 +235,12 @@ flowchart LR
 
 - Conservative by design: insufficient information, hints, verifier dissent and the fail-safe produce more
   provisional and shorter deadlines, and more confirmations for RA. How often this happens has not been measured;
-  it is open.
+  it is open. As of 2026-11-27, in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before
+  any human decision, 20 provisional deadlines were stricter than their proposals (15 due to an agent-only SPHT
+  proposal, four due to insufficient information and one due to a stricter verifier), and no pipeline failed, so the
+  fail-safe occurred in 0 of 88 case observations (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the fail-safe under
+  failure and the confirmations by RA are not measured with deployed models.
 - The due time is the awareness time plus N × 24 hours. MDCG 2023-3 counts to the end of the Nth calendar day and
   moves a deadline that ends on a weekend or public holiday to the next working day. Cohors is therefore up to one day
   early, plus any weekend or holiday shift, which is on the safe side. There is one exception: across the spring change
@@ -252,7 +264,13 @@ flowchart LR
   Art. 87(8).
 - The interim rules E1, E2, E3 and E8 stay provisional until experts decide them.
 - The measured deadline agreement comes from evaluation round 2 and predates steps 2 to 4. Their effect with the
-  deployed models, including whether the SPHT proposal removes the conservative false alarm, is open until a new run.
+  deployed models, including whether the SPHT proposal removes the conservative false alarm, is open until a new run. As
+  of 2026-11-27, in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human
+  decision, the captured active deadlines agreed strictly in 27 of 44 (61.4 %) and tolerantly in 67 of 88 (76.1 %) in
+  the day component, with 21 conservative discrepancies and none lax, and UT2-05, the case of that false alarm, had
+  neither a resolved SPHT nor an active deadline in either run (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); this comparison is
+  not an A/B test, because environment, instructions, catalogue and candidate pools changed together.
 
 ## Evidence
 
@@ -266,13 +284,13 @@ flowchart LR
 | Deadline counted from the awareness date for four jurisdictions and three deadline types | Test | `backend/tests/test_rules_stats_ledger.py::test_deadlines_from_awareness` | 2026-11-19 |
 | Watch job escalates at 75 % of the elapsed period, once per level | Test | `backend/tests/test_api.py::test_deadline_watch_job` | 2026-11-19 |
 | Watch job every 15 minutes (configured) | Infrastructure code | `infra/modules/container-job.bicep` | 2026-11-19 |
-| The watch job calls no model and warns at 50, 75, 90 and 100 % of the period, because deadlines are arithmetic and must not depend on a model | Design document | [Agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md) (German), section 2.8 | 2026-11-23 |
+| The watch job calls no model and warns at 50, 75, 90 and 100 % of the period, because deadlines are arithmetic and must not depend on a model | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), section 2.8 | 2026-11-23 |
 | 47 of 47 deadline tests passed in a local run with mock agents (measured): deadline guard, information gaps, follow-up, SPHT check, and the two tests above | Test run | `backend/tests` | 2026-11-24 |
 | Deadline agreed with the expected deadline in 34 of 44 cases (77.3 %, 95 % confidence interval 62.2 to 88.5), before the guard existed; 4 deviations were lax (no deadline instead of 15 days), 6 used 15 instead of 10 days where the expected result allowed both | Measurement (measured) | [Test results](../evaluation/test-results.md#22-accuracy); evaluation round 2, two repeated runs over 43 signals, pilot deployment of 2026-11-21 | 2026-11-21 |
 | Recomputed with the stricter verifier category on directed dissent: 40 of 44 (90.9 %); confirmation by a new run is open | Measurement (estimated) | [Test results](../evaluation/test-results.md#25-what-if-stricter-verifier-category-on-directed-dissent-estimated); evaluation report, recomputed on evaluation round 2 | 2026-11-22 |
 | In 1 of 86 cases the risk agent alone raised a case to SPHT, and the stricter category became the result: a conservative false alarm | Measurement (measured) | [Test results](../evaluation/test-results.md#26-run-to-run-consistency); evaluation round 2, same runs | 2026-11-21 |
-| Countdown of a 15-day deadline from the awareness date in the case view | Screenshot | [Case pre-check](../screenshots/07-case-precheck-s13.png) (product names and lot numbers masked) | 2026-11-20 |
-| Interim rules E1, E2, E3 and E8, all provisional | Decision record | [API contract](../API_Vertrag_Eval2_MDR87.md) (German), §10 | 2026-11-23 |
+| Countdown of a 15-day deadline from the awareness date in the case view: "Kenntnisdatum (Awareness)" (awareness date), "Meldung schwerw. Vorkommnis (15 Tage)" (serious incident report, 15 days), "noch 11 T 15 h" (11 d 15 h left) | Screenshot | [Case pre-check](../screenshots/07-case-precheck-s13.png) (product names and lot numbers masked) | 2026-11-20 |
+| Interim rules E1, E2, E3 and E8, all provisional | Decision record | [API contract](../api-contract-eval2-mdr87.md), §10 | 2026-11-23 |
 
 ## Revisit when
 
@@ -313,6 +331,6 @@ flowchart LR
 - [EUDAMED registration and certificates](../implementation/eudamed-registration.md): reporting routes and dates
   while the vigilance module is not mandatory.
 - [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md): the second opinion whose stricter deadline counts.
-- [API contract](../API_Vertrag_Eval2_MDR87.md) (German): §1 on the deadline guard, §3 on the awareness date and
+- [API contract](../api-contract-eval2-mdr87.md): §1 on the deadline guard, §3 on the awareness date and
   information gaps, §10 on the interim rules.
 - [Decision index](README.md).

@@ -253,7 +253,7 @@ class FoundryLiteratureScreener(MockLiteratureScreener):
                                                  if k in ("hit_id", "source", "title", "abstract", "fulltext", "publication_type",
                                                           "publication_date", "journal", "doi")} for h in hits]}
         content = ("Input (JSON):\n" + json.dumps(payload, ensure_ascii=False, default=str)
-                   + "\nAntworte ausschließlich mit einem JSON-Objekt gemäß Output-Schema."
+                   + "\nRespond only with a JSON object that conforms to the output schema."
                    + output_language_instruction(normalize(lang) or system_agent_language(None)))
         with Timer() as t:
             try:

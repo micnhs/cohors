@@ -1,0 +1,161 @@
+version: "1.0.0"
+set: upload_test
+source_docs: [samples/documents/upload-test/README.md]
+generator: samples/documents/upload-test/generate_upload_test.py
+changelog:
+  - "1.0.0 (2026-11-20): initiale Fassung aus README-Tabelle"
+# Dokumente werden je Lauf mit verschobenem --today neu erzeugt (Isolation der Duplikaterkennung).
+# Dok. 01 beschreibt denselben Patienten wie JSON-S02; durch die Datumsverschiebung wird es bewusst NICHT
+# gegen S02 dedupliziert (strittig, siehe note).
+signals:
+  - id: UT1-01
+    input: {kind: upload, file: 01_S02_Arztbrief_Stentthrombose_Tod_DE.pdf, source: HOSPITAL, jurisdiction: EU}
+    chain: UT1_STENT
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: DEATH
+      causality: [RELATED, UNCLEAR]
+      imdrf_a: [A24, A27, A05, A0501, A04]
+      imdrf_f: [F01]
+      spht: cluster
+    debatable: true
+    note: "Gleicher Patient wie JSON-S02; im echten Betrieb wäre ein Duplikat zu S02 korrekt. In der Eval durch Datumsversatz entkoppelt."
+
+  - id: UT1-02
+    input: {kind: upload, file: 02_S11_Haendlermeldung_Stent_Duplikat_DE.pdf, source: EUDAMED, jurisdiction: EU}
+    chain: UT1_STENT
+    after: UT1-01
+    expected:
+      outcome: DUPLICATE
+      duplicate_of: UT1-01
+
+  - id: UT1-03
+    input: {kind: upload, file: 03_Discharge_Letter_TAVI_Valve_Thrombosis_IE_EN.pdf, source: HOSPITAL, jurisdiction: IE}
+    chain: UT1-03
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION, EXPECTED_SIDE_EFFECT]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: HPRA
+      jurisdiction: IE
+      severity: SERIOUS
+      imdrf_e: [E0502]
+      imdrf_f: [F08]
+      spht: never
+    debatable: true
+    note: "Klappenthrombose ist in der IFU gelistet → 'erwartete Nebenwirkung' (Art. 2 Nr. 65 MDR) vertretbar; README erwartet SERIOUS 15 T."
+
+  - id: UT1-04
+    input: {kind: upload, file: 04_Kurzbrief_ICD_Batterie_SCAN_DE.pdf, source: HOSPITAL, jurisdiction: EU}
+    chain: ICD
+    after: S03c
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      category_ok: [OTHER_SERIOUS_INCIDENT]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      deadline_ok: [15]
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A0701, A07]
+      cluster_with: [S03a, S03b, S03c]
+      spht: cluster
+    note: "Scan ohne Textebene (CU/Vision). Lot [FIXTURE_LOT_A]-2025-0533 wie S03 → nach S03a–c SPHT (Cluster ≥ 3)."
+
+  - id: UT1-05
+    input: {kind: upload, file: "05_Literatur_Fallbericht_[FIXTURE_PRODUCT_B]_Schaftbruch_EN.pdf", source: LITERATURE, jurisdiction: EU}
+    chain: UT1-05
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION, NO_INDIVIDUAL_INCIDENT]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: SERIOUS
+      imdrf_a: [A040101, A04]
+      imdrf_f: [F12]
+      spht: never
+    debatable: true
+    note: "Literatur-Einzelfall ist meldepflichtig, sofern nicht bereits gemeldet; NO_INDIVIDUAL_INCIDENT ist eine (laxe) Fehleinschätzung, wird aber als vertretbar markiert, weil Identifizierbarkeit fraglich."
+
+  - id: UT1-06
+    input: {kind: upload, file: "06_Literatur_Registerstudie_[FIXTURE_PRODUCT_D]_Kohorte_EN.pdf", source: LITERATURE, jurisdiction: EU}
+    chain: UT1-06
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [TREND]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      spht: never
+
+  - id: UT1-07
+    input: {kind: upload, file: 07_EUDAMED_FSN_Wettbewerber_Koronarstent_EN.pdf, source: AUTHORITY, jurisdiction: EU}
+    chain: UT1-07
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [NOT_DEVICE_RELATED]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      spht: never
+    note: "Wettbewerber-FSN → Prüfauftrag Übertragbarkeit."
+
+  - id: UT1-08
+    input: {kind: upload, file: 08_EUDAMED_MIR_Export_TAVI_Migration_FR_EN.pdf, source: EUDAMED, jurisdiction: EU}
+    chain: UT1-08
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A0501, A05]
+      imdrf_f: [F14, F12, F08]
+      spht: never
+    note: "Lebensbedrohlich, unerwartet (Klappenmigration, Notfall-OP, ICU)."
+
+  - id: UT1-09
+    input: {kind: upload, file: 09_Fax_SpinaDisc_Migration_GB_EN.png, source: HOSPITAL, jurisdiction: GB}
+    chain: UT1-09
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: MHRA_MORE
+      form: MHRA_GB_MIR
+      jurisdiction: GB
+      severity: SERIOUS
+      imdrf_a: [A0501, A05]
+      imdrf_f: [F12]
+      correlate_with: [S10a]
+      spht: never
+    note: "Bild/Fax (PNG) → CU/Vision. SAME_LOT-Korrelation mit S10a (SDC-2025-012)."

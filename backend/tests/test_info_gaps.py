@@ -1,4 +1,4 @@
-"""M3a (contract docs/API_Vertrag_Eval2_MDR87.md 3.1-3.4): awareness basis, missing information items and information
+"""M3a (contract docs/api-contract-eval2-mdr87.md 3.1-3.4): awareness basis, missing information items and information
 requests, source reliability and the RA/PRRC awareness clarification incl. the NOT_REPORTABLE lock."""
 from __future__ import annotations
 

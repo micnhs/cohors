@@ -1,11 +1,11 @@
 # Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
 name: pms-regulatory-reporting
 backend_name: regulatory_reporting
-version: 1.1.0
+version: 1.2.0
 model: ${AGENT_MODEL_REPORTING:-gpt-6.1-terra}
 reasoning_effort: ${AGENT_REASONING_REPORTING:-medium}
 description: >-
-  Freitextabschnitte für MIR 7.3.1, FSCA, MTR, PSR und PSUR (Struktur deterministisch aus dem Canonical Data Model).
+  Free-text sections for MIR 7.3.1, FSCA, MTR, PSR and PSUR (structure derived deterministically from the Canonical Data Model).
 instructions_file: ../prompts/regulatory_reporting.md
 response_format: json_object
 tools:

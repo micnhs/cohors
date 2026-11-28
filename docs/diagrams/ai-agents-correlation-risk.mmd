@@ -1,0 +1,29 @@
+flowchart TB
+    ORC{{Backend orchestrator<br/>after Medical block}} --> ST[[stats_snapshot<br/>once per case · same numbers<br/>for agents 3 + 4]]
+    ST --> C[correlation<br/>sol · medium]
+    C -->|via orchestrator:<br/>correlation + Medical + statistics| R[risk_criticality<br/>sol · high]
+    R --> RES[[resolve_conservative<br/>LLM can only be stricter]]
+    RP[[Rule Packs 2026.11.2<br/>rules.classify]] --> RES
+    RES -->|Category · deadline · AI_ASSESSED| HR[/Medical Review → RA/]
+
+    SQL[(Azure SQL<br/>signal · lot_exposure<br/>technical data)]
+    HS[(AI Search<br/>historical-signals · 11)]
+    PK[(AI Search<br/>product-knowledge · 105)]
+    FAB[(Fabric query_pms_analytics<br/>optional · off in dev)]
+    RC[(AI Search<br/>regulatory-corpus · 15)]
+
+    SQL --> ST
+    SQL ---|find_similar · event_series<br/>technical data| C
+    HS ---|hosted tool| C
+    PK ---|search_technical_docs| C
+    FAB -.-|optional| C
+    FAB -.-|optional| R
+    RC ---|hosted tool| R
+    SQL ---|event_series · technical data| R
+
+    classDef agent fill:#dbeafe,stroke:#1d4ed8;
+    classDef data fill:#fef3c7,stroke:#b45309;
+    classDef human fill:#dcfce7,stroke:#15803d;
+    class C,R agent;
+    class SQL,HS,PK,FAB,RC data;
+    class HR human;

@@ -4,16 +4,17 @@
 
 - How do I report a vulnerability in Cohors, and which version receives fixes?
 - Which data may a Cohors deployment hold, and which data does this repository contain?
-- Which safeguards does the reference implementation include, and which gaps must be closed before it holds anything but synthetic data?
+- Which safeguards does the prototype include, and which gaps must be closed before it holds anything but synthetic data?
 
 Cohors supports the post-market surveillance (PMS) of a medical device manufacturer under the EU Medical Device Regulation (MDR). It triages signals and complaints, flags potential serious incidents against the reporting deadlines and drafts manufacturer incident reports (MIR) for review by medical reviewers, regulatory affairs and the person responsible for regulatory compliance (PRRC). In a productive PMS process these records contain health data of patients, and the reporting deadlines are legal obligations. Confidentiality of case data, integrity of the audit trail and availability ahead of a reporting deadline are therefore the security goals that matter most.
 
-> **Not a medical device. No real data.** Cohors is a reference implementation built for a capstone project. It is not a medical device, it has not been validated for productive use, and it must not be used to make or submit regulatory decisions. Do not load real patient data, real complaints or real vigilance reports into a deployment of this repository.
+> **Not a medical device. No real data.** Cohors is a prototype built for a capstone project. It is not a medical device, it has not been validated for productive use, and it must not be used to make or submit regulatory decisions. Do not load real patient data, real complaints or real vigilance reports into a deployment of this repository.
 
 ## Supported versions
 
 | Version | Supported |
 |---|---|
+| `v1.0.1` | Yes, on a best-effort basis without a fixed support period |
 | `v1.0.0-capstone` | Yes, on a best-effort basis without a fixed support period |
 | Any other commit or branch | No |
 
@@ -34,13 +35,13 @@ Do not include real patient or vigilance data in a report.
 
 ## Data in this repository
 
-- The manufacturer, its devices, certificates and cases, the notified body and all persons in `samples/` and in the seed data under `backend/app/seed_data/` are fictitious; see the [demo data overview](samples/README.md) (German).
+- The manufacturer, its devices, certificates and cases, the notified body and all persons in `samples/` and in the seed data under `backend/app/seed_data/` are fictitious; see the [demo data overview](samples/README.md).
 - Demo users, simulated EUDAMED actors and the senders of the sample e-mails use addresses under example domains. The only other addresses in the repository are public contact addresses of competent authorities.
 - The literature test fixtures in `backend/tests/fixtures/connectors/literature/` are fictional records.
 - The FSN and EUDAMED test fixtures in `backend/tests/fixtures/connectors/fsn/` and `backend/tests/fixtures/connectors/eudamed/` are shortened copies of public field safety notice listings of competent authorities and of public EUDAMED device records. They name real manufacturers and devices, contain no patient data and serve only to test the parsers.
 - No secrets, keys or environment files are committed. `.gitignore` excludes `.env` files and the `.azure/` folder.
 
-## Safeguards in the reference implementation
+## Safeguards in the prototype
 
 | Area | What the code does | Where |
 |---|---|---|
@@ -72,5 +73,5 @@ Close these gaps before a deployment holds anything other than synthetic data:
 - [Regulatory requirements](docs/regulatory-requirements.md)
 - [Configuration reference](docs/implementation/configuration-reference.md)
 - [Limitations](docs/evaluation/limitations.md)
-- [Demo data overview](samples/README.md) (German)
+- [Demo data overview](samples/README.md)
 - [License](LICENSE)

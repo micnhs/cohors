@@ -107,7 +107,7 @@ The layers complement each other. The automated tests show that the deterministi
 | Layer | What it protects in PMS | Examples (file: what it asserts) |
 |---|---|---|
 | Unit and rule tests | The deterministic decisions behind Art. 87 and 88: rule packs per jurisdiction, the deadline guard, the criteria for a serious public health threat (SPHT), statistics for trend reporting, ledger integrity, removal of personal data | `test_deadline_guard.py`: automatic paths (an AI run, a re-run, the fail-safe for failed agent runs) never relax or cancel an open deadline; a relaxation from the medical review waits for the RA confirmation; a later awareness date is not accepted, not even with a justification (Art. 87(6), (7)). `test_spht_check.py`: only deterministic rule criteria set SPHT; an SPHT proposal that rests on agent output or on a significant rate signal alone protects the 2-day deadline provisionally until the medical reviewer decides, and a rejection relaxes the deadline only with the RA confirmation. One of its tests, `test_s03_series_rate_signal_then_rule_cluster`, is skipped during the first nine days of a calendar quarter ([test results, section 1](test-results.md#1-automated-tests-measured)). `test_rules_stats_ledger.py`: rule packs EU, IE, GB and NI, deterministic statistics, detection of a tampered ledger. `test_pii.py`. Frontend: `deadlines.test.ts`. |
-| Contract tests | The handovers between agents, reviewers and the EUDAMED gateway as fixed in [API contract v1.6](../API_Vertrag_Eval2_MDR87.md) (German) | `test_dissent_resolution.py`: the server computes the direction of a verifier dissent, and a dissent in category, deadline or reportability needs an explicit resolution by the medical reviewer. `test_info_gaps.py`: awareness basis, missing information and information requests. `test_follow_up.py`: approval of an incomplete report, and the chain of follow-up and final reports. `test_already_reported.py`: a published case report about one patient is an individual incident; the informational check whether a signal was already reported. `test_correlation_threshold.py`: weak similar-case links are filtered on read. `test_agent_isolation.py`: the verifier sees no case history, precedents or statistics. `test_foundry_defs.py`, `test_api.py`. Gateway: `test_envelope.py`, `test_mapping.py`, `test_api.py`. Frontend: `eval2.test.tsx`. |
+| Contract tests | The handovers between agents, reviewers and the EUDAMED gateway as fixed in [API contract v1.6](../api-contract-eval2-mdr87.md) | `test_dissent_resolution.py`: the server computes the direction of a verifier dissent, and a dissent in category, deadline or reportability needs an explicit resolution by the medical reviewer. `test_info_gaps.py`: awareness basis, missing information and information requests. `test_follow_up.py`: approval of an incomplete report, and the chain of follow-up and final reports. `test_already_reported.py`: a published case report about one patient is an individual incident; the informational check whether a signal was already reported. `test_correlation_threshold.py`: weak similar-case links are filtered on read. `test_agent_isolation.py`: the verifier sees no case history, precedents or statistics. `test_foundry_defs.py`, `test_api.py`. Gateway: `test_envelope.py`, `test_mapping.py`, `test_api.py`. Frontend: `eval2.test.tsx`. |
 | Consistency tests | The same figure from two computation paths, the same schema from two generators, the same labels in two languages. Trend reporting under Art. 88 depends on rates that must not change with the analytics path. | `test_fabric_consistency.py`: on seed data, the SQL views of the optional analytics path in Microsoft Fabric return the same rates, Art. 88 trend indicators and aggregated key performance indicators (KPIs) as the Azure SQL and Python path of the backend. The job [`backend/app/jobs/fabric_consistency.py`](../../backend/app/jobs/fabric_consistency.py) makes the same comparison on live data; one run on the deployed pilot is in [test results 5.2](test-results.md#52-analytics-path-on-the-deployed-pilot). `test_db_schema_guarded.py`: the guarded schema script generated from the data model equals the startup migration. `test_fabric_setup.py`: the Fabric setup script against an in-memory stand-in for the Fabric REST API; it shows nothing about the live service. PLM extension: `test_plm_testdata.py`. Frontend: `parity.test.ts` (German and English resources match), `labelHygiene.test.tsx` (no raw identifiers as labels). |
 | End-to-end tests | The whole vigilance workflow with both human roles | `test_e2e.py`: signal → agents → medical review → RA review → report → four-eyes approval → gateway → acknowledgement → closed. `test_samples.py`: every demo signal runs through the API and must match its `expected` block; precedent candidates; upload documents; the author of a report cannot approve it. Frontend: `reviewFlows.test.tsx`. |
 
@@ -115,7 +115,7 @@ The word *pyramid* describes the layering, not the proportions: no target ratio 
 
 ## 3 Regression harness in this repository
 
-[`foundry/scripts/evals.py`](../../foundry/scripts/evals.py) checks a running backend through its public API against the golden datasets in [`foundry/evals/`](../../foundry/evals/). It has three subcommands, documented in [`foundry/README.md`](../../foundry/README.md) (German):
+[`foundry/scripts/evals.py`](../../foundry/scripts/evals.py) checks a running backend through its public API against the golden datasets in [`foundry/evals/`](../../foundry/evals/). It has three subcommands, documented in [`foundry/README.md`](../../foundry/README.md):
 
 - **`build`** runs the demo signals in-process with mock agents (`AGENT_PROVIDER=mock`, demo authentication, a temporary SQLite database) and writes one golden dataset per agent. For criticality, deadline and channel, the values of a sample's `expected` block take precedence. All other expected values (the fields of the medical assessment, the intake fields and the correlation minimum) are outputs of the mock agents.
 - **`run`** posts every sample to `POST /signals`, reads the resulting case and its audit trail, scores the agent outputs, prints the failures and the pass rate, and exits with code 1 below `--min-pass` (default `0.8`). With `--out` it writes, per sample, the failures, the elapsed (wall-clock) time and, per agent run, the duration, tokens, knowledge-base queries and citations, and Fabric queries.
@@ -141,7 +141,7 @@ Limits of this harness:
 
 ## 4 Change control in the product: eval gate and shadow comparison
 
-Cohors learns from reviewer corrections only through governed change proposals; nothing changes the agents automatically. The learning loop is described in [`docs/Lernkreislauf_Praezedenzfaelle.md`](../Lernkreislauf_Praezedenzfaelle.md) (German). These parts evaluate a change:
+Cohors learns from reviewer corrections only through governed change proposals; nothing changes the agents automatically. The learning loop is described in [`docs/learning-loop-precedents.md`](../learning-loop-precedents.md). These parts evaluate a change:
 
 - **Gold set** ([`goldset.py`](../../backend/app/learning/goldset.py)). Closed or contested cases become gold candidates. Quality assurance (QA) curates and pseudonymises them, and a second person approves them. Approved entries are frozen into immutable, hashed versions and can be exported in the format of the evaluation harness. The product ships a seed ([`gold_seed.json`](../../backend/app/seed_data/gold_seed.json)) that includes an anti-anchoring twin: the same product, lot and outcome (death) as signal S02, but the autopsy shows a cause unrelated to the device, so the expected answer is "not device-related, not reportable".
 - **Eval gate** ([`evalgate.py`](../../backend/app/learning/evalgate.py)). A dry run of the agent chain (intake, medical assessment, precedent reconciliation with its guard, statistics, correlation, risk) on the gold set, once with the released production changes and once with the candidate. The agents use read-only tools behind the same isolation boundary as in the pipeline; only the result of the gate run is stored and recorded in the audit ledger. Each entry is scored on category (accepted alternatives count), reportability, deadline and error direction, using the strictness order in [`consensus.py`](../../backend/app/agents/consensus.py). The gate fails if, compared with production, the accuracy for reportability, category or deadline drops, conservative or lax errors increase, any twin fails, the anchoring rate rises or more agent errors occur. `EVAL_GATE_MAX_CASES` limits the number of entries; twins are always included.
@@ -152,7 +152,7 @@ What this shows and what it does not: [`test_learning.py`](../../backend/tests/t
 
 ## 5 Evaluation rounds against deployed models
 
-The agent quality figures come from two evaluation rounds against a backend deployed in Azure with Azure-hosted models: round 1 (run r4, gold set v1.0.0) and round 2 (runs r7 and r8, gold set v1.1.0). The evaluation harness `evals/` (as of 2026-11-21) and the evaluation report `docs/Evaluation_Agentenqualitaet.md` (German, of 2026-11-22) are not part of this release and are cited by path and date. No new evaluation runs were made for this artifact.
+The historical agent quality figures come from two evaluation rounds against a backend deployed in Azure with Azure-hosted models: round 1 (run r4, gold set v1.0.0) and round 2 (runs r7 and r8, gold set v1.1.0). The evaluation harness `evals/` (as of 2026-11-21) and the evaluation report `docs/Evaluation_Agentenqualitaet.md` (German, of 2026-11-22) are not part of this release and are cited by path and date. The [cleanroom r10/r11 campaign](agent-quality-r10-r11.md) completed collection and analysis on 2026-11-27; its denominators, separate gold interpretations and measurement limitations are reported separately.
 
 ### Procedure
 
@@ -165,7 +165,7 @@ The agent quality figures come from two evaluation rounds against a backend depl
 ### Gold answers
 
 - **Fields:** outcome (case or duplicate), category with accepted alternatives, reportability, report type, deadline, route and jurisdiction, severity, causality class, accepted IMDRF codes per annex as sets, duplicate-of and cluster-with, and the SPHT expectation. Debatable entries carry `debatable: true` and a reason.
-- **Sources:** the `expected` blocks of the samples, the [demo script](../demo-script.md) (German) and the READMEs of the upload sets (German). The gold answers were written by the project before the runs; two SPHT expectations depend on the state of a run and were adjusted to it ([2.9](test-results.md#29-duplicates-spht-and-similar-cases)). They are not validated by a clinical or regulatory expert.
+- **Sources:** the `expected` blocks of the samples, the [demo script](../demo-script.md) and the READMEs of the upload sets. The gold answers were written by the project before the runs; two SPHT expectations depend on the state of a run and were adjusted to it ([2.9](test-results.md#29-duplicates-spht-and-similar-cases)). They are not validated by a clinical or regulatory expert.
 - **Versions:** gold set v1.1.0 adds the twin S02T and the cluster of S09a–d; the gold files for the uploads stayed at v1.0.0.
 
 ### Scoring
@@ -173,7 +173,7 @@ The agent quality figures come from two evaluation rounds against a backend depl
 - **Strict and tolerant.** Strict compares with the primary gold answer; tolerant also accepts the listed alternatives. Results on undisputed gold are reported separately.
 - **Direction.** Each wrong category, reportability or deadline is classified as lax or conservative, using the strictness order in [`consensus.py`](../../backend/app/agents/consensus.py) from SPHT down to "no individual incident". Lax errors are the critical direction ([why](#why-the-method-matters-for-pms)).
 - **Uncertainty.** The main proportions carry a 95% Clopper-Pearson interval (CI), an exact binomial confidence interval that remains valid for small samples such as these.
-- **Citations.** A deterministic check first looks for each citation verbatim (after normalization) in the source document or the knowledge base. An LLM judge, a language model asked whether a citation supports the statement it is attached to, then rates a stratified sample: all non-verbatim citations plus randomly drawn verbatim ones, with a fixed seed. The sample over-represents problem cases, so its rates are not an estimate for all citations.
+- **Citations.** A deterministic check first looks for each citation verbatim (after normalization) in the signal or JSONL knowledge base. The LLM judge takes non-verbatim citations first in record order, up to its sample limit, then fills any remaining slots with randomly drawn verbatim citations using a fixed seed. The sample over-represents problem cases; it is neither representative nor necessarily balanced. The cleanroom follow-up also exposed missing technical-PDF/tool sources and cross-agent claim association, so its legacy judge rates cannot be interpreted as overall faithfulness.
 - **Offline analysis.** Metrics, the comparison between the rounds and the round-2 analysis are computed offline from the recorded data; only the citation judge calls a model.
 - **Expert review.** A selection of focus cases from round 2 (lax and conservative errors, dissent, debatable gold, the twin) is prepared for a clinical or regulatory expert. The verdict is open ([test results, section 7](test-results.md#7-pending-and-open)).
 
@@ -185,6 +185,60 @@ The agent quality figures come from two evaluation rounds against a backend depl
 - The harness shifts event dates per run, so the events of two runs can fall into different calendar quarters, and the not-yet-marked cases of a running run count toward the incidence rates that the trend and SPHT checks use. This changed the result of one signal; whether that is model variance or a measurement artefact is discussed in [2.6](test-results.md#26-run-to-run-consistency).
 - The wall clock of the harness was distorted by standby of the measuring laptop; backend latency is the reference ([2.12](test-results.md#212-latency)).
 
+### Cleanroom extension: r10 and r11
+
+The [cleanroom report](agent-quality-r10-r11.md) records the dated deployment,
+English instruction versions, separate original/approved IMDRF scoring, exact
+attempt and isolation boundaries, input hashes, gateway night window and
+identity provenance. The original r7/r8 data are retained unchanged and are not
+scored with the approved new gold. Environment, prompts, catalog and isolation
+changed together; this is not an A/B test of translation or of an individual
+safeguard.
+
+The completed denominators and findings are in
+[test results](test-results.md#216-cleanroom-follow-up-r10-and-r11).
+Interrupted-attempt recovery, successful preflight checks and a running
+collector are not substitute quality results. The cleanroom client requests use API application roles; revision-only
+Azure CLI access and the independently performed hosted-agent verification are
+explicitly attributed rather than presented as one evaluation identity.
+
+The primary scorer reads the resolved `criticalityProposal`. A separate offline
+calculation substitutes the captured `nextDeadline.days`, using the same gold
+rules, to measure the day component of operational protective deadlines, not
+absolute due dates or awareness-date correctness. These endpoints must not
+share an unqualified "deadline accuracy" label. Likewise, visible correlation
+pairs after the display threshold are not candidate-retrieval recall.
+Fixture/master-data identity mismatches limit interpretation.
+
+The original judge pass remains unchanged. Assistant source inspections use the
+exact deployment PDFs and the verifier's local qualifications, with missing
+tool-response snapshots marked unresolved. They are not expert grades or a
+representative faithfulness estimate. The prepared expert workbook leaves the
+human fields blank. Counts describe repeated synthetic scenarios, not
+independent sampled patients; they do not establish population accuracy or
+isolate the effect of one changed prompt, model or safeguard.
+
+### Publication-only fixture identifiers
+
+The release copies apply one [fixture-identity mapping](artifacts/r10-r11/projection-mapping.md)
+to retired product, organization, clinic, lot and device-model labels, including
+affected fixture filenames and source IDs. Uppercase `[FIXTURE_...]` markers are
+editorial replacements made after measurement; lowercase brackets such as
+`[pseudonymised]` and `[redacted]` come from the original and remain unchanged.
+Every replacement in a model, judge or expert-review quotation is bracketed.
+
+These technical markers are publication notation, not names, master-data
+bindings, MDR legacy-device statuses, AI-model identifiers or application
+message codes. Current master-data names and lot prefixes are retained.
+Numeric lot/model suffixes, gold expectations, scores and judge verdicts are
+unchanged. Projected fixture references are symbolic references to the measured
+private inputs, not executable replacement paths. The upload-set source and
+generator metadata explicitly identify paths in the private working repository;
+renamed files in this release are not asserted to be identical to those inputs.
+The publication manifest distinguishes the original and measurement-projection
+hashes from the final release-projection hashes. Neither the measurement branch
+nor its archived originals is changed, and no collection or judging is repeated.
+
 ## 6 Synthetic PMS data
 
 All signals, documents and cases are synthetic. The manufacturer is fictional, and so are its six class III implant families: a transcatheter aortic heart valve (AortaValve TX), a drug-eluting coronary stent (Jelmoran DES), a hip prosthesis (Gelvaro Pro), a knee prosthesis (Lorvinta), a spinal disc prosthesis (SpinaDisc C) and an implantable cardioverter-defibrillator (Dunvoral ICD), which also exists as a legacy device under the former Medical Devices Directive (MDD). Counts per data set are in [test and evaluation data](test-results.md#test-and-evaluation-data-in-this-repository).
@@ -192,7 +246,7 @@ All signals, documents and cases are synthetic. The manufacturer is fictional, a
 | Data | What it covers for PMS | Where |
 |---|---|---|
 | Demo signals (JSON) | Structured signals, each with an expected answer. Sources (`sourceType`): hospital, quality test, literature, authority, patient, social media, EUDAMED. Jurisdictions: EU, IE, GB and NI, so that the routes to EU and UK authorities and the special case of Northern Ireland are exercised. Scenarios group them, for example a heart-valve case, a battery cluster of the defibrillator, a hip trend and the GB and NI routes. | [`samples/signals/`](../../samples/signals/), [`samples/scenarios.json`](../../samples/scenarios.json) |
-| Upload documents, sets 1 and 2 | Fictional documents in German and English, some mixed with French (among them a field safety notice in French, German and English), scans without a text layer, a handwritten scan, a fax image, an e-mail, a forum post and an incomplete telephone note. Text documents are extracted by the intake model, scans and images by Azure Content Understanding, a document extraction service (`CU_ENABLED=true`), with fallbacks. Set 2 follows publicly documented incident patterns from field safety notices, recalls, case reports and registry data; according to its README, no texts, manufacturer data or patient data were copied, only the technical or clinical pattern. | [set 1](../../samples/documents/upload-test/README.md), [set 2](../../samples/documents/upload-test-2/README.md) (German) |
+| Upload documents, sets 1 and 2 | Fictional documents in German and English, some mixed with French (among them a field safety notice in French, German and English), scans without a text layer, a handwritten scan, a fax image, an e-mail, a forum post and an incomplete telephone note. Text documents are extracted by the intake model, scans and images by Azure Content Understanding, a document extraction service (`CU_ENABLED=true`), with fallbacks. Set 2 follows publicly documented incident patterns from field safety notices, recalls, case reports and registry data; according to its README, no texts, manufacturer data or patient data were copied, only the technical or clinical pattern. | [set 1](../../samples/documents/upload-test/README.md), [set 2](../../samples/documents/upload-test-2/README.md) |
 | Seed data | Devices, certificates and actors; an exposure profile per product (implants per quarter, market share per jurisdiction, lots) as the denominator of incidence rates; a historical signal profile as the trend baseline; the indicators of the PMS plan with their statistical method (fixed threshold, Poisson test or cumulative sum chart, CUSUM) and significance level, for trend reporting under Art. 88; the IMDRF code catalog. | [`samples/seed/`](../../samples/seed/) |
 | Knowledge base | Regulatory corpus, product knowledge, literature and historical signals, used for retrieval and citations. | [`samples/knowledge/`](../../samples/knowledge/) |
 | Precedent candidates | Signals designed as precedent candidates, without a gold answer: the reviewers decide, and each file states only its learning goal. | [`samples/precedent_candidates/`](../../samples/precedent_candidates/) |
@@ -224,7 +278,7 @@ Each metric of the evaluation rounds answers a question that the owner of a PMS 
 | Source availability | Can the signal sources be reached? | reachability of the public endpoints in a manual smoke test | Art. 83(2) ("gathering") | [section 4](test-results.md#4-connector-smoke-test-measured) |
 
 - Several metrics count only the cases for which gold defines the dimension, so n differs between rows ([2.2](test-results.md#22-accuracy)).
-- The deadline metric compares the proposed deadline with gold. The deadline clock itself, which counts down from the awareness date and escalates, is deterministic and covered by the unit and rule tests ([section 2](#2-automated-tests-a-test-pyramid-with-mock-agents)).
+- The primary deadline metric compares the proposed deadline with gold; the cleanroom supplement separately scores the active day component. The deadline clock itself, which counts down from the awareness date and escalates, is deterministic and covered by the unit and rule tests ([section 2](#2-automated-tests-a-test-pyramid-with-mock-agents)).
 - Not measured: the quality of report drafts and of the agents for periodic safety update reports and literature screening ([limitations](limitations.md)).
 
 ## 8 Reproduction
@@ -273,7 +327,7 @@ The commands are listed in [test results, section 9](test-results.md#9-reproduct
 - [Regulatory requirements](../regulatory-requirements.md): the MDR obligations behind the metrics
 - [ADR-010: model selection and eval gate](../decisions/ADR-010-model-selection-and-eval-gate.md)
 - [ADR-008: blinded verifier](../decisions/ADR-008-blinded-verifier.md)
-- [Learning loop and precedents](../Lernkreislauf_Praezedenzfaelle.md) (German)
-- [Agent definitions and regression harness](../../foundry/README.md) (German)
-- [Sample data](../../samples/README.md) (German)
+- [Learning loop and precedents](../learning-loop-precedents.md)
+- [Agent definitions and regression harness](../../foundry/README.md)
+- [Sample data](../../samples/README.md)
 - [Glossary](../glossary.md)

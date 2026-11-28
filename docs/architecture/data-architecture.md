@@ -9,7 +9,7 @@
 This page shows how the records of the manufacturer's [PMS system](../glossary.md#pms-system) (MDR Art. 83 and Annex III), the vigilance [cases](../glossary.md#case) and reports (Art. 87 to 89) and the trend data (Art. 88) are stored, linked and protected, so that the [quality management system (QMS)](../glossary.md#quality-management-system-qms) can prove them (EN ISO 13485:2016 §4.2.5). It supports every step described in [Post-market surveillance](../post-market-surveillance.md), above all the audit role, which reads the [ledger](../glossary.md#ledger).
 
 > [!IMPORTANT]
-> Cohors is a reference architecture and accelerator. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+> Cohors is a prototype. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 ## Data model
 
@@ -33,7 +33,7 @@ All records live in one Azure SQL database, schema `pms` ([`models.py`](../../ba
 
 The agent run record is an ordinary table, but each run also writes an `AGENT_RUN` audit event ([`services/pipeline.py`](../../backend/app/services/pipeline.py) l. 146–162). The application creates the schema at start-up ([`database.py`](../../backend/app/database.py) l. 173–197), so its identity also holds `db_ddladmin`; [`grants.sql`](../../backend/db/grants.sql) further grants `VIEW LEDGER CONTENT` (l. 11–19) and defines a separate `pms_auditor` role (l. 24–29).
 
-Key approvals follow the [four-eyes principle](../glossary.md#four-eyes-principle). In the measured backend (evaluation round 2, 21 Nov 2026) these are the PRRC approval of a report, by someone other than its author and last editor ([`services/submissions.py`](../../backend/app/services/submissions.py) l. 205–207), and the QA approvals in the [learning loop](#learning-loop). The second-person check for closing a case as not reportable or confirming a deadline relaxation ([`services/reviews.py`](../../backend/app/services/reviews.py) l. 374–375, l. 397, l. 451–452) came on 23 Nov 2026: implemented and covered by tests with mock agents (status 2026-11-23); not yet measured with deployed models.
+Key approvals follow the [four-eyes principle](../glossary.md#four-eyes-principle). In the measured backend (evaluation round 2, 21 Nov 2026) these are the PRRC approval of a report, by someone other than its author and last editor ([`services/submissions.py`](../../backend/app/services/submissions.py) l. 206–208), and the QA approvals in the [learning loop](#learning-loop). The second-person check for closing a case as not reportable or confirming a deadline relaxation ([`services/reviews.py`](../../backend/app/services/reviews.py) l. 374–375, l. 397, l. 451–452) came on 23 Nov 2026: implemented and covered by tests with mock agents (status 2026-11-23); not yet measured with deployed models.
 
 ## Data flows
 
@@ -164,7 +164,7 @@ More gaps are listed under [Known gaps](../regulatory-requirements.md#known-gaps
 
 `case_link` links a case to cases with the same lot ([`agents/tools.py`](../../backend/app/agents/tools.py) l. 228–235), to duplicates, literature hits and field safety notices, and to [similar cases](../glossary.md#similar-case-link) (`SIMILAR_CASE`, with a similarity score). In the evaluation, correlated case pairs had a precision of 27.3 %; 84 of the 93 false pairs were similar-case links (measured · source: [Test results](../evaluation/test-results.md) · status 2026-11-23).
 
-After this measurement, a change on 23 Nov 2026 added a provisional threshold, `CORRELATION_SIMILARITY_THRESHOLD`, default 0.80 ([`config.py`](../../backend/app/config.py) l. 64–67). Weak links stay stored but are filtered on read: they are neither shown on the case nor counted as similar incidents in the manufacturer incident report ([`services/correlation_links.py`](../../backend/app/services/correlation_links.py) l. 1–10, l. 34–41). Links of other kinds are not affected. Status: implemented and covered by tests with mock agents (status 2026-11-23); not yet measured with deployed models, so the effect on precision is unknown. Tests: `test_correlation_threshold.py::test_weak_similar_case_links_are_hidden_and_counted_once`, `test_correlation_threshold.py::test_threshold_applies_to_case_view_and_mir_without_rerun`.
+After this measurement, a change on 23 Nov 2026 added a provisional threshold, `CORRELATION_SIMILARITY_THRESHOLD`, default 0.80 ([`config.py`](../../backend/app/config.py) l. 64–67). Weak links stay stored but are filtered on read: they are neither shown on the case nor counted as similar incidents in the manufacturer incident report ([`services/correlation_links.py`](../../backend/app/services/correlation_links.py) l. 1–10, l. 34–41). Links of other kinds are not affected. Status: implemented and covered by tests with mock agents (status 2026-11-23). In the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, the visible within-run correlation pairs after the threshold had TP 2, FP 12 and FN 34, a precision of 14.3 % and a recall of 5.6 % (measured · source: [Test results §2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11) · status 2026-11-27). Twenty of 22 relation-expected observations had no bound master-data lot, the pair metric is not candidate recall, and the effect of the threshold on precision is unknown. Tests: `test_correlation_threshold.py::test_weak_similar_case_links_are_hidden_and_counted_once`, `test_correlation_threshold.py::test_threshold_applies_to_case_view_and_mir_without_rerun`.
 
 ### Trend statistics
 
@@ -211,7 +211,7 @@ The medical verifier gets no similar cases, precedents or statistics (l. 160–1
 
 ## Learning loop
 
-Cohors learns from reviewers' corrections only through controlled steps ([`backend/app/learning/`](../../backend/app/learning/)). Every step leaves ledger rows, and no rule changes without QA. The loop is part of the measured backend; it is implemented and tested, but its effect was not measured. Design details: [Learning loop and precedents](../Lernkreislauf_Praezedenzfaelle.md) (German).
+Cohors learns from reviewers' corrections only through controlled steps ([`backend/app/learning/`](../../backend/app/learning/)). Every step leaves ledger rows, and no rule changes without QA. The loop is part of the measured backend; it is implemented and tested, but its effect was not measured. Design details: [Learning loop and precedents](../learning-loop-precedents.md).
 
 | Step | What happens | Control |
 |---|---|---|
@@ -236,13 +236,13 @@ The [Fabric add-on](../glossary.md#fabric-add-on) is optional and belongs to pro
 3. **Direct Lake semantic model** on these views serves reports and the data agent.
 4. **Fabric data agent**: the tool `query_pms_analytics` is offered only to the correlation and the risk agent (`function_schemas.py` l. 141–157), and only when `FABRIC_DATA_AGENT_ENABLED` is set (`config.py` l. 85). Its answers are informative; the shared statistics and the rule set stay authoritative (`function_schemas.py` l. 143–147). Its citations are audited ([`agents/fabric_retrieval.py`](../../backend/app/agents/fabric_retrieval.py) l. 1–15).
 
-Activation runs in three blocks, each only after its precondition is proven ([`setup_fabric.py`](../../fabric/scripts/setup_fabric.py) `activation()`, l. 994–1012; steps in [Fabric set-up](../../fabric/README.md) (German)):
+Activation runs in three blocks, each only after its precondition is proven ([`setup_fabric.py`](../../fabric/scripts/setup_fabric.py) `activation()`, l. 994–1012; steps in [Fabric set-up](../../fabric/README.md)):
 
 1. Write the Fabric IDs; nothing is switched on.
 2. Analytics: once the application's managed identity can read the SQL endpoint, set `FABRIC_ANALYTICS_ENABLED`.
 3. Data agent: once the ontology context and a data-agent call with the app registration are verified, set its endpoint, client ID and `FABRIC_DATA_AGENT_ENABLED`.
 
-If Fabric is unavailable or behind, the statistics fall back to SQL (see [one statistics snapshot](#one-statistics-snapshot-for-correlation-and-risk)). The ontology is a preview feature; the data agent is generally available, and only its Microsoft Purview controls are in preview ([Fabric target architecture](../Fabric_FoundryIQ_Zielarchitektur.md) (German), l. 448–451).
+If Fabric is unavailable or behind, the statistics fall back to SQL (see [one statistics snapshot](#one-statistics-snapshot-for-correlation-and-risk)). The ontology is a preview feature; the data agent is generally available, and only its Microsoft Purview controls are in preview ([Fabric target architecture](../fabric-foundry-iq-target-architecture.md), l. 451–454).
 
 The pilot runs on an F2 capacity with a utilisation of 3–12 % in the daytime window (measured · source: [Test results §5.1](../evaluation/test-results.md#51-fabric-f2-load) · status 2026-11-23). As a cost measure of the pilot, the capacity pauses by default from Friday evening to Monday morning; `FABRIC_PAUSE_MODE=nightly` also pauses it on weekday nights ([`fabric-schedule.bicep`](../../infra/modules/fabric-schedule.bicep)). For the cost of the capacity see [Cost model §8](../implementation/cost-model.md#8-fabric-f2-capacity).
 
@@ -284,9 +284,9 @@ Tests: `test_eval_fixes.py::test_eval_data_marking_hides_cases_cancels_deadlines
 
 | Contract | What it governs | Version |
 |---|---|---|
-| [OpenAPI description](../openapi.json) | The backend REST API for the frontend and integrations | OpenAPI 3.1.0, "Cohors – PMS-Pilot API" 0.2.0 |
+| [OpenAPI description](../openapi.json) | The backend REST API for the frontend and integrations | OpenAPI 3.1.0, "Cohors – PMS prototype API" 0.2.0 |
 | Gateway message schema ([`config.py`](../../eudamed-gateway/app/config.py) l. 14, [`validation.py`](../../eudamed-gateway/app/mapping/validation.py)) | Messages from the backend to the EUDAMED gateway, validated by the gateway | `pms-pilot-v0` |
-| [API contract v1.6 (German)](../API_Vertrag_Eval2_MDR87.md) | Behaviour behind the vigilance assessment (MDR Art. 87), for example agent isolation and the similarity threshold (`function_schemas.py` l. 160; `config.py` l. 65) | v1.6 |
+| [API contract v1.6](../api-contract-eval2-mdr87.md) | Behaviour behind the vigilance assessment (MDR Art. 87), for example agent isolation and the similarity threshold (`function_schemas.py` l. 160; `config.py` l. 65) | v1.6 |
 
 ## Related
 
@@ -298,7 +298,7 @@ Tests: `test_eval_fixes.py::test_eval_data_marking_hides_cases_cancels_deadlines
 - [ADR-004: Ledger architecture](../decisions/ADR-004-ledger-architecture.md) and [ADR-005: Fabric and OneLake extension](../decisions/ADR-005-fabric-onelake-extension.md): why two ledger layers, and why Fabric stays optional.
 - [ADR-010: Model selection and eval gate](../decisions/ADR-010-model-selection-and-eval-gate.md): model profiles per agent and the release of learned changes.
 - [Test results](../evaluation/test-results.md) and [Cost model](../implementation/cost-model.md): the measured and estimated values quoted here.
-- [Learning loop and precedents](../Lernkreislauf_Praezedenzfaelle.md) (German), [Fabric and Foundry IQ target architecture](../Fabric_FoundryIQ_Zielarchitektur.md) (German) and [Fabric set-up](../../fabric/README.md) (German): detailed designs and activation steps.
-- [API contract v1.6 (German)](../API_Vertrag_Eval2_MDR87.md): field-level contract.
-- [EUDAMED gateway](../../eudamed-gateway/README.md) (German): gateway and simulator.
+- [Learning loop and precedents](../learning-loop-precedents.md), [Fabric and Foundry IQ target architecture](../fabric-foundry-iq-target-architecture.md) and [Fabric set-up](../../fabric/README.md): detailed designs and activation steps.
+- [API contract v1.6](../api-contract-eval2-mdr87.md): field-level contract.
+- [EUDAMED gateway](../../eudamed-gateway/README.md): gateway and simulator.
 - [Glossary](../glossary.md): terms used on this page.

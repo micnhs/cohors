@@ -1,94 +1,94 @@
-# /foundry – Agentendefinitionen, Prompts und Evals (Azure AI Foundry)
+# /foundry – Agent definitions, prompts and evals (Azure AI Foundry)
 
-| Ordner / Datei | Inhalt |
+| Folder / file | Content |
 |---|---|
-| `agents/*.yaml` | Definition je Agent: Name `pms-<agent>`, Version, Modell-Deployment, Temperatur, Tools |
-| `prompts/*.md` | System-Prompts (**Single Source of Truth**). Kopie im Backend-Image: `backend/app/agents/prompts` |
-| `evals/*.jsonl` | Golden-Datensätze je Agent (aus `/samples` abgeleitet) |
-| `scripts/create_or_update_agents.py` | Legt die Agenten im Foundry-Projekt an bzw. aktualisiert sie (DefaultAzureCredential) |
-| `scripts/evals.py` | `build` erzeugt die Eval-Datensätze, `run` bewertet ein laufendes Backend (mock oder foundry) |
+| `agents/*.yaml` | Definition per agent: name `pms-<agent>`, version, model deployment, temperature, tools |
+| `prompts/*.md` | System prompts (**single source of truth**). Copy in the backend image: `backend/app/agents/prompts` |
+| `evals/*.jsonl` | Golden datasets per agent (derived from `/samples`) |
+| `scripts/create_or_update_agents.py` | Creates or updates the agents in the Foundry project (DefaultAzureCredential) |
+| `scripts/evals.py` | `build` generates the eval datasets, `run` evaluates a running backend (mock or foundry) |
 
-## Agenten
+## Agents
 
-| Agent | Foundry-Name | Modell (Env, Reasoning) | Tools |
+| Agent | Foundry name | Model (env, reasoning) | Tools |
 |---|---|---|---|
-| Signal Intake | `pms-signal-intake` | `gpt-6.1-terra` (`AGENT_MODEL_INTAKE`, low) | `lookup_device` (Function). Feldextraktion per LLM (Wert, Konfidenz, Zitat); Content Understanding nur für Scans/Bilder (`EXTRACTION_MODE`, `CU_ENABLED`, siehe [docs/README.de.md](../docs/README.de.md)) |
-| Medical Assessment | `pms-medical-assessment` (v1.5.0) | `gpt-6.2-astra` (`AGENT_MODEL_MEDICAL`, high) | AI Search gehostet nur `product-knowledge` (ein Index pro Agent); `regulatory-corpus` nur über `search_knowledge_base` mit `FOUNDRY_IQ_TOOLS_ENABLED` (regulatory/product/Literatur, ersetzt dann die Index-Tools), `risk_management_hazard`, `find_similar_signals` (bereinigt: ohne Schwere, IMDRF-Codes und Präzedenz-Quellfälle). Kein Index `historical-signals` und keine `kb-pms-*`-MCP-Tools (siehe Agentenisolation) |
-| Medical Verifier | `pms-medical-verifier` | `gpt-6.1-sol` (`AGENT_MODEL_MEDICAL_VERIFIER`, high) | AI Search gehostet nur `product-knowledge` (ein Index pro Agent); `regulatory-corpus` nur über `search_knowledge_base` mit `FOUNDRY_IQ_TOOLS_ENABLED` (regulatory/product, ersetzt dann die Index-Tools), `risk_management_hazard`, `lookup_device`. Keine historischen Signale, Präzedenzfälle oder Statistik (siehe Agentenisolation); unabhängige Zweitmeinung, Vergleich → `dissent` |
-| Correlation | `pms-correlation` | `gpt-6.1-sol` (`AGENT_MODEL_CORRELATION`, medium) | AI Search `historical-signals`, Fabric Data Agent (optional), `find_similar_signals`, `event_series` |
-| Risk & Criticality | `pms-risk-criticality` (v1.1.0) | `gpt-6.1-sol` (`AGENT_MODEL_RISK`, high) | Foundry IQ `kb-pms-regulatory`, `event_series`. Statistik und Regelwerk sind deterministisch; konservative Auflösung (strengere Kategorie, kürzere Frist) |
-| Regulatory Reporting | `pms-regulatory-reporting` (v1.1.0) | `gpt-6.1-terra` (`AGENT_MODEL_REPORTING`, medium) | Foundry IQ `kb-pms-regulatory` und `kb-pms-product` |
-| PSUR-Schlussfolgerung | `pms-regulatory-reporting-psur` | `gpt-6.1-sol` (`AGENT_MODEL_REPORTING_PSUR`, high) | wie Regulatory Reporting |
-| Deadline Watch | `pms-deadline-watch` | – | keine. Fristlogik ist deterministisch (Container Apps Job) |
-| Literatur-Screening | `pms-literature-screening` | `gpt-6.1-terra` (`AGENT_MODEL_LITERATURE`, medium) | Function Tools `search_pubmed`, `search_europepmc`, `search_crossref`, `search_clinicaltrials`, `search_openfda`, `fetch_fulltext`, `lookup_device` (Live-API-Aufrufe durch das Backend). Benötigt Tool Calling, daher nicht `gpt-6.2-astra`. Siehe `docs/Connectors_FSN_EUDAMED_Literatur.md` |
+| Signal Intake | `pms-signal-intake` | `gpt-6.1-terra` (`AGENT_MODEL_INTAKE`, low) | `lookup_device` (function). Field extraction by LLM (value, confidence, quote); Content Understanding only for scans/images (`EXTRACTION_MODE`, `CU_ENABLED`, see [docs/README.de.md](../docs/README.de.md) (German)) |
+| Medical Assessment | `pms-medical-assessment` (v1.6.0) | `gpt-6.2-astra` (`AGENT_MODEL_MEDICAL`, high) | Hosted AI Search: only `product-knowledge` (one index per agent); `regulatory-corpus` only via `search_knowledge_base` with `FOUNDRY_IQ_TOOLS_ENABLED` (regulatory/product/literature, then replaces the index tools), `risk_management_hazard`, `find_similar_signals` (sanitised: without severity, IMDRF codes and precedent source cases). No `historical-signals` index and no `kb-pms-*` MCP tools (see agent isolation) |
+| Medical Verifier | `pms-medical-verifier` | `gpt-6.1-sol` (`AGENT_MODEL_MEDICAL_VERIFIER`, high) | Hosted AI Search: only `product-knowledge` (one index per agent); `regulatory-corpus` only via `search_knowledge_base` with `FOUNDRY_IQ_TOOLS_ENABLED` (regulatory/product, then replaces the index tools), `risk_management_hazard`, `lookup_device`. No historical signals, precedents or statistics (see agent isolation); independent second opinion, comparison → `dissent` |
+| Correlation | `pms-correlation` | `gpt-6.1-sol` (`AGENT_MODEL_CORRELATION`, medium) | AI Search `historical-signals`, Fabric data agent (optional), `find_similar_signals`, `event_series` |
+| Risk & Criticality | `pms-risk-criticality` (v1.5.0) | `gpt-6.1-sol` (`AGENT_MODEL_RISK`, high) | Foundry IQ `kb-pms-regulatory`, `event_series`. Statistics and rule set are deterministic; conservative resolution (stricter category, shorter deadline) |
+| Regulatory Reporting | `pms-regulatory-reporting` (v1.2.0) | `gpt-6.1-terra` (`AGENT_MODEL_REPORTING`, medium) | Foundry IQ `kb-pms-regulatory` and `kb-pms-product` |
+| PSUR conclusion | `pms-regulatory-reporting-psur` | `gpt-6.1-sol` (`AGENT_MODEL_REPORTING_PSUR`, high) | Same as Regulatory Reporting |
+| Deadline Watch | `pms-deadline-watch` | – | None. Deadline logic is deterministic (Container Apps job) |
+| Literature screening | `pms-literature-screening` | `gpt-6.1-terra` (`AGENT_MODEL_LITERATURE`, medium) | Function tools `search_pubmed`, `search_europepmc`, `search_crossref`, `search_clinicaltrials`, `search_openfda`, `fetch_fulltext`, `lookup_device` (live API calls by the backend). Requires tool calling, hence not `gpt-6.2-astra`. See `docs/connectors-fsn-eudamed-literature.md` |
 
-Der Index `historical-signals` enthält die Seed-Profile und, mit `HISTORICAL_INDEX_LIVE_ENABLED=true`, live aus Azure SQL gepushte Signale (pseudonymisiert, ohne Eval-Daten, Duplikate und Meldeentscheidung). Details: `docs/Fabric_FoundryIQ_Zielarchitektur.md`, Abschnitt 9.
+The `historical-signals` index contains the seed profiles and, with `HISTORICAL_INDEX_LIVE_ENABLED=true`, signals pushed live from Azure SQL (pseudonymised, without eval data, duplicates and reporting decision). Details: `docs/fabric-foundry-iq-target-architecture.md`, section 9.
 
-Reasoning Effort je Agent über `AGENT_REASONING_<NAME>`; die Deployment-Namen entsprechen den Modellnamen.
-`create_or_update_agents.py` liest dieselben Variablen und legt `reasoning_effort` in den Agent-Metadaten ab.
+Reasoning effort per agent via `AGENT_REASONING_<NAME>`; the deployment names match the model names.
+`create_or_update_agents.py` reads the same variables and stores `reasoning_effort` in the agent metadata.
 
-Der **Medical Assessment Agent** liefert neben den strukturierten Feldern eine ausführliche medizinisch-technische
-Begründung (`rationale`, Markdown, 9 Pflichtabschnitte) und `rationale_sections[]` mit Zitaten. Ist die Begründung
-der LLM-Antwort kürzer als 400 Zeichen, erzeugt das Backend deterministisch eine Begründung
+Besides the structured fields, the **Medical Assessment Agent** delivers a detailed medical-technical
+rationale (`rationale`, Markdown, 9 mandatory sections) and `rationale_sections[]` with citations. If the rationale
+in the LLM response is shorter than 400 characters, the backend generates a rationale deterministically
 (`rationale_origin=deterministic_fallback`).
 
-**Grundprinzip:** Das LLM bewertet und begründet. Statistik, MDR-Kritikalität, Fristen und Meldekanal stammen
-**deterministisch** aus dem Backend (Statistikmodul, YAML-Regelwerke). Alle Entscheidungen treffen Menschen.
+**Basic principle:** The LLM assesses and justifies. Statistics, MDR criticality, deadlines and reporting channel come
+**deterministically** from the backend (statistics module, YAML rule sets). All decisions are made by humans.
 
-## Function Tools
-Function Tools sind in den YAML-Dateien nur dokumentiert. Das Backend bindet die Implementierungen bei jedem Run
-(`ToolSet` + `enable_auto_function_calls` in `backend/app/agents/foundry.py`), damit Schema und Code immer übereinstimmen.
+## Function tools
+Function tools are only documented in the YAML files. The backend binds the implementations on every run
+(`ToolSet` + `enable_auto_function_calls` in `backend/app/agents/foundry.py`), so that schema and code always match.
 
-### Agentenisolation (Allowlist je Agent)
-Welche Function Tools ein Agent sehen und aufrufen darf, legt allein `AGENT_FUNCTION_TOOLS` in
-`backend/app/agents/function_schemas.py` fest (API-Vertrag Eval2 §2):
-- `create_or_update_agents.py` bricht vor jedem Azure-Aufruf ab, wenn eine YAML-Datei ein Function Tool außerhalb der
-  Allowlist deklariert oder der Medical Verifier ein anderes gehostetes Tool als die Indizes `product-knowledge` /
-  `regulatory-corpus`. Veröffentlicht werden nur erlaubte Function Tools.
-- Das Backend führt nur erlaubte Tool-Aufrufe aus (`run_agent`, Eval-Gate und Foundry-Provider). Fordert eine ältere,
-  noch nicht neu provisionierte Agent-Version ein anderes Tool an, erhält das Modell eine Fehlermeldung statt eines
-  Ergebnisses, und das Backend schreibt eine Warnung ins Log.
-- Der Medical Verifier bekommt weder `find_similar_signals` noch `event_series` oder `query_pms_analytics`. Auch sein
-  Input enthält keine Präzedenzfälle, ähnlichen Signale oder Statistiken. Statistik erhalten nur Correlation und
-  Risk & Criticality: `shared_statistics` aus `stats_snapshot` des Backends (bei `FABRIC_ANALYTICS_ENABLED` aus den
-  konsistenzgeprüften Fabric-Views, sonst Azure SQL), ersatzweise eine Quartalsserie (`event_series`) aus Azure SQL und,
-  mit `FABRIC_DATA_AGENT_ENABLED`, `query_pms_analytics`. Medical Assessment erhält weder `event_series` noch Statistik
-  im Grounding.
+### Agent isolation (allowlist per agent)
+Which function tools an agent may see and call is defined solely by `AGENT_FUNCTION_TOOLS` in
+`backend/app/agents/function_schemas.py` (API contract Eval2 §2):
+- `create_or_update_agents.py` aborts before any Azure call if a YAML file declares a function tool outside the
+  allowlist or the Medical Verifier declares a hosted tool other than the indexes `product-knowledge` /
+  `regulatory-corpus`. Only allowed function tools are published.
+- The backend only executes allowed tool calls (`run_agent`, eval gate and Foundry provider). If an older agent version
+  that has not yet been re-provisioned requests another tool, the model receives an error message instead of a
+  result, and the backend writes a warning to the log.
+- The Medical Verifier gets neither `find_similar_signals` nor `event_series` or `query_pms_analytics`. Its
+  input also contains no precedents, similar signals or statistics. Only Correlation and
+  Risk & Criticality receive statistics: `shared_statistics` from the backend's `stats_snapshot` (with `FABRIC_ANALYTICS_ENABLED` from the
+  consistency-checked Fabric views, otherwise Azure SQL), as a fallback a quarterly series (`event_series`) from Azure SQL and,
+  with `FABRIC_DATA_AGENT_ENABLED`, `query_pms_analytics`. Medical Assessment receives neither `event_series` nor statistics
+  in the grounding.
 
 ## Foundry IQ
-Die Knowledge Bases `kb-pms-regulatory` und `kb-pms-product` legt Workstream D an (`infra/scripts/setup_search.py`).
-Sie werden als MCP-Tool `knowledge_base_retrieve` angebunden, und zwar über eine RemoteTool-Projektverbindung
-(`kb-pms-regulatory-mcp` / `kb-pms-product-mcp`, ProjectManagedIdentity) auf
-`{AZURE_SEARCH_ENDPOINT}/knowledgebases/<kb>/mcp`, siehe
-[Foundry IQ mit Agent Service verbinden](https://learn.microsoft.com/azure/foundry/agents/how-to/foundry-iq-connect).
-Existiert diese Verbindung nicht, nutzt das Skript den zugrundeliegenden Index (`product-knowledge` /
-`regulatory-corpus`) über die AI-Search-Verbindung `aisearch`. Pro Agent ist nur ein AI-Search-Index möglich,
-weitere werden als Hinweis ausgegeben.
+The knowledge bases `kb-pms-regulatory` and `kb-pms-product` are created by Workstream D (`infra/scripts/setup_search.py`).
+They are connected as the MCP tool `knowledge_base_retrieve`, via a RemoteTool project connection
+(`kb-pms-regulatory-mcp` / `kb-pms-product-mcp`, ProjectManagedIdentity) to
+`{AZURE_SEARCH_ENDPOINT}/knowledgebases/<kb>/mcp`, see
+[Connect Foundry IQ to Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/foundry-iq-connect).
+If this connection does not exist, the script uses the underlying index (`product-knowledge` /
+`regulatory-corpus`) via the AI Search connection `aisearch`. Only one AI Search index is possible per agent;
+further ones are reported as a note.
 
-### Auditiertes Foundry-IQ-Retrieval (`FOUNDRY_IQ_TOOLS_ENABLED`, Default `false`)
-Gehostete MCP- bzw. AI-Search-Aufrufe sieht das Backend nicht; sie landen deshalb nicht im Ledger. Ist das Flag
-gesetzt, ersetzt das Function Tool `search_knowledge_base(kb, query, top)` diese gehosteten KB- und Index-Tools
-(`create_or_update_agents.py` filtert sie). Das Backend führt jede Abfrage selbst aus
+### Audited Foundry IQ retrieval (`FOUNDRY_IQ_TOOLS_ENABLED`, default `false`)
+The backend does not see hosted MCP or AI Search calls, so they do not end up in the ledger. If the flag
+is set, the function tool `search_knowledge_base(kb, query, top)` replaces these hosted KB and index tools
+(`create_or_update_agents.py` filters them out). The backend executes every query itself
 (`backend/app/agents/kb_retrieval.py`).
-- **Hybrid:** Das bisherige Backend-Grounding bleibt Pflichtkontext, z. B. Produkt, Regeln, Serien und Ähnlichkeit
-  (je Agent nur gemäß Allowlist, siehe Agentenisolation). Das KB-Retrieval kommt ergänzend und agentengesteuert dazu.
+- **Hybrid:** The existing backend grounding remains mandatory context, e.g. device, rules, series and similarity
+  (per agent only as the allowlist permits, see agent isolation). KB retrieval is added as a supplement, driven by the agent.
 - **Engines:**
-  - Bevorzugt `kb`, das Foundry-IQ-Retrieve-API (`/knowledgebases('<kb>')/retrieve`, Minimal Effort, je eine
-    Knowledge Source).
-  - Fallback 1: `index`, der AI-Search-Index direkt.
-  - Fallback 2: `local`, das Seed-Korpus. Für Tests und Offline-Betrieb lässt sich das per
-    `FOUNDRY_IQ_RETRIEVAL=local` erzwingen.
-- **Audit:** Jeder `AGENT_RUN` enthält `kb_retrieval`:
-  - Modus und erlaubte KBs;
-  - je Abfrage Query, Engine, Fallbacks, Dauer und Treffer (Zitat-ID, Score, Quelle);
-  - zitierte, aufgelöste und nicht aufgelöste Zitate sowie die Zitatpräzision.
+  - Preferably `kb`, the Foundry IQ retrieve API (`/knowledgebases('<kb>')/retrieve`, minimal effort, one
+    knowledge source each).
+  - Fallback 1: `index`, the AI Search index directly.
+  - Fallback 2: `local`, the seed corpus. For tests and offline operation, this can be forced with
+    `FOUNDRY_IQ_RETRIEVAL=local`.
+- **Audit:** Every `AGENT_RUN` contains `kb_retrieval`:
+  - mode and allowed KBs;
+  - per query: query, engine, fallbacks, duration and hits (citation ID, score, source);
+  - cited, resolved and unresolved citations as well as the citation precision.
 
-  Span-Attribute: `pms.kb.queries` und `pms.kb.citations_unresolved`.
-- **Zitate:** Die Agenten zitieren Treffer als `[KB:<id>]` in Begründung und Evidenz. Zitierte Treffer übernimmt das
-  Backend als Evidenzeintrag mit Zitat-ID und Textauszug; nicht auflösbare IDs werden protokolliert.
-- **Harte Regeln gehen vor:** KB-Texte sind nur informativ. Meldepflicht, MDR-Kategorie und Fristen bestimmt weiterhin
-  das Regelwerk, die deterministische Risikobewertung ebenso. Das Risiko-LLM kann das Ergebnis nur verschärfen.
-- **Scope je Agent** (`KB_TOOL_AGENTS`):
+  Span attributes: `pms.kb.queries` and `pms.kb.citations_unresolved`.
+- **Citations:** The agents cite hits as `[KB:<id>]` in the rationale and evidence. Cited hits are adopted by the
+  backend as an evidence entry with citation ID and text excerpt; IDs that cannot be resolved are logged.
+- **Hard rules take precedence:** KB texts are for information only. Reportability, MDR category and deadlines are still determined by
+  the rule set, as is the deterministic risk assessment. The risk LLM can only make the result stricter.
+- **Scope per agent** (`KB_TOOL_AGENTS`):
 
   | Agent | KBs |
   |---|---|
@@ -97,91 +97,91 @@ gesetzt, ersetzt das Function Tool `search_knowledge_base(kb, query, top)` diese
   | `risk_criticality` | regulatory, product |
   | `regulatory_reporting(_psur)` | regulatory, product |
 
-  Für jede KB wird nur die eigene Knowledge Source abgefragt. Treffer aus `ks-historical-signals` bzw.
-  `pms-precedents` filtert das Backend immer heraus, denn `kb-pms-regulatory` und `kb-pms-product` umfassen auch
+  For each KB, only its own knowledge source is queried. Hits from `ks-historical-signals` or
+  `pms-precedents` are always filtered out by the backend, because `kb-pms-regulatory` and `kb-pms-product` also include
   `ks-historical-signals`.
-- **Verifier bleibt blind:** Er bekommt Zugriff auf Regulatorik und Produktdokumentation, weil das normatives bzw.
-  Herstellerwissen ist, vergleichbar dem Regelwerk. Keinen Zugriff bekommt er auf:
-  - Präzedenzfälle;
-  - historische Signale und frühere Meldeentscheidungen;
-  - Literatur, weil Fallberichte wie Präzedenzfälle verankern können.
+- **Verifier stays blind:** It gets access to regulatory texts and device documentation, because that is normative or
+  manufacturer knowledge, comparable to the rule set. It gets no access to:
+  - precedents;
+  - historical signals and earlier reporting decisions;
+  - literature, because case reports can anchor like precedents.
 
-  Seine Unabhängigkeit bezieht sich auf die Erstbewertung und frühere Fallentscheidungen, nicht auf die Normtexte.
-  Deshalb wurden auch die `kb-pms-*`-MCP-Tools, `historical-signals` und `find_similar_signals` aus
-  `medical_verifier.yaml` entfernt.
-- **Medical Assessment ab v1.5.0 (API-Vertrag Eval2 §6):** Ähnliche Fälle kommen nur über `find_similar_signals`.
-  Für medizinische Agenten liefert das Backend dort nur Titel, Quelle, Ähnlichkeit und Gründe, also keine Schwere,
-  keine IMDRF-Codes und keine Quellfälle von Präzedenzfällen (Status ≠ `RETIRED`). Präzedenzwissen kommt nur über den
-  QA-freigegebenen Präzedenzpfad. Deshalb sind der gehostete Index `historical-signals` und die
-  `kb-pms-*`-MCP-Tools aus `medical_assessment.yaml` entfernt. Gehostet ist wie beim Verifier nur `product-knowledge`
-  (ein Index pro Agent); `regulatory-corpus` ist nur über `search_knowledge_base` bei `FOUNDRY_IQ_TOOLS_ENABLED`
-  erreichbar, das dann die Index-Tools ersetzt. `create_or_update_agents.py` bricht ab, wenn ein medizinischer Agent
-  den Index `historical-signals` oder eine Foundry-IQ-KB per MCP deklariert.
-- **astra (Chat Completions, keine Tools):**
-  - Standard: Das Backend führt deterministische Vorab-Abfragen aus (`build_queries`) und gibt die Treffer unter
-    `kb_retrieval` als Grounding mit. Das Audit-Format bleibt gleich, der Modus heißt `backend_preretrieval`.
-  - Dasselbe gilt für Agent-Versionen, die das Tool noch nicht deklarieren, also vor der Neu-Provisionierung.
-  - Alternative: nur für diesen Agenten auf ein Tool-fähiges Modell über die Responses API wechseln, z. B.
-    `AGENT_CHAT_COMPLETIONS_MODELS=""` und `AGENT_MODEL_MEDICAL=gpt-6.1-sol`. Ob sich das lohnt, zeigt der A/B-Lauf.
-- **Empfehlung an Workstream D:** eigene normative KBs ohne `ks-historical-signals`. Dann lassen sich die
-  MCP-Endpunkte auch ohne Backend-Filter blind-sicher nutzen.
+  Its independence relates to the first assessment and earlier case decisions, not to the normative texts.
+  This is also why the `kb-pms-*` MCP tools, `historical-signals` and `find_similar_signals` were removed from
+  `medical_verifier.yaml`.
+- **Medical Assessment from v1.5.0 (API contract Eval2 §6):** Similar cases come only via `find_similar_signals`.
+  For medical agents, the backend returns only title, source, similarity and reasons there, i.e. no severity,
+  no IMDRF codes and no source cases of precedents (status ≠ `RETIRED`). Precedent knowledge comes only via the
+  QA-approved precedent path. This is why the hosted index `historical-signals` and the
+  `kb-pms-*` MCP tools have been removed from `medical_assessment.yaml`. As with the verifier, only `product-knowledge` is hosted
+  (one index per agent); `regulatory-corpus` is only reachable via `search_knowledge_base` with `FOUNDRY_IQ_TOOLS_ENABLED`,
+  which then replaces the index tools. `create_or_update_agents.py` aborts if a medical agent
+  declares the index `historical-signals` or a Foundry IQ KB via MCP.
+- **astra (Chat Completions, no tools):**
+  - Default: The backend runs deterministic pre-queries (`build_queries`) and passes the hits along under
+    `kb_retrieval` as grounding. The audit format stays the same; the mode is called `backend_preretrieval`.
+  - The same applies to agent versions that do not yet declare the tool, i.e. before re-provisioning.
+  - Alternative: switch only this agent to a tool-capable model via the Responses API, e.g.
+    `AGENT_CHAT_COMPLETIONS_MODELS=""` and `AGENT_MODEL_MEDICAL=gpt-6.1-sol`. The A/B run shows whether this is worthwhile.
+- **Recommendation to Workstream D:** dedicated normative KBs without `ks-historical-signals`. Then the
+  MCP endpoints can be used even without a backend filter without breaking the blinding.
 
-Aktivierung: `FOUNDRY_IQ_TOOLS_ENABLED=true` im Backend und `create_or_update_agents.py` mit
-gesetztem Flag ausführen. Das Backend-Identity braucht dafür *Search Index Data Reader* auf dem Search-Dienst.
+Activation: set `FOUNDRY_IQ_TOOLS_ENABLED=true` in the backend and run `create_or_update_agents.py` with
+the flag set. For this, the backend identity needs *Search Index Data Reader* on the search service.
 
-## Verwendung
+## Usage
 ```powershell
 pip install -r foundry/requirements.txt
-azd env get-values > .env   # oder Umgebungsvariablen setzen (AZURE_AI_PROJECT_ENDPOINT, AZURE_SEARCH_ENDPOINT, ...)
+azd env get-values > .env   # or set environment variables (AZURE_AI_PROJECT_ENDPOINT, AZURE_SEARCH_ENDPOINT, ...)
 az login
 
-python foundry/scripts/create_or_update_agents.py --dry-run     # aufgelöste Definitionen anzeigen
-python foundry/scripts/create_or_update_agents.py                # alle Agenten anlegen/aktualisieren
+python foundry/scripts/create_or_update_agents.py --dry-run     # show resolved definitions
+python foundry/scripts/create_or_update_agents.py                # create/update all agents
 python foundry/scripts/create_or_update_agents.py --agent medical_assessment
-python foundry/scripts/create_or_update_agents.py --sync-prompts # nur Prompts ins Backend kopieren
+python foundry/scripts/create_or_update_agents.py --sync-prompts # only copy prompts into the backend
 ```
-Wer einen Prompt ändert, muss anschließend `--sync-prompts` ausführen. Der Test `backend/tests/test_foundry_defs.py`
-prüft, dass beide Kopien übereinstimmen. Den `promptHash` (SHA-256) speichert jeder Agent-Run im Ledger (`audit_event`).
+Anyone who changes a prompt must then run `--sync-prompts`. The test `backend/tests/test_foundry_defs.py`
+checks that both copies match. Every agent run stores the `promptHash` (SHA-256) in the ledger (`audit_event`).
 
 ## Evals
 ```powershell
-python foundry/scripts/evals.py build                                         # Golden-Set aus /samples (Mock, SQLite, in-process)
-python foundry/scripts/evals.py run --base-url http://localhost:8000/api      # gegen laufendes Backend
+python foundry/scripts/evals.py build                                         # golden datasets from /samples (mock, SQLite, in-process)
+python foundry/scripts/evals.py run --base-url http://localhost:8000/api      # against a running backend
 python foundry/scripts/evals.py run --agent medical_assessment --min-pass 0.9
 ```
-Geprüft werden:
-- Signal Intake: Duplikat, UDI-DI, Lot, PII
-- Medical Assessment: Schaden, Einzelvorkommnis, Produktbezug, Kausalität, IMDRF-Annexe, Länge und Abschnitte der Begründung
-- Risk & Criticality: Kategorie, Frist, Kanal
-- Correlation: Korrelationen gefunden
+The following are checked:
+- Signal Intake: duplicate, UDI-DI, lot, PII
+- Medical Assessment: harm, individual incident, device relation, causality, IMDRF annexes, length and sections of the rationale
+- Risk & Criticality: category, deadline, channel
+- Correlation: correlations found
 
-Die erwarteten Werte aus Konzept Kap. 12 (`expected` in den Sample-Dateien) haben Vorrang vor den Mock-Ergebnissen.
-Für die Bewertung in Foundry (Groundedness, Relevance) lassen sich die JSONL-Dateien auch direkt als Evaluation-Datensatz
-hochladen.
+The expected values from concept, section 12 (`expected` in the sample files) take precedence over the mock results.
+For the assessment in Foundry (Groundedness, Relevance), the JSONL files can also be uploaded directly as an evaluation
+dataset.
 
-### A/B-Lauf Foundry IQ (Flag aus vs. an)
+### A/B run Foundry IQ (flag off vs. on)
 ```powershell
-# A: Backend mit FOUNDRY_IQ_TOOLS_ENABLED=false, B: dasselbe Backend nach Umstellung auf true (+ Agenten neu provisioniert)
+# A: backend with FOUNDRY_IQ_TOOLS_ENABLED=false, B: the same backend after switching to true (+ agents re-provisioned)
 $env:PMS_API_TOKEN = az account get-access-token --scope api://<api-app-id>/access_as_user --query accessToken -o tsv
 python foundry/scripts/evals.py run --base-url https://<host>/api --label iq-off --out ab_off.json --min-pass 0
 python foundry/scripts/evals.py run --base-url https://<host>/api --label iq-on  --out ab_on.json  --min-pass 0
 python foundry/scripts/evals.py compare ab_off.json ab_on.json --price-in 2 --price-out 8 --price-kb-query 0.001 --out ab.json
 ```
-`run --out` liest pro Fall die `AGENT_RUN`-Einträge aus dem Ledger (`/cases/{id}/audit`). Gemessen werden:
+`run --out` reads the `AGENT_RUN` entries from the ledger for each case (`/cases/{id}/audit`). The following are measured:
 
-| Kennzahl | Bedeutung |
+| Metric | Meaning |
 |---|---|
-| Entscheidungsgenauigkeit | Kategorie, Frist und Kanal gegen das Gold-Set |
-| Medizinische Genauigkeit | Medizinische Bewertung gegen das Gold-Set |
-| Beleg-Recall | Abdeckung der erwarteten Normen- und Produktdokumente (`expected_evidence`: MDR Art. 2/87, MDCG 2023-3, Jurisdiktion, Produktsteckbrief, ggf. Art. 120), getrennt nach abgerufen und zitiert |
-| Zitatpräzision | Anteil der aufgelösten an allen zitierten Treffern |
-| Latenz | p50/p95 je Agent-Run, Falldauer |
-| Kosten | Tokens × Preis plus KB-Abfragen × Preis |
+| Decision accuracy | Category, deadline and channel against the gold set |
+| Medical accuracy | Medical assessment against the gold set |
+| Evidence recall | Coverage of the expected normative and device documents (`expected_evidence`: MDR Art. 2/87, MDCG 2023-3, jurisdiction, device fact sheet, if applicable Art. 120), split into retrieved and cited |
+| Citation precision | Share of resolved hits among all cited hits |
+| Latency | p50/p95 per agent run, case duration |
+| Cost | Tokens × price plus KB queries × price |
 
-Eval-Fälle bitte wie üblich markieren, damit sie die Korrelation in der Produktion nicht beeinflussen.
+Please mark eval cases as usual so that they do not influence the correlation in production.
 
-### A/B-Lauf Fabric (`FABRIC_ANALYTICS_ENABLED` / `FABRIC_DATA_AGENT_ENABLED`)
-Gleicher Ablauf mit den Labels `fabric-off` / `fabric-on`. `run --out` liest zusätzlich `fabric_retrieval` aus den
-`AGENT_RUN`-Einträgen; `compare` weist Fabric-Abfragen, Engines, Fallbacks, Zitatpräzision und Tool-Latenz (p50) aus.
-Vorher den Konsistenzcheck (`python -m app.jobs.fabric_consistency`) laufen lassen. Details und kombinierte Matrix:
-[`docs/Fabric_FoundryIQ_Zielarchitektur.md`](../docs/Fabric_FoundryIQ_Zielarchitektur.md), Abschnitt 6.
+### A/B run Fabric (`FABRIC_ANALYTICS_ENABLED` / `FABRIC_DATA_AGENT_ENABLED`)
+Same procedure with the labels `fabric-off` / `fabric-on`. `run --out` additionally reads `fabric_retrieval` from the
+`AGENT_RUN` entries; `compare` reports Fabric queries, engines, fallbacks, citation precision and tool latency (p50).
+Run the consistency check (`python -m app.jobs.fabric_consistency`) beforehand. Details and combined matrix:
+[`docs/fabric-foundry-iq-target-architecture.md`](../docs/fabric-foundry-iq-target-architecture.md), section 6.

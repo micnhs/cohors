@@ -46,7 +46,7 @@ def load_samples() -> dict[str, dict]:
 
 
 def load_candidates() -> dict[str, dict]:
-    """Precedent candidates (docs/Lernkreislauf_Praezedenzfaelle.md section 10): no gold, the reviewers decide."""
+    """Precedent candidates (docs/learning-loop-precedents.md section 10): no gold, the reviewers decide."""
     return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(CANDIDATES.glob("*.json"))}
 
 

@@ -20,7 +20,7 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 log = logging.getLogger(__name__)
 
 DESCRIPTION = """
-Submission gateway of the PMS pilot (Class III implants, EU/IE/GB/NI).
+Submission gateway of the PMS prototype (Class III implants, EU/IE/GB/NI).
 
 * **/gateway** – canonical JSON → EUDAMED XML (pilot schema `pms-pilot-v0`), AS4/M2M Push, asynchronous Acknowledge,
   master-data PullRequest/PullResponse, pre-submission check (MDR Art. 123(3)(ec)), national interim channels (HPRA, MHRA MORE),
@@ -42,7 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
         await app.state.runtime.shutdown()
 
-    app = FastAPI(title="PMS Pilot – EUDAMED Gateway", version=__version__, description=DESCRIPTION, lifespan=lifespan)
+    app = FastAPI(title="PMS Prototype – EUDAMED Gateway", version=__version__, description=DESCRIPTION, lifespan=lifespan)
     app.state.runtime = Runtime.create(settings, app)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"],
                        expose_headers=["X-Evidence-SHA256"])

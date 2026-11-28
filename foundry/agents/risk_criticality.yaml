@@ -1,11 +1,11 @@
 # Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
 name: pms-risk-criticality
 backend_name: risk_criticality
-version: 1.4.0
+version: 1.5.0
 model: ${AGENT_MODEL_RISK:-gpt-6.1-sol}
 reasoning_effort: ${AGENT_REASONING_RISK:-high}
 description: >-
-  Erläutert die deterministisch berechnete Statistik (Poisson, CUSUM, KI) und MDR-Kritikalität (Kategorie, SPHT, Frist, Kanal).
+  Explains the deterministically calculated statistics (Poisson, CUSUM, CI) and MDR criticality (category, SPHT, deadline, channel).
 instructions_file: ../prompts/risk_criticality.md
 response_format: json_object
 tools:

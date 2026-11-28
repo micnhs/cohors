@@ -24,8 +24,9 @@ Every number the Cohors artifact uses about tests, agent quality, latency, capac
 |---|---|
 | measured | Counted or measured on a named, dated code state, from a recorded run or a command you can repeat. |
 | estimated | Calculated from measured values plus stated assumptions, for example list prices, or recomputed after the fact under a hypothetical rule. Not observed. |
-| PENDING | Depends on an event that has not happened yet: the deploy of this release (v1.0.0-capstone) to Azure or the Data Agent proof. Filled in afterwards. |
+| PENDING | Depends on an event that has not happened yet: a planned evaluation run, the deploy of this release (v1.0.1) to Azure or the Data Agent proof. Filled in afterwards. |
 | open | Not measured, and no measurement is planned before submission. |
+| resolved | A specified correction has been completed; this is not a new measurement. |
 
 | Term | Meaning on this page |
 |---|---|
@@ -52,10 +53,12 @@ Every number the Cohors artifact uses about tests, agent quality, latency, capac
 |---|---|---|---|
 | T | Local test runs, [section 1](#1-automated-tests-measured) | code as of 2026-11-23 | 2026-11-23 |
 | T2 | Test runs of the authentication between backend and EUDAMED gateway, recorded in the project log (not in the repository) | authentication change of 2026-11-24, in a trial merge with the other changes of that day | 2026-11-24 |
-| T3 | Local test runs on this release, [section 1](#1-automated-tests-measured) | this release (v1.0.0-capstone) | 2026-11-25 |
+| T3 | Local test runs on v1.0.0-capstone, [section 1](#1-automated-tests-measured) | v1.0.0-capstone | 2026-11-25 |
+| T4 | Local test runs on this release, [section 1](#1-automated-tests-measured) | this release (v1.0.1) | 2026-11-27 |
 | E2 | Evaluation report `docs/Evaluation_Agentenqualitaet.md` (German), Part A: round 2, runs r7 and r8 | round-2 backend as of 2026-11-21; harness `evals/` as of 2026-11-21; report of 2026-11-22 | runs 2026-11-21; report 2026-11-22 |
 | E1 | Same report, Part B, and the recomputations of run r4 in Part A | round-1 backend as of 2026-11-20; report of 2026-11-22 | run 2026-11-20/21; Part B 2026-11-21, corrected 2026-11-22 |
-| S1 | Connector smoke test, section "Live-Status" in [Connectors_FSN_EUDAMED_Literatur.md](../Connectors_FSN_EUDAMED_Literatur.md) (German) | connector code and documentation as of 2026-11-20 | 2026-11-20 |
+| E3 | [Cleanroom r10/r11 report](agent-quality-r10-r11.md) and [release artifacts](artifacts/r10-r11/); exact originals and interrupted-attempt evidence preserved separately | cleanroom derivative of `v1.0.0-capstone` with English instructions and the 34-code catalog; original and approved gold scored separately; proposal and active-deadline endpoints distinguished | 2026-11-27: a4 r10 and r11 complete, 92 inputs/88 cases; one 90-item judge pass and eight source checks; expert grading open |
+| S1 | Connector smoke test, section "Live status (smoke test of 2026-11-20)" in [connectors-fsn-eudamed-literature.md](../connectors-fsn-eudamed-literature.md) | connector code and documentation as of 2026-11-20 | 2026-11-20 |
 | F1 | Utilization reading of the pilot Fabric F2 capacity, recorded in the project log (not in the repository) | – | 2026-11-23 |
 | D1 | Clean-clone test of profile L on the author's machine, recorded in the project log (not in the repository) and summarized in the [deployment guide, reference run](../implementation/deployment-guide.md#reference-run) | application code as of 2026-11-23, plus deployment documentation of 2026-11-24 | 2026-11-24 |
 | D2 | Pilot deployment of 2026-11-24 (provisioned on 2026-11-23) in the author's Azure tenant (provisioning, container apps, Foundry agents, smoke test) and manual checks on the deployed pilot (profile F) through its public endpoint and inside the backend container, recorded in the project log (not in the repository) | application code as of 2026-11-23, without the PLM extension | 2026-11-23 to 2026-11-24 |
@@ -64,19 +67,23 @@ Every number the Cohors artifact uses about tests, agent quality, latency, capac
 | D5 | Build logs of the backend and gateway container images in Azure Container Registry for the pilot deployment of 2026-11-24, retrieved read-only, recorded in the project log (not in the repository) | as D2 | 2026-11-24 |
 | P1 | Azure Retail Prices API: prices of the models and of the Fabric capacity, region swedencentral, USD list prices | – | retrieved 2026-11-23 |
 | P2 | Azure Retail Prices API: prices of the platform services of profile C ([cost model, section 9](../implementation/cost-model.md#9-pilot-platform)), USD consumption list prices without taxes, discounts or reservations; region swedencentral, except private endpoints and the load balancer (region Global) and private DNS zones (billing zones, same price in each). A retrieval on the same day showed the Fabric capacity prices of P1 unchanged | quantities: templates of this release | retrieved 2026-11-25 |
-| I1 | Pause schedule in [`infra/README.md`](../../infra/README.md) (German) and [`infra/modules/fabric-schedule.bicep`](../../infra/modules/fabric-schedule.bicep); guide values in euro for the pilot platform from the cost table of `infra/README.md` as of 2026-11-23, which this release replaced by the [cost model](../implementation/cost-model.md#9-pilot-platform) | schedule: this release; guide values: as of 2026-11-23 | no price date for the guide values in euro |
-| C1 | API contract v1.6 (German), [API_Vertrag_Eval2_MDR87.md](../API_Vertrag_Eval2_MDR87.md) | code as of 2026-11-23 | – |
+| I1 | Pause schedule in [`infra/README.md`](../../infra/README.md) and [`infra/modules/fabric-schedule.bicep`](../../infra/modules/fabric-schedule.bicep); guide values in euro for the pilot platform from the cost table of `infra/README.md` as of 2026-11-23, which this release replaced by the [cost model](../implementation/cost-model.md#9-pilot-platform) | schedule: this release; guide values: as of 2026-11-23 | no price date for the guide values in euro |
+| C1 | API contract v1.6, [api-contract-eval2-mdr87.md](../api-contract-eval2-mdr87.md) | code as of 2026-11-23 | – |
 | M1 | Check of the bundled IMDRF code catalog and of the gold seed of the eval gate against IMDRF document N43 (adverse event terminology), Annexes A, E and F, Release 2026; commit messages and diffs in the development history (not part of this release) | IMDRF re-mapping, gold-seed parent-code alignment and IMDRF catalog completion, all of 2026-11-24 | 2026-11-24 |
+| M2 | Correction according to the approval template (F1–F7, W2-1), prepared by the IMDRF check and approved by Michael Niehues on 2026-11-25; the supplied patches were applied unchanged, including their changelog wording | local harness gold and eval-gate seed correction; no re-seed or image rebuild; historical r7/r8 artifacts unchanged | 2026-11-25 |
 
-**Code states.** The figures on this page refer to dated states of the development history, not to this release (v1.0.0-capstone). That history is not part of this release, so the states are named by date and content:
+**Code states.** Unless a source names a release in its code state (T3: v1.0.0-capstone; T4: this release, v1.0.1), the figures on this page refer to dated states of the development history, not to a release. That history is not part of this release, so the states are named by date and content:
 
 - **Code as of 2026-11-23:** the state on which the tests in [section 1](#1-automated-tests-measured) were counted and which the other evaluation pages describe.
 - **Round-1 backend as of 2026-11-20** and **round-2 backend as of 2026-11-21:** the deployed backend versions of the two evaluation rounds ([section 3](#3-agent-quality-round-1-baseline-measured), [section 2](#2-agent-quality-round-2-measured)).
 - **Three states of 2026-11-24 whose backend, frontend, gateway, Fabric, agent and sample code is identical to the code as of 2026-11-23, except where stated.** The clean-clone state (D1) adds deployment documentation and a template for the environment settings. The pilot deployment of 2026-11-24 (D2, D5) differs in three infrastructure files (the deploying identity becomes administrator of the Fabric capacity only if it is a service principal) and in documentation, and does not contain the PLM extension (`extensions/plm`). The frontend build change of 2026-11-24 (D3) differs in two frontend files: the build stage of `frontend/Dockerfile` uses `node:26-alpine` instead of `node:20-alpine`, and in `frontend/package-lock.json` only the download addresses changed, all of which point to the public npm registry; package versions and integrity hashes are unchanged. It carries the same three infrastructure changes and does not contain the PLM extension either.
-- **IMDRF states of 2026-11-24** (M1, [2.7](#27-imdrf-coding)). The IMDRF re-mapping re-maps the IMDRF codes of the catalog, the agent prompts, the rule set, the gold seed of the eval gate, further seed and sample data, the frontend mock, documentation and tests to Release 2026 (46 files). The gold-seed parent-code alignment that follows changes only the gold seed of the eval gate, namely the parent codes in 7 entries. The IMDRF catalog completion that follows adds A01, A06 and A0601 to the catalog, updates the code lists in the prompts of the medical agent and the verifier, adds notes that the German code terms are the project's own unofficial translations, and changes no gold expectation (13 files).
+- **IMDRF states of 2026-11-24** (M1, [2.7](#27-imdrf-coding)). The IMDRF re-mapping re-maps the IMDRF codes of the catalog, the agent prompts, the rule set, the gold seed of the eval gate, further seed and sample data, the frontend mock, documentation and tests to Release 2026 (46 files). The gold-seed parent-code alignment that follows changes only the gold seed of the eval gate, namely the parent codes in 7 entries. The IMDRF catalog completion that follows adds A01, A06 and A0601 to the catalog, updates the code lists in the prompts of the medical agent and the verifier, and changes no gold expectation (13 files). Its note about unofficial German code terms is historical: the prompts prepared for r10/r11 are English.
+- **Gold correction of 2026-11-25 — resolved** (M2). Correction according to the approval template (F1–F7, W2-1), prepared by the IMDRF check and approved by Michael Niehues on 2026-11-25. The harness versions are now `signals_json` 1.2.0 and both upload sets 1.1.0. The seed remains 1.0.0 with changelog entry `1.0.0+imdrf2026-s01-s13`, covering GS-S01, GS-S13 and the W2-1 addition of A01 to GS-S02. This release contains the corrected seed. The correction neither re-seeded the cleanroom nor rebuilt its image; the cleanroom's internal gate remains on the seed of v1.0.0-capstone. r7/r8 keep the original gold and artifacts. Completed r10/r11 original-gold and approved-gold scores are reported separately in [2.16](#216-cleanroom-follow-up-r10-and-r11).
 - **Authentication change of 2026-11-24** (T2): calls from the backend to the EUDAMED gateway carry a shared API key, and the gateway signs its acknowledgements to the backend.
 
-This release contains the IMDRF states, the frontend build change, the authentication change, the PLM extension and later changes. No evaluation run has used it. Its deploy is PENDING ([section 7](#7-pending-and-open)); its tests were counted on 2026-11-25 ([section 1](#1-automated-tests-measured)). The evaluation report (German) of 2026-11-22 and the evaluation harness (`evals/`) as of 2026-11-21 are not part of this release; they are cited by path and date, without a link.
+This release (v1.0.1) contains the IMDRF states, the frontend build change, the authentication change, the PLM extension and later changes, including the corrected gold seed (M2). The completed cleanroom follow-up (E3) measures a dated derivative of v1.0.0-capstone with English instructions. Its [provenance](agent-quality-r10-r11.md#deployed-state-and-identity-provenance) records the source tree; the agent instructions (`backend/app/agents/prompts/`, `foundry/prompts/`) and agent definitions (`foundry/agents/`) in that tree are identical to those of this release. Not in that source tree are the corrected gold seed; the WAF exception for the request argument `title` as a change of [`infra/modules/appgw.bicep`](../../infra/modules/appgw.bicep), which the cleanroom applied externally ([2.16](#216-cleanroom-follow-up-r10-and-r11)); the data contract (`contracts/cohors-data-contract.yaml`) and its test; the user-facing texts that call Cohors a prototype instead of a pilot (API titles and descriptions of the backend and the gateway, PDF reports, two limit messages of the gateway, and the title, brand, header, footer and welcome text of the web app); the UTC date in one backend test; the licence file for the icons; and changes to documentation, code comments, package descriptions and release metadata.
+
+The deploy status is listed in [section 7](#7-pending-and-open); the tests of v1.0.0-capstone were counted on 2026-11-25 and those of this release on 2026-11-27 ([section 1](#1-automated-tests-measured)). The evaluation report (German) of 2026-11-22 and the evaluation harness (`evals/`) as of 2026-11-21 are not part of this release; they are cited by path and date, without a link.
 
 ## Targets and actual values
 
@@ -84,7 +91,7 @@ Two targets of the prototype, measured on synthetic data. They are targets of th
 
 | Target | Set | Actual value | Met |
 |---|---|---|---|
-| Backend latency from signal to case ready: p95 ≤ 1 hour at pilot load | retrospectively on 2026-11-24, after the measurement | p95 726 s (12 min 6 s) in round 2 (r78), including the time in the queue; measured ([2.12](#212-latency)) | yes, at pilot load |
+| Backend latency from signal to case ready: p95 ≤ 1 hour at pilot load | retrospectively on 2026-11-24, after the round-2 measurement | p95 726 s in r78 ([2.12](#212-latency)); 321.8 s in the cleanroom follow-up ([2.16](#216-cleanroom-follow-up-r10-and-r11)), both including queue time | yes, at the measured pilot loads |
 | Time from `git clone` to the first case, profile L: ≤ 15 min | before the measurement, in the planning of this artifact | 7 min 12 s in one run on 2026-11-24; measured ([5.3](#53-setup-time-from-a-clean-clone)) | yes, in this one run |
 
 - **Why 1 hour.** The shortest reporting deadline in Art. 87 is 2 days after the manufacturer becomes aware of a serious public health threat (Art. 87(4)). One hour is 2.08% of these 48 hours; the rest of the deadline remains for the human review, the approval by a second person and the report.
@@ -105,11 +112,12 @@ Run on 2026-11-23 on the code as of 2026-11-23 ([source register](#source-regist
 | PLM extension | 1 | 16 | 16 | 0 | 0 | 7.71 s | `python -m pytest extensions/plm/tests -q -p no:cacheprovider` (repository root, backend environment) |
 | **Total** | **49** | **491** | **491** | **0** | **0** | | |
 
-- **This release, v1.0.0-capstone (measured on 2026-11-25, source T3):** 552 tests in 57 test files: backend 352 in 39, frontend 84 in 11, EUDAMED gateway 100 in 6, PLM extension 16 in 1. 551 passed, 0 failed, 1 skipped: the backend test that runs only on SQL Server ([what the automated tests do not cover](#what-the-automated-tests-do-not-cover)). Commands and working directories as in the table, each Python suite in its own virtual environment; Windows; Python 3.12.16, pytest 9.2.0, SQLAlchemy 2.1.9; Node.js 26.13.0, npm 11.20.0, Vitest 2.1.9. The table above counts the code as of 2026-11-23.
+- **This release, v1.0.1 (measured on 2026-11-27, source T4):** 566 tests in 58 test files: backend 366 in 40, frontend 84 in 11, EUDAMED gateway 100 in 6, PLM extension 16 in 1. 565 passed, 0 failed, 1 skipped: the backend test that runs only on SQL Server. Compared with v1.0.0-capstone, the backend adds the 13 tests of the data contract (`test_data_contract.py`) and one test in `test_i18n_api.py`. Commands, environments and versions as for v1.0.0-capstone.
+- **v1.0.0-capstone (measured on 2026-11-25, source T3):** 552 tests in 57 test files: backend 352 in 39, frontend 84 in 11, EUDAMED gateway 100 in 6, PLM extension 16 in 1. 551 passed, 0 failed, 1 skipped: the backend test that runs only on SQL Server ([what the automated tests do not cover](#what-the-automated-tests-do-not-cover)). Commands and working directories as in the table, each Python suite in its own virtual environment; Windows; Python 3.12.16, pytest 9.2.0, SQLAlchemy 2.1.9; Node.js 26.13.0, npm 11.20.0, Vitest 2.1.9. The table above counts the code as of 2026-11-23.
 - **Later state, authentication between backend and EUDAMED gateway (measured, source T2):** the authentication change of 2026-11-24 added 12 backend and 12 gateway tests for the authentication between backend and EUDAMED gateway (`backend/tests/test_gateway_auth.py`, `eudamed-gateway/tests/test_auth.py`), counted in the test runs of that day. On 2026-11-24 a trial merge of the authentication change of 2026-11-24 with the other changes of that day passed 337 backend tests and 85 gateway tests, the gateway tests in 4 test files. These counts are not the test count of this release.
 - **Environment:** Windows; Python 3.13.11, pytest 9.2.0; Node.js 26.13.0, npm 11.20.0, Vitest 2.1.9 with jsdom. Runner time is the wall-clock time the runner reported on a laptop with a cloud-synced working folder; it is not a performance metric.
 - **Date-dependent skip:** `test_s03_series_rate_signal_then_rule_cluster` in [`backend/tests/test_spht_check.py`](../../backend/tests/test_spht_check.py) is skipped during the first nine days of a calendar quarter, because the events of the S03 sample series, up to nine days old, must fall into the current quarter. On 2026-11-23 it ran and passed; it is one of the 18 tests of that file.
-- **Dependency note:** the backend environment was installed from `backend/requirements-dev.txt` with one pip constraint, `SQLAlchemy!=2.1.9`, because that release could not be downloaded on the test machine. pip resolved SQLAlchemy 2.1.8, which satisfies the requirement `SQLAlchemy>=2.0.30`. The backend image of the pilot deployment of 2026-11-24 installed SQLAlchemy 2.1.9 from PyPI (source D5, [5.4](#54-deployments-to-azure)); the test run on this release (source T3) used that version too.
+- **Dependency note:** the backend environment was installed from `backend/requirements-dev.txt` with one pip constraint, `SQLAlchemy!=2.1.9`, because that release could not be downloaded on the test machine. pip resolved SQLAlchemy 2.1.8, which satisfies the requirement `SQLAlchemy>=2.0.30`. The backend image of the pilot deployment of 2026-11-24 installed SQLAlchemy 2.1.9 from PyPI (source D5, [5.4](#54-deployments-to-azure)); the test runs on v1.0.0-capstone (source T3) and on this release (source T4) used that version too.
 - **Gateway files:** `test_api.py` 44, `test_mapping.py` 19, `test_envelope.py` 10.
 - **Frontend files:** `src/i18n/parity.test.ts` and ten files in `src/test/`: `cohorsUi`, `cohorsUtils`, `deadlines`, `eval2`, `labelHygiene`, `learning`, `paketK`, `reviewFlows`, `reviewPanels`, `technical`.
 
@@ -129,11 +137,11 @@ Grouped by the main concern named in each test file's docstring. Every file is c
 ### What the automated tests do not cover
 
 - **Model quality.** The backend tests run with mock agents (`AGENT_PROVIDER=mock`, see [`backend/tests/conftest.py`](../../backend/tests/conftest.py)). Agent quality is measured only by the evaluation rounds in sections 2 and 3.
-- **SQL Server behaviour.** The tests use in-memory SQLite by default. With the optional `TEST_DATABASE_URL`, the `client` and `db` fixtures in [`backend/tests/conftest.py`](../../backend/tests/conftest.py) use a throw-away SQL Server database per test instead; the counts in this section were taken without it, so the ledger lock on SQL Server (`sp_getapplock`), read-committed snapshot isolation and the driver's row-count behaviour were not exercised. On SQLite, `_chain_guard` in [`backend/app/audit.py`](../../backend/app/audit.py) uses an in-process lock. No test appends to the ledger concurrently, on either database. Of the tests that this release adds for the literature run, one runs on SQL Server only and is skipped without `TEST_DATABASE_URL` (`test_parallel_audit_writer_not_blocked_during_screening` in [`test_connectors_literature.py`](../../backend/tests/test_connectors_literature.py)): it appends from a second session while the run waits for its screening and checks only that this append does not wait for the run and that the run raises no error. The test setup does enforce SQL Server string lengths.
+- **SQL Server behaviour.** The tests use in-memory SQLite by default. With the optional `TEST_DATABASE_URL`, the `client` and `db` fixtures in [`backend/tests/conftest.py`](../../backend/tests/conftest.py) use a throw-away SQL Server database per test instead; the counts in this section were taken without it, so the ledger lock on SQL Server (`sp_getapplock`), read-committed snapshot isolation and the driver's row-count behaviour were not exercised. On SQLite, `_chain_guard` in [`backend/app/audit.py`](../../backend/app/audit.py) uses an in-process lock. No test appends to the ledger concurrently, on either database. Of the tests for the literature run added after the code as of 2026-11-23, one runs on SQL Server only and is skipped without `TEST_DATABASE_URL` (`test_parallel_audit_writer_not_blocked_during_screening` in [`test_connectors_literature.py`](../../backend/tests/test_connectors_literature.py)): it appends from a second session while the run waits for its screening and checks only that this append does not wait for the run and that the run raises no error. The test setup does enforce SQL Server string lengths.
 - **Live connectors.** The tests use recorded fixtures. Live reachability was checked once by a manual smoke test ([section 4](#4-connector-smoke-test-measured)).
 - **Azure templates and deployment.** There is no automated test for the Bicep templates or the deployment. Manual checks on the deployed pilot, one clean clone and one image build are in [section 5](#5-platform-and-setup-checks-measured); the deploy of this release is PENDING ([section 7](#7-pending-and-open)).
 - **Browser behaviour.** The frontend tests run in jsdom, not in a browser.
-- **Continuous integration.** The code as of 2026-11-23 contains no CI workflow; all numbers in this section come from local runs. This release adds a CI workflow (`.github/workflows/ci.yml`).
+- **Continuous integration.** The code as of 2026-11-23 contains no CI workflow. v1.0.0-capstone added one (`.github/workflows/ci.yml`), and this release keeps it; all numbers in this section come from local runs.
 
 ### Test and evaluation data in this repository
 
@@ -142,14 +150,14 @@ Counted on 2026-11-24 on the code as of 2026-11-23. The IMDRF re-mapping of 2026
 | Data set | Location | Count | Expected answers | Used by |
 |---|---|---|---|---|
 | Demo signals (JSON) | [`samples/signals/`](../../samples/signals/) | 21 | an `expected` block in every file | `backend/tests/test_samples.py`; `build` step of the regression harness; evaluation rounds |
-| Upload documents, set 1 (signal IDs UT1-…) | [`samples/documents/upload-test/`](../../samples/documents/upload-test/README.md) | 9 (8 PDF, 1 image), plus generator and README | expected result per document in the README (German) | evaluation rounds; held-out check in `test_samples.py` |
-| Upload documents, set 2 (signal IDs UT2-…) | [`samples/documents/upload-test-2/`](../../samples/documents/upload-test-2/README.md) | 15 (13 PDF, 1 e-mail, 1 text file), plus generator and README | expected result per document in the README (German) | evaluation rounds; held-out check in `test_samples.py` |
+| Upload documents, set 1 (signal IDs UT1-…) | [`samples/documents/upload-test/`](../../samples/documents/upload-test/README.md) | 9 (8 PDF, 1 image), plus generator and README | expected result per document in the README | evaluation rounds; held-out check in `test_samples.py` |
+| Upload documents, set 2 (signal IDs UT2-…) | [`samples/documents/upload-test-2/`](../../samples/documents/upload-test-2/README.md) | 15 (13 PDF, 1 e-mail, 1 text file), plus generator and README | expected result per document in the README | evaluation rounds; held-out check in `test_samples.py` |
 | Demo upload documents | [`samples/documents/`](../../samples/documents/) | 4 (1 PDF, 2 text files, 1 e-mail) | none | `test_upload_documents` in `test_samples.py` uses 2 of them |
 | Precedent candidates | [`samples/precedent_candidates/`](../../samples/precedent_candidates/) | 4 (PC1–PC4) | none by design: the reviewers decide | `test_samples.py` |
 | Golden datasets of the regression harness | [`foundry/evals/`](../../foundry/evals/) | lines: `signal_intake` 21, `medical_assessment` 20, `risk_criticality` 20, `correlation` 20 | built by `evals.py build` from a run with mock agents; the `expected` blocks of the samples take precedence | `evals.py run` |
 | Precedent reconciliation examples | [`foundry/evals/medical_reconciliation.jsonl`](../../foundry/evals/medical_reconciliation.jsonl) | 3 lines | hand-written | not scored by `evals.py run` |
-| Gold seed of the eval gate | [`backend/app/seed_data/gold_seed.json`](../../backend/app/seed_data/gold_seed.json) | 21 entries: 20 cases and 1 anti-anchoring twin; 11 of 21 marked debatable; set `signals_json`, version 1.0.0. The IMDRF re-mapping of 2026-11-24 re-mapped the IMDRF codes of 14 entries to Release 2026, and the gold-seed parent-code alignment of the same day aligned the parent codes in 7 of them with the Release 2026 hierarchy (source M1, [2.7](#27-imdrf-coding)); the expected codes of GS-S01 and GS-S13 are open ([limitations](limitations.md#1-limits-of-the-evaluation)); the eval gate does not score IMDRF codes (`score` in [`evalgate.py`](../../backend/app/learning/evalgate.py)) | taken over from the gold file of the external harness as of 2026-11-21, outcome CASE only | eval gate in the product |
-| IMDRF code catalog | [`backend/app/seed_data/imdrf_codes.json`](../../backend/app/seed_data/imdrf_codes.json) | 29 codes: Annex A 13, Annex E 8, Annex F 8; the same in the round-1 and round-2 backends and in the code as of 2026-11-23. 15 of them were marked as pilot codes; 14 of these codes have a different meaning in IMDRF Release 2026. The IMDRF re-mapping of 2026-11-24 re-mapped them and split two, so the catalog has 31 entries after the re-mapping and 34 after the IMDRF catalog completion of the same day added A01, A06 and A0601 (source M1, [2.7](#27-imdrf-coding)); this release contains the catalog with 34 entries | – | binding of agent codes to the catalog ([2.7](#27-imdrf-coding)) |
+| Gold seed of the eval gate | [`backend/app/seed_data/gold_seed.json`](../../backend/app/seed_data/gold_seed.json) | 21 entries: 20 cases and 1 anti-anchoring twin; 11 of 21 marked debatable; set `signals_json`, version 1.0.0. The 2026-11-24 changes re-mapped IMDRF codes in 14 entries and aligned parent codes in 7 (M1). The specified GS-S01/GS-S13 correction and W2-1 addition to GS-S02 are **resolved** under the approval template (F1–F7), prepared by the IMDRF check and approved by Michael Niehues on 2026-11-25 (M2); changelog `1.0.0+imdrf2026-s01-s13`. The eval gate does not score IMDRF codes (`score` in [`evalgate.py`](../../backend/app/learning/evalgate.py)) | taken over from the external harness, then corrected as recorded in M1/M2; no validation of the whole gold set is claimed | eval gate in the product; the running cleanroom retains the seed of v1.0.0-capstone, with no re-seed or image rebuild |
+| IMDRF code catalog | [`backend/app/seed_data/imdrf_codes.json`](../../backend/app/seed_data/imdrf_codes.json) | Historical rounds 1/2: 29 codes (Annex A 13, E 8, F 8); 14 of the 15 pilot codes have a different meaning in Release 2026. The 2026-11-24 re-mapping produced 31 entries, then catalog completion added A01, A06 and A0601, giving this release 34 entries (M1, [2.7](#27-imdrf-coding)). The **resolved** F1–F7/W2-1 gold correction (M2) changes expectations only; the catalog remains at 34 codes | – | binding of agent codes to the catalog ([2.7](#27-imdrf-coding)) |
 
 - The evaluation rounds injected the 21 JSON signals and the 24 upload documents; round 2 added the twin S02T from the fixtures of the external harness ([2.1](#21-volume)).
 - Two datasets named in agent definitions are missing in `foundry/evals/`: `deadline_watch.jsonl` (named in `foundry/agents/deadline_watch.yaml`) and `regulatory_reporting.jsonl` (named in `regulatory_reporting.yaml` and `regulatory_reporting_psur.yaml`). `literature_screening.yaml` names no dataset; `medical_verifier.yaml` reuses `medical_assessment.jsonl`.
@@ -158,7 +166,7 @@ Counted on 2026-11-24 on the code as of 2026-11-23. The IMDRF re-mapping of 2026
 
 Source E2. Runs r7 and r8 on 2026-11-21. Both runs ran completely on one deployed backend version, the round-2 backend as of 2026-11-21, with the Azure-hosted models listed in the [cost model](../implementation/cost-model.md). Gold set v1.1.0 (the gold file for the JSON signals moved to 1.1.0; the two gold files for the uploads stayed at 1.0.0), evaluation harness as of 2026-11-21, 2 lanes, 33 chains. There were no manual reviews during the runs, and no fail-safe and no gateway outage occurred.
 
-Round 2 ran before the prompt versions of contract v1.6 were provisioned (`medical_assessment` 1.5.0, `medical_verifier` 1.3.0; source C1). They were provisioned with the pilot deployment of 2026-11-24 ([5.4](#54-deployments-to-azure)). Their effect, including the rule that a literature report about a single patient is an individual incident, is not measured ([section 7](#7-pending-and-open)).
+Round 2 ran before the prompt versions of contract v1.6 were provisioned (`medical_assessment` 1.5.0, `medical_verifier` 1.3.0; source C1). They were provisioned with the pilot deployment of 2026-11-24 ([5.4](#54-deployments-to-azure)); no evaluation run against that deployment is recorded. The cleanroom follow-up ran later English versions (`medical_assessment` 1.6.0, `medical_verifier` 1.4.0) that keep the rule that a literature report about a single patient is an individual incident, together with other changes; UT1-05 and UT2-04 had correct reportable proposals in both runs ([2.16](#216-cleanroom-follow-up-r10-and-r11)). The effect of the rule alone is not isolated ([section 7](#7-pending-and-open)).
 
 ### 2.1 Volume
 
@@ -254,7 +262,7 @@ The rule was chosen on the same data it is evaluated on. Its benefit has to be c
 - r7 ran in two context phases: 32 signals before the cases of earlier runs were re-marked as evaluation data, 11 after. Consistency was 100% in the first group and 90.9% (10/11) in the second; the only change, UT2-05, is in the second group.
 - **Why UT2-05 changed.** Trend and SPHT checks use incidence rates per calendar quarter and 1,000 implants. The harness shifts event dates per run (r7 by 12 days, r8 by 42 days), so the events of r7 and r8 fall into different quarters, and the current signal and the not yet marked cases of the running run are counted too. For UT2-05 the rate went from 0.23 to 0.93 (p 0.32 → 0.0007; base rate 0.09), and the risk agent alone raised the case to SPHT under the rule "stricter category wins". r7 was fully marked when r8 started. Whether to read this as variance of the system or as an artefact of the measurement design is a matter of interpretation.
 - Rate pairs before the re-marking (23): no category changed; 15 rates equal, 8 lower in r8, none higher. After the re-marking (8): 7 rates higher in r8, 4 of them with p < 0.05. Besides UT2-05, for example UT2-13 0.37 → 0.74 (p 0.28 → 0.022) and UT2-07 0 → 3.09 (p 0.016), both without a change of category.
-- A backend change of 2026-11-23, after round 2, acts on this: an SPHT raised by an agent alone is now a proposal. It does not set the category; the medical review confirms or rejects it, with a 2-day protective deadline until then (`resolve_conservative` in [`backend/app/agents/consensus.py`](../../backend/app/agents/consensus.py)). Mock-agent tests cover it ([`backend/tests/test_spht_check.py`](../../backend/tests/test_spht_check.py)); its effect with deployed models is not measured ([section 7](#7-pending-and-open)).
+- A backend change of 2026-11-23, after round 2, acts on this: an SPHT raised by an agent alone is now a proposal. It does not set the category; the medical review confirms or rejects it, with a 2-day protective deadline until then (`resolve_conservative` in [`backend/app/agents/consensus.py`](../../backend/app/agents/consensus.py)). Mock-agent tests cover it ([`backend/tests/test_spht_check.py`](../../backend/tests/test_spht_check.py)). In the cleanroom follow-up with deployed models, neither run had a resolved SPHT or an active deadline for UT2-05, and 15 other observations kept an agent-only SPHT proposal with its protective deadline, before any human decision ([2.16](#216-cleanroom-follow-up-r10-and-r11)); the effect of this change alone is not isolated ([section 7](#7-pending-and-open)).
 
 ### 2.7 IMDRF coding
 
@@ -275,10 +283,10 @@ The rule was chosen on the same data it is evaluated on. Its benefit has to be c
 - **Death.** The catalog listed death as F01, which in Release 2026 means a change in therapeutic response; death is F02. In round 2 the agents coded death six times as F01 and, for S02T, twice as F29 (death not related to the reported adverse event, a confirmed code), both as the gold expected (E2, section A5.1). In round 1 they coded death twice as F02, counted as outside the catalog, and once as F01 (E1, Part B, section 4.2).
 - **Other round 1 codes.** Among the r4 codes outside the catalog are also F19 (surgical intervention), E2330 (pain) and A070504 (premature discharge of a battery), all Release 2026 codes; whether they fit their cases was not re-scored. A070504 in UT2-01 is round 1's only Annex A miss: the gold expected the pilot code A0701, which in Release 2026 means a capturing problem.
 - **Consequence.** The coding figures in this section, in [2.4](#24-round-1-and-round-2-on-the-common-subset) and in [section 3](#3-agent-quality-round-1-baseline-measured) measure agreement with the pilot codes and binding to the pilot catalog, not correct coding under Release 2026. They stay as measured.
-- **Re-scoring.** Outputs and gold have to be re-mapped in one pass. Three code values (E0601, F12, F23) stay valid in Release 2026 with a new meaning, and E0601 and F12 are also targets of the re-mapping, so replacing one code after another would re-map some codes twice. For the two split entries the right code depends on the case. For outputs measured with pilot codes, the IMDRF check adds a parent rule: A05 next to A0501 becomes A01, and A09 next to A0901 becomes A07, as in the gold seed since the gold-seed parent-code alignment of 2026-11-24. The re-scoring is open ([section 7](#7-pending-and-open)).
-- **Scope of the re-mapping.** It re-mapped the catalog, the agent prompts in the backend and in Foundry, the rule set and the gold seed of the eval gate. The gold files of the evaluation harness are not part of it, and cases created with the pilot catalog keep their pilot codes until they are re-mapped. According to its commit message, older data has to be re-mapped in one pass with the mapping table, and the backend and the Foundry prompts have to be rolled out together. The gold-seed parent-code alignment that followed on 2026-11-24 changes only the gold seed of the eval gate: A01 replaces A05 as the parent of A0103 and A010402 in GS-S09a–d, GS-S10a and GS-S10b, and A07 replaces A09 as the parent of A071301 in GS-S13. According to its commit message, GS-S01 and GS-S02 keep A05 because they expect it in its own right. A01 is not in the catalog in that state, and `_bind_code` in [`imdrf.py`](../../backend/app/imdrf.py) maps every agent code to a catalog code or to its longest catalog prefix and drops it otherwise, so in that state no agent output can contain A01.
-- **Catalog completion.** The IMDRF catalog completion of 2026-11-24 follows the parent-code alignment. According to its commit message, every code that the gold seed expects has to be in the catalog, because the catalog-bound pipeline can otherwise never output it. It adds A01 (patient-device interaction problem), A06 (optical problem) and A0601 (misfocusing), so the catalog has 34 entries, makes A01 the parent of A0103 and A010402, and updates the code lists in the prompts of the medical agent and the verifier, in the backend and in Foundry; the gold expectations are unchanged. A06 and A0601 were added only for GS-S01, whose content is open ([limitations](limitations.md#1-limits-of-the-evaluation)). E05 (vascular system), which GS-S01 also expects, was not added because, according to the commit message, Annex E marks it as not selectable and asks for a more detailed term. With A01 and A06 in the catalog, `_bind_code` binds agent codes below them that are not in the catalog to these parents instead of dropping them, so the bound pipeline can now reach the A01 parent level that the gold seed expects for S09 and S10. Whether the agents reach it is not measured.
-- **Catalog state of the figures.** Both rounds were run and scored with the pilot catalog of 29 entries; the catalog file is identical in the round-1 backend, the round-2 backend and the code as of 2026-11-23 (compared with `git show`). The re-mapped catalog has 31 entries after the re-mapping and the parent-code alignment and 34 after the catalog completion; this release contains the catalog with 34 entries. `bind` in [`imdrf.py`](../../backend/app/imdrf.py) records `catalog_version()`, a hash of the catalog file, as `catalogVersion` in the binding report of each assessment (`imdrf_binding`), so a stored assessment shows which catalog bound it. No evaluation run has used the 31- or the 34-entry catalog, and no figure on this page was re-scored ([section 7](#7-pending-and-open)).
+- **Scoring separation.** Historical r7/r8 outputs and artifacts are not re-mapped and are scored only against the preserved original gold. Three code values (E0601, F12, F23) stay valid in Release 2026 with a new meaning; replacing numbers without their original meaning would produce misleading comparisons. Completed r10/r11 retain two separately labelled scores of the same collected outputs: one against `gold_original`, one against the approved F1–F7/W2-1 gold, using `--gold-dir`, `--scoring-label` and distinct `--tag` values. Those scores are in [2.16](#216-cleanroom-follow-up-r10-and-r11); no historical metric above has changed.
+- **Scope of the re-mapping.** The 2026-11-24 change covered the catalog, agent prompts, rule set and eval-gate seed, but not the harness gold. Its parent-code alignment changed GS-S09a–d, GS-S10a/b and GS-S13; GS-S01 and GS-S02 retained A05 in their own right. The subsequent harness and seed correction is now **resolved**: it follows the approval template (F1–F7, W2-1), prepared by the IMDRF check and approved by Michael Niehues on 2026-11-25 (M2). All three harness gold files were corrected; the local seed changes GS-S01, GS-S02 and GS-S13. A05 is retained for S01 (F2a), with no optional F5 additions. No case outputs, original-gold snapshots, historical r7/r8 artifacts or catalog entries were changed. No re-seed or image rebuild was performed.
+- **Catalog completion.** The IMDRF catalog completion of 2026-11-24 follows the parent-code alignment. It adds A01 (patient-device interaction problem), A06 (optical problem) and A0601 (misfocusing), giving 34 entries, and updates the medical/verifier prompt code lists. A06 and A0601 were added for the then-current GS-S01; their questionable use in that expectation is **resolved** by M2: neither is expected for GS-S01 now, but both remain in the catalog. E05 (vascular system) was not added because Annex E marks it as not selectable; M2 also removes it from GS-S01. `_bind_code` in [`imdrf.py`](../../backend/app/imdrf.py) maps an agent code to the longest catalog prefix or drops it. Thus A071302, which is not in the catalog, binds to A07 for S13; the approved S13 expectation is [A070909, A07], not A071301 (failure to deliver shock/stimulation). The cleanroom follow-up scored the agents' codes against these approved expectations; see the Approved columns of the IMDRF table in [2.16](#216-cleanroom-follow-up-r10-and-r11).
+- **Catalog state of the figures.** Both historical rounds were run and scored with the pilot catalog of 29 entries; the catalog file is identical in the round-1 backend, the round-2 backend and the code as of 2026-11-23 (compared with `git show`). The re-mapped catalog has 31 entries after the re-mapping and the parent-code alignment and 34 after the catalog completion; this release contains the catalog with 34 entries. `bind` in [`imdrf.py`](../../backend/app/imdrf.py) records `catalog_version()`, a hash of the catalog file, as `catalogVersion` in the binding report of each assessment (`imdrf_binding`), so a stored assessment shows which catalog bound it. The completed cleanroom uses the 34-entry catalog and reports its own labelled scores in [2.16](#216-cleanroom-follow-up-r10-and-r11). No historical figure on this page was re-scored.
 
 ### 2.8 Dissent and human review effort
 
@@ -293,8 +301,8 @@ The rule was chosen on the same data it is evaluated on. Its benefit has to be c
 - **Directed dissent is highly predictive.** In all 4 lax cases the verifier was stricter than the result. It did not object to the 3 conservative errors.
 - The verifier is not a candidate in the automatic resolution: "stricter category wins" chooses only between the medical agent, the risk agent and the rule engine (and released learned rules). This is unchanged in the current code.
 - In the round-2 backend, a stricter verifier triggered human review, but no provisional deadline. `manualAssessmentRequired` was false in all cases; it marks only the fail-safe, a case without any AI assessment.
-- Two backend changes of 2026-11-23, after round 2, act on this: a stricter verifier deadline now enters the provisional protective deadline (`protection_target` in [`backend/app/services/deadlines.py`](../../backend/app/services/deadlines.py)), and dissent in a decision field must be resolved by the medical reviewer, with its direction and an under-reporting flag computed by the server ([`backend/app/services/dissent.py`](../../backend/app/services/dissent.py)). Both are covered by automated tests with mock agents; their effect with deployed models is not measured ([section 7](#7-pending-and-open)).
-- The blinding of the verifier was also tightened after the round-2 backend. In the round-2 backend the verifier received the same input as the medical agent, never its result, and its agent definition (version 1.1.0) still listed the search for similar signals (`find_similar_signals`) and the index of historical signals among its tools. A change on the evening of 2026-11-21, after the round-2 backend, removed the historical index; a change of 2026-11-23 removed the similar-signal search, allows every agent only the tools on its allowlist (`AGENT_FUNCTION_TOOLS` in [`backend/app/agents/function_schemas.py`](../../backend/app/agents/function_schemas.py)) and removes history, precedent and statistics keys from the verifier's input (`BLIND_CTX_KEYS` in [`backend/app/agents/tools.py`](../../backend/app/agents/tools.py)). The evaluation report records neither the agent definition versions that were live during the runs nor the tools the verifier called. Mock-agent tests cover the isolation ([`backend/tests/test_agent_isolation.py`](../../backend/tests/test_agent_isolation.py)); its effect on dissent with deployed models is not measured ([section 7](#7-pending-and-open)).
+- Two backend changes of 2026-11-23, after round 2, act on this: a stricter verifier deadline now enters the provisional protective deadline (`protection_target` in [`backend/app/services/deadlines.py`](../../backend/app/services/deadlines.py)), and dissent in a decision field must be resolved by the medical reviewer, with its direction and an under-reporting flag computed by the server ([`backend/app/services/dissent.py`](../../backend/app/services/dissent.py)). Both are covered by automated tests with mock agents. In the cleanroom follow-up with deployed models, one provisional deadline was stricter than its proposal because the verifier was stricter, and 19 of 88 observations awaited a dissent resolution, before any human decision ([2.16](#216-cleanroom-follow-up-r10-and-r11)); the effect of each change alone is not isolated ([section 7](#7-pending-and-open)).
+- The blinding of the verifier was also tightened after the round-2 backend. In the round-2 backend the verifier received the same input as the medical agent, never its result, and its agent definition (version 1.1.0) still listed the search for similar signals (`find_similar_signals`) and the index of historical signals among its tools. A change on the evening of 2026-11-21, after the round-2 backend, removed the historical index; a change of 2026-11-23 removed the similar-signal search, allows every agent only the tools on its allowlist (`AGENT_FUNCTION_TOOLS` in [`backend/app/agents/function_schemas.py`](../../backend/app/agents/function_schemas.py)) and removes history, precedent and statistics keys from the verifier's input (`BLIND_CTX_KEYS` in [`backend/app/agents/tools.py`](../../backend/app/agents/tools.py)). The evaluation report records neither the agent definition versions that were live during the runs nor the tools the verifier called. Mock-agent tests cover the isolation ([`backend/tests/test_agent_isolation.py`](../../backend/tests/test_agent_isolation.py)). The cleanroom follow-up with deployed models ran with this code in place; 29 of 88 observations had semantic dissent, but the effect of the blinding on dissent is not isolated ([2.16](#216-cleanroom-follow-up-r10-and-r11), [section 7](#7-pending-and-open)).
 
 ### 2.9 Duplicates, SPHT and similar cases
 
@@ -456,17 +464,156 @@ Sources E2 (report Part A, section A14) and E1 (Part B, section 6). For each of 
 | 2 Dissent between the medical agent and the verifier as a permanent state | ● | ● Agreement required exactly equal sets | | ○ | | Partly fixed: dissent 93.3% → 34.9%, mostly by a change of definition; directed dissent predicts errors but is not used ([2.8](#28-dissent-and-human-review-effort)) |
 | 3 UT2-01: milder category for a loss of therapy without harm (debatable gold) | ○ | ● The mapping of "loss of therapy" | | ● | | Fixed: UT2-01 correct in both runs; the rule for loss of therapy also applies to S03c, UT1-04, UT2-02 and UT2-03 |
 | 4 Inconsistent numbers between agents, and accumulated test data | ○ | ○ | | | ● | Partly fixed: the shared statistics of the correlation and risk agents (`shared_statistics`) and the marking of evaluation data take effect across runs; rates still depend on the context ([2.6](#26-run-to-run-consistency)) |
-| 5 Operational robustness of the pipeline and the measurement setup | | | | | ● | Improved: no stall, no gateway outage, no fail-safe; open: the firewall blocking S08, the serial queue, the standby of the measuring laptop ([section 3](#3-agent-quality-round-1-baseline-measured)) |
+| 5 Operational robustness of the pipeline and the measurement setup | | | | | ● | Improved in round 2: no stall, no gateway outage, no fail-safe; still open at that point: the firewall blocking S08, the serial queue, the standby of the measuring laptop ([section 3](#3-agent-quality-round-1-baseline-measured)). S08 subsequently completed in both cleanroom runs after the narrow WAF exception ([2.16](#216-cleanroom-follow-up-r10-and-r11)); the historical result is unchanged. |
 
 In round 1 the model was a main cause in 2 of the 5 patterns. Extraction errors were not observed in round 1 either: jurisdiction, reporting route and lot-based clusters were right in all 15 cases; UDI and dates were not checked field by field.
 
-**Changes after round 2.** No evaluation run has measured their effect yet ([section 7](#7-pending-and-open)).
+**Changes after round 2.** No evaluation run against the pilot deployment of 2026-11-24 has measured their effect. The cleanroom follow-up measured outcomes with them in place, together with English instructions and other changes, before any human decision ([2.16](#216-cleanroom-follow-up-r10-and-r11)); the effect of a single change is not isolated ([section 7](#7-pending-and-open)).
 
-- Pattern 1: the literature rule of contract v1.6, under which a publication about a single patient is an individual incident, in the rule set ([`EU.yaml`](../../backend/app/rules/packs/EU.yaml)) and in the prompts `medical_assessment` 1.5.0 and `medical_verifier` 1.3.0; and the hint `alreadyReported`, which compares a literature case with the manufacturer's own submitted reports and changes neither category nor deadline (added 2026-11-23; [contract](../API_Vertrag_Eval2_MDR87.md) (German), sections 5 and 18). A stricter verifier deadline now enters the protective deadline, and dissent in a decision field needs a human resolution (both 2026-11-23); see [2.8](#28-dissent-and-human-review-effort).
+- Pattern 1: the literature rule of contract v1.6, under which a publication about a single patient is an individual incident, in the rule set ([`EU.yaml`](../../backend/app/rules/packs/EU.yaml)) and in the prompts `medical_assessment` 1.5.0 and `medical_verifier` 1.3.0; and the hint `alreadyReported`, which compares a literature case with the manufacturer's own submitted reports and changes neither category nor deadline (added 2026-11-23; [contract](../api-contract-eval2-mdr87.md), sections 5 and 18). A stricter verifier deadline now enters the protective deadline, and dissent in a decision field needs a human resolution (both 2026-11-23); see [2.8](#28-dissent-and-human-review-effort).
 - Pattern 2: no change. Whether an imminent loss of therapy is enough waits for the expert review ([2.3](#23-error-direction)).
 - Pattern 3: no change to the category. Since 2026-11-23 a case with `INSUFFICIENT_INFORMATION` and no proposed deadline gets a 15-day protective deadline unless the medical agent finds no individual incident ([limitations, safeguard 6](limitations.md#2-safeguards-against-under-reporting)). The gold entry of UT2-13 expects no deadline; the report proposes that the deadline starts only once the minimum information is present and leaves this to the experts.
 - Pattern 4: an SPHT raised by an agent alone is now a proposal with a 2-day protective deadline until the medical reviewer decides (added 2026-11-23; [2.6](#26-run-to-run-consistency)).
 - Pattern 5: display threshold 0.80 for similar cases (added 2026-11-23, decided as E5; [2.9](#29-duplicates-spht-and-similar-cases)).
+
+### 2.16 Cleanroom follow-up: r10 and r11
+
+**Measured, 2026-11-27; source E3.** The one authorized a4 produced 46 inputs,
+two duplicates and 44 cases per run: 92 inputs and 88 case observations in total.
+r10 ran 01:19:06-03:07:20 CET, r11 03:08:05-05:01:53; the collector exited
+successfully at 05:02:07. All 88 cases were captured in `MEDICAL_REVIEW`, before
+human decisions. The original `en/en` settings were verified after collection
+and analysis. Forty observations have author-labelled debatable gold.
+
+The backend remained `ca-pms-backend--azd-1795637369`, with Entra authentication
+and the pinned image/source, throughout both collections. Isolation, source
+hashes, catalog checks and the final 7,886-event ledger passed. Attempts 1-3
+remain excluded; their recovery and exact marking scopes are documented in the
+[report](agent-quality-r10-r11.md#exact-isolation-and-input-provenance).
+According to the coordinator, demo-mode revisions `--0000002` started at 05:22
+with unchanged images, and Core began screenshot/new-case work around 05:40.
+The later pre-screenshot ledger count of 8,402 is not the evaluation ledger.
+
+**Primary endpoint: resolved proposals.** The two gold interpretations have
+identical regulatory expectations; only the IMDRF interpretation changes.
+
+| Metric | Full cohort | Undisputed annotations |
+|---|---|---|
+| Category strict | 68/88 (77.3%) | 44/48 (91.7%) |
+| Category tolerant | 86/88 (97.7%) | 46/48 (95.8%) |
+| Reportability proposal | 86/88 (97.7%) | 46/48 (95.8%) |
+| Proposal deadline strict | 38/44 (86.4%) | 22/22 (100%) |
+| Proposal deadline tolerant | 86/88 (97.7%) | 46/48 (95.8%) |
+| Route/jurisdiction | 44/44 (100%) | 22/22 (100%) |
+| Specified severity class | 62/62 (100%) | 28/28 (100%) |
+| Specified causality class | 38/38 (100%) | 16/16 (100%) |
+| Conservative / lax proposal discrepancies | 2 / 0, for category, reportability and deadline | Both are UT2-13 |
+
+Strict deadline scoring includes only gold-reportable cases; tolerant scoring
+also includes expected absence of a deadline. Route checks cover channel and
+ruleset jurisdiction, not report content or successful submission.
+
+**Operational endpoint: captured active deadlines.** Substituting
+`nextDeadline.days` under the same gold rules gives strict agreement 27/44
+(61.4%) and tolerant agreement 67/88 (76.1%): 21 conservative discrepancies,
+none lax. This checks the day component, not the absolute due date or the
+correctness of the awareness date. Twenty provisional deadlines are stricter
+than their proposals:
+15 due to an agent-only SPHT proposal, four due to insufficient information
+and one due to a stricter verifier. Nineteen add a gold discrepancy; the
+r11 UT1-09 ten-day deadline remains an accepted alternative. Five observations
+retain a deadline despite a non-reportable proposal. These are protective
+workflow obligations, not reports sent by the evaluator.
+
+| IMDRF annex | Original exact / partial | Approved exact / partial | n |
+|---|---|---|---|
+| A | 20/56 (35.7%) / 38/56 (67.9%) | 56/56 (100%) / 56/56 (100%) | 56 |
+| E | 0/18 (0%) / 6/18 (33.3%) | 11/18 (61.1%) / 13/18 (72.2%) | 18 |
+| F | 2/32 (6.2%) / 12/32 (37.5%) | 28/32 (87.5%) / 32/32 (100%) | 32 |
+
+The same outputs produce both scores. Exact matching requires an accepted
+exact code and no incompatible extra observed code; partial matching includes
+the first-three-character family. All 317 primary-assessment codes were bound
+to the 34-code catalog, with zero unbound, mapped or dropped codes. This does
+not establish clinical correctness of the catalog/gold assignment.
+
+| Other endpoint | Result |
+|---|---|
+| Duplicate links | TP 4, FP 0, FN 0; precision/recall 100% |
+| Resolved SPHT | TP 4, FP 0, FN 0; precision/recall 100%; no state adjustment |
+| Visible within-run correlation pairs | TP 2, FP 12, FN 34; precision 14.3%, recall 5.6% |
+| Fail-safe / AI_FAILED | 0/88 |
+| Missing cases / collection errors / timeouts / HTTP 403 / HTTP 500 | 0 / 0 / 0 / 0 / 0 |
+| Paired category, reportability and proposal-deadline agreement | 44/44 (100%) each |
+| Paired active-deadline agreement | 42/44 (95.5%) |
+| Paired literal causality agreement | 42/44 (95.5%); neither changed scenario has specified causality gold |
+| Paired Annex A / E / F set agreement | 44/44 (100%) / 39/44 (88.6%) / 44/44 (100%) |
+| Semantic dissent / separate code mismatch | 29/88 (33.0%) / 26/88 (29.5%) |
+| Pending dissent resolution / under-reporting-risk flag | 19/88 / 13/88 |
+| SPHT review required / awareness clarification pending | 15/88 / 8/88 |
+| Precedents retrieved / anchoring attempts | 0 / 0 |
+| English sections, medical rationale, risk rationale and case rationale | 88/88 for each field, language heuristic |
+| Backend latency p50 / p95 | 279.1 / 321.8 s, including queue time |
+| Client wall latency p50 / p95 | 287.9 / 332.2 s; no detected stall |
+| Full-case tokens mean / p50 / p95 | 52,229 / 52,451 / 65,233 |
+| Duplicate-only intake mean | 4,363 tokens |
+| Collection calls / tokens | 444 / 4,613,561 |
+| Citation-judge calls / input / output tokens | 90 / 141,064 / 10,073 |
+| Collection plus judge tokens | 4,764,698; excludes interrupted attempts and infrastructure/extraction charges |
+
+Per-agent collection totals and mean input/output tokens are:
+intake 444,414 (92 calls; 4,199/631), medical 611,284 (88; 3,276/3,670),
+verifier 1,395,429 (88; 14,041/1,817), correlation 1,022,890 (88; 10,328/1,295),
+and risk/criticality 1,139,544 (88; 11,584/1,365). These are recorded agent
+invocations, not transport-level request counts. Reasoning is included in
+output, not added again. The legacy metrics JSON mean over all 92 input IDs is
+not the full-case mean above. The approved N = 2 forecast was approximately
+6.51 million tokens.
+
+**Interpretation limits.** Twenty of 22 relation-expected observations have no
+bound master-data lot; old fixture names/lots differ from the cleanroom master
+data. There are zero hidden evaluation links in those observations, but the
+0.80 display filter removes weak links. The pair metric is not candidate recall
+or proof that all unlisted similarities are clinically wrong. The four resolved
+SPHT positives (S03c and UT2-03 in each run) all have `clusterSize=0`.
+
+One of 29 dissent observations and one of 59 non-dissent observations has a
+tolerant category discrepancy (3.4%/1.7%), both repetitions of UT2-13; no
+reliable dissent/error association follows. S02T was correctly kept distinct,
+but zero retrieved precedents does not exercise active anti-anchoring.
+Zero failed pipelines does not exercise fail-safe behavior under failure.
+
+**Citation coverage, not a faithfulness headline.** Of 1,379 quotations, 1,249
+were verbatim, six near and 124 unmatched: 90.6% verbatim, 91.0% including near.
+Medical quotes were found in 409/409, rationale excerpts in 547/547, verifier
+quotes in 299/423 including near. All 90 judge items were non-verbatim
+(63 r10, 27 r11): 13 full support, 33 partial, 44 no support; 38 paraphrases
+and 52 absent. The saved 14.4% full-support / 51.1% full-or-partial results are
+not a usable overall KPI: the legacy resolver omits technical PDFs/tool
+responses and attaches another agent's summary to verifier quotations.
+Eight source inspections located seven quotations, including five rejected
+technical quotes in the deployed PDFs; one exact device-lookup serialization
+remains unresolved. This was assistant source inspection, not independent
+expert grading or a representative sample. No judge replay was made.
+
+**Comparison, not an A/B test.** On the 43 common case scenarios (86 observations
+per cohort), tolerant category is 81/86 in r7/r8 versus 84/86 now; reportability
+and proposal deadline are 79/86 versus 84/86. Common-scenario mean case tokens
+are 58,182 versus 52,699; the full cleanroom mean is 52,229. Historical latency
+was 350.6/726.4 s. UT1-05 and UT2-04 now have correct reportable proposals in
+both runs; UT2-05 has neither a resolved SPHT nor an active deadline. S08
+completed and matched tolerant category/reportability/proposal deadline twice.
+Environment, instructions, catalog and candidate pools changed together.
+
+The [report's five findings](agent-quality-r10-r11.md#five-priority-findings)
+cover master-data mismatch, protective-deadline burden and UT2-13, unsupported
+technical attribution from the German case label, clinical/gold coding
+ambiguity, and missing citation sources. All eight S09a-d observations retain
+the unsupported deterministic `USE` attribution from `fall ` despite model
+warnings. The [ten-case workbook](artifacts/r10-r11/expert_review_r1011_focus.xlsx)
+and CSV contain purposively selected r11 cases with blank expert fields.
+Expert adjudication remains open; no application/prompt fix or new deployment
+was performed by the evaluator.
 
 ## 3 Agent quality, round 1 baseline (measured)
 
@@ -525,8 +672,8 @@ Source D2: profile F, the Azure core with the Fabric extension, on 2026-11-24. T
 
 - `circuit_open` on the second call is the circuit breaker: after a Fabric error the backend does not try Fabric again for 60 seconds (`BREAKER_SECONDS` in [`backend/app/fabric_analytics.py`](../../backend/app/fabric_analytics.py)).
 - The 6 indicators are the indicators of the PMS plan behind the trend reporting under Art. 88, each with rate, baseline, expected value, Poisson p-value, CUSUM, threshold and breach. The consistency tests in [section 1](#1-automated-tests-measured) compare the same figures on seed data; this check compares them on the live data of the pilot.
-- The restart answers, for one pause, whether mirroring continues or seeds anew after a capacity pause. [`fabric/README.md`](../../fabric/README.md) (German) notes that Microsoft Learn describes the continuation for *Resume replication* but not for `startMirroring`, which the resume workflow calls; the README of this release records the same observation.
-- The checks show the switch in both directions on one deployment with a small synthetic data set. They do not show the fallback reasons `mirror_stale` and `uncommitted_changes`, behaviour under load or a longer pause. The Data Agent proof is still PENDING: a first test with the service principal returned 401 (source D4, [section 7](#7-pending-and-open)).
+- The restart answers, for one pause, whether mirroring continues or seeds anew after a capacity pause. [`fabric/README.md`](../../fabric/README.md) notes that Microsoft Learn describes the continuation for *Resume replication* but not for `startMirroring`, which the resume workflow calls; the README of this release records the same observation.
+- The checks show the switch in both directions on one deployment with a small synthetic data set. They show `fabric_error` and `circuit_open`, but not the fallback reasons `mirror_stale`, `uncommitted_changes` and `freshness_unknown`, behaviour under load or a longer pause. The Data Agent proof is still PENDING: a first test with the service principal returned 401 (source D4, [section 7](#7-pending-and-open)).
 
 ### 5.3 Setup time from a clean clone
 
@@ -560,10 +707,10 @@ Sources E1, E2, D2 and D5. All deployments went into one pilot environment in th
 | Smoke test through the public endpoint after this deploy | passed | measured |
 | Analytics path and live consistency check on this deployment | see [5.2](#52-analytics-path-on-the-deployed-pilot) | measured |
 | Installation from the public registries in Azure Container Registry | Frontend packages from the public npm registry: shown by source D3 ([5.3](#53-setup-time-from-a-clean-clone)). Python packages of the backend and the gateway from PyPI: shown by source D5. Both Dockerfiles set `ARG PIP_INDEX_URL=https://pypi.org/simple` ([`backend/Dockerfile`](../../backend/Dockerfile), [`eudamed-gateway/Dockerfile`](../../eudamed-gateway/Dockerfile)); the build logs contain no other index option, neither [`azure.yaml`](../../azure.yaml) nor the build requests pass build arguments, and the repository contains no pip configuration file. `pip install` succeeded in both image builds, and the running container apps use these two images. pip does not log download addresses at its default verbosity, so the package host itself does not appear in the logs | measured |
-| Deploy of this release (v1.0.0-capstone) | not before the freeze; the pilot stays on the pilot deployment of 2026-11-24 until after 2026-11-25. That deployment contains neither the IMDRF states of 2026-11-24 nor the frontend build change of 2026-11-24 nor later changes | PENDING |
+| Deploy of this release (v1.0.1) | not before the freeze. The pilot deployment of 2026-11-24 contains neither the IMDRF states of 2026-11-24 nor the frontend build change of 2026-11-24 nor later changes; the cleanroom follow-up runs a dated derivative of v1.0.0-capstone ([2.16](#216-cleanroom-follow-up-r10-and-r11)) | PENDING |
 | Deployment into another tenant | not done | open |
 
-One step of the post-provisioning hook, the setup of the AI Search indexes, stopped on its first run because a sign-in token request timed out while the author's machine was in standby; it completed when repeated. The backend, frontend, gateway, Fabric, agent and sample code of the pilot deployment is identical to the code as of 2026-11-23 ([source register](#source-register)), so the code of the safeguards described on the [limitations page](limitations.md#2-safeguards-against-under-reporting) is part of this deploy; no evaluation run with it is recorded ([section 7](#7-pending-and-open)).
+One step of the post-provisioning hook, the setup of the AI Search indexes, stopped on its first run because a sign-in token request timed out while the author's machine was in standby; it completed when repeated. The backend, frontend, gateway, Fabric, agent and sample code of the pilot deployment is identical to the code as of 2026-11-23 ([source register](#source-register)), so the code of the safeguards described on the [limitations page](limitations.md#2-safeguards-against-under-reporting) is part of this deploy; no evaluation run against this deployment is recorded. The cleanroom follow-up ran a dated derivative of v1.0.0-capstone that contains these safeguards ([2.16](#216-cleanroom-follow-up-r10-and-r11)).
 
 ## 6 Cost key values (estimated)
 
@@ -658,20 +805,23 @@ Profile C at the minimums of the templates of this release, 730 hours per month,
 
 ## 7 Pending and open
 
-| Item | Status | Depends on |
+| Item | Status | Evidence / dependency |
 |---|---|---|
-| Deploy of this release (v1.0.0-capstone) to Azure (profile C, see the [deployment guide](../implementation/deployment-guide.md)). The pilot deployment of 2026-11-24 ([5.4](#54-deployments-to-azure)) put the contract v1.6 prompts live but contains neither the IMDRF states of 2026-11-24 nor the frontend build change of 2026-11-24 nor later changes; the pilot stays on it until after 2026-11-25 | PENDING | a deploy of this release after 2026-11-25 |
-| Test count of this release (v1.0.0-capstone) ([section 1](#1-automated-tests-measured)) | measured on 2026-11-25 | – |
+| Deploy of this release (v1.0.1) to Azure (profile C, see the [deployment guide](../implementation/deployment-guide.md)). The pilot deployment of 2026-11-24 ([5.4](#54-deployments-to-azure)) put the contract v1.6 prompts live but contains neither the IMDRF states of 2026-11-24 nor the frontend build change of 2026-11-24 nor later changes; the cleanroom follow-up runs a dated derivative of v1.0.0-capstone ([2.16](#216-cleanroom-follow-up-r10-and-r11)) | PENDING | a deploy of this release after the freeze |
+| Test counts of v1.0.0-capstone and of this release (v1.0.1) ([section 1](#1-automated-tests-measured)) | measured on 2026-11-25 and 2026-11-27 | – |
 | Data Agent proof: setup gate 11 passed and a Data Agent test with the app registration (service principal). A first test on 2026-11-24 returned 401 "User is not authorized" (source D4). Until the proof, the backend's Data Agent tool stays off, its figures keep coming from the deterministic views or SQL, and Data Agent answers through the backend are not evaluated | PENDING | A workspace role for the service principal, which Microsoft Learn lists as a prerequisite ([limitations, section 5](limitations.md#5-preview-dependencies)), and a repeated test; Fabric setup. Gate 11 is the `ontology-context` step of [`fabric/scripts/setup_fabric.py`](../../fabric/scripts/setup_fabric.py); it checks that the published Data Agent received the complete ontology context |
 | A/B evaluation: Foundry IQ retrieval and Fabric analytics switched on vs off | open | – |
-| Effect of the changes after round 2 on the 4 lax errors and on dissent: the contract v1.6 literature rule in the prompts, the provisional protective deadline from a stricter verifier, the mandatory dissent resolution and the stricter blinding of the verifier ([2.8](#28-dissent-and-human-review-effort)) | open | new evaluation run after the deploy |
-| Effect of the agent-only SPHT proposal rule on the conservative error of UT2-05 in r8 ([2.6](#26-run-to-run-consistency)) | open | new evaluation run after the deploy |
+| Follow-up on the 4 historical lax errors and dissent after the later safeguards ([2.8](#28-dissent-and-human-review-effort)) | measured as a combined follow-up | UT1-05 and UT2-04 have correct reportable proposals in both new runs; 29/88 dissent. Individual causal effects remain unproven ([2.16](#216-cleanroom-follow-up-r10-and-r11)) |
+| Follow-up on UT2-05's historical conservative SPHT error ([2.6](#26-run-to-run-consistency)) | measured as a combined follow-up | Neither new run has a resolved SPHT or active deadline for UT2-05; 15 other observations retain agent-only SPHT protective deadlines ([2.16](#216-cleanroom-follow-up-r10-and-r11)) |
 | Confirmation of the what-if rule in [2.5](#25-what-if-stricter-verifier-category-on-directed-dissent-estimated) | open | new evaluation run |
-| Expert verdict on the debatable gold (40 of 86 cases) | open | – |
-| Re-scoring of the IMDRF coding against Release 2026 and the completed catalog of 34 entries; all coding figures were measured with the pilot catalog of 29 entries ([2.4](#24-round-1-and-round-2-on-the-common-subset), [2.7](#27-imdrf-coding), [section 3](#3-agent-quality-round-1-baseline-measured)) | open | outputs and harness gold re-mapped in one pass; domain review of gold and catalog |
-| Expected codes of the gold seed entries GS-S01 and GS-S13, whose content the IMDRF check left open ([limitations](limitations.md#1-limits-of-the-evaluation)) | open | correction with four-eyes review |
-| Third repetition (N = 3) and signal S08 (blocked by the firewall) | open | – |
-| Quality of the reporting agent (report drafts) | open | not measured in either round |
+| Expert verdict on historical debatable gold (40 of 86 observations) and the new cleanroom review sample | open | Ten-case r11 workbook is prepared, not graded; the cleanroom has 40/88 author-labelled debatable observations |
+| Separate r10/r11 IMDRF scores against original and approved gold, with the 34-code catalog | measured | Both labelled scores of unchanged outputs are in [2.16](#216-cleanroom-follow-up-r10-and-r11); historical r7/r8 scores remain unchanged |
+| Corrected citation-source resolver and a newly authorized balanced judge sample | open | Include technical PDFs, exact tool responses and agent-local claims; the completed legacy pass is not a population-faithfulness KPI |
+| Independent cluster evaluation with fixture/master identities aligned | open | Current visible-pair results are confounded by unbound lots and the display threshold |
+| Specified harness and seed IMDRF corrections, including GS-S01, GS-S13 and the W2-1 addition to GS-S02 ([limitations](limitations.md#1-limits-of-the-evaluation)) | resolved | Correction according to the approval template (F1–F7, W2-1), prepared by the IMDRF check and approved by Michael Niehues on 2026-11-25; applied locally without a re-seed or image rebuild (M2) |
+| Third repetition (N = 3) | open | – |
+| S08 after the narrow title-argument WAF exception | measured | Completed in both new runs with tolerant category/reportability/proposal-deadline agreement; historical HTTP 403 results remain unchanged |
+| Quality of the reporting agent (report drafts) | open | not measured in these quality campaigns |
 | Fabric F2 load at night and at the weekend | open | – |
 | Deployment into another tenant ([5.4](#54-deployments-to-azure)) | open | – |
 | Optimized yearly model cost | open | a measurement of the levers listed in the [cost model](../implementation/cost-model.md#6-levers), none of which was applied or measured |
@@ -687,10 +837,10 @@ Measured on 2026-11-24 and therefore no longer in this table: the `calc_source` 
 | "about 70 gateway tests" | project planning | 73 | measured |
 | "about $0.44 per case" | project planning | $0.4343964 with the r78 token profile at the Data Zone list price of the deployed configuration; $0.441956 with the r4 profile at the Global list price. How the planning value was derived is not documented. | estimated |
 | "$78–110k per year unoptimized, $45–60k optimized, at 250,000 signals" | project planning | $108,599.10 with every signal processed as a full case (r78 profile, Data Zone price). The upper end $110,000 equals 250,000 × $0.44. The lower end $78k and the optimized range $45–60k have no documented derivation. The artifact therefore gives neither range nor an optimized value; the levers are listed in the [cost model](../implementation/cost-model.md#6-levers) without savings. | estimated; optimized value open |
-| "a reservation does not pay off with pauses" | cost table in [`infra/README.md`](../../infra/README.md) (German) as of 2026-11-23, no longer in this release | True for the nightly pause ($115.58 < $165.00), not for the default weekend pause ($181.63 > $165.00) | estimated |
-| "70 h/week ≈ 303 h/month" for the nightly pause | pause schedule in [`infra/README.md`](../../infra/README.md) (German) as of 2026-11-23, no longer in this release | 304.17 h/month (70 × 730 / 168); the stated monthly cost of about $115 is unaffected | estimated |
-| Guide values per month for the pilot platform without models and Fabric, which add up to €460–810 with AI Search Basic and €620–970 with Standard S1 | cost table in [`infra/README.md`](../../infra/README.md) (German) as of 2026-11-23, no longer in this release (source I1); the table gave values per component, the sums are added here | $995.92 per month with AI Search Basic and $1,167.47 with Standard S1, at the USD list prices of source P2 with Container Apps at the active rate ([6.5](#65-pilot-platform-without-models-and-fabric)). The guide values had no price date and no derivation and used list prices for West and North Europe. They counted the database with auto-pause after 60 minutes, which the deadline watch job prevents ([cost model, A9](../implementation/cost-model.md#22-assumptions)), and did not include private endpoints, private DNS zones and the load balancer of the Container Apps environment. They did include a container job, Log Analytics and Application Insights, storage and Key Vault, which the new sums list as usage-based prices outside the sums. The two currencies were not converted. | estimated |
-| "no measured value yet" for the F2 load | [`fabric/README.md`](../../fabric/README.md) (German) | 3–12% billable CU in the daytime window on 2026-11-23 | measured |
+| "a reservation does not pay off with pauses" | cost table in [`infra/README.md`](../../infra/README.md) as of 2026-11-23, no longer in this release | True for the nightly pause ($115.58 < $165.00), not for the default weekend pause ($181.63 > $165.00) | estimated |
+| "70 h/week ≈ 303 h/month" for the nightly pause | pause schedule in [`infra/README.md`](../../infra/README.md) as of 2026-11-23, no longer in this release | 304.17 h/month (70 × 730 / 168); the stated monthly cost of about $115 is unaffected | estimated |
+| Guide values per month for the pilot platform without models and Fabric, which add up to €460–810 with AI Search Basic and €620–970 with Standard S1 | cost table in [`infra/README.md`](../../infra/README.md) as of 2026-11-23, no longer in this release (source I1); the table gave values per component, the sums are added here | $995.92 per month with AI Search Basic and $1,167.47 with Standard S1, at the USD list prices of source P2 with Container Apps at the active rate ([6.5](#65-pilot-platform-without-models-and-fabric)). The guide values had no price date and no derivation and used list prices for West and North Europe. They counted the database with auto-pause after 60 minutes, which the deadline watch job prevents ([cost model, A9](../implementation/cost-model.md#22-assumptions)), and did not include private endpoints, private DNS zones and the load balancer of the Container Apps environment. They did include a container job, Log Analytics and Application Insights, storage and Key Vault, which the new sums list as usage-based prices outside the sums. The two currencies were not converted. | estimated |
+| "no measured value yet" for the F2 load | [`fabric/README.md`](../../fabric/README.md) | 3–12% billable CU in the daytime window on 2026-11-23 | measured |
 | Correlation precision 40% in round 1 | Part B of the evaluation report | 64% with gold v1.1.0, which adds the missing cluster for S09a–d | measured |
 | F02 for death counted among the codes outside the catalog in round 1, and the proposal to make F01 mandatory for death | Part B of the evaluation report (sections 4.2 and 7) | In IMDRF Release 2026, F02 is death and F01 a change in therapeutic response; 14 of the 15 pilot codes of the catalog used in both rounds have a different meaning there (source M1). The count of codes outside the catalog stays as measured against the pilot catalog of 29 entries ([2.7](#27-imdrf-coding)) | measured |
 
@@ -718,4 +868,4 @@ The method behind these numbers is described in [methodology](methodology.md).
 - [Cost model](../implementation/cost-model.md): derivation of the cost values in section 6
 - [Glossary](../glossary.md)
 - [ADR-010: model selection and eval gate](../decisions/ADR-010-model-selection-and-eval-gate.md)
-- [API contract v1.6](../API_Vertrag_Eval2_MDR87.md) (German)
+- [API contract v1.6](../api-contract-eval2-mdr87.md)

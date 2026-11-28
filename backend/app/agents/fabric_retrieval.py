@@ -30,14 +30,14 @@ CITATION = re.compile(r"\[FABRIC:([^\]\s]+)\]")
 FABRIC_SCOPE = "https://api.fabric.microsoft.com/.default"
 DATA_AGENT_API_VERSION = "2024-05-01-preview"
 INSTRUCTION = {
-    "agent_tool": ("\nErgänzende PMS-Analytik (Fabric): Mit dem Tool query_pms_analytics(device_family, imdrf_code, "
-                   "question) kannst du PMS-Plan-Indikatoren, Quartalsraten und Fragen an den Fabric Data Agent abrufen. "
-                   "'shared_statistics' im Input bleibt die verbindliche Zahlenbasis (gleiche Berechnungsgrundlage). "
-                   "Zitiere verwendete Werte als [FABRIC:<id>]. Meldepflicht, MDR-Kategorie und Fristen bestimmt das "
-                   "Regelwerk des Backends."),
-    "backend_preretrieval": ("\nErgänzende PMS-Analytik (Fabric, vom Backend abgefragt) steht unter 'fabric_analytics'. "
-                             "'shared_statistics' bleibt die verbindliche Zahlenbasis. Zitiere verwendete Werte als "
-                             "[FABRIC:<id>]. Meldepflicht, MDR-Kategorie und Fristen bestimmt das Regelwerk des Backends."),
+    "agent_tool": ("\nSupplementary PMS analytics (Fabric): With the tool query_pms_analytics(device_family, imdrf_code, "
+                   "question) you can retrieve PMS plan indicators and quarterly rates and ask the Fabric Data Agent questions. "
+                   "'shared_statistics' in the input remains the binding numerical basis (same calculation basis). "
+                   "Cite values you use as [FABRIC:<id>]. Reportability, MDR category and deadlines are determined by "
+                   "the backend rule set."),
+    "backend_preretrieval": ("\nSupplementary PMS analytics (Fabric, queried by the backend) is provided under 'fabric_analytics'. "
+                             "'shared_statistics' remains the binding numerical basis. Cite values you use as "
+                             "[FABRIC:<id>]. Reportability, MDR category and deadlines are determined by the backend rule set."),
 }
 
 

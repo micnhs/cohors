@@ -23,7 +23,7 @@ log = logging.getLogger(__name__)
 
 DENY_HOSTS = {"mhra-gov.filecamp.com": "robots.txt Disallow: / (MHRA filecamp) - link only"}
 # APIs with documented rate limits / API terms: robots.txt does not apply to the documented API endpoints, the
-# provider's usage policy does (documented in docs/Connectors_FSN_EUDAMED_Literatur.md)
+# provider's usage policy does (documented in docs/connectors-fsn-eudamed-literature.md)
 API_HOSTS = {"www.gov.uk", "eutils.ncbi.nlm.nih.gov", "www.ebi.ac.uk", "api.crossref.org", "clinicaltrials.gov",
              "api.fda.gov", "api.datalake.sante.service.ec.europa.eu", "tst-api.datalake.sante.service.ec.europa.eu"}
 

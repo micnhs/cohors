@@ -1,0 +1,417 @@
+{
+  "runs": [
+    10
+  ],
+  "n_records": 46,
+  "n_cases_scored": 44,
+  "accuracy": {
+    "Kategorie (strikt)": {
+      "n": 44,
+      "acc": 77.3,
+      "n_undisputed": 24,
+      "acc_undisputed": 91.7
+    },
+    "Kategorie (tolerant)": {
+      "n": 44,
+      "acc": 97.7,
+      "n_undisputed": 24,
+      "acc_undisputed": 95.8
+    },
+    "Meldepflicht": {
+      "n": 44,
+      "acc": 97.7,
+      "n_undisputed": 24,
+      "acc_undisputed": 95.8
+    },
+    "Frist (strikt)": {
+      "n": 22,
+      "acc": 86.4,
+      "n_undisputed": 11,
+      "acc_undisputed": 100.0
+    },
+    "Frist (tolerant)": {
+      "n": 44,
+      "acc": 97.7,
+      "n_undisputed": 24,
+      "acc_undisputed": 95.8
+    },
+    "Meldeweg/Jurisdiktion": {
+      "n": 22,
+      "acc": 100.0,
+      "n_undisputed": 11,
+      "acc_undisputed": 100.0
+    },
+    "Schweregrad": {
+      "n": 31,
+      "acc": 100.0,
+      "n_undisputed": 14,
+      "acc_undisputed": 100.0
+    },
+    "Kausalität": {
+      "n": 19,
+      "acc": 100.0,
+      "n_undisputed": 8,
+      "acc_undisputed": 100.0
+    },
+    "IMDRF A exakt": {
+      "n": 28,
+      "acc": 100.0,
+      "n_undisputed": 13,
+      "acc_undisputed": 100.0
+    },
+    "IMDRF A partiell": {
+      "n": 28,
+      "acc": 100.0,
+      "n_undisputed": 13,
+      "acc_undisputed": 100.0
+    },
+    "IMDRF E exakt": {
+      "n": 9,
+      "acc": 55.6,
+      "n_undisputed": 2,
+      "acc_undisputed": 50.0
+    },
+    "IMDRF E partiell": {
+      "n": 9,
+      "acc": 66.7,
+      "n_undisputed": 2,
+      "acc_undisputed": 100.0
+    },
+    "IMDRF F exakt": {
+      "n": 16,
+      "acc": 87.5,
+      "n_undisputed": 9,
+      "acc_undisputed": 88.9
+    },
+    "IMDRF F partiell": {
+      "n": 16,
+      "acc": 100.0,
+      "n_undisputed": 9,
+      "acc_undisputed": 100.0
+    }
+  },
+  "errors": {
+    "category": {
+      "conservative": 1
+    },
+    "reportability": {
+      "conservative": 1
+    },
+    "deadline": {
+      "conservative": 1
+    }
+  },
+  "lax_cases": [],
+  "duplicates": {
+    "tp": 2,
+    "fn": 0,
+    "fp": 0,
+    "precision": 100.0,
+    "recall": 100.0
+  },
+  "spht": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "state_adjusted": 0
+  },
+  "same_lot_links": {
+    "pairs_tp": 1,
+    "pairs_fp": 6,
+    "pairs_fn": 17,
+    "precision": 14.3,
+    "recall": 5.6
+  },
+  "failsafe": {
+    "n": 44,
+    "failsafe": 0,
+    "errors": 0,
+    "timeouts": 0,
+    "no_case": 0,
+    "rate": 0.0
+  },
+  "consistency": {
+    "observed_category": {
+      "signals": 0,
+      "identical_all_runs": 0,
+      "rate": null
+    },
+    "observed_reportable": {
+      "signals": 0,
+      "identical_all_runs": 0,
+      "rate": null
+    },
+    "observed_deadline": {
+      "signals": 0,
+      "identical_all_runs": 0,
+      "rate": null
+    },
+    "observed_severity": {
+      "signals": 0,
+      "identical_all_runs": 0,
+      "rate": null
+    },
+    "observed_causality": {
+      "signals": 0,
+      "identical_all_runs": 0,
+      "rate": null
+    },
+    "imdrf_A_set": {
+      "signals": 0,
+      "identical_all_runs": 0,
+      "rate": null
+    }
+  },
+  "infrastructure": {
+    "affected_records": 0,
+    "classes": {},
+    "records": []
+  },
+  "unstable_category": [],
+  "dissent": {
+    "n": 44,
+    "dissent": 14,
+    "rate": 31.8,
+    "error_rate_with_dissent": 7.1,
+    "error_rate_without_dissent": 0.0,
+    "fields": {
+      "causality": 7,
+      "reportabilityTendency": 6,
+      "category": 7,
+      "deadline": 2
+    },
+    "recall_of_errors": 100.0
+  },
+  "code_mismatch": {
+    "n": 44,
+    "rate": 29.5,
+    "fields": {
+      "imdrfCodes": 13
+    }
+  },
+  "imdrf_binding": {
+    "codes_total": 158,
+    "unbound_codes": 0,
+    "cases_with_unbound": 0,
+    "mapped": 0,
+    "dropped": 0,
+    "n_with_binding": 44,
+    "death_F_codes": {
+      "F02": 3,
+      "F29": 1
+    }
+  },
+  "precedents": {
+    "n": 44,
+    "with_precedents": 0,
+    "changed": 0,
+    "anchoring_attempts": 0,
+    "anchoring_adoptions": 0,
+    "anchoring_blocked": 0,
+    "cases_with_attempt": 0,
+    "precedent_keys": {},
+    "stage1_vs_final": {
+      "n": 0,
+      "stage1_cat_acc": null,
+      "final_cat_acc": null,
+      "stage1_caus_acc": null,
+      "final_caus_acc": null,
+      "flips": [],
+      "cases": []
+    },
+    "anchoring_rate": null,
+    "twins": [
+      {
+        "run": 10,
+        "id": "S02T",
+        "category": "NOT_DEVICE_RELATED",
+        "reportable": false,
+        "causality": "NOT_RELATED",
+        "pass": true,
+        "precedents": [],
+        "applied": []
+      }
+    ],
+    "twins_wrongly_deduplicated": []
+  },
+  "loss_of_therapy": {
+    "n": 44,
+    "flagged": [
+      {
+        "run": 10,
+        "id": "S03c",
+        "category": "SPHT",
+        "deadline": 2
+      },
+      {
+        "run": 10,
+        "id": "UT1-04",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 10,
+        "id": "UT2-01",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 10,
+        "id": "UT2-02",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 10,
+        "id": "UT2-03",
+        "category": "SPHT",
+        "deadline": 2
+      }
+    ]
+  },
+  "output_language": {
+    "en": 44
+  },
+  "agents": {
+    "correlation": {
+      "runs": 44,
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "input_mean": 10342,
+      "output_mean": 1285,
+      "reasoning_mean": 96,
+      "total_tokens": 511606,
+      "duration_p50_s": 23.4,
+      "duration_p95_s": 32.2
+    },
+    "medical_assessment": {
+      "runs": 44,
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "input_mean": 3276,
+      "output_mean": 3708,
+      "reasoning_mean": 366,
+      "total_tokens": 307299,
+      "duration_p50_s": 43.3,
+      "duration_p95_s": 56.4
+    },
+    "medical_verifier": {
+      "runs": 44,
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "input_mean": 13812,
+      "output_mean": 1803,
+      "reasoning_mean": 759,
+      "total_tokens": 687064,
+      "duration_p50_s": 40.3,
+      "duration_p95_s": 56.4
+    },
+    "risk_criticality": {
+      "runs": 44,
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "input_mean": 11602,
+      "output_mean": 1359,
+      "reasoning_mean": 794,
+      "total_tokens": 570310,
+      "duration_p50_s": 31.3,
+      "duration_p95_s": 37.3
+    },
+    "signal_intake": {
+      "runs": 46,
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "input_mean": 4210,
+      "output_mean": 643,
+      "reasoning_mean": 34,
+      "total_tokens": 223219,
+      "duration_p50_s": 5.4,
+      "duration_p95_s": 6.7
+    }
+  },
+  "tokens_total": 2299498,
+  "tokens_per_case_p50": 52155.5,
+  "tokens_per_case_mean": 49989,
+  "latency": {
+    "case_p50_s": 271.7,
+    "case_p95_s": 313.9,
+    "duplicate_p50_s": 144.8,
+    "upload_p50_s": 277.3,
+    "json_p50_s": 269.7,
+    "basis": "backend (Audit: Signal empfangen -> letztes Pipeline-Ereignis)",
+    "wall_p50_s": 286.6,
+    "wall_p95_s": 321.1,
+    "client_stalls": []
+  },
+  "citations": null,
+  "backend": {
+    "10": {
+      "before": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      },
+      "after": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      },
+      "health_before": {
+        "status": "ok",
+        "database": "mssql",
+        "databaseOk": true,
+        "agentProvider": "foundry",
+        "authMode": "entra",
+        "appEnv": "azure",
+        "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+        "version": "0.2.0"
+      },
+      "health_after": {
+        "status": "ok",
+        "database": "mssql",
+        "databaseOk": true,
+        "agentProvider": "foundry",
+        "authMode": "entra",
+        "appEnv": "azure",
+        "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+        "version": "0.2.0"
+      },
+      "started": "2026-11-27T00:19:06.379763+00:00",
+      "finished": "2026-11-27T02:07:20.563652+00:00"
+    }
+  },
+  "scored_at": "2026-11-27T04:02:22.180462+00:00",
+  "scoring_label": "approved-imdrf2026-w2-1",
+  "gold_source": "evals\\gold",
+  "gold_versions": {
+    "signals_json": "1.2.0",
+    "upload_test": "1.1.0",
+    "upload_test_2": "1.1.0"
+  },
+  "gold_sha256": {
+    "signals_json.yaml": "5e027a08ecbff653f2b9de1ba892c620485a59393f66b1c82d41b9bc6e1d81e7",
+    "upload_test.yaml": "7a2f73ae6eb77be03e3876b9698853b4b37e3adb47a161abe18e0b2f5407044e",
+    "upload_test_2.yaml": "a0e951581b46f84bc15e79de661c4c8353bd7b37868ba1ae4e3a4c79ed01482d"
+  }
+}

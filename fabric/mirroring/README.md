@@ -1,54 +1,54 @@
-# Azure SQL → Fabric Mirroring (PMS-Pilot)
+# Azure SQL → Fabric mirroring (PMS prototype)
 
-Das operative System of Record ist Azure SQL (Datenbank `pmsdb`, Schema `pms`, Ledger). Fabric repliziert die
-operativen Tabellen kontinuierlich per **Mirroring** als Delta-Tabellen nach OneLake. Auf dem SQL Analytics Endpoint
-der Mirrored DB liegen die Views `pms_analytics.*` (Kennzahlen, darauf das Semantic Model `PmsAnalytics`) und
-`pms_ontology.*` (Bindung der Ontologie `PmsOntology` und Datensatzquelle des Data Agent), beide in `../sql-endpoint/`.
-Mirroring ist der einzige Datenweg nach Fabric: keine eigene ETL-Strecke, kein Batch-Zeitplan (Setup: `../scripts/setup_fabric.py`).
-Werktags läuft es kontinuierlich; am Wochenende ruht es mit der pausierten Kapazität.
+The operational system of record is Azure SQL (database `pmsdb`, schema `pms`, ledger). Fabric replicates the
+operational tables continuously via **mirroring** as Delta tables into OneLake. On the SQL analytics endpoint
+of the mirrored database are the views `pms_analytics.*` (metrics, with the semantic model `PmsAnalytics` on top) and
+`pms_ontology.*` (binding of the ontology `PmsOntology` and record source of the data agent), both in `../sql-endpoint/`.
+Mirroring is the only data path into Fabric: no separate ETL pipeline, no batch schedule (setup: `../scripts/setup_fabric.py`).
+On working days it runs continuously; at the weekend it is idle while the capacity is paused.
 
-## Voraussetzungen
+## Prerequisites
 
-| Punkt | Umsetzung im Piloten |
+| Item | Implementation in the pilot |
 |---|---|
-| System-assigned Managed Identity (SAMI) des SQL-Servers | Ist in `infra/modules/sql.bicep` aktiviert und für Mirroring zwingend erforderlich. Ihre Objekt-ID ist der azd-Output `AZURE_SQL_SERVER_PRINCIPAL_ID` (`config.json → mirroring.sqlServerPrincipalId`). |
-| Recht der SAMI an der Mirrored DB | Die SAMI braucht **Read und Write** auf der Mirrored DB, bevor das Mirroring startet. Bei Anlage im Portal vergibt Fabric das Recht automatisch, bei Anlage über die REST API nicht. `setup_fabric.py` hält deshalb am Gate `sql-mi-permission` an: Item-Recht im Portal (*Manage permissions*) und erneuter Aufruf mit `--sql-mi-item-permission-confirmed`, alternativ Workspace-Rolle Contributor per `--grant-sql-mi-workspace-role`. Das Recht danach nicht wieder entziehen. |
-| Tenant-Einstellungen | *Service principals can call Fabric public APIs* (alter Name *Service principals can use Fabric APIs*) und *Users can access data stored in OneLake with apps external to Fabric*. Fehlt die zweite, erreichen die Tabellen nie den Status *Replicating*. Stand 23.11.2026 ist die OneLake-Einstellung (`OneLakeForThirdParty`) für die ganze Organisation aktiv; für die Service-Principal-Einstellung liegt kein Stand vor. |
-| Verbindung aus Fabric | Fabric-Connection vom Typ *Azure SQL Database* mit **Workspace Identity** oder einem Service Principal anlegen. Die ID kommt nach `config.json → mirroring.connectionId`. |
-| Datenbankbenutzer | Benutzer für die Workspace Identity anlegen, siehe auskommentierten Block in `infra/scripts/sql-grant.sql`. Er braucht `CONTROL` auf der Datenbank (alternativ `ALTER ANY EXTERNAL MIRROR`, `VIEW DATABASE SECURITY STATE`, `VIEW DATABASE PERFORMANCE STATE`, `SELECT`). |
-| Netzwerk | Azure SQL hat **keinen Public Access** (nur Private Endpoint). Mirroring läuft über ein **VNet Data Gateway** im delegierten Subnetz `fabric-gw` (`FABRIC_GATEWAY_SUBNET_PREFIX`, Delegation `Microsoft.PowerPlatform/vnetaccesslinks`), das den Private Endpoint über die Private-DNS-Zone auflöst. Die Fabric-Verbindung wird mit diesem Gateway angelegt. Managed Private Endpoints werden nicht benötigt; für die Mirroring-Verbindung sind sie nicht nutzbar. |
-| Kapazitätsbetrieb | Die Kapazität läuft werktags Mo 06:00 bis Fr 20:00 (Europe/Berlin) und ist am Wochenende pausiert; Zeitplan per Logic Apps in `infra/modules/fabric-schedule.bicep`. Während der Pause ruht das Mirroring. Nach dem Resume steht die Mirrored DB auf *Paused*; die Logic App setzt die Replikation per `startMirroring` fort (Fallback: Portal *Resume replication* oder REST `startMirroring`). Azure SQL kann das Transaktionslog erst nach der Replikation kürzen; eine lange Pause lässt das Log wachsen und kann einen Reseed auslösen ([Troubleshooting](https://learn.microsoft.com/fabric/mirroring/troubleshooting#changes-to-fabric-capacity)). Runbook: `../README.md`, [Betrieb: Wochenend-Pause und Wiederanlauf](../README.md#betrieb-wochenend-pause-und-wiederanlauf). |
-| Kapazität | Fabric F2 oder höher bzw. Trial. Replikations-Compute ist kostenfrei, der Mirroring-Speicher bis 1 TB je CU (F2: 2 TB). Bei pausierter Kapazität wird der Speicher als OneLake-Speicher berechnet ([Kosten](https://learn.microsoft.com/fabric/mirroring/overview#cost-of-mirroring)). |
+| System-assigned managed identity (SAMI) of the SQL server | Is enabled in `infra/modules/sql.bicep` and strictly required for mirroring. Its object ID is the azd output `AZURE_SQL_SERVER_PRINCIPAL_ID` (`config.json → mirroring.sqlServerPrincipalId`). |
+| Right of the SAMI on the mirrored database | The SAMI needs **Read and Write** on the mirrored database before mirroring starts. When the item is created in the portal, Fabric grants the right automatically; when it is created via the REST API, it does not. `setup_fabric.py` therefore stops at the gate `sql-mi-permission`: item permission in the portal (*Manage permissions*) and a new call with `--sql-mi-item-permission-confirmed`, alternatively workspace role Contributor via `--grant-sql-mi-workspace-role`. Do not revoke the right afterwards. |
+| Tenant settings | *Service principals can call Fabric public APIs* (old name *Service principals can use Fabric APIs*) and *Users can access data stored in OneLake with apps external to Fabric*. If the second one is missing, the tables never reach the status *Replicating*. As of 2026-11-23, the OneLake setting (`OneLakeForThirdParty`) is enabled for the entire organisation; for the service principal setting, no status is available. |
+| Connection from Fabric | Create a Fabric connection of type *Azure SQL Database* with the **workspace identity** or a service principal. The ID goes into `config.json → mirroring.connectionId`. |
+| Database user | Create a user for the workspace identity, see the commented-out block in `infra/scripts/sql-grant.sql`. It needs `CONTROL` on the database (alternatively `ALTER ANY EXTERNAL MIRROR`, `VIEW DATABASE SECURITY STATE`, `VIEW DATABASE PERFORMANCE STATE`, `SELECT`). |
+| Network | Azure SQL has **no public access** (private endpoint only). Mirroring runs through a **VNet data gateway** in the delegated subnet `fabric-gw` (`FABRIC_GATEWAY_SUBNET_PREFIX`, delegation `Microsoft.PowerPlatform/vnetaccesslinks`), which resolves the private endpoint through the private DNS zone. The Fabric connection is created with this gateway. Managed private endpoints are not needed; they cannot be used for the mirroring connection. |
+| Capacity operation | The capacity runs on working days from Mon 06:00 to Fri 20:00 (Europe/Berlin) and is paused at the weekend; schedule via Logic Apps in `infra/modules/fabric-schedule.bicep`. During the pause, mirroring is idle. After the resume, the mirrored database is *Paused*; the Logic App resumes replication via `startMirroring` (fallback: portal *Resume replication* or REST `startMirroring`). Azure SQL can truncate the transaction log only after replication; a long pause makes the log grow and can trigger a reseed ([Troubleshooting](https://learn.microsoft.com/fabric/mirroring/troubleshooting#changes-to-fabric-capacity)). Runbook: `../README.md`, [Operations: weekend pause and restart](../README.md#operations-weekend-pause-and-restart). |
+| Capacity | Fabric F2 or higher, or trial. Replication compute is free of charge, and so is mirroring storage up to 1 TB per CU (F2: 2 TB). While the capacity is paused, the storage is charged as OneLake storage ([Cost](https://learn.microsoft.com/fabric/mirroring/overview#cost-of-mirroring)). |
 
-## Einschränkungen (wichtig wegen Ledger)
+## Limitations (important because of the ledger)
 
-Laut der Mirroring-Dokumentation für Azure SQL werden u. a. **nicht** gespiegelt:
+According to the mirroring documentation for Azure SQL, the following, among others, are **not** mirrored:
 
-- **Ledger-History-Tabellen** und die Ledger-Systemsichten (`sys.database_ledger_*`). Updatable-Ledger-*Haupttabellen* werden
-  gespiegelt, **append-only** Ledger-Tabellen ebenfalls, ihre History-Daten aber nicht.
-- Temporale History-Tabellen und Views.
-- Spalten mit den Typen `json`, `vector`, `xml`, `sql_variant`, `geometry`/`geography`, `hierarchyid`, `image`, `text`/`ntext`
-  sowie `rowversion`. Primärschlüssel mit `datetime2(7)` werden ebenfalls nicht unterstützt.
-- Tabellen ohne Primärschlüssel nur mit Einschränkungen.
-- `datetime2(7)`-Werte kommen mit 6 Nachkommastellen in OneLake an; die siebte Stelle entfällt.
+- **Ledger history tables** and the ledger system views (`sys.database_ledger_*`). Updatable ledger *main tables* are
+  mirrored, and so are **append-only** ledger tables, but not their history data.
+- Temporal history tables and views.
+- Columns of the types `json`, `vector`, `xml`, `sql_variant`, `geometry`/`geography`, `hierarchyid`, `image`, `text`/`ntext`
+  and `rowversion`. Primary keys with `datetime2(7)` are not supported either.
+- Tables without a primary key only with limitations.
+- `datetime2(7)` values arrive in OneLake with 6 decimal places; the seventh digit is dropped.
 
-**Konsequenz für das Backend:** Operative Tabellen bekommen einen `uniqueidentifier`- oder `bigint`-PK. JSON-Payloads
-werden als `nvarchar(max)` gespeichert, nicht als nativer `json`-Typ. Weil `rowversion` nicht gespiegelt wird, zählen die
-änderbaren Tabellen, aus denen die Views rechnen, jede Änderung einer Zeile in `change_count`; daran erkennt das Backend,
-ob der Mirror aktuell ist (`../README.md`, „Datenaktualität“). Die Audit-Nachweisführung (Ledger-Verifikation, Digests) bleibt
-**in Azure SQL**, denn Fabric ist reine Analyse-Senke und kein Audit-Speicher.
+**Consequence for the backend:** Operational tables get a `uniqueidentifier` or `bigint` PK. JSON payloads
+are stored as `nvarchar(max)`, not as the native `json` type. Because `rowversion` is not mirrored, the
+changeable tables from which the views compute count every change of a row in `change_count`; from this the backend detects
+whether the mirror is current (`../README.md`, "Data freshness"). The audit evidence (ledger verification, digests) stays
+**in Azure SQL**, because Fabric is purely an analysis sink and not an audit store.
 
-## Ausfall des Mirrorings
+## Mirroring outage
 
-Es gibt keinen Export- oder Batch-Ersatzweg. Ist Fabric nicht erreichbar (Wochenend-Pause, Kapazität, Drosselung, Netzwerk) oder ist der
-Mirror zwar lesbar, aber noch nicht auf dem Stand von Azure SQL (`fabric_fallback_reason = mirror_stale`), rechnet das
-Backend über den bestehenden SQL-Fallback weiter (`calc_source = sql_fallback`, dieselben Formeln wie die Views). Power BI
-und der Data Agent zeigen bis zur Wiederaufnahme den zuletzt gespiegelten Stand und weisen ihn aus (`Data As Of`,
-`Data Freshness`). Bei pausierter Kapazität sind sie nicht erreichbar. Fristen und Alerts hängen nie von Fabric ab.
+There is no export or batch substitute path. If Fabric is unreachable (weekend pause, capacity, throttling, network), or if the
+mirror is readable but not yet up to date with Azure SQL (`fabric_fallback_reason = mirror_stale`), the
+backend keeps computing via the existing SQL fallback (`calc_source = sql_fallback`, the same formulas as the views). Power BI
+and the data agent show, until it resumes, the last mirrored state and flag it (`Data As Of`,
+`Data Freshness`). While the capacity is paused, they are unreachable. Deadlines and alerts never depend on Fabric.
 
-Die **Ledger-Historie** wird nicht nach Fabric exportiert. Sie bleibt als Audit-Nachweis in Azure SQL (Ledger-Views,
-`sys.database_ledger_transactions`, Digests im WORM-Storage).
+The **ledger history** is not exported to Fabric. It stays in Azure SQL as audit evidence (ledger views,
+`sys.database_ledger_transactions`, digests in WORM storage).
 
-## Dateien
+## Files
 
-- `mirroring.template.json`: Vorlage der Item-Definition (`MirroredDatabase`). Die Platzhalter `{{…}}` und die Tabellenliste ersetzt `setup_fabric.py`.
+- `mirroring.template.json`: template of the item definition (`MirroredDatabase`). `setup_fabric.py` replaces the placeholders `{{…}}` and the table list.

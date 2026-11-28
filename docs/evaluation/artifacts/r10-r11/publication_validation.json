@@ -1,0 +1,351 @@
+{
+  "schema": 2,
+  "status": "passed",
+  "phase": "release-fixture-projected",
+  "publication_manifest_sha256": "1681d826b7981ea2fb13d2e8b9f77ed03b5f899ff97239b1a2fee2f4a8f35524",
+  "previous_validation_sha256": "bc651e2642f3d95e67b42bb1f27aab8d30314d742e41ae1ea980d7bd0b5faae2",
+  "measurement_validation": {
+    "status": "passed",
+    "phase": "immutable-results-prepared",
+    "publication_manifest_sha256": "4b89a0497a5200b2cb1b9bfd33160b4e0781601b75129b40f53319dba0d33ef8",
+    "original_and_projection_hashes": 93,
+    "json_numeric_boolean_invariants": 66,
+    "csv_structure_invariants": 8,
+    "records": 92,
+    "case_observations": 88,
+    "duplicates": 4,
+    "unchanged_scoring_interpretations": [
+      "original",
+      "approved"
+    ],
+    "citation_units": 1379,
+    "judge_verdicts_unchanged": true,
+    "expert_cases": 10,
+    "expert_run": 11,
+    "expert_columns_blank": 7,
+    "workbook_font": "Arial",
+    "workbook_formulas": 0,
+    "workbook_errors": 0,
+    "csv_delimiter": ";",
+    "expert_csv_matches_workbook": true,
+    "document_percentage_checks": 85,
+    "privacy_scan": "passed including XLSX XML",
+    "api_calls": 0,
+    "model_calls": 0
+  },
+  "projection": {
+    "data_files": [
+      {
+        "path": "docs/evaluation/agent-quality-r10-r11.md",
+        "changed": true
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/analysis/reproduce_diagnostics.py",
+        "changed": false
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/catalog/imdrf_codes.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 0
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/citation_summary_r1011.json",
+        "changed": true,
+        "typed_numeric_boolean_leaves": 44
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/citations_judge_usage_r1011.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 3
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/cleanroom_accuracy_r1011.png",
+        "changed": false
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/cleanroom_active_deadlines_r1011.png",
+        "changed": false
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/cleanroom_analysis_r1011.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 1720
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/cleanroom_imdrf_r1011.png",
+        "changed": false
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/cleanroom_tokens_latency_r1011.png",
+        "changed": false
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/diagnostics_r1011.json",
+        "changed": true,
+        "typed_numeric_boolean_leaves": 273
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/expert_review_r1011_focus.csv",
+        "changed": true,
+        "rows": 11,
+        "column_counts": [
+          29
+        ]
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/expert_review_r1011_focus.xlsx",
+        "changed": true,
+        "worksheet_names_comments_definitions_properties_checked": true,
+        "formula_errors": 0
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/gold_scoring/approved/signals_json.yaml",
+        "changed": true,
+        "expected_answers_unchanged": true,
+        "typed_numeric_boolean_leaves": 47
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/gold_scoring/approved/upload_test.yaml",
+        "changed": true,
+        "expected_answers_unchanged": true,
+        "typed_numeric_boolean_leaves": 21
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/gold_scoring/approved/upload_test_2.yaml",
+        "changed": true,
+        "expected_answers_unchanged": true,
+        "typed_numeric_boolean_leaves": 34
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/gold_scoring/original/signals_json.yaml",
+        "changed": true,
+        "expected_answers_unchanged": true,
+        "typed_numeric_boolean_leaves": 47
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/gold_scoring/original/upload_test.yaml",
+        "changed": true,
+        "expected_answers_unchanged": true,
+        "typed_numeric_boolean_leaves": 21
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/gold_scoring/original/upload_test_2.yaml",
+        "changed": true,
+        "expected_answers_unchanged": true,
+        "typed_numeric_boolean_leaves": 34
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/metrics_r1011_approved_imdrf2026.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 214
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/metrics_r1011_original.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 214
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/metrics_r10_approved_imdrf2026.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 190
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/metrics_r10_original.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 190
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/metrics_r11_approved_imdrf2026.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 190
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/metrics_r11_original.json",
+        "changed": false,
+        "typed_numeric_boolean_leaves": 190
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/per_signal_r1011_approved_imdrf2026.csv",
+        "changed": false,
+        "rows": 93,
+        "column_counts": [
+          54
+        ]
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/per_signal_r1011_original.csv",
+        "changed": false,
+        "rows": 93,
+        "column_counts": [
+          54
+        ]
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/per_signal_r10_approved_imdrf2026.csv",
+        "changed": false,
+        "rows": 47,
+        "column_counts": [
+          54
+        ]
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/per_signal_r10_original.csv",
+        "changed": false,
+        "rows": 47,
+        "column_counts": [
+          54
+        ]
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/per_signal_r11_approved_imdrf2026.csv",
+        "changed": false,
+        "rows": 47,
+        "column_counts": [
+          54
+        ]
+      },
+      {
+        "path": "docs/evaluation/artifacts/r10-r11/per_signal_r11_original.csv",
+        "changed": false,
+        "rows": 47,
+        "column_counts": [
+          54
+        ]
+      },
+      {
+        "path": "docs/evaluation/methodology.md",
+        "changed": true
+      }
+    ],
+    "original_hash_entries_retained": 95,
+    "measurement_and_archive_files_unchanged": 257,
+    "expert_csv_xlsx": {
+      "rows": 11,
+      "columns": 29,
+      "expert_columns_blank": 7
+    },
+    "semantic_collision_check": {
+      "method": "Offline technical-marker review, not a brand-name search.",
+      "current_master_data_and_glossary_unchanged": true,
+      "application_enum_message_code_tokens_checked": 1241,
+      "marker_token_collisions": 0,
+      "markers": [
+        "[FIXTURE_CLINIC_A]",
+        "[FIXTURE_DEVICE_MODEL_A]",
+        "[FIXTURE_LOT_A]",
+        "[FIXTURE_LOT_B]",
+        "[FIXTURE_LOT_C]",
+        "[FIXTURE_LOT_D]",
+        "[FIXTURE_ORGANIZATION_A]",
+        "[FIXTURE_PRODUCT_A]",
+        "[FIXTURE_PRODUCT_B]",
+        "[FIXTURE_PRODUCT_C]",
+        "[FIXTURE_PRODUCT_D]"
+      ],
+      "mdr_status_ai_model_and_original_annotations_preserved": true,
+      "clinic_rule": "Case-sensitive whole-name matching; current prefixed clinic names are preserved.",
+      "external_access": false
+    },
+    "full_release_tree_scan": {
+      "counts": {
+        "text_files": 800,
+        "binary_files": 98,
+        "xlsx_xml_parts": 14,
+        "workbooks": 1,
+        "workbook_cells": 317
+      },
+      "matches": [],
+      "private_branch_matches": []
+    },
+    "private_branch_hits": 0,
+    "xlsx_scope": "Cells, all XML/VML/relationship parts, comments, worksheet names, defined names and document properties.",
+    "chart_ocr": {
+      "engine": "Windows.Media.Ocr",
+      "language": "en-GB",
+      "external_calls": 0,
+      "images": [
+        {
+          "path": "docs/evaluation/artifacts/r10-r11/cleanroom_accuracy_r1011.png",
+          "sha256": "4d9341e25cf50ae55d2c9504fddef6badd6e159a735180755c7fc837187f9c55",
+          "unchanged": true,
+          "recognized_words": 46,
+          "prohibited_label_hits": 0,
+          "ocr_text_sha256": "f9781f7edbe68749201eadcceebb1f215ad4387bb44c8e6947e4701d71cfcb2e"
+        },
+        {
+          "path": "docs/evaluation/artifacts/r10-r11/cleanroom_active_deadlines_r1011.png",
+          "sha256": "a5b0684f40ea8b4a7717fc6c5edddb0cc923381a52f746b41c96a14e4ce67c31",
+          "unchanged": true,
+          "recognized_words": 65,
+          "prohibited_label_hits": 0,
+          "ocr_text_sha256": "0292dbe805f56d6a7386b3ec9578fe5ed53f98ad0d2903e16180455620f8e0fa"
+        },
+        {
+          "path": "docs/evaluation/artifacts/r10-r11/cleanroom_imdrf_r1011.png",
+          "sha256": "418dbf00764a3b8816aea2dfbeda929743265301afaade6f224129bd67f3c307",
+          "unchanged": true,
+          "recognized_words": 37,
+          "prohibited_label_hits": 0,
+          "ocr_text_sha256": "05579d9d67b7e16396f0598a6ffd3c7c6cf32ac543de752034034dddad5bd7f5"
+        },
+        {
+          "path": "docs/evaluation/artifacts/r10-r11/cleanroom_tokens_latency_r1011.png",
+          "sha256": "517bf4a6f077cc49cdba5888289a30ee3e706fa70c6297d8b4511903cd92d858",
+          "unchanged": true,
+          "recognized_words": 46,
+          "prohibited_label_hits": 0,
+          "ocr_text_sha256": "b886ccc62dee57bae7c9f026c70a97a32d02fb36818821282f6258d1dd371a6a"
+        }
+      ],
+      "captions_checked": 4,
+      "caption_label_hits": 0
+    },
+    "markdown_links": {
+      "total": 457,
+      "successful": 449,
+      "excludes": 8,
+      "errors": 0,
+      "timeouts": 0
+    },
+    "integration_precheck": {
+      "commit": "58a726b8cf807ed0ffc1581a6015b4b7ba08434e",
+      "mode": "Exact Git blob identity check, then read-only Git archive plus release-copy overlay.",
+      "scan": {
+        "counts": {
+          "text_files": 851,
+          "binary_files": 121,
+          "xlsx_xml_parts": 14,
+          "workbooks": 1,
+          "workbook_cells": 317
+        },
+        "matches": [],
+        "private_branch_matches": []
+      },
+      "prompt_agent_subtrees": {
+        "foundry/prompts": {
+          "private_source": "6aa3e779b266b645a8229ddf403473dc89b426db",
+          "release": "6aa3e779b266b645a8229ddf403473dc89b426db"
+        },
+        "backend/app/agents/prompts": {
+          "private_source": "6aa3e779b266b645a8229ddf403473dc89b426db",
+          "release": "6aa3e779b266b645a8229ddf403473dc89b426db"
+        },
+        "foundry/agents": {
+          "private_source": "cac8720a17b08ea6c456b15a4cbdd58d6165a5ab",
+          "release": "cac8720a17b08ea6c456b15a4cbdd58d6165a5ab"
+        }
+      },
+      "final_integration_sha_recheck_owner": "Release integrator"
+    },
+    "numbers_verdicts_and_expected_answers_unchanged": true,
+    "numeric_scope": "Scientific numeric/boolean leaves, review cells and numeric text, gold expectations, and visible report numbers; file hashes/sizes and declared source metadata are provenance, not measurements.",
+    "source_metadata_fields_changed": [
+      "source_docs",
+      "generator"
+    ],
+    "api_calls": 0,
+    "model_calls": 0,
+    "azure_calls": 0,
+    "external_calls": 0
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "pms-pilot-frontend",
   "version": "0.1.0",
-  "description": "PMS-Pilot Web-Frontend (React/Fluent UI)",
+  "description": "PMS prototype Web-Frontend (React/Fluent UI)",
   "scripts": {
     "test": "vitest run",
     "dev": "vite",

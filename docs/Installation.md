@@ -1,105 +1,105 @@
-# Installation und Deployment – Cohors PMS-Pilot
+# Installation and deployment – Cohors PMS prototype
 
-Diese Anleitung beschreibt die **lokale Demo** und das **Azure-Deployment** mit `azd`/Bicep sowie die **optionale
-Fabric-Anbindung**. Zentrale Lösungsbeschreibung: [README.de.md](README.de.md). Detailquellen: [infra/README.md](../infra/README.md),
+This guide describes the **local demo** and the **Azure deployment** with `azd`/Bicep as well as the **optional
+Fabric integration**. Central solution description: [README.de.md](README.de.md) (German). Detailed sources: [infra/README.md](../infra/README.md),
 [fabric/README.md](../fabric/README.md), [foundry/README.md](../foundry/README.md),
 [eudamed-gateway/README.md](../eudamed-gateway/README.md).
 
-> **Hinweise.** Alle Werte in spitzen Klammern (`<…>`) sind Platzhalter. Zugangsdaten, Tenant- oder Subscription-IDs gehören
-> nicht ins Repository. Der Pilot verarbeitet nur fiktive Daten, ist nicht validiert und nicht produktiv mit Behörden verbunden
-> (EUDAMED, HPRA und MHRA sind simuliert). Ein Deployment verursacht laufende Azure-Kosten (siehe
-> [Kosten](../infra/README.md#kosten-pilot)).
+> **Notes.** All values in angle brackets (`<…>`) are placeholders. Credentials, tenant or subscription IDs do not belong
+> in the repository. The pilot processes only fictional data, is not validated and is not connected to authorities in production
+> (EUDAMED, HPRA and MHRA are simulated). A deployment incurs ongoing Azure costs (see
+> [Costs](../infra/README.md#costs-pilot)).
 
-## Inhalt
+## Contents
 
-1. [Voraussetzungen](#1-voraussetzungen)
-2. [Lokale Demo](#2-lokale-demo)
-3. [Azure-Deployment](#3-azure-deployment)
+1. [Prerequisites](#1-prerequisites)
+2. [Local demo](#2-local-demo)
+3. [Azure deployment](#3-azure-deployment)
 4. [Optional: Microsoft Fabric](#4-optional-microsoft-fabric)
-5. [Konfiguration und Schalter](#5-konfiguration-und-schalter)
-6. [Betrieb und Updates](#6-betrieb-und-updates)
-7. [Typische Fehler](#7-typische-fehler)
-8. [Rückbau](#8-rückbau)
-9. [Offene Punkte und manuelle Schritte](#9-offene-punkte-und-manuelle-schritte)
+5. [Configuration and switches](#5-configuration-and-switches)
+6. [Operations and updates](#6-operations-and-updates)
+7. [Common errors](#7-common-errors)
+8. [Teardown](#8-teardown)
+9. [Open points and manual steps](#9-open-points-and-manual-steps)
 
 ---
 
-## 1. Voraussetzungen
+## 1. Prerequisites
 
-### Werkzeuge
+### Tools
 
-| Werkzeug | Version | Wofür |
+| Tool | Version | Used for |
 |---|---|---|
-| Docker Desktop / Docker Engine mit Compose | aktuell | Lokale Demo (`docker-compose.yml`) |
-| Python | ≥ 3.10 (Images nutzen 3.12) | Backend lokal, Skripte (`foundry/scripts`, `fabric/scripts`) |
-| Node.js | ≥ 20 für den Build, **≥ 22 für Frontend-Tests** (Vitest/jsdom) | Frontend |
-| ODBC Driver 18 for SQL Server | 18 | Nur Backend ohne Docker gegen SQL Server/Azure SQL (in den Images enthalten) |
-| [Azure Developer CLI (azd)](https://aka.ms/azd) | ≥ 1.10 | Provisionierung und Deployment |
-| Azure CLI | ≥ 2.60 | Von den Hooks genutzt (Graph, `az rest`) |
-| PowerShell 7 (Windows) bzw. bash mit `jq` | – | azd-Hooks (`infra/scripts/*.ps1|sh`) |
-| [go-sqlcmd](https://learn.microsoft.com/sql/tools/sqlcmd/go-sqlcmd-utility) | aktuell | SQL-Grants, wenn SQL öffentlich erreichbar ist |
+| Docker Desktop / Docker Engine with Compose | current | Local demo (`docker-compose.yml`) |
+| Python | ≥ 3.10 (images use 3.12) | Backend locally, scripts (`foundry/scripts`, `fabric/scripts`) |
+| Node.js | ≥ 20 for the build, **≥ 22 for frontend tests** (Vitest/jsdom) | Frontend |
+| ODBC Driver 18 for SQL Server | 18 | Only the backend without Docker against SQL Server/Azure SQL (included in the images) |
+| [Azure Developer CLI (azd)](https://aka.ms/azd) | ≥ 1.10 | Provisioning and deployment |
+| Azure CLI | ≥ 2.60 | Used by the hooks (Graph, `az rest`) |
+| PowerShell 7 (Windows) or bash with `jq` | – | azd hooks (`infra/scripts/*.ps1|sh`) |
+| [go-sqlcmd](https://learn.microsoft.com/sql/tools/sqlcmd/go-sqlcmd-utility) | current | SQL grants if SQL is publicly reachable |
 
-Docker ist für das Azure-Deployment **nicht** nötig: azd baut die Images remote in ACR (`remoteBuild: true`).
+Docker is **not** needed for the Azure deployment: azd builds the images remotely in ACR (`remoteBuild: true`).
 
-### Azure und Entra ID
+### Azure and Entra ID
 
-- Subscription mit **Owner** oder **Contributor + User Access Administrator** (das Deployment vergibt Rollen).
-- Entra-Recht zum Anlegen von App-Registrierungen (z. B. *Application Developer*). Ohne dieses Recht: `ENTRA_SKIP=true`; dann
-  läuft die App mit Demo-Login (`AUTH_MODE=demo`) und ist **nicht** für echte Benutzer geeignet.
-- **Resource Provider** registriert, u. a. `Microsoft.App`, `Microsoft.ContainerRegistry`, `Microsoft.Sql`, `Microsoft.Storage`,
+- Subscription with **Owner** or **Contributor + User Access Administrator** (the deployment assigns roles).
+- Entra right to create app registrations (e.g. *Application Developer*). Without this right: `ENTRA_SKIP=true`; then
+  the app runs with demo login (`AUTH_MODE=demo`) and is **not** suitable for real users.
+- **Resource providers** registered, including `Microsoft.App`, `Microsoft.ContainerRegistry`, `Microsoft.Sql`, `Microsoft.Storage`,
   `Microsoft.KeyVault`, `Microsoft.Network`, `Microsoft.CognitiveServices`, `Microsoft.Search`, `Microsoft.OperationalInsights`,
-  `Microsoft.Insights`; optional `Microsoft.Fabric`. Prüfen: `az provider show -n <namespace> --query registrationState`.
-- **Modellverfügbarkeit und Kontingent** (DataZoneStandard) in der Zielregion (Standard `swedencentral`):
-  `gpt-6.2-astra` 50k TPM, `gpt-6.1-sol` 100k TPM, `gpt-6.1-terra` 100k TPM, `text-embedding-3-large` 50k TPM. Prüfen z. B. mit
-  `az cognitiveservices usage list -l <region>` bzw. im Foundry-Portal. Fehlt ein Modell, siehe
-  [infra/README.md → Modelle](../infra/README.md#modelle).
-- Organisations-Policies (z. B. „kein öffentlicher Zugriff auf Key Vault/Storage“) sind im Design berücksichtigt: Key Vault,
-  Storage und SQL laufen über Private Endpoints.
+  `Microsoft.Insights`; optionally `Microsoft.Fabric`. Check: `az provider show -n <namespace> --query registrationState`.
+- **Model availability and quota** (DataZoneStandard) in the target region (default `swedencentral`):
+  `gpt-6.2-astra` 50k TPM, `gpt-6.1-sol` 100k TPM, `gpt-6.1-terra` 100k TPM, `text-embedding-3-large` 50k TPM. Check e.g. with
+  `az cognitiveservices usage list -l <region>` or in the Foundry portal. If a model is missing, see
+  [infra/README.md → Models](../infra/README.md#models).
+- Organisational policies (e.g. "no public access to Key Vault/Storage") are taken into account in the design: Key Vault,
+  Storage and SQL run via private endpoints.
 
 ---
 
-## 2. Lokale Demo
+## 2. Local demo
 
-### 2.1 Docker Compose (empfohlen)
+### 2.1 Docker Compose (recommended)
 
-Aus einem frischen Checkout. Auf dem Host sind nur Git, Docker mit Compose und Python ≥ 3.10 nötig. `samples/inject.py` nutzt nur
-die Python-Standardbibliothek; `pip install` ist dafür nicht erforderlich.
+From a fresh checkout. On the host, only Git, Docker with Compose and Python ≥ 3.10 are needed. `samples/inject.py` uses only
+the Python standard library; `pip install` is not required for it.
 
 ```bash
 git clone https://github.com/micnhs/cohors.git
 cd cohors
-# einmalig: .env mit zufälligen lokalen Geheimnissen anlegen (bricht ab, wenn .env schon existiert)
+# once: create .env with random local secrets (aborts if .env already exists)
 python -c "import secrets as s; t=s.token_hex; open('.env','x').write(f'MSSQL_SA_PASSWORD=Pms-{t(12)}-Local\nGATEWAY_API_KEY={t(32)}\nGATEWAY_ACK_SECRET={t(32)}\n')"
-docker compose up --build                        # erster Start dauert (Images, SQL Server, Seed-Daten)
-# zweites Terminal, sobald http://localhost:8000/api/health antwortet:
-python samples/inject.py --scenario all          # fiktive Demo-Signale einspielen (lokal, Demo-Login, ohne Token)
+docker compose up --build                        # first start takes a while (images, SQL Server, seed data)
+# second terminal, as soon as http://localhost:8000/api/health responds:
+python samples/inject.py --scenario all          # inject fictional demo signals (local, demo login, without token)
 ```
 
-| Dienst | URL |
+| Service | URL |
 |---|---|
-| Frontend | http://localhost:5173 (Demo-Benutzer oben rechts wählen) |
-| Backend-API | http://localhost:8000/api/docs, Health `GET /api/health` |
-| EUDAMED-Gateway/Simulator | http://localhost:8100, Health `GET /health` |
-| SQL Server 2022 (Ledger-Tabellen) | `localhost:1433`, Benutzer `sa`, Passwort aus `MSSQL_SA_PASSWORD` |
+| Frontend | http://localhost:5173 (choose a demo user at the top right) |
+| Backend API | http://localhost:8000/api/docs, health `GET /api/health` |
+| EUDAMED gateway/simulator | http://localhost:8100, health `GET /health` |
+| SQL Server 2022 (ledger tables) | `localhost:1433`, user `sa`, password from `MSSQL_SA_PASSWORD` |
 
-- `docker-compose.yml` enthält keine Standardgeheimnisse. Pflichtwerte in der nicht eingecheckten `.env` (Vorlage
-  `.env.example`, oder mit dem Einzeiler oben erzeugt); fehlt einer, bricht `docker compose` mit einer Meldung ab:
-  - `MSSQL_SA_PASSWORD`: mindestens 8 Zeichen mit Groß- und Kleinbuchstaben und Ziffern; nur Buchstaben, Ziffern, `-` und
-    `_`, weil der Wert auch in `DATABASE_URL` steht.
-  - `GATEWAY_API_KEY`: Schlüssel, den das Backend im Header `X-API-Key` an das EUDAMED-Gateway sendet.
-  - `GATEWAY_ACK_SECRET`: HMAC-Schlüssel, mit dem das Gateway seine Quittungen an das Backend signiert.
-- Ein Volume `sqldata` aus einer älteren Version behält dessen altes SA-Passwort. Dann einmal `docker compose down -v`
-  ausführen (löscht die lokalen Daten).
-- Alle Ports sind nur an `127.0.0.1` gebunden und von anderen Rechnern aus nicht erreichbar.
-- Die Seite EUDAMED-Postfach (Fehlerinjektion im Simulator) ruft die Simulator-Admin-API `/sim/admin` ohne Schlüssel auf. Die
-  API ist deshalb standardmäßig aus; die Seite zeigt dann einen Hinweis. Für Demos `SIM_ADMIN_ENABLED=true` in die `.env`
-  eintragen und `docker compose up -d` erneut ausführen.
-- Lokal gilt `AGENT_PROVIDER=mock`: deterministische Agenten ohne Modellaufrufe, also ohne Kosten.
-- Das Backend legt beim ersten Start die Datenbank `pmsdb`, das Schema `pms` und die Ledger-Tabellen an und lädt Seed-Daten.
-- Hinter einem Proxy `PIP_INDEX_URL` bzw. `NPM_CONFIG_REGISTRY` in der `.env` setzen (werden als Build-Args übergeben).
-- **Zurücksetzen** (löscht alle lokalen Daten): `docker compose down -v`.
+- `docker-compose.yml` contains no default secrets. Mandatory values go in the `.env`, which is not checked in (template
+  `.env.example`, or generated with the one-liner above); if one is missing, `docker compose` aborts with a message:
+  - `MSSQL_SA_PASSWORD`: at least 8 characters with upper- and lower-case letters and digits; only letters, digits, `-` and
+    `_`, because the value also appears in `DATABASE_URL`.
+  - `GATEWAY_API_KEY`: key that the backend sends to the EUDAMED gateway in the header `X-API-Key`.
+  - `GATEWAY_ACK_SECRET`: HMAC key with which the gateway signs its acknowledgements to the backend.
+- A `sqldata` volume from an older version keeps its old SA password. In that case, run `docker compose down -v`
+  once (deletes the local data).
+- All ports are bound to `127.0.0.1` only and cannot be reached from other machines.
+- The EUDAMED mailbox page (fault injection in the simulator) calls the simulator admin API `/sim/admin` without a key. The
+  API is therefore off by default; the page then shows a hint. For demos, enter `SIM_ADMIN_ENABLED=true` in the `.env`
+  and run `docker compose up -d` again.
+- Locally, `AGENT_PROVIDER=mock` applies: deterministic agents without model calls, hence without costs.
+- On first start, the backend creates the database `pmsdb`, the schema `pms` and the ledger tables and loads seed data.
+- Behind a proxy, set `PIP_INDEX_URL` or `NPM_CONFIG_REGISTRY` in the `.env` (they are passed as build args).
+- **Reset** (deletes all local data): `docker compose down -v`.
 
-### 2.2 Backend ohne Docker (SQLite)
+### 2.2 Backend without Docker (SQLite)
 
 ```powershell
 cd backend
@@ -108,113 +108,113 @@ pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-Ohne `DATABASE_URL` nutzt das Backend SQLite (`backend/data/pms.db`). Der Ledger wird dann nur über eine SHA-256-Hash-Kette in
-`audit_event` **emuliert**; das ist kein Azure-SQL-Ledger. Gateway und Frontend: siehe
-[eudamed-gateway/README.md](../eudamed-gateway/README.md) und [frontend/README.md](../frontend/README.md). Ohne Gateway
-schlagen Übermittlungen fehl, alles andere funktioniert. Mit Gateway brauchen Backend und Gateway dieselben Werte für
-`GATEWAY_API_KEY` und `GATEWAY_ACK_SECRET` (z. B. aus der `.env`).
+Without `DATABASE_URL`, the backend uses SQLite (`backend/data/pms.db`). The ledger is then only **emulated** via a SHA-256 hash chain in
+`audit_event`; this is not an Azure SQL ledger. Gateway and frontend: see
+[eudamed-gateway/README.md](../eudamed-gateway/README.md) and [frontend/README.md](../frontend/README.md). Without the gateway,
+submissions fail; everything else works. With the gateway, backend and gateway need the same values for
+`GATEWAY_API_KEY` and `GATEWAY_ACK_SECRET` (e.g. from the `.env`).
 
-### 2.3 Tests und lokale Hilfsbefehle
+### 2.3 Tests and local helper commands
 
-| Zweck | Befehl |
+| Purpose | Command |
 |---|---|
-| Backend-Tests (SQLite) | `cd backend && python -m pytest tests -q` |
-| Backend-Tests gegen SQL-Server-Ledger | `TEST_DATABASE_URL=mssql+pyodbc://sa:<pw>@sqlserver:1433/pmstest?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes`, pytest im Backend-Container |
-| Gateway-Tests | `cd eudamed-gateway && python -m pytest -q` |
+| Backend tests (SQLite) | `cd backend && python -m pytest tests -q` |
+| Backend tests against the SQL Server ledger | `TEST_DATABASE_URL=mssql+pyodbc://sa:<pw>@sqlserver:1433/pmstest?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes`, pytest in the backend container |
+| Gateway tests | `cd eudamed-gateway && python -m pytest -q` |
 | Frontend | `cd frontend && npm test` (Node ≥ 22), `npm run build` |
-| Deadline Watch einmalig | `cd backend && python -m app.jobs.deadline_watch` |
-| T-SQL-Schema neu erzeugen | `cd backend && python -m app.db_schema > db/schema.sql` |
-| Foundry-Agenten anzeigen (ohne Änderung) | `python foundry/scripts/create_or_update_agents.py --dry-run` |
+| Run Deadline Watch once | `cd backend && python -m app.jobs.deadline_watch` |
+| Regenerate the T-SQL schema | `cd backend && python -m app.db_schema > db/schema.sql` |
+| Show the Foundry agents (without changes) | `python foundry/scripts/create_or_update_agents.py --dry-run` |
 
 ---
 
-## 3. Azure-Deployment
+## 3. Azure deployment
 
-### 3.1 Überblick der Reihenfolge
+### 3.1 Overview of the sequence
 
-`azd up` = `azd provision` + `azd deploy`, mit Hooks aus [azure.yaml](../azure.yaml):
+`azd up` = `azd provision` + `azd deploy`, with hooks from [azure.yaml](../azure.yaml):
 
-| # | Schritt | Automatisiert durch | Ergebnis |
+| # | Step | Automated by | Result |
 |---|---|---|---|
-| 1 | Login, Umgebung, Parameter | manuell | azd-Umgebung |
-| 2 | TLS-Bootstrap-Zertifikat | `preprovision` → `infra/scripts/appgw-cert.(ps1|sh)` | selbstsigniertes PFX in der azd-Umgebung |
-| 3 | Entra-App-Registrierung mit App-Rollen | `preprovision` → `infra/scripts/entra-app.(ps1|sh)` | `ENTRA_CLIENT_ID`, `ENTRA_API_SCOPE`, Rolle `Admin` für Sie |
-| 4 | Infrastruktur (Netz, Private Endpoints/DNS, ACA, SQL, Storage, Key Vault, AI Services/Foundry, Search, Monitoring, Managed Identities) | `provision` → `infra/main.bicep` | Ressourcengruppe `rg-<env>` |
-| 5 | SPA-Redirect-URI, SQL-Grant (nur bei öffentlichem SQL), Content-Understanding-Analyzer, Search-Index `historical-signals`, Knowledge Sources und Knowledge Bases | `postprovision` → `infra/scripts/postprovision.(ps1|sh)` | App-Login funktioniert, Retrieval eingerichtet |
-| 6 | Images bauen und Container Apps aktualisieren | `deploy` | `backend`, `eudamed-gateway`, `frontend` |
-| 7 | Job-Images setzen, SQL-Setup-Job starten (Grants im VNet), Backend neu starten | Backend-`postdeploy` → `infra/scripts/update-job-image.(ps1|sh)` | Jobs aktuell, Managed Identity hat DB-Rechte |
-| 8 | Foundry-Agenten anlegen/aktualisieren | **manuell**, `foundry/scripts/create_or_update_agents.py` | Agentendefinitionen im Foundry-Projekt |
-| 9 | Smoke-Checks (lesend) | manuell | siehe 3.6 |
-| 10 | Rollen zuweisen, Demo-Daten einspielen (schreibend) | manuell | siehe 3.7 |
+| 1 | Login, environment, parameters | manual | azd environment |
+| 2 | TLS bootstrap certificate | `preprovision` → `infra/scripts/appgw-cert.(ps1|sh)` | self-signed PFX in the azd environment |
+| 3 | Entra app registration with app roles | `preprovision` → `infra/scripts/entra-app.(ps1|sh)` | `ENTRA_CLIENT_ID`, `ENTRA_API_SCOPE`, role `Admin` for you |
+| 4 | Infrastructure (network, private endpoints/DNS, ACA, SQL, Storage, Key Vault, AI Services/Foundry, Search, monitoring, managed identities) | `provision` → `infra/main.bicep` | Resource group `rg-<env>` |
+| 5 | SPA redirect URI, SQL grant (only with public SQL), Content Understanding analyzers, search index `historical-signals`, knowledge sources and knowledge bases | `postprovision` → `infra/scripts/postprovision.(ps1|sh)` | App login works, retrieval set up |
+| 6 | Build images and update the Container Apps | `deploy` | `backend`, `eudamed-gateway`, `frontend` |
+| 7 | Set job images, start the SQL setup job (grants in the VNet), restart the backend | Backend `postdeploy` → `infra/scripts/update-job-image.(ps1|sh)` | Jobs up to date, managed identity has DB rights |
+| 8 | Create/update Foundry agents | **manual**, `foundry/scripts/create_or_update_agents.py` | Agent definitions in the Foundry project |
+| 9 | Smoke checks (read-only) | manual | see 3.6 |
+| 10 | Assign roles, inject demo data (writing) | manual | see 3.7 |
 
-### 3.2 Login und Umgebung
+### 3.2 Login and environment
 
 ```powershell
 azd auth login
-az login                                       # die Hooks nutzen die Azure CLI
+az login                                       # the hooks use the Azure CLI
 az account set --subscription <subscription-id>
-azd env new <env-name>                         # z. B. <name>
-azd env set AZURE_LOCATION swedencentral       # optional; Standard
-azd env set ALERT_EMAIL <ops-mail@example.com> # optional; Empfänger der Alerts
+azd env new <env-name>                         # e.g. <name>
+azd env set AZURE_LOCATION swedencentral       # optional; default
+azd env set ALERT_EMAIL <ops-mail@example.com> # optional; recipient of the alerts
 ```
 
-Prüfungen vor dem ersten Provisionieren, nach Wirkung getrennt:
+Checks before the first provisioning, separated by effect:
 
-| Prüfung | Befehl | Wirkung |
+| Check | Command | Effect |
 |---|---|---|
-| Lokales Bicep-Build | `az bicep build --file infra/main.bicep --stdout > $null` | Rein lokal (Syntax, Typen, Linter); kein Azure-Zugriff. Ohne `--stdout` legt es `infra/main.json` an. |
-| Azure-What-if über azd | `azd provision --preview` | Ruft die ARM-What-if-Vorschau auf (Subscription-Scope, `targetScope = 'subscription'`); legt in Azure nichts an. Kann fehlende azd-Umgebungswerte (z. B. Subscription, Region) abfragen und lokal in `.azure/<env>/` speichern. |
-| Hook-Nebenwirkungen | – | Die Hooks in [azure.yaml](../azure.yaml) **schreiben**: `preprovision` erzeugt das Bootstrap-Zertifikat und legt die Entra-App-Registrierung an bzw. aktualisiert sie (`az ad app create/update`, `azd env set`); `postprovision` ändert Entra, Search, CU und SQL. |
+| Local Bicep build | `az bicep build --file infra/main.bicep --stdout > $null` | Purely local (syntax, types, linter); no Azure access. Without `--stdout` it creates `infra/main.json`. |
+| Azure what-if via azd | `azd provision --preview` | Calls the ARM what-if preview (subscription scope, `targetScope = 'subscription'`); creates nothing in Azure. May prompt for missing azd environment values (e.g. subscription, region) and store them locally in `.azure/<env>/`. |
+| Hook side effects | – | The hooks in [azure.yaml](../azure.yaml) **write**: `preprovision` generates the bootstrap certificate and creates or updates the Entra app registration (`az ad app create/update`, `azd env set`); `postprovision` changes Entra, Search, CU and SQL. |
 
-Zum Vertrag von `--preview`: Microsoft Learn ([azd-Hooks](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility))
-legt nicht ausdrücklich fest, ob Hooks bei `--preview` laufen. Im aktuellen azd-Quellcode
+On the contract of `--preview`: Microsoft Learn ([azd hooks](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility))
+does not explicitly specify whether hooks run with `--preview`. In the current azd source code
 ([provision_graph.go](https://github.com/Azure/azure-dev/blob/main/cli/azd/internal/cmd/provision_graph.go), `provisionPreview`)
-läuft die Vorschau **ohne Hooks**. Für ältere azd-Versionen ist das hier nicht geprüft. Deshalb:
+the preview runs **without hooks**. For older azd versions this has not been checked here. Therefore:
 
-- `azd version` prüfen. In einem fremden oder geschützten Tenant `--preview` nicht als zugesichert nebenwirkungsfrei
-  behandeln. Ob `preprovision` startet, ist an der Ausgabe erkennbar (Meldungen von `entra-app`/`appgw-cert`).
-- Vor dem ersten `azd up` fehlen die Werte, die erst die Hooks setzen (`ENTRA_CLIENT_ID`, `APP_GATEWAY_CERT_PFX` u. a.). Die
-  Vorschau zeigt dann leere Parameter und ist nur eingeschränkt aussagekräftig.
+- Check `azd version`. In an external or protected tenant, do not treat `--preview` as guaranteed
+  free of side effects. Whether `preprovision` starts can be seen in the output (messages from `entra-app`/`appgw-cert`).
+- Before the first `azd up`, the values that only the hooks set are missing (`ENTRA_CLIENT_ID`, `APP_GATEWAY_CERT_PFX` among others). The
+  preview then shows empty parameters and is only of limited significance.
 
-### 3.3 Wichtige Parameter vor `azd up`
+### 3.3 Important parameters before `azd up`
 
-| Parameter | Standard | Wann ändern |
+| Parameter | Default | When to change |
 |---|---|---|
-| `AGENT_PROVIDER` | `foundry` | `mock` für eine Demo ohne Modellkosten |
-| `ENTRA_SKIP` | leer | `true`, wenn keine App-Registrierung angelegt werden darf (Demo-Login) |
-| `ENABLE_CONTENT_UNDERSTANDING` | `true` | `false`, wenn CU in der Region fehlt oder nicht gewünscht ist (Scans gehen dann in die manuelle Prüfung bzw. den LLM-Vision-Fallback) |
-| `EUDAMED_MODE` | `SIMULATOR` | `PLAYGROUND`/`PRODUCTION` erst mit eigenem Domibus-Access-Point (siehe [Gateway-README](../eudamed-gateway/README.md)) |
-| `APP_GATEWAY_CERT_SECRET_ID` | leer | Eigenes TLS-Zertifikat aus Key Vault |
-| `ENABLE_FABRIC_CAPACITY` | `false` | Nur für Fabric (Abschnitt 4) |
-| `SIM_ADMIN_ENABLED` | `false` | `true` nur für Demos mit der Seite EUDAMED-Postfach (Simulator-Admin ohne Schlüssel); dann auch `simAdminAllowedIpRanges` setzen |
-| Bicep `enableDatabaseLedger` | `false` | `true` aktiviert Ledger für die **gesamte** Datenbank, **irreversibel**. Standard: gezielte Ledger-Tabellen. |
-| Bicep `wafMode` | `Prevention` | `Detection` nur zur Fehlersuche |
-| Bicep `simAdminAllowedIpRanges` | `[]` (offen) | IP-Bereiche für `/sim/admin*` einschränken (nur relevant mit `SIM_ADMIN_ENABLED=true`) |
+| `AGENT_PROVIDER` | `foundry` | `mock` for a demo without model costs |
+| `ENTRA_SKIP` | empty | `true` if no app registration may be created (demo login) |
+| `ENABLE_CONTENT_UNDERSTANDING` | `true` | `false` if CU is not available in the region or not wanted (scans then go to manual review or the LLM vision fallback) |
+| `EUDAMED_MODE` | `SIMULATOR` | `PLAYGROUND`/`PRODUCTION` only with your own Domibus access point (see [gateway README](../eudamed-gateway/README.md)) |
+| `APP_GATEWAY_CERT_SECRET_ID` | empty | Your own TLS certificate from Key Vault |
+| `ENABLE_FABRIC_CAPACITY` | `false` | Only for Fabric (section 4) |
+| `SIM_ADMIN_ENABLED` | `false` | `true` only for demos with the EUDAMED mailbox page (simulator admin without key); then also set `simAdminAllowedIpRanges` |
+| Bicep `enableDatabaseLedger` | `false` | `true` enables ledger for the **whole** database, **irreversibly**. Default: dedicated ledger tables. |
+| Bicep `wafMode` | `Prevention` | `Detection` only for troubleshooting |
+| Bicep `simAdminAllowedIpRanges` | `[]` (open) | Restrict the IP ranges for `/sim/admin*` (only relevant with `SIM_ADMIN_ENABLED=true`) |
 
-Gesetzt wird per `azd env set <NAME> <wert>`; die vollständige Liste steht in [infra/README.md](../infra/README.md#wichtige-parameter-mainparametersjson--azd-env-set).
-Überspringen einzelner Hook-Schritte: `SKIP_SQL_GRANT`, `SKIP_CU`, `SKIP_SEARCH` (jeweils `true`).
+Values are set with `azd env set <NAME> <value>`; the complete list is in [infra/README.md](../infra/README.md#important-parameters-mainparametersjson--azd-env-set).
+Skipping individual hook steps: `SKIP_SQL_GRANT`, `SKIP_CU`, `SKIP_SEARCH` (each `true`).
 
-### 3.4 Provisionieren und deployen
+### 3.4 Provisioning and deploying
 
 ```powershell
 azd up
 ```
 
-Was dabei entsteht (Kurzfassung, Details in der [Architektur-Übersicht](architecture/README.md)):
+What this creates (short version, details in the [architecture overview](architecture/README.md)):
 
-- **Netz:** VNet `10.40.0.0/16` mit `snet-appgw`, `snet-aca` (delegiert, internes Container Apps Environment), `pe`
-  (Private Endpoints für SQL, Key Vault und Blob mit Private-DNS-Zonen).
-- **Einstieg:** Application Gateway WAF_v2 mit öffentlicher IP; Pfadrouting auf Frontend, Backend und Gateway.
-- **Identitäten:** User-Assigned Managed Identity für Apps und Jobs; eigene UAMI als Entra-Admin des SQL-Servers.
-- **Daten:** Azure SQL (Serverless, nur Entra-Auth), Storage (ZRS, kein Shared Key) mit WORM-Policies auf `sqldbledgerdigests`
-  und `evidence` – **nicht gesperrt** (Sperren ist irreversibel und erst vor einem Produktivbetrieb vorgesehen).
-- **KI:** AI-Services-Ressource mit Foundry-Projekt, Modell-Deployments und optional Content Understanding; AI Search.
-- **Jobs:** `caj-pms-deadline-watch` (`*/15 * * * *`), FSN-Abruf (`30 5 * * *`), EUDAMED-Stammdaten (`0 4 * * 1`),
-  Literatur (`7 * * * *`), `caj-pms-sql-setup` (manuell), optional `caj-pms-hist-index-sync`.
+- **Network:** VNet `10.40.0.0/16` with `snet-appgw`, `snet-aca` (delegated, internal Container Apps environment), `pe`
+  (private endpoints for SQL, Key Vault and Blob with private DNS zones).
+- **Entry point:** Application Gateway WAF_v2 with public IP; path routing to frontend, backend and gateway.
+- **Identities:** user-assigned managed identity for apps and jobs; a separate UAMI as Entra admin of the SQL server.
+- **Data:** Azure SQL (serverless, Entra auth only), Storage (ZRS, no shared key) with WORM policies on `sqldbledgerdigests`
+  and `evidence` – **not locked** (locking is irreversible and only intended before production use).
+- **AI:** AI Services resource with Foundry project, model deployments and optionally Content Understanding; AI Search.
+- **Jobs:** `caj-pms-deadline-watch` (`*/15 * * * *`), FSN retrieval (`30 5 * * *`), EUDAMED master data (`0 4 * * 1`),
+  literature (`7 * * * *`), `caj-pms-sql-setup` (manual), optionally `caj-pms-hist-index-sync`.
 
-Einzelne Hooks wiederholen: `azd hooks run postprovision`.
+Re-running individual hooks: `azd hooks run postprovision`.
 
-**Nur nach dem ersten `azd up` einer neuen Umgebung:** die drei Flags setzen und erneut provisionieren.
+**Only after the first `azd up` of a new environment:** set the three flags and provision again.
 
 ```powershell
 azd env set SERVICE_BACKEND_RESOURCE_EXISTS true
@@ -223,57 +223,57 @@ azd env set SERVICE_FRONTEND_RESOURCE_EXISTS true
 azd provision
 ```
 
-Beim ersten Lauf stehen die Flags auf `false`, weil die Container Apps noch nicht existieren. `infra/main.bicep` legt sie dann
-mit dem Platzhalter-Image, Zielport 80 und ohne Probes an; `deploy` tauscht nur das Image. Bei zwei Neuinstallationen
-(Bericht vom 25.11.2026) startete das Backend (Port 8000) ohne den zweiten Lauf nicht (`ActivationFailed`), und das
-Application Gateway zeigte die Platzhalterseite. Das zweite `azd provision` setzt Zielports und Probes und behält die
-deployten Images.
+On the first run the flags are `false` because the Container Apps don't exist yet. `infra/main.bicep` then creates them
+with the placeholder image, target port 80 and without probes; `deploy` only replaces the image. In two new installations
+(report of 2026-11-25) the backend (port 8000) did not start without the second run (`ActivationFailed`), and the
+Application Gateway showed the placeholder page. The second `azd provision` sets target ports and probes and keeps the
+deployed images.
 
-### 3.5 SQL-Rechte, Search/Knowledge, Foundry-Agenten
+### 3.5 SQL rights, Search/Knowledge, Foundry agents
 
-- **SQL:** Standard ist privates SQL. Der Backend-`postdeploy`-Hook startet `caj-pms-sql-setup` im VNet, legt die Managed
-  Identity als Contained User an (`backend/db/grants.sql`) und startet das Backend neu. Das Schema `pms` und die Ledger-Tabellen
-  legt das Backend beim Start an. Prüfen: Job-Ausführung in den Container-Apps-Jobs erfolgreich, `/api/health` meldet die Datenbank.
-- **AI Search / Foundry IQ:** `postprovision` legt `historical-signals`, die Knowledge Sources und die Knowledge Bases
-  `kb-pms-regulatory` / `kb-pms-product` an (Definitionen in `infra/search/`). Die Agenten nutzen Foundry-IQ-Tools erst mit
+- **SQL:** The default is private SQL. The backend `postdeploy` hook starts `caj-pms-sql-setup` in the VNet, creates the managed
+  identity as a contained user (`backend/db/grants.sql`) and restarts the backend. The schema `pms` and the ledger tables
+  are created by the backend at start-up. Check: job execution in the Container Apps jobs successful, `/api/health` reports the database.
+- **AI Search / Foundry IQ:** `postprovision` creates `historical-signals`, the knowledge sources and the knowledge bases
+  `kb-pms-regulatory` / `kb-pms-product` (definitions in `infra/search/`). The agents only use Foundry IQ tools with
   `FOUNDRY_IQ_TOOLS_ENABLED=true`.
-- **Foundry-Agenten** (manuell, nach dem Deployment):
+- **Foundry agents** (manual, after the deployment):
 
   ```powershell
-  azd env get-values                       # AZURE_AI_PROJECT_ENDPOINT übernehmen
+  azd env get-values                       # copy AZURE_AI_PROJECT_ENDPOINT
   $env:AZURE_AI_PROJECT_ENDPOINT = "<project-endpoint>"
   python foundry/scripts/create_or_update_agents.py --dry-run
   python foundry/scripts/create_or_update_agents.py        # optional: --agent medical_assessment
   ```
 
-  Das Konto braucht im Foundry-Projekt eine Rolle mit Schreibrechten auf Agenten (z. B. *Azure AI User* bzw. *Foundry Project
-  Contributor*, je nach Tenant-Konfiguration).
+  The account needs a role in the Foundry project with write rights on agents (e.g. *Azure AI User* or *Foundry Project
+  Contributor*, depending on the tenant configuration).
 
-### 3.6 Smoke-Checks (nur lesend)
+### 3.6 Smoke checks (read-only)
 
 ```powershell
 $app = azd env get-value APP_URL
-curl.exe -k "$app/api/health"                 # -k nur beim selbstsignierten Bootstrap-Zertifikat
+curl.exe -k "$app/api/health"                 # -k only with the self-signed bootstrap certificate
 ```
 
-Das Gateway hat seinen Health-Endpunkt `/health` nur intern; seinen Zustand zeigt der Backend-Health des Application Gateways
-(Portal → Application Gateway → *Backend health*, Probe `/health`).
+The gateway has its health endpoint `/health` only internally; its state is shown in the backend health of the Application Gateway
+(Portal → Application Gateway → *Backend health*, probe `/health`).
 
-1. `APP_URL` im Browser öffnen (Zertifikatswarnung beim Bootstrap-Zertifikat erwartet), mit Entra anmelden. Ohne zugewiesene
-   App-Rolle ist nur die Anmeldung prüfbar (Rollen siehe 3.7).
-2. Container Apps Jobs: letzte Ausführung von `caj-pms-deadline-watch` und `caj-pms-sql-setup` erfolgreich.
-3. App Insights / Workbook „PMS Operations“: Spans `invoke_agent <name>` erscheinen erst nach dem ersten Fall (siehe 3.7).
+1. Open `APP_URL` in the browser (certificate warning expected with the bootstrap certificate) and sign in with Entra. Without an assigned
+   app role only the sign-in can be checked (for roles see 3.7).
+2. Container Apps jobs: the last execution of `caj-pms-deadline-watch` and `caj-pms-sql-setup` succeeded.
+3. App Insights / workbook "PMS Operations": spans `invoke_agent <name>` only appear after the first case (see 3.7).
 
-### 3.7 Administrative Schritte und Demo-Daten (schreibend)
+### 3.7 Administrative steps and demo data (writing)
 
-Diese Schritte **ändern** Entra bzw. die Falldaten und sind bewusst von den Smoke-Checks getrennt.
+These steps **change** Entra or the case data and are deliberately separated from the smoke checks.
 
-1. **Rollen zuweisen (Entra, schreibend):** Enterprise Application `pms-pilot-<env>` → *Users and groups* → `MedicalReviewer`,
-   `RAReviewer`, `PRRC`, `Auditor` an **verschiedene** Personen (Vier-Augen-Prinzip). Das Backend kennt zusätzlich die Rolle
-   `QA` (Lernkreislauf); `infra/scripts/entra-app.*` legt sie wie die übrigen Rollen aus `entra-app-roles.json` an. Bei
-   Bedarf hier ebenfalls zuweisen.
-2. **Demo-Signale einspielen (Falldaten, schreibend):** fiktive Daten. Bei `AGENT_PROVIDER=foundry` löst das Modellaufrufe und
-   damit Kosten aus. Die erzeugten Fälle und Audit-Ereignisse bleiben in den Ledger-Tabellen.
+1. **Assign roles (Entra, writing):** Enterprise application `pms-pilot-<env>` → *Users and groups* → `MedicalReviewer`,
+   `RAReviewer`, `PRRC`, `Auditor` to **different** people (four-eyes principle). The backend also knows the role
+   `QA` (learning loop); `infra/scripts/entra-app.*` creates it like the other roles from `entra-app-roles.json`. If
+   needed, assign it here as well.
+2. **Inject demo signals (case data, writing):** fictional data. With `AGENT_PROVIDER=foundry` this triggers model calls and
+   thus costs. The cases and audit events created remain in the ledger tables.
 
    ```powershell
    python samples/inject.py --scenario all --base-url "$app/api" --token <entra-access-token> --insecure --timeout 180
@@ -283,256 +283,278 @@ Diese Schritte **ändern** Entra bzw. die Falldaten und sind bewusst von den Smo
 
 ## 4. Optional: Microsoft Fabric
 
-Fabric ist **optional und standardmäßig aus**. Azure SQL bleibt führend; Fabric erhält eine read-only Kopie per Mirroring.
-Es gibt **keine Notebooks** und keinen Export-/Batch-Weg. Hintergrund: [KI-Agenten → Fabric](KI_Agenten_Aufgaben_Methoden_Datenbasis.md#35-microsoft-fabric-ontologie-semantisches-modell-data-agent-optional),
+Fabric is **optional and off by default**. Azure SQL remains the leading system; Fabric receives a read-only copy via mirroring.
+There are **no notebooks** and no export/batch path. Background: [AI agents → Fabric](ai-agents-tasks-methods-data-basis.md#35-microsoft-fabric-ontology-semantic-model-data-agent-optional),
 [fabric/README.md](../fabric/README.md), [fabric/mirroring/README.md](../fabric/mirroring/README.md).
 
-> **Diese Anleitung beschreibt eine Aktivierung, keinen nachgewiesenen End-to-End-Betrieb.** Fabric ist in diesem Pilot
-> nicht live aktiviert. Ob Mirroring, Modell, Ontologie und Data Agent zusammen funktionieren, ist erst mit den Nachweisen in
-> 4.1 belegt.
+> **This guide describes an activation, not a proven end-to-end operation.** In this pilot, Fabric
+> is not activated live. Whether mirroring, model, ontology and data agent work together is only proven by the evidence in
+> 4.1.
 
-### 4.1 Vor der Aktivierung: Code-Stand und Nachweise (Go/No-Go)
+### 4.1 Before activation: code state and evidence (go/no-go)
 
-Dieser Dokumentationsstand basiert auf dem Integrationsstand vom 23.11.2026. Die Fabric-Korrekturen B1–B6 sind seit dem Stand vom 22.11.2026
-**committet und in diesem Checkout enthalten**: die geprüften Vorbedingungen (Gates, Exit-Code 3) in
-`fabric/scripts/setup_fabric.py`, die Freshness je Tabelle, der optionale Mirror-Heartbeat (`backend/app/jobs/mirror_heartbeat.py`)
-und die Data-Agent-Quellen für die `pms_ontology`-Views. Sie sind durch lokale Tests belegt, aber **nicht live nachgewiesen**.
+This state of the documentation is based on the integration state of 2026-11-23. Since the state of 2026-11-22, the Fabric corrections B1–B6 have been
+**committed and included in this checkout**: the checked preconditions (gates, exit code 3) in
+`fabric/scripts/setup_fabric.py`, the freshness per table, the optional mirror heartbeat (`backend/app/jobs/mirror_heartbeat.py`)
+and the data agent sources for the `pms_ontology` views. They are backed by local tests, but **not proven live**.
 
-Fabric erst aktivieren, wenn alle Punkte erfüllt und dokumentiert sind:
+Only activate Fabric when all points are met and documented:
 
-| # | Voraussetzung | Prüfbarer Nachweis |
+| # | Prerequisite | Verifiable evidence |
 |---|---|---|
-| 1 | Integrierter, committeter Code-Stand mit B1–B6 (Stand 22.11.2026 oder neuer) | Commit-Hash; `setup_fabric.py --help` nennt `--sql-mi-item-permission-confirmed` und `--verify-ontology-context` |
-| 2 | Tenant-Einstellungen und F-Kapazität (4.2); Betriebszeit Werktage (6.1) | Screenshot/Export Admin-Portal; Kapazität aktiv |
-| 3 | VNet Data Gateway und Verbindung „Azure SQL Database“ (manuell) | `connectionId` in `fabric/config.json`; Verbindungstest im Portal grün |
-| 4 | **Replikationsrechte:** System-assigned Identity des SQL-Servers (`AZURE_SQL_SERVER_PRINCIPAL_ID` → `mirroring.sqlServerPrincipalId`) mit Read und Write auf der gespiegelten Datenbank; Datenbankbenutzer des Verbindungsprinzipals laut [fabric/mirroring/README.md](../fabric/mirroring/README.md) | Gate `sql-mi-permission` bestanden; protokollierte Grants |
-| 5 | Mirroring läuft, jede Tabelle in `sourceTables` ist `Replicating` | Gates `start-mirroring` und `table-status` bestanden |
-| 6 | **Ontologie manuell im Portal als Quelle des Data Agents** ergänzt und veröffentlicht | Gate `ontology-context` bestanden (`--verify-ontology-context FILE`); Exit 0 |
-| 7 | Konsistenz und Aktualität | `python -m app.jobs.fabric_consistency` mit Exit 0; Freshness-Status `current` |
-| 8 | Dimensionierung F2 + Gateway | Kapazitätsmetriken unter Last; bis dahin **nicht** belegt |
+| 1 | Integrated, committed code state with B1–B6 (state of 2026-11-22 or newer) | Commit hash; `setup_fabric.py --help` lists `--sql-mi-item-permission-confirmed` and `--verify-ontology-context` |
+| 2 | Tenant settings and F capacity (4.2); operating hours on working days (6.1) | Screenshot/export from the admin portal; capacity active |
+| 3 | VNet data gateway and connection "Azure SQL Database" (manual) | `connectionId` in `fabric/config.json`; connection test in the portal green |
+| 4 | **Replication rights:** system-assigned identity of the SQL server (`AZURE_SQL_SERVER_PRINCIPAL_ID` → `mirroring.sqlServerPrincipalId`) with Read and Write on the mirrored database; database user of the connection principal as described in [fabric/mirroring/README.md](../fabric/mirroring/README.md) | Gate `sql-mi-permission` passed; logged grants |
+| 5 | Mirroring runs, every table in `sourceTables` is `Replicating` | Gates `start-mirroring` and `table-status` passed |
+| 6 | **Ontology added manually in the portal as a source of the data agent** and published | Gate `ontology-context` passed (`--verify-ontology-context FILE`); exit 0 |
+| 7 | Consistency and freshness | `python -m app.jobs.fabric_consistency` with exit 0; freshness status `current` |
+| 8 | Sizing of F2 + gateway | Capacity metrics under load; until then **not** proven |
 
-Erst danach die Flags setzen (4.3, Schritt 5). Fehlt ein Nachweis, bleibt Fabric **aus**.
+Only then set the flags (4.3, step 5). If any evidence is missing, Fabric stays **off**.
 
-### 4.2 Voraussetzungen
+### 4.2 Prerequisites
 
-- Fabric-**Tenant-Einstellungen** (Admin-Portal): *Users can create Fabric items*, *Mirrored Azure SQL Database*,
+- Fabric **tenant settings** (admin portal): *Users can create Fabric items*, *Mirrored Azure SQL Database*,
   *Ontology item (preview)*, *Data agent*, *Copilot and Azure OpenAI Service*, *Service principals can use Fabric APIs*.
-- Eine bezahlte F-Kapazität (F2+) in derselben Region wie Azure SQL. **Preview-Abhängigkeiten:** Ontologie (Fabric IQ) und
-  Teile des Data Agents sind Preview.
-- `az login` mit einem Konto, das Workspace-Admin ist; Python ≥ 3.10.
+- A paid F capacity (F2+) in the same region as Azure SQL. **Preview dependencies:** Ontology (Fabric IQ) and
+  parts of the data agent are in preview.
+- `az login` with an account that is workspace admin; Python ≥ 3.10.
 
-### 4.3 Schritte
+### 4.3 Steps
 
-Nur mit dem integrierten Code-Stand aus 4.1 (Punkt 1). Die Reihenfolge stellt Rechte und Ontologie-Bindung **vor** die Flags.
+Only with the integrated code state from 4.1 (point 1). The sequence puts rights and ontology binding **before** the flags.
 
 ```powershell
-# 1. Konfiguration
-Copy-Item fabric/config.sample.json fabric/config.json     # Werte aus `azd env get-values` übernehmen
-#    azd-Output AZURE_SQL_SERVER_PRINCIPAL_ID (Identität des SQL-Servers) -> mirroring.sqlServerPrincipalId
+# 1. Configuration
+Copy-Item fabric/config.sample.json fabric/config.json     # copy the values from `azd env get-values`
+#    azd output AZURE_SQL_SERVER_PRINCIPAL_ID (identity of the SQL server) -> mirroring.sqlServerPrincipalId
 
-# 2. Kapazität F2 und Gateway-Subnetz; der Zeitplan der Wochenendpause kommt mit (ENABLE_FABRIC_SCHEDULE, Standard true: 6.1)
+# 2. Capacity F2 and gateway subnet; the schedule for the weekend pause comes along (ENABLE_FABRIC_SCHEDULE, default true: 6.1)
 azd env set ENABLE_FABRIC_CAPACITY true
 azd env set FABRIC_GATEWAY_SUBNET_PREFIX 10.40.6.0/27
 azd provision
 
-# 3. MANUELL im Fabric-Portal: VNet Data Gateway auf dem Gateway-Subnetz anlegen, dann eine Verbindung
-#    "Azure SQL Database" über dieses Gateway; connectionId in fabric/config.json eintragen.
-#    MANUELL: Datenbankbenutzer des Verbindungsprinzipals laut fabric/mirroring/README.md anlegen und dokumentieren.
+# 3. MANUAL in the Fabric portal: create a VNet data gateway on the gateway subnet, then a connection
+#    "Azure SQL Database" via this gateway; enter the connectionId in fabric/config.json.
+#    MANUAL: create and document the database user of the connection principal as described in fabric/mirroring/README.md.
 
-# 4. Setup: Workspace, Mirroring, SQL-Views, Semantic Model, Ontologie, Data Agent.
-#    Exit 0 = vollständig, 1 = Fehler, 3 = Gate offen (Ausgabe "gate" nennt die manuelle Aktion); beheben, erneut ausführen.
+# 4. Setup: workspace, mirroring, SQL views, semantic model, ontology, Data Agent.
+#    Exit 0 = complete, 1 = error, 3 = gate open (output "gate" names the manual action); fix it, run again.
 python -m venv .venv-fabric; .venv-fabric/Scripts/pip install -r fabric/scripts/requirements.txt
 .venv-fabric/Scripts/python fabric/scripts/setup_fabric.py --config fabric/config.json   # --wait-seconds 900 --poll-interval 15
-#    Gates in dieser Reihenfolge:
-#    a) sql-mi-permission: Portal -> gespiegelte DB -> Manage permissions -> SQL-Server-Identität mit Read und Write,
-#       dann erneut mit --sql-mi-item-permission-confirmed. Alternativ --grant-sql-mi-workspace-role
-#       (Workspace-Rolle Contributor; weitergehende Rechte, bewusst entscheiden). Erst danach startet das Mirroring.
-#    b) workspace, start-mirroring, table-status, sql-endpoint: nicht fertig innerhalb --wait-seconds.
-#       Steht das Mirroring auf "Paused" (z. B. nach Kapazitätspause), bricht das Skript ab: im Portal fortsetzen.
-#    c) ontology-context: Data Agent -> Sources -> Add an ontology -> PmsOntology; Quelle Mirrored DB behalten,
-#       alle PmsAnalytics-Tabellen auswählen, Publish; an PmsOntology "Download ontology context", dann erneut mit
-#       --verify-ontology-context <Datei>.
+#    Gates in this order:
+#    a) sql-mi-permission: Portal -> mirrored DB -> Manage permissions -> SQL server identity with Read and Write,
+#       then again with --sql-mi-item-permission-confirmed. Alternatively --grant-sql-mi-workspace-role
+#       (workspace role Contributor; broader rights, decide deliberately). Only then does mirroring start.
+#    b) workspace, start-mirroring, table-status, sql-endpoint: not finished within --wait-seconds.
+#       If mirroring is "Paused" (e.g. after a capacity pause), the script aborts: resume it in the portal.
+#    c) ontology-context: Data Agent -> Sources -> Add an ontology -> PmsOntology; keep the source Mirrored DB,
+#       select all PmsAnalytics tables, Publish; on PmsOntology "Download ontology context", then again with
+#       --verify-ontology-context <file>.
 
-# 5. Erst jetzt: IDs übernehmen und Flags setzen (Werte aus "activation" der Skriptausgabe)
+# 5. Only now: copy the IDs and set the flags (values from "activation" in the script output)
 azd env set FABRIC_WORKSPACE_ID <workspace-id>
 azd env set FABRIC_MIRRORED_DATABASE_ID <mirrored-db-id>
 azd env set FABRIC_SQL_ENDPOINT <sql-endpoint>
 azd env set FABRIC_SQL_DATABASE mdb_pms_sql
 azd env set FABRIC_DATA_AGENT_ID <data-agent-id>
-azd env set FABRIC_DATA_AGENT_ENDPOINT <url-des-veroeffentlichten-agents>
-#    optional: FABRIC_DATA_AGENT_CLIENT_ID (App-Registrierung für Hintergrundläufe, nur Kennzahlen)
-#    FABRIC_HEARTBEAT_SECONDS bleibt 0, bis Aktualitäts-SLO und Gateway-Last geklärt sind (siehe 4.4)
+azd env set FABRIC_DATA_AGENT_ENDPOINT <published-agent-url>
+#    optional: FABRIC_DATA_AGENT_CLIENT_ID (app registration for background runs, metrics only)
+#    FABRIC_HEARTBEAT_SECONDS stays 0 until the freshness SLO and gateway load are settled (see 4.4)
 azd env set FABRIC_ANALYTICS_ENABLED true
 azd env set FABRIC_DATA_AGENT_ENABLED true
 azd provision; azd deploy backend
 python foundry/scripts/create_or_update_agents.py
 
-# 6. Konsistenz prüfen (Exit 0 = identisch, 1 = Abweichung, 2 = nicht aussagekräftig wegen Mirror-Verzug)
+# 6. Check consistency (exit 0 = identical, 1 = deviation, 2 = not conclusive because of mirror lag)
 az containerapp exec -n <backend-app> -g <resource-group> --command "python -m app.jobs.fabric_consistency"
 ```
 
-Schlägt Schritt 6 fehl oder bleibt die Freshness nicht `current`, rechnet das Backend weiter auf Azure SQL
-(`sql_fallback`). Zum Abschalten die beiden Flags wieder auf `false` setzen und das Backend neu deployen.
+If step 6 fails or the freshness does not stay `current`, the backend keeps computing on Azure SQL
+(`sql_fallback`). To switch off, set the two flags back to `false` and redeploy the backend.
 
-### 4.4 Grenzen und Nachweise
+### 4.4 Limits and evidence
 
-- **Manuelle Portalschritte:** VNet Data Gateway und Verbindung (4.3, Schritt 3), Item-Rechte der SQL-Server-Identität
-  (Gate `sql-mi-permission`) und die Ontologie als **Quelle des Data Agents** (Gate `ontology-context`). Semantic Model und
-  `pms_ontology`-Views bindet das Setup an.
-- **Aktualität:** Laufende Kapazität garantiert keine frischen Daten. Das Backend vergleicht je Tabelle Watermarks von Quelle und
-  Mirror und rechnet bei Verzug oder Fehler auf Azure SQL (`calc_source = sql_fallback`). Nach jeder Kapazitätspause muss die
-  Replikation wieder anlaufen, automatisch über den Resume-Lauf oder im Portal (6.1).
-- **Heartbeat:** `FABRIC_HEARTBEAT_SECONDS` (Infra-Parameter `fabricHeartbeatSeconds`, Standard `0` = aus) und
-  `FABRIC_REPORT_STALE_SECONDS` (`fabricReportStaleSeconds`, Standard 300). Ohne Heartbeat zeigt die Freshness-Anzeige
-  `unverified`. Jeder Schlag ist eine replizierte Änderung über das Gateway; Takt und Toleranz sind noch nicht beschlossen.
-- **Direct Lake vs. DirectQuery:** Gespiegelte Tabellen per Direct Lake; über SQL-Views fällt das Modell auf DirectQuery zurück.
-  Die Ontologie ist virtuell, kein materialisierter Graph.
-- **Kapazität/Kosten:** F2 ist Standard und bleibt es. Ob F2 zusammen mit dem VNet Data Gateway ausreicht, ist **nicht live
-  belegt**. F2-Listenpreise sind reine Kapazitätskosten und kein Gesamtbudget (Werktagsbetrieb: 6.1).
-- **Datenschutz:** Der Fabric Data Agent speichert Konversationsverläufe (bis zu 28 Tage, sofern nicht gelöscht); in das
-  Datenregister aufnehmen.
+- **Manual portal steps:** VNet data gateway and connection (4.3, step 3), item rights of the SQL server identity
+  (gate `sql-mi-permission`) and the ontology as a **source of the data agent** (gate `ontology-context`). The setup connects the semantic model and
+  the `pms_ontology` views.
+- **Freshness:** A running capacity does not guarantee fresh data. Per table, the backend compares watermarks of source and
+  mirror and, on lag or error, computes on Azure SQL (`calc_source = sql_fallback`). After every capacity pause the
+  replication must start again, automatically via the resume run or in the portal (6.1).
+- **Heartbeat:** `FABRIC_HEARTBEAT_SECONDS` (infra parameter `fabricHeartbeatSeconds`, default `0` = off) and
+  `FABRIC_REPORT_STALE_SECONDS` (`fabricReportStaleSeconds`, default 300). Without a heartbeat the freshness indicator shows
+  `unverified`. Every beat is a replicated change via the gateway; interval and tolerance have not been decided yet.
+- **Direct Lake vs. DirectQuery:** Mirrored tables via Direct Lake; over SQL views the model falls back to DirectQuery.
+  The ontology is virtual, not a materialised graph.
+- **Capacity/costs:** F2 is the default and stays so. Whether F2 together with the VNet data gateway is sufficient is **not proven
+  live**. F2 list prices are pure capacity costs and not a total budget (working-day operation: 6.1).
+- **Data protection:** The Fabric data agent stores conversation histories (up to 28 days unless deleted); add this to the
+  data register.
 
 ---
 
-## 5. Konfiguration und Schalter
+## 5. Configuration and switches
 
-Container-Umgebungsvariablen setzt Bicep aus der azd-Umgebung. Wichtigste Schalter:
+Bicep sets the container environment variables from the azd environment. Most important switches:
 
-| Variable | Standard (Azure) | Wirkung |
+| Variable | Default (Azure) | Effect |
 |---|---|---|
-| `AGENT_PROVIDER` | `foundry` (lokal `mock`) | Foundry-Agenten oder deterministischer Mock |
-| `AGENT_MODEL_<NAME>` / `AGENT_REASONING_<NAME>` | siehe [Architektur → KI-Agenten](architecture/README.md#ki-agenten--hosting-modell-tools-identität) | Modell-Deployment und Reasoning Effort je Agent; das Deployment muss existieren |
-| `MEDICAL_VERIFIER_ENABLED` | `true` | Unabhängige medizinische Zweitmeinung |
-| `EXTRACTION_MODE` | `auto` | `llm`, `cu` oder `auto` (CU nur für Scans/Bilder) |
-| `ENABLE_CONTENT_UNDERSTANDING` / `CU_ENABLED` | `true` | Content Understanding einrichten/nutzen |
-| `FOUNDRY_IQ_TOOLS_ENABLED`, `FOUNDRY_IQ_RETRIEVAL` | `false`, `auto` | Foundry-IQ-Retrieval als auditiertes Agent-Tool |
-| `HISTORICAL_INDEX_LIVE_ENABLED` | `false` | Live-Pflege von `historical-signals` plus Sync-Job |
-| `FIND_SIMILAR_BACKEND` | `sql` | Kandidaten für Ähnlichkeitssuche aus SQL oder Live-Index |
-| `FABRIC_ANALYTICS_ENABLED`, `FABRIC_DATA_AGENT_ENABLED` | `false` | Fabric-Kennzahlen bzw. Data-Agent-Tool (nur Correlation/Risk) |
-| `FABRIC_HEARTBEAT_SECONDS`, `FABRIC_REPORT_STALE_SECONDS` | `0` (aus), `300` | Mirror-Heartbeat-Takt und Toleranz; Infra-Parameter `fabricHeartbeatSeconds`, `fabricReportStaleSeconds` |
-| `EUDAMED_MODE` | `SIMULATOR` | `PLAYGROUND`/`PRODUCTION` nur mit Domibus-Access-Point |
-| `SIM_ADMIN_ENABLED` | `false` | Simulator-Admin `/sim/admin` des Gateways (Seite EUDAMED-Postfach, ohne Schlüssel); `true` nur für Demos |
-| `AGENT_OUTPUT_LANGUAGE`, `REPORT_LANGUAGE` | `en` | Sprache der Agentenausgaben bzw. Berichte (`en`/`de`) |
-| `AUTH_MODE` | `entra` (leer `ENTRA_CLIENT_ID` → `demo`) | Authentifizierung |
+| `AGENT_PROVIDER` | `foundry` (locally `mock`) | Foundry agents or deterministic mock |
+| `AGENT_MODEL_<NAME>` / `AGENT_REASONING_<NAME>` | see [Architecture → AI agents](architecture/README.md#ai-agents--hosting-model-tools-identity) | Model deployment and reasoning effort per agent; the deployment must exist |
+| `MEDICAL_VERIFIER_ENABLED` | `true` | Independent medical second opinion |
+| `EXTRACTION_MODE` | `auto` | `llm`, `cu` or `auto` (CU only for scans/images) |
+| `ENABLE_CONTENT_UNDERSTANDING` / `CU_ENABLED` | `true` | Set up/use Content Understanding |
+| `FOUNDRY_IQ_TOOLS_ENABLED`, `FOUNDRY_IQ_RETRIEVAL` | `false`, `auto` | Foundry IQ retrieval as an audited agent tool |
+| `HISTORICAL_INDEX_LIVE_ENABLED` | `false` | Live maintenance of `historical-signals` plus sync job |
+| `FIND_SIMILAR_BACKEND` | `sql` | Candidates for the similarity search from SQL or the live index |
+| `FABRIC_ANALYTICS_ENABLED`, `FABRIC_DATA_AGENT_ENABLED` | `false` | Fabric metrics or data agent tool respectively (only Correlation/Risk) |
+| `FABRIC_HEARTBEAT_SECONDS`, `FABRIC_REPORT_STALE_SECONDS` | `0` (off), `300` | Mirror heartbeat interval and tolerance; infra parameters `fabricHeartbeatSeconds`, `fabricReportStaleSeconds` |
+| `EUDAMED_MODE` | `SIMULATOR` | `PLAYGROUND`/`PRODUCTION` only with a Domibus access point |
+| `SIM_ADMIN_ENABLED` | `false` | Simulator admin `/sim/admin` of the gateway (EUDAMED mailbox page, without key); `true` only for demos |
+| `AGENT_OUTPUT_LANGUAGE`, `REPORT_LANGUAGE` | `en` | Language of the agent outputs or reports respectively (`en`/`de`) |
+| `AUTH_MODE` | `entra` (empty `ENTRA_CLIENT_ID` → `demo`) | Authentication |
 
-Weitere Variablen (Endpunkte, Container-Namen, Cron-Ausdrücke): [infra/README.md → Umgebungsvariablen](../infra/README.md#umgebungsvariablen-je-container-vertrag-mit-workstreams-ac).
+Further variables (endpoints, container names, cron expressions): [infra/README.md → Environment variables](../infra/README.md#environment-variables-per-container-contract-with-workstreams-ac).
 
 ---
 
-## 6. Betrieb und Updates
+## 6. Operations and updates
 
-| Aufgabe | Vorgehen |
+| Task | Procedure |
 |---|---|
-| Code-Update | `azd deploy` (alle) bzw. `azd deploy backend`; der postdeploy-Hook aktualisiert die Job-Images |
-| Infrastruktur-Änderung | `azd provision --preview` prüfen (Wirkung und Hooks siehe 3.2), dann `azd provision` |
-| Prompt-/Agenten-Änderung | Prompt in `foundry/agents/` bzw. `backend/app/agents/prompts/` ändern, Evals laufen lassen, dann `create_or_update_agents.py`. Jede Änderung an Modell, Prompt oder Tool ist eine **Änderung im Sinne der Validierung**. |
-| Modellwechsel | Deployment in `infra/modules/ai-foundry.bicep` ergänzen, `AGENT_MODEL_<NAME>` setzen, Evals, `azd provision` |
-| Regelwerk | Rule Packs in `backend/app/rules/packs/` versioniert ändern, Tests, deployen |
-| Ledger prüfen | Rolle `Auditor`: `GET /api/audit/verify` (auf Azure SQL `sp_verify_database_ledger` mit den Digests im Storage) |
-| Monitoring | Workbook „PMS Operations“, Alerts (Frist ≥ 90 %, Gateway- und Agentenfehler) |
+| Code update | `azd deploy` (all) or `azd deploy backend`; the postdeploy hook updates the job images |
+| Infrastructure change | Check `azd provision --preview` (for effect and hooks see 3.2), then `azd provision` |
+| Prompt/agent change | Change the prompt in `foundry/agents/` or `backend/app/agents/prompts/`, run the evals, then `create_or_update_agents.py`. Every change to model, prompt or tool is a **change in terms of validation**. |
+| Model change | Add the deployment in `infra/modules/ai-foundry.bicep`, set `AGENT_MODEL_<NAME>`, evals, `azd provision` |
+| Rule set | Change the rule packs in `backend/app/rules/packs/` with versioning, tests, deploy |
+| Verify the ledger | Role `Auditor`: `GET /api/audit/verify` (on Azure SQL `sp_verify_database_ledger` with the digests in Storage) |
+| Monitoring | Workbook "PMS Operations", alerts (deadline ≥ 90 %, gateway and agent errors) |
 
-**Nicht als Upgradeweg verwenden:** `docker compose down -v`, `azd down`, das Löschen von `backend/data/` oder manuelles
-Leeren von Tabellen. Das sind Reset-Befehle mit Datenverlust.
+**Do not use as an upgrade path:** `docker compose down -v`, `azd down`, deleting `backend/data/` or manually
+emptying tables. These are reset commands with data loss.
 
-### 6.1 Fabric-Werktagsbetrieb (Pause am Wochenende)
+### 6.1 Fabric working-day operation (pause at the weekend)
 
-**Entscheidung (23.11.2026):** Die Kapazität bleibt F2. Als Kostenmaßnahme des Piloten wird die Fabric-Kapazität am Wochenende
-pausiert, Standardfenster **Fr 20:00 bis Mo 06:00 (Europe/Berlin)**, rund 58 Stunden. Ein Produktivsystem braucht diese Pause nicht.
+**Decision (2026-11-23):** The capacity stays F2. As a cost measure of the pilot, the Fabric capacity is paused at the weekend,
+default window **Fri 20:00 to Mon 06:00 (Europe/Berlin)**, around 58 hours. A production system does not need this pause.
 
-**Was pausiert und was nicht:**
+**What pauses and what does not:**
 
-| Läuft weiter (Azure SQL, Container Apps) | Pausiert (nur Fabric) |
+| Keeps running (Azure SQL, Container Apps) | Paused (Fabric only) |
 |---|---|
-| Fallannahme, Bewertung, Reviews, Berichte, Gateway | Mirroring, SQL Analytics Endpoint, Semantic Model, Ontologie, Data Agent |
-| Deadline Watch und alle Meldefristen. MDR-Fristen zählen **Kalendertage**, also auch am Wochenende. | Tool `query_pms_analytics`; Fabric-Kennzahlen (das Backend rechnet auf Azure SQL, `sql_fallback`) |
+| Case intake, assessment, reviews, reports, gateway | Mirroring, SQL analytics endpoint, semantic model, ontology, data agent |
+| Deadline Watch and all reporting deadlines. MDR deadlines count **calendar days**, so they also run at the weekend. | Tool `query_pms_analytics`; Fabric metrics (the backend computes on Azure SQL, `sql_fallback`) |
 
-Fristen und Fallbearbeitung hängen **nie** von Fabric ab.
+Deadlines and case processing **never** depend on Fabric.
 
-**Umsetzung:** `infra/modules/fabric-schedule.bicep` (Schalter `ENABLE_FABRIC_SCHEDULE`, Standard `true`) legt zwei Logic Apps
-an. Sie pausieren die Kapazität **Fr 20:00** und setzen sie **Mo–Fr 06:00** (Europe/Berlin) fort, nur wenn sie pausiert ist.
-`FABRIC_PAUSE_MODE=nightly` pausiert zusätzlich Mo–Fr 20:00 (Standard `weekend`). Ablauf und Rechte:
-[infra/README.md](../infra/README.md#fabric-nach-dem-infrastruktur-deployment). Ohne Zeitplan (`ENABLE_FABRIC_SCHEDULE=false`)
-oder wenn ein Lauf fehlschlägt, manuell ([Microsoft Learn: Pause und Fortsetzen](https://learn.microsoft.com/fabric/enterprise/pause-resume)):
+**Implementation:** `infra/modules/fabric-schedule.bicep` (switch `ENABLE_FABRIC_SCHEDULE`, default `true`) creates two Logic Apps.
+They pause the capacity at **Fri 20:00** and resume it at **Mon–Fri 06:00** (Europe/Berlin), only if it is paused.
+`FABRIC_PAUSE_MODE=nightly` additionally pauses Mon–Fri 20:00 (default `weekend`). Procedure and rights:
+[infra/README.md](../infra/README.md#fabric-after-the-infrastructure-deployment). Without a schedule (`ENABLE_FABRIC_SCHEDULE=false`)
+or if a run fails, manually ([Microsoft Learn: Pause and resume](https://learn.microsoft.com/fabric/enterprise/pause-resume)):
 
 ```powershell
-# Freitag 20:00 – Kapazität pausieren (Portal: Fabric-Kapazität -> Pause; oder CLI-Erweiterung microsoft-fabric, Preview)
+# Friday 20:00 – pause the capacity (portal: Fabric capacity -> Pause; or CLI extension microsoft-fabric, preview)
 az fabric capacity suspend --resource-group <resource-group> --capacity-name <capacity-name>
 
-# Montag 06:00 – fortsetzen
+# Monday 06:00 – resume
 az fabric capacity resume --resource-group <resource-group> --capacity-name <capacity-name>
 ```
 
-**Nach dem Fortsetzen (Montag, Pflicht):**
+**After resuming (Monday, mandatory):**
 
-1. Replikation prüfen. Sind `FABRIC_WORKSPACE_ID` und `FABRIC_MIRRORED_DATABASE_ID` gesetzt und hat die Identität der Logic Apps
-   die Workspace-Rolle Contributor, startet der Resume-Lauf das Mirroring selbst (`startMirroring`). Sonst steht die gespiegelte
-   Datenbank nach einer Kapazitätspause auf **Paused**: im Fabric-Portal öffnen und **Resume replication** wählen
+1. Check the replication. If `FABRIC_WORKSPACE_ID` and `FABRIC_MIRRORED_DATABASE_ID` are set and the identity of the Logic Apps has
+   the workspace role Contributor, the resume run starts the mirroring itself (`startMirroring`). Otherwise the mirrored
+   database is **Paused** after a capacity pause: open it in the Fabric portal and select **Resume replication**
    ([Microsoft Learn](https://learn.microsoft.com/fabric/mirroring/troubleshooting#changes-to-fabric-capacity)).
-   `setup_fabric.py` setzt eine pausierte Replikation bewusst nicht selbst fort.
-2. Warten, bis alle Tabellen wieder `Replicating` sind und die Freshness je Tabelle `current` meldet. Bis dahin rechnet das
-   Backend auf Azure SQL; das ist gewollt.
-3. Optional `python -m app.jobs.fabric_consistency` (Exit 0; Exit 2 heißt „später wiederholen“).
+   `setup_fabric.py` deliberately does not resume a paused replication itself.
+2. Wait until all tables are `Replicating` again and the freshness per table reports `current`. Until then the
+   backend computes on Azure SQL; this is intended.
+3. Optionally `python -m app.jobs.fabric_consistency` (exit 0; exit 2 means "retry later").
 
-**Folgen und Risiken:**
+**Consequences and risks:**
 
-- **Transaktionsprotokoll:** Während der Pause kann Azure SQL das Protokoll für das Mirroring nicht kürzen; es wächst. Nach
-  langer Pause kann eine **Neuinitialisierung (Reseed)** nötig werden ([Microsoft Learn](https://learn.microsoft.com/fabric/mirroring/troubleshooting#changes-to-fabric-capacity)).
-  Montags Protokollauslastung und Replikationsstatus prüfen.
-- **Kosten:** Der Kapazitätspreis entfällt während der Pause; **OneLake-Speicher wird weiter berechnet**
-  ([Mirroring-Übersicht](https://learn.microsoft.com/fabric/mirroring/overview)). Beim Pausieren werden geglättete
-  Überziehungen sofort abgerechnet. Grobe Schätzung: rund 58 von 168 Wochenstunden entfallen, die Kapazitätskosten sinken damit
-  um etwa ein Drittel gegenüber 24/7. Das ist eine Schätzung, kein Budget.
-- **Kein Wochenendzugriff** auf Data Agent, Power BI und Fabric-Kennzahlen. Fallarbeit am Wochenende nutzt die SQL-Berechnung.
-- **Fehlgeschlagene Fortsetzung** am Montag (Resume-Lauf oder Mirroring): Fabric-Kennzahlen bleiben auf `sql_fallback`.
-  Run-History der Logic Apps prüfen; Alert/Checkliste vorsehen.
+- **Transaction log:** During the pause, Azure SQL cannot truncate the log for the mirroring; it grows. After a
+  long pause, a **reinitialisation (reseed)** can become necessary ([Microsoft Learn](https://learn.microsoft.com/fabric/mirroring/troubleshooting#changes-to-fabric-capacity)).
+  On Mondays, check the log usage and the replication status.
+- **Costs:** The capacity price is not charged during the pause; **OneLake storage is still charged**
+  ([Mirroring overview](https://learn.microsoft.com/fabric/mirroring/overview)). When pausing, smoothed
+  overages are billed immediately. Rough estimate: around 58 of 168 weekly hours drop out, so the capacity costs fall
+  by about a third compared with 24/7. This is an estimate, not a budget.
+- **No weekend access** to data agent, Power BI and Fabric metrics. Case work at the weekend uses the SQL computation.
+- **Failed resume** on Monday (resume run or mirroring): Fabric metrics stay on `sql_fallback`.
+  Check the run history of the Logic Apps; provide for an alert/checklist.
 
 ---
 
-## 7. Typische Fehler
+## 7. Common errors
 
-| Symptom | Ursache / Lösung |
+| Symptom | Cause / solution |
 |---|---|
-| `preprovision` scheitert bei der App-Registrierung | Fehlende Entra-Rechte → Rechte anfordern oder `azd env set ENTRA_SKIP true` (nur Demo) |
-| Deployment scheitert bei Modell-Deployments | Kontingent/Region → Kontingent prüfen, andere Region oder Modell-Fallback (siehe [infra/README.md](../infra/README.md#modelle)) |
-| Browserwarnung beim Aufruf | Selbstsigniertes Bootstrap-Zertifikat → eigenes Zertifikat via `APP_GATEWAY_CERT_SECRET_ID` |
-| Login-Schleife / AADSTS50011 | Redirect-URI fehlt → `azd hooks run postprovision` |
-| 403 in der App | Benutzer hat keine App-Rolle → in der Enterprise Application zuweisen |
-| Backend meldet DB-Login-Fehler | SQL-Setup-Job nicht gelaufen → Job `caj-pms-sql-setup` manuell starten, Backend-Revision neu starten |
-| Fälle landen in `AI_FAILED` | Foundry-Endpunkt, Modell-Deployment oder Agentendefinition fehlt → `create_or_update_agents.py`, App Insights prüfen. Der Fall erhält eine provisorische 10-Tage-Frist (Implementierung, offene Compliance-Prüfstelle, siehe [Fail-safe und Neulauf](architecture/agent-orchestration.md#fail-safe-and-re-run), englisch) und kann manuell bewertet werden. |
-| Scans werden nicht extrahiert | CU deaktiviert oder Analyzer fehlen → `ENABLE_CONTENT_UNDERSTANDING`, `azd hooks run postprovision` |
-| Connector-Jobs liefern nichts | Egress zu externen Quellen blockiert → FQDNs laut [Connectors-Dokument](Connectors_FSN_EUDAMED_Literatur.md) freigeben |
-| Fabric-Kennzahlen zeigen `sql_fallback` | Mirror verzögert oder Fehler → Mirroring-Status prüfen; Fallback ist gewolltes Verhalten |
-| Gespiegelte Datenbank steht auf *Paused*, `setup_fabric.py` bricht ab | Kapazität war pausiert (Wochenende) → im Portal **Resume replication** (6.1) |
+| `preprovision` fails at the app registration | Missing Entra rights → request the rights or `azd env set ENTRA_SKIP true` (demo only) |
+| Deployment fails at the model deployments | Quota/region → check the quota, another region or a model fallback (see [infra/README.md](../infra/README.md#models)) |
+| Browser warning when opening the app | Self-signed bootstrap certificate → own certificate via `APP_GATEWAY_CERT_SECRET_ID` |
+| Login loop / AADSTS50011 | Redirect URI missing → `azd hooks run postprovision` |
+| 403 in the app | User has no app role → assign one in the Enterprise application |
+| Backend reports DB login errors | SQL setup job has not run → start the job `caj-pms-sql-setup` manually, restart the backend revision |
+| Cases end up in `AI_FAILED` | Foundry endpoint, model deployment or agent definition missing → `create_or_update_agents.py`, check App Insights. The case receives a provisional 10-day deadline (implementation, open compliance checkpoint, see [Fail-safe and re-run](architecture/agent-orchestration.md#fail-safe-and-re-run)) and can be assessed manually. |
+| Scans are not extracted | CU disabled or analyzers missing → `ENABLE_CONTENT_UNDERSTANDING`, `azd hooks run postprovision` |
+| Connector jobs deliver nothing | Egress to external sources blocked → allow the FQDNs listed in the [connectors document](connectors-fsn-eudamed-literature.md) |
+| Fabric metrics show `sql_fallback` | Mirror delayed or error → check the mirroring status; the fallback is intended behaviour |
+| Mirrored database is *Paused*, `setup_fabric.py` aborts | Capacity was paused (weekend) → **Resume replication** in the portal (6.1) |
+| `postprovision` aborts with a timeout of `AzureCliCredential` | Azure CLI does not answer within 10 seconds → set `AZURE_TOKEN_CREDENTIALS=AzureDeveloperCliCredential` for this run only, then `azd hooks run postprovision`; `DefaultAzureCredential` then uses only the azd login (prerequisite and commands below the table) |
+
+**`AZURE_TOKEN_CREDENTIALS` for a single run:** named values such as `AzureDeveloperCliCredential` require azure-identity
+1.24.0 or later in `.venv-infra`. `infra/scripts/requirements.txt` only requires 1.19.0 or later, so pip does not upgrade an
+existing `.venv-infra`; upgrade it from the repository root. Set the variable only in the shell for the affected run and remove
+it afterwards; a value set with `azd env set` would stay in the azd environment and apply to every later hook run.
+
+```powershell
+.\.venv-infra\Scripts\python -m pip install --upgrade "azure-identity>=1.24.0"
+$env:AZURE_TOKEN_CREDENTIALS = "AzureDeveloperCliCredential"
+azd hooks run postprovision
+Remove-Item Env:AZURE_TOKEN_CREDENTIALS
+```
+
+```bash
+.venv-infra/bin/python -m pip install --upgrade "azure-identity>=1.24.0"
+AZURE_TOKEN_CREDENTIALS=AzureDeveloperCliCredential azd hooks run postprovision   # applies to this command only
+```
+
+Possible pitfall (not verified): with `AZURE_SQL_PUBLIC_ACCESS=true`, the hook also applies the SQL permissions with go-sqlcmd
+(`--authentication-method ActiveDirectoryDefault`); go-sqlcmd may not accept the value. The hook steps can be skipped
+individually ([section 3.3](#33-important-parameters-before-azd-up)), so the SQL step can run separately without the variable.
 
 ---
 
-## 8. Rückbau
+## 8. Teardown
 
 ```powershell
 azd down --purge
 ```
 
-> **Warnung:** Löscht die Ressourcengruppe mit allen Daten (SQL, Blobs, Ledger-Digests, Logs). `--purge` entfernt auch
-> soft-gelöschte Key Vaults und AI-Ressourcen endgültig. Blobs unter einer **gesperrten** WORM-Policy lassen sich bis zum
-> Ablauf der Aufbewahrung nicht löschen (im Pilot ist die Policy nicht gesperrt). Die Fabric-Kapazität verursacht bis zum
-> Löschen bzw. Pausieren Kosten; Workspace und Fabric-Items werden **nicht** von `azd down` entfernt. Die Entra-App-Registrierung
-> bleibt ebenfalls bestehen und ist bei Bedarf manuell zu löschen.
+> **Warning:** Deletes the resource group with all data (SQL, blobs, ledger digests, logs). `--purge` also permanently removes
+> soft-deleted Key Vaults and AI resources. Blobs under a **locked** WORM policy cannot be deleted until the
+> retention period expires (in the pilot the policy is not locked). The Fabric capacity incurs costs until it is
+> deleted or paused; the workspace and Fabric items are **not** removed by `azd down`. The Entra app registration
+> also remains and has to be deleted manually if required.
 
 ---
 
-## 9. Offene Punkte und manuelle Schritte
+## 9. Open points and manual steps
 
-| Punkt | Status |
+| Item | Status |
 |---|---|
-| Foundry-Agenten anlegen | manuell nach dem Deployment (`create_or_update_agents.py`) |
-| App-Rollen an Personen zuweisen | manuell (Entra) |
-| App-Rolle `QA` | wird wie die übrigen fünf Rollen von `infra/scripts/entra-app.*` angelegt (`entra-app-roles.json`); Zuweisung manuell |
-| Fabric: VNet Data Gateway, Verbindung, Ontologie als Data-Agent-Quelle | manuell im Portal |
-| Fabric-Korrekturen B1–B6 (Ontologie-Anbindung, Freshness je Tabelle, SQL-Identitätsrechte u. a.) | committet (Stand 22.11.2026), lokal getestet, **nicht live nachgewiesen** |
-| Fabric-Wochenendpause (Kostenmaßnahme des Piloten) | umgesetzt in `infra/modules/fabric-schedule.bicep` (zwei Logic Apps, Standard `weekend`, optional `nightly`); manuell nur ohne Zeitplan (6.1) |
-| Geplante Ausbaustufe PLM/ERP | Konzept: [Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md](Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md); nicht deployt |
-| F2 + VNet Data Gateway Dimensionierung | nicht live belegt |
-| WORM-Policies sperren, Produktiv-Aufbewahrung, Zweitregion | nicht umgesetzt (Phase 2) |
-| Private Endpoints für AI Services, Search, ACR; Egress-Firewall | nicht umgesetzt (Phase 2) |
-| EUDAMED `PLAYGROUND`/`PRODUCTION` | eigener Domibus-Access-Point und Playground-Tests nötig; nicht umgesetzt |
-| CI/CD-Pipeline | nicht umgesetzt (`azd pipeline config` als Ausgangspunkt) |
+| Create the Foundry agents | manually after the deployment (`create_or_update_agents.py`) |
+| Assign app roles to people | manually (Entra) |
+| App role `QA` | created by `infra/scripts/entra-app.*` like the other five roles (`entra-app-roles.json`); assignment manual |
+| Fabric: VNet data gateway, connection, ontology as data agent source | manually in the portal |
+| Fabric corrections B1–B6 (ontology connection, freshness per table, SQL identity rights, among others) | committed (state of 2026-11-22), tested locally, **not proven live** |
+| Fabric weekend pause (cost measure of the pilot) | implemented in `infra/modules/fabric-schedule.bicep` (two Logic Apps, default `weekend`, optionally `nightly`); manual only without a schedule (6.1) |
+| Planned PLM/ERP extension | Concept: [fabric-access-layer-plm-erp.md](fabric-access-layer-plm-erp.md); not deployed |
+| F2 + VNet data gateway sizing | not proven live |
+| Lock WORM policies, production retention, second region | not implemented (Phase 2) |
+| Private endpoints for AI Services, Search, ACR; egress firewall | not implemented (Phase 2) |
+| EUDAMED `PLAYGROUND`/`PRODUCTION` | own Domibus access point and Playground tests needed; not implemented |
+| CI/CD pipeline | not implemented (`azd pipeline config` as a starting point) |

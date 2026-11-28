@@ -90,7 +90,7 @@ The decision answers two questions: which model runs each agent, and how a chang
 1. **One general model with a smaller variant for simple agents** (built until 2026-11-20)
 2. **A model and reasoning-effort profile per agent**, defaults in code, overrides by configuration (chosen)
 3. **A fine-tuned model per step**, trained on reviewed cases (not built; excluded in the
-   [learning-loop design](../Lernkreislauf_Praezedenzfaelle.md) (German), §8)
+   [learning-loop design](../learning-loop-precedents.md), §8)
 
 | Driver | 1 One general model | 2 Profile per agent | 3 Fine-tuned per step |
 |---|---|---|---|
@@ -146,8 +146,8 @@ Notes on the ratings:
 The agent overview gives these reasons: intake is extraction and needs no weighing, so it runs at low effort; the PSUR
 conclusion summarises much data and needs more weighing; the verifier runs on a different model than the medical agent
 and sees neither the first assessment nor precedents ([ADR-008](ADR-008-blinded-verifier.md)); the deadline arithmetic
-must not depend on a model ([agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md), sections 2.1, 2.4, 2.7
-and 2.8, German). The medical stages use chat completions because gpt-6.2-astra rejects a reasoning effort on the
+must not depend on a model ([agent overview](../ai-agents-tasks-methods-data-basis.md), sections 2.1, 2.4, 2.7
+and 2.8). The medical stages use chat completions because gpt-6.2-astra rejects a reasoning effort on the
 Responses API, and literature screening needs function tools (`backend/app/agents/profiles.py`). Why risk gets high
 effort and correlation and regulatory reporting get medium is not recorded. Options 3, 4 and 5 were not built; their
 ratings are expectations.
@@ -305,11 +305,11 @@ flowchart LR
   (configured); the others keep the previous overlay until they restart. No test covers this.
 - **The medical model has no tools.** It cannot ask for more than the backend computed beforehand. Whether a
   tool-capable model does better is open; it needs the comparison run described in the
-  [Foundry README](../../foundry/README.md) (German).
+  [Foundry README](../../foundry/README.md).
 - **One model carries most of the cost.** In evaluation round 2, gpt-6.1-sol carried 76.6 % of the tokens per case
   (measured, 2026-11-21); a price or quota change hits three agents of the case chain at once. Costs:
   [cost model](../implementation/cost-model.md).
-- **The gate is not a validation.** Cohors is a reference architecture without installation, operational and
+- **The gate is not a validation.** Cohors is a prototype without installation, operational and
   performance qualification. The gate is a building block of change control, not a replacement for it.
 
 ## Evidence
@@ -318,7 +318,7 @@ flowchart LR
 |---|---|---|---|
 | Offline evaluation harness with a minimum pass rate, 0.8 by default (configured) | Code | `foundry/scripts/evals.py` | 2026-11-19 |
 | Model and reasoning-effort profile per agent, overrides by configuration, recorded per run | Code, test | `backend/app/agents/profiles.py`; `backend/tests/test_models_consensus.py::test_profiles_defaults_and_env_override` | 2026-11-20 |
-| Model and reasoning effort per agent, with the reason given for each step | Design document | [Agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md) (German), sections 1.2 and 2 | 2026-11-23 |
+| Model and reasoning effort per agent, with the reason given for each step | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), sections 1.2 and 2 | 2026-11-23 |
 | Chat-completions path: the medical agent runs gpt-6.2-astra with high effort through chat completions, the verifier through the agent service; no statistics reach the medical messages; usage and invocation path are recorded; an empty model list switches back to the agent service | Code, test | `backend/app/agents/foundry.py`; `backend/tests/test_models_consensus.py::test_foundry_chat_completions_path_for_astra` | 2026-11-20 |
 | Pattern job: the medical reviewer may not run it; a laxer pattern becomes a prompt hint; a second run drafts no duplicate; a review without a note is rejected; the person who started the review cannot approve; release before the gate is rejected; after a passed gate the release reaches the overlay; no shadow mode after release | Code, test | `backend/app/learning/`; `backend/tests/test_learning.py::test_pattern_job_proposal_workflow_gate_and_release` | 2026-11-21 |
 | Gate fails on a regression; twin case passes with mock agents | Test | `backend/tests/test_learning.py::test_gate_fails_on_regression`, `::test_twin_case_passes_with_mock` | 2026-11-21 |
@@ -331,9 +331,9 @@ flowchart LR
 | Category, reportability and deadline identical between the two runs in 42 of 43 signals (97.7 %; 95 % CI 87.7 to 99.9 %) | Measurement (measured) | [Test results](../evaluation/test-results.md#26-run-to-run-consistency); same runs | 2026-11-21 |
 | None of 14 precedent-stage runs tried to adopt a value from a precedent (0 of 14; 95 % CI 0 to 23.2 %) | Measurement (measured) | [Test results](../evaluation/test-results.md#214-precedents-learning-loop); same runs | 2026-11-21 |
 | Root causes of five error patterns: the rule set was a main cause in four, prompt rules in two, data in two; the model in none, a contributing cause in four | Analysis | [Test results](../evaluation/test-results.md#215-cause-attribution); evaluation report of 2026-11-22, same runs | 2026-11-22 |
-| Learning loop: pattern job, change-control workflow, gold set, gate rules, shadow mode and roles | Design document | [Learning-loop design](../Lernkreislauf_Praezedenzfaelle.md) (German), §5 to §7 | 2026-11-21 |
-| Change control: every change to rule set, prompt or agent version needs validation; the loop follows the predetermined change control plan idea; a formal change-control document is still needed before production use; fine-tuning excluded because it would need its own validation and change control | Design document | [Learning-loop design](../Lernkreislauf_Praezedenzfaelle.md) (German), §8 | 2026-11-21 |
-| Comparison run of the medical agent on a tool-capable model: procedure documented, result open | Procedure | [Foundry README](../../foundry/README.md) (German) | 2026-11-21 |
+| Learning loop: pattern job, change-control workflow, gold set, gate rules, shadow mode and roles | Design document | [Learning-loop design](../learning-loop-precedents.md), §5 to §7 | 2026-11-21 |
+| Change control: every change to rule set, prompt or agent version needs validation; the loop follows the predetermined change control plan idea; a formal change-control document is still needed before production use; fine-tuning excluded because it would need its own validation and change control | Design document | [Learning-loop design](../learning-loop-precedents.md), §8 | 2026-11-21 |
+| Comparison run of the medical agent on a tool-capable model: procedure documented, result open | Procedure | [Foundry README](../../foundry/README.md) | 2026-11-21 |
 
 ## Revisit when
 
@@ -376,5 +376,5 @@ flowchart LR
 - [ADR-003: Human in the loop](ADR-003-human-in-the-loop.md): four-eyes approval and decision E7.
 - [ADR-004: Ledger architecture](ADR-004-ledger-architecture.md): where runs, proposals and gate runs are recorded.
 - [ADR-008: Blinded verifier](ADR-008-blinded-verifier.md): why the verifier runs on a different model.
-- [Learning-loop design](../Lernkreislauf_Praezedenzfaelle.md) (German): proposals, gold set, gate and roles.
+- [Learning-loop design](../learning-loop-precedents.md): proposals, gold set, gate and roles.
 - [Decision index](README.md).

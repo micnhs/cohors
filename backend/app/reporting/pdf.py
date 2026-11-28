@@ -59,7 +59,7 @@ SECTION_TITLES_EN = {
 }
 # fixed texts of the PDF frame (en|de); report type names, MDR/MDCG references and codes are not translated
 T = {
-    "tagline": ("PMS-Pilot Klasse-III-Implantate", "PMS pilot for Class III implants"),
+    "tagline": ("PMS-Prototyp Klasse-III-Implantate", "PMS prototype for Class III implants"),
     "generated": ("Erzeugt", "Generated"), "fictitious": ("Pilot – fiktive Daten", "Pilot – fictitious data"),
     "ledgerHash": ("Ledger-Hash", "Ledger hash"), "draft": ("ENTWURF / DRAFT", "DRAFT"),
     "reportType": ("Berichtstyp", "Report type"), "refVersion": ("Referenz / Version", "Reference / version"),
@@ -314,7 +314,7 @@ def render_report_pdf(rep, *, case_number: str | None = None, submissions: list 
         canvas.restoreState()
 
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=27 * mm, bottomMargin=17 * mm,
-                            title=f"Cohors – {title}", author="Cohors PMS-Pilot", subject=reference)
+                            title=f"Cohors – {title}", author="Cohors PMS prototype", subject=reference)
     story: list = []
     logo = ASSETS / "cohors-logo.png"
     head = [Paragraph(_txt(title), st["title"]), Paragraph(_txt(template), st["sub"]),

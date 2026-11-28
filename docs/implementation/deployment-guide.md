@@ -9,7 +9,7 @@
 
 **PMS relation.** *Process step:* setting up, changing and removing the platform on which the post-market surveillance (PMS) process runs. *Obligation:* the manufacturer "shall implement and keep up to date the post-market surveillance system in accordance with Article 83" (MDR Art. 10(10)), that is "plan, establish, document, implement, maintain and update a post-market surveillance system" (Art. 83(1)). The technical documentation includes the elements of Annexes II and III (Art. 10(4)), and Annex III is the PMS documentation. It must stay available after the platform is gone: "In the case of implantable devices, the period shall be at least 15 years after the last device has been placed on the market." (Art. 10(8)). *Role:* the platform team deploys, changes and removes the platform. QA releases a deployment before PMS use and decides which records are exported before removal; the person responsible for regulatory compliance (PRRC, Art. 15) is informed. Steps marked ⚑ are controlled changes. Legal source: Regulation (EU) 2017/745, consolidated version of 10 January 2025, [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20250110), accessed 2026-11-23.
 
-> Cohors is a reference architecture, not a medical device. It is not validated under ISO 13485 or IEC 62304, it is not legal advice, and it ships with synthetic data only. The manufacturer in all samples, Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), is fictional.
+> Cohors is a prototype, not a medical device. It is not validated under ISO 13485 or IEC 62304, it is not legal advice, and it ships with synthetic data only. The manufacturer in all samples, Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), is fictional.
 
 ## How to read this page
 
@@ -220,7 +220,7 @@ Compose passes the value to the EUDAMED gateway (`docker-compose.yml:64`) and re
 | Build fails with TLS errors or timeouts at `pip install` or `npm ci` | The network blocks the public registries | Set `PIP_INDEX_URL` and `NPM_CONFIG_REGISTRY` in `.env` to a reachable mirror. |
 | Backend build fails while installing the ODBC driver | packages.microsoft.com not reachable | Allow it, or build on a machine that reaches it. |
 | `up --wait` returns an error for one service | Its health check failed | `docker compose ps`, then `docker compose logs <service>`. |
-| `inject.py` prints "Backend nicht erreichbar" | Backend not running, or wrong address | Check `/api/health`; pass `--base-url` (`samples/inject.py:84`). |
+| `inject.py` prints "Backend nicht erreichbar" (German program output) | Backend not running, or wrong address | Check `/api/health`; pass `--base-url` (`samples/inject.py:84`). |
 | Web app loads, but its calls fail | Ports changed without `CORS_ORIGINS` and the web app URLs | Use the complete override from [Run on other ports](#run-on-other-ports). |
 | The EUDAMED mailbox page says that the simulator admin API is switched off | `SIM_ADMIN_ENABLED` is `false`, the default | For a demo, [switch it on](#eudamed-mailbox-page-for-demos). |
 | `!reset` or `!override` not recognised | Compose older than 2.24.4 | Update Docker Desktop or the Compose plugin. |
@@ -249,7 +249,7 @@ Work through the sections in order: tools, rights, resource providers, model quo
 | Role assignments | for the identities and the deployer | `:443` |
 | Container Apps | internal environment; apps for the backend, the EUDAMED gateway and the web app | `:476`, `:667`, `:694`, `:719` |
 | Jobs | deadline watch; connectors for field safety notices (daily), EUDAMED (weekly) and literature (hourly); SQL setup; historical index | `:747`, `:770-777`, `:812`, `:849` |
-| Application Gateway | WAF_v2 with public IP, WAF mode `Prevention` by default; WAF custom rule `BlockPublicIntegrationPaths` only with `BLOCK_PUBLIC_INTEGRATION_PATHS=true`, `RestrictSimulatorAdmin` only with a non-empty `simAdminAllowedIpRanges` ([Configuration reference](./configuration-reference.md#azd-variables-and-bicep-parameters-profiles-c-and-f)) | `:913-932`; `infra/modules/appgw.bicep:34-37`, `:128-131`, `:292-293` |
+| Application Gateway | WAF_v2 with public IP, WAF mode `Prevention` by default; WAF custom rule `BlockPublicIntegrationPaths` only with `BLOCK_PUBLIC_INTEGRATION_PATHS=true`, `RestrictSimulatorAdmin` only with a non-empty `simAdminAllowedIpRanges` ([Configuration reference](./configuration-reference.md#azd-variables-and-bicep-parameters-profiles-c-and-f)) | `:913-932`; `infra/modules/appgw.bicep:34-37`, `:128-131`, `:320-321` |
 | Gateway start | Logic App that starts a stopped gateway Monday to Friday at 06:00 Europe/Berlin (`ENABLE_APPGW_SCHEDULE`, default `true`) | `:970` |
 | Workbook and alerts | | `:986`, `:996` |
 
@@ -453,7 +453,7 @@ Load the environment values as in step 6, then:
 
 ⚑ The app roles of the app registration decide who may do what in the PMS process: `MedicalReviewer`, `RAReviewer`, `PRRC`, `Auditor`, `QA` and `Admin` (`infra/scripts/entra-app-roles.json`). Assign them to named persons in the Microsoft Entra admin center: Enterprise applications, then the app (`ENTRA_APP_NAME`, default `pms-pilot-<env>`), then Users and groups, then Add user/group.
 
-The backend enforces four eyes: the approver of a submission must differ from its author and last editor, otherwise it answers 403 (`backend/app/services/submissions.py:207`). Assign every approving role to at least two persons. If the deployer got Admin and PRRC in step 5 but has no PMS function, remove these assignments. Which role may do what: [Security and compliance](../architecture/security-and-compliance.md).
+The backend enforces four eyes: the approver of a submission must differ from its author and last editor, otherwise it answers 403 (`backend/app/services/submissions.py:208`). Assign every approving role to at least two persons. If the deployer got Admin and PRRC in step 5 but has no PMS function, remove these assignments. Which role may do what: [Security and compliance](../architecture/security-and-compliance.md).
 
 #### 9. Inject demo signals (optional)
 
@@ -466,14 +466,14 @@ python samples/inject.py --scenario all --base-url "$(azd env get-value APP_URL)
 
 Untested: the app registration pre-authorizes only its own app (`infra/scripts/entra-app.ps1:71`), so the Azure CLI may need consent before it gets a token. `--insecure` skips certificate checks for the self-signed certificate.
 
-To show the [EUDAMED mailbox page](#eudamed-mailbox-page-for-demos) there, switch the simulator admin API on for the demo. It has no key, and the Application Gateway routes `/sim/*` to the EUDAMED gateway (`infra/modules/appgw.bicep:434-435`). While the Bicep parameter `simAdminAllowedIpRanges` is empty, everyone who reaches the application's address can inject faults or reset the simulator, so set it first ([Bicep-only parameters](./configuration-reference.md#bicep-only-parameters)). While `BLOCK_PUBLIC_INTEGRATION_PATHS` is `true`, the WAF answers `/sim/*` with 403 and the page doesn't work; for the demo, also run `azd env set BLOCK_PUBLIC_INTEGRATION_PATHS false` first. Then:
+To show the [EUDAMED mailbox page](#eudamed-mailbox-page-for-demos) there, switch the simulator admin API on for the demo. It has no key, and the Application Gateway routes `/sim/*` to the EUDAMED gateway (`infra/modules/appgw.bicep:462-463`). While the Bicep parameter `simAdminAllowedIpRanges` is empty, everyone who reaches the application's address can inject faults or reset the simulator, so set it first ([Bicep-only parameters](./configuration-reference.md#bicep-only-parameters)). While `BLOCK_PUBLIC_INTEGRATION_PATHS` is `true`, the WAF answers `/sim/*` with 403 and the page doesn't work; for the demo, also run `azd env set BLOCK_PUBLIC_INTEGRATION_PATHS false` first. Then:
 
 ```powershell
 azd env set SIM_ADMIN_ENABLED true
 azd provision
 ```
 
-After the demo, run both commands again with `false`; if you changed `BLOCK_PUBLIC_INTEGRATION_PATHS`, set it back to `true` before `azd provision`. `infra/scripts/waf-integration-paths.ps1` switches only the paths, without `azd provision`; every `azd provision` applies the variable again ([infra/README](../../infra/README.md#integrationspfade-schließen-block_public_integration_paths), German).
+After the demo, run both commands again with `false`; if you changed `BLOCK_PUBLIC_INTEGRATION_PATHS`, set it back to `true` before `azd provision`. `infra/scripts/waf-integration-paths.ps1` switches only the paths, without `azd provision`; every `azd provision` applies the variable again ([infra/README](../../infra/README.md#close-the-integration-paths-block_public_integration_paths)).
 
 #### 10. Release for PMS use
 
@@ -562,7 +562,7 @@ az role definition delete --name "<ROLE_NAME>"
 
 ## Profile F: Fabric extension
 
-Profile F adds Microsoft Fabric to Profile C ([ADR-005](../decisions/ADR-005-fabric-onelake-extension.md)): a Fabric capacity, a VNet data gateway, a mirrored copy of the Azure SQL database in OneLake, analytics views, the semantic model `PmsAnalytics`, the ontology `PmsOntology` and a data agent. With it, the backend computes trends and rates for the trend report (MDR Art. 88) from Fabric. Azure SQL stays the system of record; while mirroring doesn't run, the backend computes on Azure SQL (`calc_source = sql_fallback`, [Fabric README (German)](../../fabric/README.md), line 131). The ontology is a preview feature.
+Profile F adds Microsoft Fabric to Profile C ([ADR-005](../decisions/ADR-005-fabric-onelake-extension.md)): a Fabric capacity, a VNet data gateway, a mirrored copy of the Azure SQL database in OneLake, analytics views, the semantic model `PmsAnalytics`, the ontology `PmsOntology` and a data agent. With it, the backend computes trends and rates for the trend report (MDR Art. 88) from Fabric. Azure SQL stays the system of record; while mirroring doesn't run, the backend computes on Azure SQL (`calc_source = sql_fallback`, [Fabric README](../../fabric/README.md), line 131). The ontology is a preview feature.
 
 Fabric stays off until every proof in [Go/no-go before switching Fabric on](#gono-go-before-switching-fabric-on) exists.
 
@@ -577,7 +577,7 @@ Fabric stays off until every proof in [Go/no-go before switching Fabric on](#gon
 | Running capacity | "The Fabric capacity needs to be active and running. A paused or deleted capacity will affect Mirroring and no data will be replicated." The schedule pauses the capacity from Friday 20:00 (`FABRIC_PAUSE_MODE=weekend`; `nightly` also Monday to Friday 20:00) and resumes it Monday to Friday at 06:00 Europe/Berlin if it is paused; then it restarts mirroring unless it is already running, starting or initializing. | Microsoft Learn; `infra/modules/fabric-schedule.bicep` |
 | Address space | A free /27 for the gateway subnet `fabric-gw` (`FABRIC_GATEWAY_SUBNET_PREFIX`, `infra/main.bicep:232`). Keep it set for every later `azd provision`; when it is empty, the VNet is deployed without the subnet (`infra/modules/network.bicep:144-148`). | |
 | Resource providers | `Microsoft.Fabric`; `Microsoft.PowerPlatform`, which an owner registers | [Resource providers](#resource-providers) |
-| Setup machine | Python 3.10 or later; `az login` as an account that is or becomes workspace admin ([Fabric README (German)](../../fabric/README.md), line 100); Microsoft ODBC Driver 18 for SQL Server for the views (`fabric/scripts/setup_fabric.py:991`), or `--skip-views` | |
+| Setup machine | Python 3.10 or later; `az login` as an account that is or becomes workspace admin ([Fabric README](../../fabric/README.md), line 100); Microsoft ODBC Driver 18 for SQL Server for the views (`fabric/scripts/setup_fabric.py:991`), or `--skip-views` | |
 
 Run the preflight for Profile F. It adds a check of the subnet prefix and a reminder of the tenant settings, which it cannot read, so that reminder is always YELLOW (`scripts/preflight.py:1060-1076`):
 
@@ -625,7 +625,7 @@ az rest --method get --url https://api.fabric.microsoft.com/v1/capacities --reso
 
 #### F2. Create the gateway and connection
 
-In the Fabric portal ([Fabric README (German)](../../fabric/README.md), lines 94-99 and 115-116):
+In the Fabric portal ([Fabric README](../../fabric/README.md), lines 94-99 and 115-116):
 
 1. Create a VNet data gateway in the subnet `fabric-gw` of the deployment's VNet.
 2. Create a connection of type *Azure SQL Database* through this gateway (Settings, then Manage connections and gateways), with the workspace identity or an organisational account. The connection's principal needs the database rights prepared in `infra/scripts/sql-grant.sql` and described in `fabric/mirroring/README.md`. Test the connection in the portal.
@@ -645,7 +645,7 @@ python -m venv .venv-fabric
 .venv-fabric\Scripts\python fabric/scripts/setup_fabric.py --config fabric/config.json
 ```
 
-In bash use `.venv-fabric/bin/`. All steps are idempotent, so run the script again after every fix or gate action ([Fabric README (German)](../../fabric/README.md), lines 121-122). For example, it reuses a workspace of the same name and assigns the capacity only if needed (`fabric/scripts/setup_fabric.py:1060-1093`). Its exit code says what to do:
+In bash use `.venv-fabric/bin/`. All steps are idempotent, so run the script again after every fix or gate action ([Fabric README](../../fabric/README.md), lines 121-122). For example, it reuses a workspace of the same name and assigns the capacity only if needed (`fabric/scripts/setup_fabric.py:1060-1093`). Its exit code says what to do:
 
 - **0**: all steps done. The output contains the three blocks `activation`, `analyticsActivation` and `dataAgentActivation`.
 - **1**: error. The output names `failedStep`, `error`, `httpStatus` and `operationState`. Fix the cause and run it again.
@@ -657,11 +657,11 @@ In bash use `.venv-fabric/bin/`. All steps are idempotent, so run the script aga
 | `workspace`, `start-mirroring`, `table-status`, `sql-endpoint` | Not ready within `--wait-seconds` (default 900; polling every `--poll-interval`, default 15 seconds) | Wait and run again, or raise `--wait-seconds`. |
 | `ontology-context` | The data agent doesn't use the ontology yet | Data agent, then Sources, Add sources, Add an ontology: `PmsOntology`. Keep the mirrored database source, select all tables of `PmsAnalytics`, Publish. Then choose *Download ontology context* on `PmsOntology` and run again with `--verify-ontology-context <FILE>`. The gate also fails while the published source holds orphaned schema nodes of earlier runs; publish again. |
 
-Source: [Fabric README (German)](../../fabric/README.md), lines 118-131; `fabric/scripts/setup_fabric.py:1400-1411`.
+Source: [Fabric README](../../fabric/README.md), lines 118-131; `fabric/scripts/setup_fabric.py:1400-1411`.
 
 #### F4. Activate in three blocks
 
-Give two identities the workspace role Contributor in the Fabric portal (Manage access) first: `id-pms-apps-<token>`, so that the apps can query the SQL endpoint, and `id-pms-fabricops-<token>`, so that the schedule can restart mirroring after the pause ([Fabric README (German)](../../fabric/README.md), lines 139-143).
+Give two identities the workspace role Contributor in the Fabric portal (Manage access) first: `id-pms-apps-<token>`, so that the apps can query the SQL endpoint, and `id-pms-fabricops-<token>`, so that the schedule can restart mirroring after the pause ([Fabric README](../../fabric/README.md), lines 139-143).
 
 Then run the blocks from the output of F3, each only after its gate:
 
@@ -671,20 +671,20 @@ Then run the blocks from the output of F3, each only after its gate:
 | 2 `analyticsActivation` ⚑ | A SELECT by the app identity `id-pms-apps-<token>` on the SQL endpoint is proven | `azd env set FABRIC_ANALYTICS_ENABLED true`; `azd provision` | The backend computes trends and rates from Fabric. |
 | 3 `dataAgentActivation` ⚑ | Gate `ontology-context` passed, and a test of the data agent with the app registration (service principal) succeeded | `azd env set FABRIC_DATA_AGENT_ENDPOINT <URL>`; `azd env set FABRIC_DATA_AGENT_CLIENT_ID <APP_ID>`; `azd env set FABRIC_DATA_AGENT_ENABLED true`; `azd provision` | The agents can query the data agent. |
 
-`<URL>` is the endpoint of the published data agent from the portal; `<APP_ID>` is the application ID of the app registration. Set both together ([Fabric README (German)](../../fabric/README.md), lines 145-147): without the client ID, the backend calls the data agent with its managed identity (`backend/app/agents/fabric_retrieval.py:70-72`); without the endpoint, it never calls the data agent (`:60-63`). No test procedure for the data agent is documented, so its proof is PENDING ([Test results](../evaluation/test-results.md#7-pending-and-open)). Leave `FABRIC_DATA_AGENT_CONNECTION_NAME` unset: in Azure a non-empty value switches the data agent tool on without block 3 (`infra/main.bicep:582`).
+`<URL>` is the endpoint of the published data agent from the portal; `<APP_ID>` is the application ID of the app registration. Set both together ([Fabric README](../../fabric/README.md), lines 145-147): without the client ID, the backend calls the data agent with its managed identity (`backend/app/agents/fabric_retrieval.py:70-72`); without the endpoint, it never calls the data agent (`:60-63`). No test procedure for the data agent is documented, so its proof is PENDING ([Test results](../evaluation/test-results.md#7-pending-and-open)). Leave `FABRIC_DATA_AGENT_CONNECTION_NAME` unset: in Azure a non-empty value switches the data agent tool on without block 3 (`infra/main.bicep:582`).
 
-After blocks 2 and 3, deploy the backend and update the agents ([Fabric README (German)](../../fabric/README.md), line 151):
+After blocks 2 and 3, deploy the backend and update the agents ([Fabric README](../../fabric/README.md), line 151):
 
 ```powershell
 azd deploy backend
 .venv\Scripts\python foundry/scripts/create_or_update_agents.py
 ```
 
-`FABRIC_HEARTBEAT_SECONDS` (default `0`, off) lets the backend write a heartbeat that shows how fresh the mirrored data is; the pilot value is 300 seconds ([Fabric README (German)](../../fabric/README.md), line 135). Every beat is replicated, so the gateway stays busy; the load it causes was not measured (open). Details: [Configuration reference](./configuration-reference.md#fabric-data-access-profile-f).
+`FABRIC_HEARTBEAT_SECONDS` (default `0`, off) lets the backend write a heartbeat that shows how fresh the mirrored data is; the pilot value is 300 seconds ([Fabric README](../../fabric/README.md), line 135). Every beat is replicated, so the gateway stays busy; the load it causes was not measured (open). Details: [Configuration reference](./configuration-reference.md#fabric-data-access-profile-f).
 
 ### Go/no-go before switching Fabric on
 
-Blocks 2 and 3 need all eight proofs. If one is missing, Fabric stays off ([Installation (German)](../Installation.md), lines 303-314).
+Blocks 2 and 3 need all eight proofs. If one is missing, Fabric stays off ([Installation](../Installation.md), lines 303-314).
 
 | # | Proof | How it is shown |
 |---|---|---|
@@ -743,7 +743,7 @@ Profile H would run the local stack with Foundry models instead of mock agents. 
 
 - The backend authenticates with `DefaultAzureCredential`. Inside a container there is no `az login`, so it would need `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_CLIENT_SECRET` of a service principal; or the backend runs on the host after `az login`.
 - Only Foundry and Azure AI Search accept public traffic (`infra/modules/ai-foundry.bicep:65`, `:69`; `infra/modules/search.bicep:29`). Storage, Key Vault and SQL are reachable only through private endpoints.
-- `azd env get-values > .env`, as in the [Foundry README (German)](../../foundry/README.md), line 135, overwrites the `.env` that Compose reads. It also drops `MSSQL_SA_PASSWORD`, so Compose stops, and copies the Azure EUDAMED gateway secrets into a local file.
+- `azd env get-values > .env`, as in the [Foundry README](../../foundry/README.md), line 135, overwrites the `.env` that Compose reads. It also drops `MSSQL_SA_PASSWORD`, so Compose stops, and copies the Azure EUDAMED gateway secrets into a local file.
 
 The agent settings are in the [Configuration reference](./configuration-reference.md#agents-and-models).
 
@@ -752,19 +752,19 @@ The agent settings are in the [Configuration reference](./configuration-referenc
 Facts found while writing this page; proposals for fixes are tracked outside this page.
 
 - The header of `docker-compose.yml:1-2` (German) says to create `.env` from `.env.example` with the three required values and then to start the stack with `docker compose up --build`; this page writes `.env` in one command and adds `--detach --wait`, so that the start returns once all four services are healthy.
-- The [Installation guide (German)](../Installation.md), lines 512 and 515-516, and the [infrastructure README (German)](../../infra/README.md), section "Kosten", remove a deployment with `azd down --purge`. The Key Vault has purge protection (`infra/modules/keyvault.bicep:25`), so it cannot be purged before its retention ends; this page uses `azd down` without `--purge`.
+- The [Installation guide](../Installation.md), lines 513 and 516-517, and the [infrastructure README](../../infra/README.md), section "Costs (pilot)", remove a deployment with `azd down --purge`. The Key Vault has purge protection (`infra/modules/keyvault.bicep:25`), so it cannot be purged before its retention ends; this page uses `azd down` without `--purge`.
 - `fabric/config.sample.json:4` takes `capacityId` from `azd env get-values`. There, `FABRIC_CAPACITY_ID` is an Azure resource ID (`infra/main.bicep:1062`), while `setup_fabric.py` compares the Fabric capacity GUID (`fabric/scripts/setup_fabric.py:1081-1083`, `:1091`). This page uses the GUID.
-- The [Installation guide (German)](../Installation.md), lines 243-245, names only `AZURE_AI_PROJECT_ENDPOINT` for the agent script; the script also needs the Search endpoint (`foundry/scripts/create_or_update_agents.py:133-135`) and the packages of `foundry/requirements.txt`.
-- The [Installation guide (German)](../Installation.md), line 52, asks for Data Zone Standard quota for all models; the embedding model uses Standard (`infra/modules/ai-foundry.bicep:43-47`).
-- The [Installation guide (German)](../Installation.md), lines 49-51, lists resource providers as examples; the complete list is in `scripts/preflight.py:69-85`.
-- The [Installation guide (German)](../Installation.md), lines 318-319, uses older names of the Fabric tenant settings, such as *Service principals can use Fabric APIs*.
+- The [Installation guide](../Installation.md), lines 243-245, names only `AZURE_AI_PROJECT_ENDPOINT` for the agent script; the script also needs the Search endpoint (`foundry/scripts/create_or_update_agents.py:133-135`) and the packages of `foundry/requirements.txt`.
+- The [Installation guide](../Installation.md), line 52, asks for Data Zone Standard quota for all models; the embedding model uses Standard (`infra/modules/ai-foundry.bicep:43-47`).
+- The [Installation guide](../Installation.md), lines 49-51, lists resource providers as examples; the complete list is in `scripts/preflight.py:69-85`.
+- The [Installation guide](../Installation.md), lines 318-319, uses older names of the Fabric tenant settings, such as *Service principals can use Fabric APIs*.
 - `infra/scripts/entra-app.ps1:6` describes the deployer role assignment as optional with `ENTRA_ASSIGN_DEPLOYER_ROLES=true`; the hook does it by default (`:75`).
-- The [Fabric README (German)](../../fabric/README.md), lines 145-147, requires a data agent test with the app registration but gives no procedure.
+- The [Fabric README](../../fabric/README.md), lines 145-147, requires a data agent test with the app registration but gives no procedure.
 - The self-signed gateway certificate is valid for 12 months and nothing renews it (`infra/scripts/appgw-cert.ps1:26`).
 - `.gitignore` covers `.venv/`, `.env` and `.azure/` (`:7`, `:18`, `:27`), but not `.venv-infra/`, `.venv-fabric/` or `fabric/config.json`.
 - The custom role of the gateway start is missing from the removal steps of the Installation guide and the infrastructure README.
 - Models, SKUs and capacities are fixed in `infra/modules/ai-foundry.bicep:20-47` and are not parameters.
-- The [Foundry README (German)](../../foundry/README.md), line 135, writes `azd env get-values > .env`, which overwrites the `.env` of the local stack. It also drops `MSSQL_SA_PASSWORD`, so Compose stops, and copies the Azure EUDAMED gateway secrets into a local file.
+- The [Foundry README](../../foundry/README.md), line 135, writes `azd env get-values > .env`, which overwrites the `.env` of the local stack. It also drops `MSSQL_SA_PASSWORD`, so Compose stops, and copies the Azure EUDAMED gateway secrets into a local file.
 - The preflight doesn't check the ODBC driver that the Fabric views need.
 - `create_or_update_agents.py --dry-run` still copies the prompt files into the backend (`:262`, `:266`).
 - The WORM policies on `sqldbledgerdigests` and `evidence` are unlocked (`infra/modules/storage.bicep:73-95`).
@@ -810,7 +810,7 @@ Facts found while writing this page; proposals for fixes are tracked outside thi
 - [Test results](../evaluation/test-results.md)
 - [Security and compliance](../architecture/security-and-compliance.md)
 - [ADR-005: Fabric and OneLake as the extension layer for external systems](../decisions/ADR-005-fabric-onelake-extension.md)
-- [Installation (German)](../Installation.md)
-- [Infrastructure README (German)](../../infra/README.md)
-- [Fabric README (German)](../../fabric/README.md)
-- [Foundry README (German)](../../foundry/README.md)
+- [Installation](../Installation.md)
+- [Infrastructure README](../../infra/README.md)
+- [Fabric README](../../fabric/README.md)
+- [Foundry README](../../foundry/README.md)

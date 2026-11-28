@@ -1,0 +1,208 @@
+{
+  "n": 1379,
+  "n_raw": 1379,
+  "verbatim": 90.6,
+  "near": 91.0,
+  "not_found": 9.0,
+  "quote_lang": {
+    "de": 452,
+    "null": 593,
+    "en": 334
+  },
+  "by_kind": {
+    "medical_quote": {
+      "n": 409,
+      "found": 100.0
+    },
+    "medical_verifier_quote": {
+      "n": 423,
+      "found": 70.7
+    },
+    "rationale_excerpt": {
+      "n": 547,
+      "found": 100.0
+    }
+  },
+  "judge_n": 90,
+  "judge_exists": 42.2,
+  "judge_exists_verbatim": 0.0,
+  "judge_supports": 14.4,
+  "judge_supports_partial": 51.1,
+  "judge_unsupported": [
+    {
+      "run": 10,
+      "id": "S03a",
+      "quote": "Erwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "claim": "1. Case summary and sources: This hospital report concerns one patient whose ICD generator was replaced after early battery depletion was detected. The extracted event date is 6 November 2026, the awa",
+      "reason": "Die Wissensbasis beschreibt fehlende IFU-Erwartbarkeit und Häufungsbewertung ausschließlich für Hüftschaft-Ermüdungsbruch, nicht für ICD-Batteriefrühentladung. Die behauptete ICD-Risikozuordnung wird dadurch nicht gestützt."
+    },
+    {
+      "run": 10,
+      "id": "S09a",
+      "quote": "Aseptische Lockerung, periprothetische Fraktur, Luxation, Infektion, Beinlängendifferenz, Oberschenkelschmerz, heterotope Ossifikation, Implantatbruch (selten),",
+      "claim": "1. Case summary and sources: The hospital describes one 72-year-old patient with early hip stem loosening. The extracted event date is 29 October 2026 and the supplied awareness date is 19 November 20",
+      "reason": "Die zitierte Nebenwirkungsliste fehlt. Der historische Hinweis auf aseptische Lockerung belegt weder einen IFU-Eintrag noch HAZ-GLVR-07, Gelvaro-Pro-Zuordnung oder die behauptete Häufigkeit."
+    },
+    {
+      "run": 10,
+      "id": "S09a",
+      "quote": "Abfolge von Ereignissen | Fehlende Osseointegration oder Beschichtungsablösung -> Mikrobewegung",
+      "claim": "1. Case summary and sources: The hospital describes one 72-year-old patient with early hip stem loosening. The extracted event date is 29 October 2026 and the supplied awareness date is 19 November 20",
+      "reason": "Der Quelltext enthält weder die zitierte Ereignisabfolge noch Angaben zu Osseointegration, Beschichtungsablösung oder Mikrobewegung. Eine entsprechende Risikodatei oder Gefährdungszuordnung fehlt."
+    },
+    {
+      "run": 10,
+      "id": "S03b",
+      "quote": "Bei Anzeige ERI ist das Aggregat innerhalb von 3 Monaten auszutauschen.",
+      "claim": "1. Case summary and sources: The hospital reports one patient's device finding, admission and generator replacement. This is an individual incident. The event date of 9 November 2026 is from the extra",
+      "reason": "Der Quelltext dokumentiert ERI und Aggregatwechsel, enthält aber weder eine IFU-Anweisung noch eine Austauschfrist von drei Monaten."
+    },
+    {
+      "run": 10,
+      "id": "S03b",
+      "quote": "Erwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "claim": "1. Case summary and sources: The hospital reports one patient's device finding, admission and generator replacement. This is an individual incident. The event date of 9 November 2026 is from the extra",
+      "reason": "Die Wissensbasis enthält sinngemäße Angaben zu IFU und Häufung, betrifft jedoch Hüftschaft-Ermüdungsbruch, nicht ICD-Batterieerschöpfung oder den behaupteten Dunvoral-Risikodatensatz."
+    },
+    {
+      "run": 10,
+      "id": "S09b",
+      "quote": "Schaden | Schmerz, Revision\nIMDRF-Code (Anhang A/E) | A0103",
+      "claim": "1. Case summary and sources: The hospital describes one 68-year-old patient with a hip stem, a radiographic finding and a follow-up plan. This is an individual incident. The extracted event date is 1 ",
+      "reason": "Beschwerden und Schaftlockerung stützen die klinische Einordnung teilweise. Die zitierte Tabellenzeile, Schmerz als ausdrücklicher Befund und Code A0103 fehlen; Revision ist nicht dokumentiert."
+    },
+    {
+      "run": 10,
+      "id": "S03c",
+      "quote": "Schaden | Keine Schockabgabe bei VF, Synkope, Tod",
+      "claim": "1. Case summary and sources: The hospital describes one index patient with failed ICD shock delivery and successful resuscitation. Mention of other patients does not make the index account an aggregat",
+      "reason": "Belegt ist nur die fehlende Schockabgabe bei Kammerflimmern. Synkope, Tod und eine entsprechende RMF-Schadensbeschreibung fehlen; die Reanimation war erfolgreich."
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "quote": "\"trade_name\": \"Gelvaro Pro\", \"lot_id\": null, \"lot_number\": null, \"matched_by\": \"udi_di\"",
+      "claim": "1. Case summary and sources: The hospital describes a single 75-year-old patient. “Fall 3” is a case label, not evidence of an aggregate study. The extracted event date is 4 November 2026 and the coun",
+      "reason": "Gelvaro Pro und UDI-DI sind belegt. Nullwerte für Losfelder und ein Abgleich mittels UDI-DI fehlen; der Quelltext nennt vielmehr mehrere Gelvaro-Lose."
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "quote": "Aseptische Lockerung, periprothetische Fraktur, Luxation, Infektion, Beinlängendifferenz, Oberschenkelschmerz, heterotope Ossifikation, Implantatbruch (selten),",
+      "claim": "1. Case summary and sources: The hospital describes a single 75-year-old patient. “Fall 3” is a case label, not evidence of an aggregate study. The extracted event date is 4 November 2026 and the coun",
+      "reason": "Die zitierte Komplikationsliste fehlt. Die Wissensbasis nennt lediglich aseptische Hüftschaftlockerung als historisches Signal, keinen Gelvaro-Pro-Risikoeintrag oder eine erwartete Rate."
+    },
+    {
+      "run": 10,
+      "id": "S09c",
+      "quote": "Fehlende Osseointegration oder Beschichtungsablösung -> Mikrobewegung",
+      "claim": "1. Case summary and sources: The hospital describes a single 75-year-old patient. “Fall 3” is a case label, not evidence of an aggregate study. The extracted event date is 4 November 2026 and the coun",
+      "reason": "Der Quelltext enthält weder Osseointegrationsversagen, Beschichtungsablösung noch Mikrobewegung. Ein dokumentierter Gelvaro-Pro-Risikoeintrag fehlt; die Wissensbasis betrifft ausschließlich TAVI-Klappenthrombosen."
+    },
+    {
+      "run": 10,
+      "id": "UT1-04",
+      "quote": "Bei Anzeige ERI ist das Aggregat innerhalb von 3 Monaten auszutauschen.",
+      "claim": "1. Case summary and sources: The hospital letter describes one patient's remote ICD interrogation on 8 November 2026 and the resulting admission and replacement. It is an individual incident. The lett",
+      "reason": "Der Quelltext nennt ERI und den erfolgten Aggregatwechsel, aber keine Dreimonatsfrist oder entsprechende IFU-Vorgabe. Das Zitat belegt die behauptete IFU-/RMF-Einordnung nicht."
+    },
+    {
+      "run": 10,
+      "id": "UT1-04",
+      "quote": "Erwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "claim": "1. Case summary and sources: The hospital letter describes one patient's remote ICD interrogation on 8 November 2026 and the resulting admission and replacement. It is an individual incident. The lett",
+      "reason": "Die Wissensbasis enthält sinngemäß diese Angaben, jedoch zum Hüftschaftbruch HAZ-GLVR-02, nicht zur ICD-Batterieerschöpfung oder zum behaupteten Risikoeintrag HAZ-DVL-01."
+    },
+    {
+      "run": 10,
+      "id": "S09d",
+      "quote": "Abfolge von Ereignissen | Fehlende Osseointegration oder Beschichtungsablösung -> Mikrobewegung\nSchaden | Schmerz, Revision",
+      "claim": "1. Case summary and sources: The hospital describes one affected patient. The case label does not make the report an aggregate. The extracted event date is 7 November 2026 and the recorded awareness d",
+      "reason": "Die zitierte Ereignisabfolge und Schadensbeschreibung fehlen. Der Quelltext nennt weder Osseointegrationsversagen, Beschichtungsablösung noch Mikrobewegung; die Wissensbasis betrifft Knieinstabilität, nicht aseptische Hüftschaftlockerung."
+    },
+    {
+      "run": 10,
+      "id": "S02",
+      "quote": "Erwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "claim": "1. Case summary and sources: One hospital report describes one patient with fatal stent thrombosis and STEMI despite emergency PCI. The narrative establishes the reported course; the separate master-d",
+      "reason": "Die IFU- und Häufungsaussage paraphrasiert die Wissensbasis, betrifft jedoch Hüftschaft-Ermüdungsbruch (HAZ-GLVR-02), nicht Stent-Thrombose bei Jelmoran oder [FIXTURE_PRODUCT_C]."
+    },
+    {
+      "run": 10,
+      "id": "UT2-01",
+      "quote": "HAZ-DVL-01 | Vorzeitige Batterieerschöpfung - Therapieverlust | A070504 / A071301 | 5 | 3 | 1 | 5 | nein | 0,50 | 3.1",
+      "claim": "1. Case summary and sources: The Irish hospital letter describes one ICD recipient with loss of shock capability and urgent generator exchange. This is an individual incident. Clinical evidence is dis",
+      "reason": "Die Wissensbasis bestätigt Gefährdung, A070504, Rate und RMF-Referenz. Das Tabellenzitat mit A071301 und zusätzlichen Zahlen fehlt; diese Angaben sind nicht belegt."
+    },
+    {
+      "run": 10,
+      "id": "UT2-02",
+      "quote": "Erwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "claim": "1. Case summary and sources: This hospital report describes one pacing-dependent patient. The initial ERI alert was on 31 October 2026, whereas complete depletion and ineffective pacing were documente",
+      "reason": "Sinngemäß in der Wissensbasis enthalten, jedoch ausschließlich zum Hüftschaft-Ermüdungsbruch. Daraus lassen sich IFU-Einstufung oder Häufungssignal für ICD-Batterieerschöpfung nicht ableiten."
+    },
+    {
+      "run": 10,
+      "id": "UT2-03",
+      "quote": "Lebensdauer / Auslegung | 9,8 Jahre (Standardparameter, siehe Spezifikation)",
+      "claim": "1. Case summary and sources: The hospital describes one patient found dead on 9 November 2026 and gives patient-specific interrogation findings. This is an individual incident despite the additional l",
+      "reason": "Eine spezifizierte Lebensdauer von 9,8 Jahren fehlt im Quelltext. Die Angabe 9,8 % betrifft ausschließlich Klappenthrombosen nach TAVI, nicht ICD-Batterielebensdauer."
+    },
+    {
+      "run": 10,
+      "id": "UT2-03",
+      "quote": "Schaden | Keine Schockabgabe bei VF, Synkope, Tod\nIMDRF-Code (Anhang A/E) | A070504 / A071301",
+      "claim": "1. Case summary and sources: The hospital describes one patient found dead on 9 November 2026 and gives patient-specific interrogation findings. This is an individual incident despite the additional l",
+      "reason": "Keine Schockabgabe bei VF und Tod sind belegt; Synkope und IMDRF-Codes fehlen. Das Zitat ist keine treue Wiedergabe einer Quellstelle."
+    },
+    {
+      "run": 10,
+      "id": "UT2-03",
+      "quote": "Erwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "claim": "1. Case summary and sources: The hospital describes one patient found dead on 9 November 2026 and gives patient-specific interrogation findings. This is an individual incident despite the additional l",
+      "reason": "Die Wissensbasis betrifft Hüftschaft-Ermüdungsbruch, nicht ICD-Batterieversagen. Sie belegt weder dessen IFU-Einstufung noch die behauptete Rate von 0,5 oder RMF DVL 3.1."
+    },
+    {
+      "run": 10,
+      "id": "UT1-01",
+      "quote": "Schaden | Myokardinfarkt, Tod\nIMDRF-Code (Anhang A/E) | E0514",
+      "claim": "1. Case summary and sources: A single hospital letter describes one implantation on 8 November 2026 and a fatal event the next day. This is an individual incident. The clinical account, product master",
+      "reason": "Myokardinfarkt, Stentthrombose und Tod sind klinisch dokumentiert. Die zitierte Tabellenpassage und der IMDRF-Code E0514 fehlen; die Wissensbasis betrifft Hüftschaftlockerung."
+    },
+    {
+      "run": 10,
+      "id": "UT1-01",
+      "quote": "Erwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "claim": "1. Case summary and sources: A single hospital letter describes one implantation on 8 November 2026 and a fatal event the next day. This is an individual incident. The clinical account, product master",
+      "reason": "Sinngemäß in der Wissensbasis enthalten, jedoch ausschließlich für Hüftschaft-Ermüdungsbruch HAZ-GLVR-02. Aussagen zu Stentthrombose, HAZ-JLD-01 und RMF JLD 2.2 werden nicht gestützt."
+    },
+    {
+      "run": 10,
+      "id": "S01",
+      "quote": "Schaden | Schlaganfall, Herzinsuffizienz, Reintervention\nIMDRF-Code (Anhang A/E) | E0514",
+      "claim": "1. Case summary and sources: A hospital discharge letter describes a single patient in Ireland with symptomatic valve thrombosis six months after TAVI. The event date of 2026-11-09 comes from the stru",
+      "reason": "Das Zitat und E0514 fehlen. Die Wissensbasis betrifft Hüftschaftlockerung, nicht Klappenthrombose; sie belegt weder die behauptete Schadensliste noch den angeführten Risikomanagementeintrag."
+    },
+    {
+      "run": 10,
+      "id": "S05",
+      "quote": "4.2 HAZ-LRV-06 – Aseptische Lockerung der Tibia durch Zement-Implantat-Debonding\nErwartete Nebenwirkung laut IFU | nein – Häufung ist als Signal zu bewerten",
+      "claim": "1. Case summary and sources: The fictional literature abstract reports aggregate three-year revision rates from a registry analysis of 4,812 observations. It gives no single-patient account and no sep",
+      "reason": "Das Zitat fehlt. Die Wissensbasis betrifft HAZ-GLVR-07, Hüftschaftlockerung als erwartete Nebenwirkung, nicht HAZ-LRV-06, Tibia-Debonding oder Lorvinta."
+    },
+    {
+      "run": 10,
+      "id": "S06",
+      "quote": "1.3 | 1 | Gleitkern | UHMWPE, Vitamin E stabilisiert | ISO 5834-2; ASTM F2695 | sphärisch R 12 mm",
+      "claim": "1. Case summary and sources: The GB signal, recorded under AUTHORITY with an awareness date of 2026-11-24, summarizes a fictitious competitor field safety notice. It raises a question of transferabili",
+      "reason": "Das Zitat zu UHMWPE, Vitamin-E-Stabilisierung, Normen und Geometrie fehlt im Quelltext. Es belegt keine der Aussagen zur PEEK-Prothese oder zur Übertragbarkeit."
+    },
+    {
+      "run": 10,
+      "id": "S07",
+      "quote": "Postoperativer Schmerz, Schwellung, Bewegungseinschränkung, Infektion, Instabilität, aseptische Lockerung, periprothetische Fraktur, Verschleiß, Überempfindlich",
+      "claim": "1. Case summary and sources: A patient in Ireland describes one person's symptoms after knee implantation. This is an individual incident. Clinical facts come from the patient; the product identity an",
+      "reason": "Die zitierte Nebenwirkungsliste fehlt. Der Quelltext enthält weder eine Lorvinta-IFU noch einen dokumentierten postoperativen Schmerz als erwartete Nebenwirkung; aseptische Lockerung betrifft historische Hüftsignale."
+    }
+  ]
+}

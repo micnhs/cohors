@@ -1,0 +1,16 @@
+flowchart TB
+    R[Medical / RA Review<br/>+ field corrections] -->|Mandatory correction reason| F[(ai_correction<br/>Ledger)]
+    F --> V[v_feedback_dataset<br/>SQL view / Fabric / JSONL]
+    V --> D[Deviation analysis<br/>Dashboard]
+    V --> P[Pattern job<br/>scheduled + manual]
+    P --> CP[Change proposal<br/>Rule or prompt]
+    CP --> W{Review +<br/>Four-eyes QA/RA}
+    G[(Gold set<br/>versioned + twin cases)] --> EG[Eval gate<br/>no regression]
+    W --> EG
+    EG -->|passed| REL[Release<br/>new rule-set/prompt version]
+    CP -.-> SH[Shadow mode<br/>Delta to production]
+    C[Closed cases] -->|QA approval, pseudonymised| PI[(Precedent index<br/>AI Search pms-precedents)]
+    C -->|QA curation| G
+    PI --> M2[Medical stage 2<br/>Precedent reconciliation + Guard]
+    REL --> M2
+    M2 -->|next case| R

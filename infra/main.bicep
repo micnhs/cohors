@@ -1,6 +1,6 @@
 // =====================================================================================
 // PMS-Pilot Klasse-III-Implantate – Azure infrastructure (azd + Bicep)
-// Concept: Architekturkonzept_PMS_Pilot.md §3, §9, §10
+// Concept: architecture-concept-pms-pilot.md §3, §9, §10
 //   Internet -> App Gateway WAF_v2 (only public entry) -> internal Container Apps env (VNet)
 //   backend (FastAPI :8000) | eudamed-gateway (FastAPI :8100) | frontend (nginx) | job deadline-watch (*/15)
 //   Azure SQL (Entra-only, Ledger + WORM digests) | Storage | Key Vault | ACR
@@ -768,7 +768,7 @@ module deadlineJob 'modules/container-job.bicep' = {
 }
 
 // Connector jobs (FSN authorities daily, EUDAMED master data weekly, literature hourly with per-source cadence gating).
-// Outbound HTTPS to the public authority/literature APIs – see docs/Connectors_FSN_EUDAMED_Literatur.md (egress FQDNs).
+// Outbound HTTPS to the public authority/literature APIs – see docs/connectors-fsn-eudamed-literature.md (egress FQDNs).
 var connectorJobs = [
   { key: 'fsn', name: 'caj-pms-fsn-fetch', cron: fsnFetchCron, timeout: 1800 }
   { key: 'masterdata', name: 'caj-pms-masterdata-sync', cron: masterdataSyncCron, timeout: 1800 }

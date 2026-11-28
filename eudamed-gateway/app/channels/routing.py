@@ -24,7 +24,7 @@ def resolve_channel(report_type: str, jurisdiction: str, channel: str | None) ->
         raise RoutingError(f"jurisdiction must be one of {JURISDICTIONS}")
     if report_type == "PSUR":
         if jurisdiction == "GB":
-            raise RoutingError("PSUR for GB is not submitted electronically (UK MDR: PSUR kept on file / Approved Body); not supported by the pilot")
+            raise RoutingError("PSUR for GB is not submitted electronically (UK MDR: PSUR kept on file / Approved Body); not supported by the prototype")
         if channel not in (None, "EUDAMED"):
             raise RoutingError("PSUR is submitted to the Notified Body via EUDAMED only (Art. 86(2) MDR)")
         return "EUDAMED"

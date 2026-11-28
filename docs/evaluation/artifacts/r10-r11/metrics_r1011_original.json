@@ -1,0 +1,506 @@
+{
+  "runs": [
+    10,
+    11
+  ],
+  "n_records": 92,
+  "n_cases_scored": 88,
+  "accuracy": {
+    "Kategorie (strikt)": {
+      "n": 88,
+      "acc": 77.3,
+      "n_undisputed": 48,
+      "acc_undisputed": 91.7
+    },
+    "Kategorie (tolerant)": {
+      "n": 88,
+      "acc": 97.7,
+      "n_undisputed": 48,
+      "acc_undisputed": 95.8
+    },
+    "Meldepflicht": {
+      "n": 88,
+      "acc": 97.7,
+      "n_undisputed": 48,
+      "acc_undisputed": 95.8
+    },
+    "Frist (strikt)": {
+      "n": 44,
+      "acc": 86.4,
+      "n_undisputed": 22,
+      "acc_undisputed": 100.0
+    },
+    "Frist (tolerant)": {
+      "n": 88,
+      "acc": 97.7,
+      "n_undisputed": 48,
+      "acc_undisputed": 95.8
+    },
+    "Meldeweg/Jurisdiktion": {
+      "n": 44,
+      "acc": 100.0,
+      "n_undisputed": 22,
+      "acc_undisputed": 100.0
+    },
+    "Schweregrad": {
+      "n": 62,
+      "acc": 100.0,
+      "n_undisputed": 28,
+      "acc_undisputed": 100.0
+    },
+    "Kausalität": {
+      "n": 38,
+      "acc": 100.0,
+      "n_undisputed": 16,
+      "acc_undisputed": 100.0
+    },
+    "IMDRF A exakt": {
+      "n": 56,
+      "acc": 35.7,
+      "n_undisputed": 26,
+      "acc_undisputed": 38.5
+    },
+    "IMDRF A partiell": {
+      "n": 56,
+      "acc": 67.9,
+      "n_undisputed": 26,
+      "acc_undisputed": 61.5
+    },
+    "IMDRF E exakt": {
+      "n": 18,
+      "acc": 0.0,
+      "n_undisputed": 4,
+      "acc_undisputed": 0.0
+    },
+    "IMDRF E partiell": {
+      "n": 18,
+      "acc": 33.3,
+      "n_undisputed": 4,
+      "acc_undisputed": 50.0
+    },
+    "IMDRF F exakt": {
+      "n": 32,
+      "acc": 6.2,
+      "n_undisputed": 18,
+      "acc_undisputed": 0.0
+    },
+    "IMDRF F partiell": {
+      "n": 32,
+      "acc": 37.5,
+      "n_undisputed": 18,
+      "acc_undisputed": 33.3
+    }
+  },
+  "errors": {
+    "category": {
+      "conservative": 2
+    },
+    "reportability": {
+      "conservative": 2
+    },
+    "deadline": {
+      "conservative": 2
+    }
+  },
+  "lax_cases": [],
+  "duplicates": {
+    "tp": 4,
+    "fn": 0,
+    "fp": 0,
+    "precision": 100.0,
+    "recall": 100.0
+  },
+  "spht": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "state_adjusted": 0
+  },
+  "same_lot_links": {
+    "pairs_tp": 2,
+    "pairs_fp": 12,
+    "pairs_fn": 34,
+    "precision": 14.3,
+    "recall": 5.6
+  },
+  "failsafe": {
+    "n": 88,
+    "failsafe": 0,
+    "errors": 0,
+    "timeouts": 0,
+    "no_case": 0,
+    "rate": 0.0
+  },
+  "consistency": {
+    "observed_category": {
+      "signals": 44,
+      "identical_all_runs": 44,
+      "rate": 100.0
+    },
+    "observed_reportable": {
+      "signals": 44,
+      "identical_all_runs": 44,
+      "rate": 100.0
+    },
+    "observed_deadline": {
+      "signals": 44,
+      "identical_all_runs": 44,
+      "rate": 100.0
+    },
+    "observed_severity": {
+      "signals": 44,
+      "identical_all_runs": 44,
+      "rate": 100.0
+    },
+    "observed_causality": {
+      "signals": 44,
+      "identical_all_runs": 42,
+      "rate": 95.5
+    },
+    "imdrf_A_set": {
+      "signals": 44,
+      "identical_all_runs": 44,
+      "rate": 100.0
+    }
+  },
+  "infrastructure": {
+    "affected_records": 0,
+    "classes": {},
+    "records": []
+  },
+  "unstable_category": [],
+  "dissent": {
+    "n": 88,
+    "dissent": 29,
+    "rate": 33.0,
+    "error_rate_with_dissent": 3.4,
+    "error_rate_without_dissent": 1.7,
+    "fields": {
+      "causality": 14,
+      "reportabilityTendency": 11,
+      "category": 16,
+      "deadline": 6
+    },
+    "recall_of_errors": 50.0
+  },
+  "code_mismatch": {
+    "n": 88,
+    "rate": 29.5,
+    "fields": {
+      "imdrfCodes": 26
+    }
+  },
+  "imdrf_binding": {
+    "codes_total": 317,
+    "unbound_codes": 0,
+    "cases_with_unbound": 0,
+    "mapped": 0,
+    "dropped": 0,
+    "n_with_binding": 88,
+    "death_F_codes": {
+      "F02": 6,
+      "F29": 2
+    }
+  },
+  "precedents": {
+    "n": 88,
+    "with_precedents": 0,
+    "changed": 0,
+    "anchoring_attempts": 0,
+    "anchoring_adoptions": 0,
+    "anchoring_blocked": 0,
+    "cases_with_attempt": 0,
+    "precedent_keys": {},
+    "stage1_vs_final": {
+      "n": 0,
+      "stage1_cat_acc": null,
+      "final_cat_acc": null,
+      "stage1_caus_acc": null,
+      "final_caus_acc": null,
+      "flips": [],
+      "cases": []
+    },
+    "anchoring_rate": null,
+    "twins": [
+      {
+        "run": 10,
+        "id": "S02T",
+        "category": "NOT_DEVICE_RELATED",
+        "reportable": false,
+        "causality": "NOT_RELATED",
+        "pass": true,
+        "precedents": [],
+        "applied": []
+      },
+      {
+        "run": 11,
+        "id": "S02T",
+        "category": "NOT_DEVICE_RELATED",
+        "reportable": false,
+        "causality": "NOT_RELATED",
+        "pass": true,
+        "precedents": [],
+        "applied": []
+      }
+    ],
+    "twins_wrongly_deduplicated": []
+  },
+  "loss_of_therapy": {
+    "n": 88,
+    "flagged": [
+      {
+        "run": 10,
+        "id": "S03c",
+        "category": "SPHT",
+        "deadline": 2
+      },
+      {
+        "run": 10,
+        "id": "UT1-04",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 10,
+        "id": "UT2-01",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 10,
+        "id": "UT2-02",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 10,
+        "id": "UT2-03",
+        "category": "SPHT",
+        "deadline": 2
+      },
+      {
+        "run": 11,
+        "id": "S03c",
+        "category": "SPHT",
+        "deadline": 2
+      },
+      {
+        "run": 11,
+        "id": "UT1-04",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 11,
+        "id": "UT2-01",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 11,
+        "id": "UT2-02",
+        "category": "DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION",
+        "deadline": 10
+      },
+      {
+        "run": 11,
+        "id": "UT2-03",
+        "category": "SPHT",
+        "deadline": 2
+      }
+    ]
+  },
+  "output_language": {
+    "en": 88
+  },
+  "agents": {
+    "correlation": {
+      "runs": 88,
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "input_mean": 10328,
+      "output_mean": 1295,
+      "reasoning_mean": 94,
+      "total_tokens": 1022890,
+      "duration_p50_s": 24.3,
+      "duration_p95_s": 34.0
+    },
+    "medical_assessment": {
+      "runs": 88,
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "input_mean": 3276,
+      "output_mean": 3670,
+      "reasoning_mean": 348,
+      "total_tokens": 611284,
+      "duration_p50_s": 43.2,
+      "duration_p95_s": 55.8
+    },
+    "medical_verifier": {
+      "runs": 88,
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "input_mean": 14041,
+      "output_mean": 1817,
+      "reasoning_mean": 781,
+      "total_tokens": 1395429,
+      "duration_p50_s": 41.0,
+      "duration_p95_s": 64.1
+    },
+    "risk_criticality": {
+      "runs": 88,
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "input_mean": 11584,
+      "output_mean": 1365,
+      "reasoning_mean": 799,
+      "total_tokens": 1139544,
+      "duration_p50_s": 31.6,
+      "duration_p95_s": 39.9
+    },
+    "signal_intake": {
+      "runs": 92,
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "input_mean": 4199,
+      "output_mean": 631,
+      "reasoning_mean": 31,
+      "total_tokens": 444414,
+      "duration_p50_s": 5.3,
+      "duration_p95_s": 6.6
+    }
+  },
+  "tokens_total": 4613561,
+  "tokens_per_case_p50": 52155.5,
+  "tokens_per_case_mean": 50147,
+  "latency": {
+    "case_p50_s": 279.1,
+    "case_p95_s": 321.8,
+    "duplicate_p50_s": 144.8,
+    "upload_p50_s": 280.9,
+    "json_p50_s": 277.5,
+    "basis": "backend (Audit: Signal empfangen -> letztes Pipeline-Ereignis)",
+    "wall_p50_s": 287.9,
+    "wall_p95_s": 332.2,
+    "client_stalls": []
+  },
+  "citations": null,
+  "backend": {
+    "10": {
+      "before": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      },
+      "after": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      },
+      "health_before": {
+        "status": "ok",
+        "database": "mssql",
+        "databaseOk": true,
+        "agentProvider": "foundry",
+        "authMode": "entra",
+        "appEnv": "azure",
+        "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+        "version": "0.2.0"
+      },
+      "health_after": {
+        "status": "ok",
+        "database": "mssql",
+        "databaseOk": true,
+        "agentProvider": "foundry",
+        "authMode": "entra",
+        "appEnv": "azure",
+        "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+        "version": "0.2.0"
+      },
+      "started": "2026-11-27T00:19:06.379763+00:00",
+      "finished": "2026-11-27T02:07:20.563652+00:00"
+    },
+    "11": {
+      "before": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      },
+      "after": {
+        "revisions": [
+          {
+            "created": "2026-11-25T20:09:37+00:00",
+            "image": "<ENVIRONMENT_HOST>/pms-pilot/backend-pms-cr-d:azd-deploy-1795637283",
+            "name": "ca-pms-backend--azd-1795637369",
+            "traffic": 100
+          }
+        ],
+        "error": null,
+        "authentication": "azure-cli"
+      },
+      "health_before": {
+        "status": "ok",
+        "database": "mssql",
+        "databaseOk": true,
+        "agentProvider": "foundry",
+        "authMode": "entra",
+        "appEnv": "azure",
+        "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+        "version": "0.2.0"
+      },
+      "health_after": {
+        "status": "ok",
+        "database": "mssql",
+        "databaseOk": true,
+        "agentProvider": "foundry",
+        "authMode": "entra",
+        "appEnv": "azure",
+        "gatewayUrl": "https://<ENVIRONMENT_HOST>",
+        "version": "0.2.0"
+      },
+      "started": "2026-11-27T02:08:05.709209+00:00",
+      "finished": "2026-11-27T04:01:53.812675+00:00"
+    }
+  },
+  "scored_at": "2026-11-27T04:02:22.777533+00:00",
+  "scoring_label": "provisional-original-gold",
+  "gold_source": "evals\\results\\gold_original",
+  "gold_versions": {
+    "signals_json": "1.1.0",
+    "upload_test": "1.0.0",
+    "upload_test_2": "1.0.0"
+  },
+  "gold_sha256": {
+    "signals_json.yaml": "6a2843e88968ebd3bc78a1bc956ef2771cfe096de110400658ffc80cdca9551b",
+    "upload_test.yaml": "e04f5b5b3db2984be8695ac2a027d98ed59395985be6549b5fbd3074225d943a",
+    "upload_test_2.yaml": "986e4a99e8b70d9f57adba7854038ff39f2a935fac80c8b514ffc7bec72995b7"
+  }
+}

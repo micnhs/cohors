@@ -13,12 +13,12 @@
     "mockData": "Mock data"
   },
   "brand": {
-    "footer": "Cohors – PMS pilot for Class III implants",
+    "footer": "Cohors – PMS prototype for Class III implants",
     "tagline": "Post-market surveillance for Class III implants",
     "logoAlt": "Cohors logo",
     "logoAnimation": "Cohors logo (animation)",
     "home": "Cohors – Home",
-    "sub": "PMS pilot · Vigilance for Class III implants"
+    "sub": "PMS prototype · Vigilance for Class III implants"
   },
   "nav": {
     "main": "Main navigation",

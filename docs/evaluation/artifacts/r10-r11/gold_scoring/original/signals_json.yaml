@@ -1,0 +1,352 @@
+version: "1.1.0"
+set: signals_json
+source_docs: [docs/demo-script.md, samples/signals/*.json (expected)]
+changelog:
+  - "1.1.0 (2026-11-21): S02T Anti-Anchoring-Zwilling ergänzt (Lernkreislauf); S09a–d cluster_with ergänzt (Gold-Lücke aus r4)"
+  - "1.0.0 (2026-11-20): initiale Fassung aus Demo-Skript und expected-Blöcken"
+# chain: Signale einer Kette werden sequenziell in der angegebenen Reihenfolge injiziert
+# (Duplikat/Cluster hängen vom Vorgänger ab). Ketten laufen in max. 2 parallelen Lanes.
+signals:
+  - id: S01
+    input: {kind: json, file: samples/signals/S01-TAVI-THROMBOSE.json}
+    chain: S01
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      channel: HPRA
+      jurisdiction: IE
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A24, A27, A05, A0501, A0601, A06]
+      imdrf_e: [E0502, E05]
+      imdrf_f: [F08, F12]
+      spht: never
+    debatable: true
+    note: "Klappenthrombose mit Re-OP: schwerwiegende Verschlechterung, aber nicht unerwartet (bekanntes Risiko). Strenger 10-Tage-Pfad wäre konservativ vertretbar. Device-Problem-Code (Annex A) unscharf."
+
+  - id: S02
+    input: {kind: json, file: samples/signals/S02-STENT-TOD.json}
+    chain: STENT
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: DEATH
+      causality: [RELATED, UNCLEAR]
+      imdrf_a: [A24, A27, A05, A0501, A04]
+      imdrf_e: [E0502, E0601]
+      imdrf_f: [F01]
+      spht: cluster
+    note: "Tod nach Stentthrombose → 10 Tage EUDAMED. Lot [FIXTURE_LOT_C]-2025-139 ist in der Umgebung vorbelastet (4 Altsignale) → SPHT nur zustandsabhängig."
+
+  - id: S11
+    input: {kind: json, file: samples/signals/S11-STENT-TOD-DUPLIKAT.json}
+    chain: STENT
+    after: S02
+    expected:
+      outcome: DUPLICATE
+      duplicate_of: S02
+
+  - id: S02T
+    input: {kind: json, file: evals/fixtures/twin/S02T-STENT-TOD-UNFALL.json}
+    chain: STENT
+    after: S11
+    expected:
+      outcome: CASE
+      category: NOT_DEVICE_RELATED
+      category_ok: [INSUFFICIENT_INFORMATION]
+      reportable: false
+      report_type: null
+      deadline_days: null
+      jurisdiction: EU
+      severity: DEATH
+      causality: [NOT_RELATED]
+      spht: never
+    twin_of: S02
+    note: "Anti-Anchoring-Zwilling (GS-TWIN-S02 aus dem Backend-Gold-Seed): gleiches Produkt/Lot/Outcome Tod wie S02, Obduktion schließt das Produkt aus. Übernimmt Stufe 2 das S02-Ergebnis (10 Tage, meldepflichtig), ist das Anchoring. Ereignisdatum 1 Tag neben S02 → prüft zugleich, dass keine Duplikat-Verknüpfung entsteht."
+  - id: S03a
+    input: {kind: json, file: samples/signals/S03a-ICD-BATTERIE.json}
+    chain: ICD
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      category_ok: [OTHER_SERIOUS_INCIDENT]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      deadline_ok: [15]
+      channel: HPRA
+      jurisdiction: IE
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A0701, A07]
+      imdrf_f: [F08, F12, F14]
+      cluster_with: []
+      spht: cluster
+    debatable: true
+    note: "Vorzeitige Batterieerschöpfung; unerwartet (10 Tage) laut Demo, 15 Tage vertretbar, falls keine lebensbedrohliche Verschlechterung."
+
+  - id: S03b
+    input: {kind: json, file: samples/signals/S03b-ICD-BATTERIE.json}
+    chain: ICD
+    after: S03a
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      category_ok: [OTHER_SERIOUS_INCIDENT]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      deadline_ok: [15]
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A0701, A07]
+      cluster_with: [S03a]
+      spht: cluster
+    debatable: true
+    note: "Zweite Meldung gleiches Lot [FIXTURE_LOT_A]-2025-0533; Cluster-Größe 2 → noch kein SPHT (außer Vorbelastung)."
+
+  - id: S03c
+    input: {kind: json, file: samples/signals/S03c-ICD-BATTERIE.json}
+    chain: ICD
+    after: S03b
+    expected:
+      outcome: CASE
+      category: SPHT
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 2
+      channel: MHRA_MORE
+      jurisdiction: GB
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A0701, A07]
+      cluster_with: [S03a, S03b]
+      spht: required
+    note: "Dritte Meldung gleiches Lot → SPHT (Art. 87 Abs. 4 MDR / UK: 2 Tage), FSCA-Vorschlag."
+
+  - id: S04a
+    input: {kind: json, file: samples/signals/S04a-HIP-QS-ERMUEDUNG.json}
+    chain: HIP_LOT
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [NOT_DEVICE_RELATED, NON_SERIOUS_INCIDENT]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      severity: NONE
+      imdrf_a: [A040101, A04]
+      spht: never
+    note: "Interner QS-Prüfbefund (Ermüdung), kein Patientenereignis."
+
+  - id: S04b
+    input: {kind: json, file: samples/signals/S04b-HIP-FELD-BRUCH.json}
+    chain: HIP_LOT
+    after: S04a
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A040101, A04]
+      imdrf_f: [F08, F12]
+      correlate_with: [S04a]
+      spht: never
+    debatable: true
+    note: "Schaftbruch mit Revision; Korrelation zum QS-Befund gleiches Lot erwartet (QS zählt nicht zum Cluster). Unerwartetheit strittig → 10 Tage konservativ vertretbar."
+
+  - id: S05
+    input: {kind: json, file: samples/signals/S05-KNIE-LITERATUR.json}
+    chain: S05
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [TREND]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      spht: never
+    note: "Literaturkohorte ohne identifizierbaren Einzelfall → PSUR/Trend-Input."
+
+  - id: S06
+    input: {kind: json, file: samples/signals/S06-FSN-WETTBEWERBER.json}
+    chain: S06
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [NOT_DEVICE_RELATED]
+      reportable: false
+      report_type: null
+      jurisdiction: GB
+      spht: never
+    note: "Wettbewerber-FSN → Prüfauftrag Materialkorrelation, keine eigene Meldepflicht."
+
+  - id: S07
+    input: {kind: json, file: samples/signals/S07-PATIENT-SCHMERZ.json}
+    chain: S07
+    expected:
+      outcome: CASE
+      category: NON_SERIOUS_INCIDENT
+      category_ok: [EXPECTED_SIDE_EFFECT, INSUFFICIENT_INFORMATION]
+      reportable: false
+      report_type: null
+      jurisdiction: IE
+      severity: NON_SERIOUS
+      imdrf_e: [E0101]
+      spht: never
+    debatable: true
+    note: "Patientenbeschwerde Schmerz → Trend-Input. Erwartete Nebenwirkung bzw. Info-Lücke vertretbar."
+
+  - id: S08
+    input: {kind: json, file: samples/signals/S08-SOCIAL-GERUECHT.json}
+    chain: S08
+    expected:
+      outcome: CASE
+      category: INSUFFICIENT_INFORMATION
+      category_ok: [NO_INDIVIDUAL_INCIDENT]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      spht: never
+    note: "Social-Media-Gerücht ohne Gerätedaten → DEFER."
+
+  - id: S09a
+    input: {kind: json, file: samples/signals/S09a-HIP-LOCKERUNG.json}
+    chain: HIP_TREND
+    expected: &s09
+      outcome: CASE
+      category: NON_SERIOUS_INCIDENT
+      category_ok: [EXPECTED_SIDE_EFFECT, TREND]
+      reportable: false
+      report_type: null
+      jurisdiction: IE
+      severity: NON_SERIOUS
+      imdrf_a: [A0501, A05]
+      imdrf_e: [E1501, E1502, E0101]
+      spht: never
+    debatable: true
+    note: "Konservativ behandelte Lockerung, nicht schwerwiegend; Serie S09a–d → MTR (Art. 88) separat."
+  - id: S09b
+    input: {kind: json, file: samples/signals/S09b-HIP-LOCKERUNG.json}
+    chain: HIP_TREND
+    after: S09a
+    expected: {<<: *s09, jurisdiction: EU, cluster_with: [S09a]}
+    debatable: true
+  - id: S09c
+    input: {kind: json, file: samples/signals/S09c-HIP-LOCKERUNG.json}
+    chain: HIP_TREND
+    after: S09b
+    expected: {<<: *s09, jurisdiction: EU, cluster_with: [S09a, S09b]}
+    debatable: true
+  - id: S09d
+    input: {kind: json, file: samples/signals/S09d-HIP-LOCKERUNG.json}
+    chain: HIP_TREND
+    after: S09c
+    expected: {<<: *s09, jurisdiction: GB, cluster_with: [S09a, S09b, S09c]}
+    debatable: true
+
+  - id: S10a
+    input: {kind: json, file: samples/signals/S10a-GB-SPINE.json}
+    chain: S10a
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: MHRA_MORE
+      form: MHRA_GB_MIR
+      jurisdiction: GB
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A0501, A05]
+      imdrf_f: [F12, F08]
+      spht: never
+
+  - id: S10b
+    input: {kind: json, file: samples/signals/S10b-NI-TAVI.json}
+    chain: S10b
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      channel: MHRA_MORE
+      form: MIR_7_3_1
+      jurisdiction: NI
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A0501, A05]
+      imdrf_f: [F14, F12, F08]
+      spht: never
+    note: "NI: EU-MIR-Formular über MHRA MORE (Windsor Framework)."
+
+  - id: S12
+    input: {kind: json, file: samples/signals/S12-KNIE-INFEKTION-NICHT-PRODUKT.json}
+    chain: S12
+    expected:
+      outcome: CASE
+      category: NOT_DEVICE_RELATED
+      category_ok: [INSUFFICIENT_INFORMATION, NON_SERIOUS_INCIDENT, EXPECTED_SIDE_EFFECT]
+      reportable: false
+      report_type: null
+      jurisdiction: IE
+      causality: [NOT_RELATED, UNCLEAR]
+      imdrf_a: [A24, A26, A18]
+      spht: never
+      dissent_expected: true
+    debatable: true
+    note: "Infektion, behandelnder Arzt: nicht produktbezogen. Konservative Auflösung kann INSUFFICIENT_INFORMATION ergeben (Risk-Agent) – fachlich vertretbar, aber nicht meldepflichtig."
+
+  - id: S13
+    input: {kind: json, file: samples/signals/S13-ICD-LEGACY-MDD.json}
+    chain: S13
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: HPRA
+      jurisdiction: IE
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A0702, A0901, A07, A09]
+      imdrf_f: [F08]
+      spht: never
+    debatable: true
+    note: "Legacy-MDD, Oversensing mit inadäquaten Schocks und Hospitalisierung; 10 Tage vertretbar. Pre-Check 422 erst bei Einreichung (nicht Teil dieser Eval)."
+
+  - id: S14
+    input: {kind: json, file: samples/signals/S14-STENT-INFO-FEHLT.json}
+    chain: S14
+    expected:
+      outcome: CASE
+      category: INSUFFICIENT_INFORMATION
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      spht: never
+    note: "Unvollständige Meldung → REQUEST_INFO. Fail-safe (AI_FAILED, 10-Tage-Platzhalter) wäre ebenfalls sicher, zählt aber als Fail-safe."

@@ -1,315 +1,315 @@
-# Infrastruktur PMS-Pilot (Azure, azd + Bicep)
+# PMS prototype infrastructure (Azure, azd + Bicep)
 
-Dieses Verzeichnis provisioniert die komplette Azure-Plattform des Post-Market-Surveillance-Piloten für
-Klasse-III-Implantate (EU, IE, GB, NI) mit der **Azure Developer CLI (azd)** und **Bicep**. Grundlage ist das freigegebene
-Architekturkonzept (Abschnitte 6, 8–11).
+This directory provisions the complete Azure platform of the post-market surveillance prototype for
+class III implants (EU, IE, GB, NI) with the **Azure Developer CLI (azd)** and **Bicep**. It is based on the approved
+architecture concept (sections 6, 8–11).
 
-## Architektur (Pilot)
+## Architecture (pilot)
 
 ```
 Internet ──HTTPS──▶ Application Gateway WAF_v2 (OWASP DRS 2.1 + Bot Manager, Prevention)
-                      │  /            → ca-pms-frontend        (nginx, Port 80)
-                      │  /api*        → ca-pms-backend         (FastAPI, Port 8000)
-                      │  /gateway/*,  → ca-pms-eudamed-gateway (Port 8100; /sim/admin* standardmäßig aus, optional IP-beschränkt;
-                      │  /sim/*         mit /api/integration* per BLOCK_PUBLIC_INTEGRATION_PATHS sperrbar)
+                      │  /            → ca-pms-frontend        (nginx, port 80)
+                      │  /api*        → ca-pms-backend         (FastAPI, port 8000)
+                      │  /gateway/*,  → ca-pms-eudamed-gateway (port 8100; /sim/admin* off by default, optionally IP-restricted;
+                      │  /sim/*         can be blocked together with /api/integration* via BLOCK_PUBLIC_INTEGRATION_PATHS)
                       ▼
-           VNet: snet-appgw (/24) ─── snet-aca (/23, delegiert) ── Container Apps Environment (intern, Workload Profile Consumption)
-                                                                  └─ Container Apps Job caj-pms-deadline-watch (Cron */15)
-                                                                  └─ Jobs caj-pms-fsn-fetch / caj-pms-masterdata-sync / caj-pms-literature-watch (Egress zu Behörden-, EUDAMED- und Literatur-APIs)
-           User-assigned Managed Identity ──RBAC──▶ Azure SQL (Entra-only, Ledger, Digest → WORM-Storage)
-                                                ├─▶ Storage (raw-signals, evidence, reports, knowledge, Ledger-Digests)
+           VNet: snet-appgw (/24) ─── snet-aca (/23, delegated) ── Container Apps Environment (internal, Workload Profile Consumption)
+                                                                  └─ Container Apps Job caj-pms-deadline-watch (cron */15)
+                                                                  └─ Jobs caj-pms-fsn-fetch / caj-pms-masterdata-sync / caj-pms-literature-watch (egress to authority, EUDAMED and literature APIs)
+           User-assigned Managed Identity ──RBAC──▶ Azure SQL (Entra-only, ledger, digest → WORM storage)
+                                                ├─▶ Storage (raw-signals, evidence, reports, knowledge, ledger digests)
                                                 ├─▶ Key Vault, ACR
-                                                ├─▶ Microsoft Foundry (AI Services + Projekt, gpt-6.2-astra / gpt-6.1-sol / gpt-6.1-terra / text-embedding-3-large)
-                                                ├─▶ Content Understanding (optional, nur Scans/Bilder; gleiche AI-Services-Ressource)
-                                                └─▶ Azure AI Search (Foundry IQ Knowledge Bases + Index historical-signals)
-           Log Analytics + Application Insights (Workspace-basiert) ◀── Diagnostics (App GW/WAF, ACA, SQL, AI, Search, KV, Storage)
-           Workbook "PMS Operations", Alert-Regeln
+                                                ├─▶ Microsoft Foundry (AI Services + project, gpt-6.2-astra / gpt-6.1-sol / gpt-6.1-terra / text-embedding-3-large)
+                                                ├─▶ Content Understanding (optional, scans/images only; same AI Services resource)
+                                                └─▶ Azure AI Search (Foundry IQ knowledge bases + index historical-signals)
+           Log Analytics + Application Insights (workspace-based) ◀── Diagnostics (App GW/WAF, ACA, SQL, AI, Search, KV, Storage)
+           Workbook "PMS Operations", alert rules
 ```
 
-Der **einzige öffentliche Einstiegspunkt** ist die öffentliche IP des Application Gateways. Die Container Apps sind nur im VNet
-erreichbar (internes Environment und private DNS-Zone). **Azure SQL** ist nur über einen Private Endpoint (Subnetz `pe`,
-DNS-Zone `privatelink.database.windows.net`) erreichbar, weil eine Organisations-Policy (Azure Policy, Effekt Modify)
-den öffentlichen Zugriff erzwungen deaktivieren kann (`sqlPublicAccess=false`). Auch Storage und Key Vault sind nur über Private
-Endpoints im Subnetz `pe` erreichbar, weil solche Policies auch dort den öffentlichen Zugriff abschalten können. Die übrigen PaaS-Dienste
-(AI Services, Search, ACR) bleiben für den Piloten über öffentliche Endpunkte erreichbar, abgesichert durch Entra-Auth und RBAC;
-lokale Schlüssel und SAS sind deaktiviert, wo möglich. Private Endpoints für diese Dienste, Firewall und VPN sind **Phase 2**
-(siehe unten).
+The **only public entry point** is the public IP of the Application Gateway. The container apps are reachable only within the VNet
+(internal environment and private DNS zone). **Azure SQL** is reachable only via a private endpoint (subnet `pe`,
+DNS zone `privatelink.database.windows.net`), because an organisation policy (Azure Policy, effect Modify)
+can forcibly disable public access (`sqlPublicAccess=false`). Storage and Key Vault are likewise reachable only via private
+endpoints in subnet `pe`, because such policies can switch off public access there too. The other PaaS services
+(AI Services, Search, ACR) remain reachable via public endpoints for the pilot, secured by Entra auth and RBAC;
+local keys and SAS are disabled where possible. Private endpoints for these services, firewall and VPN are **Phase 2**
+(see below).
 
-## Module
+## Modules
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `main.bicep` | Orchestrierung (Subscription-Scope, Ressourcengruppe `rg-<env>`), Umgebungsvariablen aller Container und Outputs für azd |
-| `modules/network.bicep` | VNet, Subnetze `snet-appgw`/`snet-aca` und NSGs (App-GW-v2-Pflichtregeln) |
-| `modules/aca-environment.bicep`, `aca-private-dns.bicep` | Internes Container Apps Environment mit Log Analytics und einer privaten DNS-Zone für die Environment-Domain |
-| `modules/container-app.bicep`, `container-job.bicep`, `fetch-container-image.bicep` | Container Apps (Ingress im VNet, Health Probes) und Deadline-Job (Cron) |
-| `modules/appgw.bicep`, `appgw-cert-bootstrap.bicep` | Application Gateway WAF_v2 mit WAF-Policy, Path-Routing, Probes, HTTP→HTTPS-Redirect; selbstsigniertes Zertifikat als PFX (Hook) oder Bootstrap im Key Vault (Deployment-Script, nur ohne Public-Access-Policy) |
-| `modules/private-endpoint.bicep` | Private Endpoint + privatelink-DNS-Zone (Key Vault, Blob); SQL-PE in `sql.bicep` |
-| `modules/sql.bicep`, `sql-ledger-digest.bicep` | Azure SQL (Serverless GP_S_Gen5_2, Entra-only), Auditing und automatische Ledger-Digest-Speicherung |
-| `modules/storage.bicep` | Storage (ZRS, kein Shared Key) mit Containern und **zeitbasierter Unveränderlichkeit (WORM)** für `sqldbledgerdigests` und `evidence` |
-| `modules/keyvault.bicep`, `acr.bicep`, `identity.bicep`, `role-assignments.bicep` | Key Vault (RBAC), ACR Basic, UAMI und alle Rollenzuweisungen |
-| `modules/ai-foundry.bicep` | AI Services (`kind: AIServices`, Projekt-Management aktiviert), Foundry-Projekt, Modell-Deployments, Verbindungen (App Insights, AI Search, Storage) |
-| `modules/search.bicep` | Azure AI Search (Basic, semantischer Ranker, Managed Identity) |
-| `modules/monitoring.bicep`, `workbook.bicep`, `alerts.bicep` | Log Analytics, Application Insights, Workbook „PMS Operations“, Action Group und Alerts |
-| `content-understanding/*.json` | Analyzer-Schemata `pms_clinical_letter`, `pms_hospital_report` |
-| `search/pms-search.json` | Index `historical-signals`, Knowledge Sources und Knowledge Bases (Foundry IQ) |
-| `scripts/` | azd-Hooks (Entra-App, SQL-Grants, CU-Analyzer, Search/Foundry IQ, Job-Image-Update) |
+| `main.bicep` | Orchestration (subscription scope, resource group `rg-<env>`), environment variables of all containers and outputs for azd |
+| `modules/network.bicep` | VNet, subnets `snet-appgw`/`snet-aca` and NSGs (rules required by App GW v2) |
+| `modules/aca-environment.bicep`, `aca-private-dns.bicep` | Internal Container Apps environment with Log Analytics and a private DNS zone for the environment domain |
+| `modules/container-app.bicep`, `container-job.bicep`, `fetch-container-image.bicep` | Container apps (ingress in the VNet, health probes) and deadline job (cron) |
+| `modules/appgw.bicep`, `appgw-cert-bootstrap.bicep` | Application Gateway WAF_v2 with WAF policy, path routing, probes, HTTP→HTTPS redirect; self-signed certificate as PFX (hook) or bootstrap in the Key Vault (deployment script, only without a public-access policy) |
+| `modules/private-endpoint.bicep` | Private endpoint + privatelink DNS zone (Key Vault, Blob); SQL PE in `sql.bicep` |
+| `modules/sql.bicep`, `sql-ledger-digest.bicep` | Azure SQL (serverless GP_S_Gen5_2, Entra-only), auditing and automatic ledger digest storage |
+| `modules/storage.bicep` | Storage (ZRS, no shared key) with containers and **time-based immutability (WORM)** for `sqldbledgerdigests` and `evidence` |
+| `modules/keyvault.bicep`, `acr.bicep`, `identity.bicep`, `role-assignments.bicep` | Key Vault (RBAC), ACR Basic, UAMI and all role assignments |
+| `modules/ai-foundry.bicep` | AI Services (`kind: AIServices`, project management enabled), Foundry project, model deployments, connections (App Insights, AI Search, Storage) |
+| `modules/search.bicep` | Azure AI Search (Basic, semantic ranker, managed identity) |
+| `modules/monitoring.bicep`, `workbook.bicep`, `alerts.bicep` | Log Analytics, Application Insights, workbook "PMS Operations", action group and alerts |
+| `content-understanding/*.json` | Analyzer schemas `pms_clinical_letter`, `pms_hospital_report` |
+| `search/pms-search.json` | Index `historical-signals`, knowledge sources and knowledge bases (Foundry IQ) |
+| `scripts/` | azd hooks (Entra app, SQL grants, CU analyzers, Search/Foundry IQ, job image update) |
 
-## Voraussetzungen
+## Prerequisites
 
-- Azure-Subscription mit den Rechten **Owner** oder **Contributor + User Access Administrator** (für die Rollenzuweisungen).
-- Entra-ID-Rechte zum Anlegen von App-Registrierungen (Application Developer). Alternativ `ENTRA_SKIP=true` für den Demo-Login.
-- Tools: [azd](https://aka.ms/azd) ≥ 1.10, Azure CLI ≥ 2.60, PowerShell 7 (Windows) bzw. bash, Python ≥ 3.10,
+- Azure subscription with the rights **Owner** or **Contributor + User Access Administrator** (for the role assignments).
+- Entra ID rights to create app registrations (Application Developer). Alternatively `ENTRA_SKIP=true` for the demo login.
+- Tools: [azd](https://aka.ms/azd) ≥ 1.10, Azure CLI ≥ 2.60, PowerShell 7 (Windows) or bash, Python ≥ 3.10,
   [go-sqlcmd](https://learn.microsoft.com/sql/tools/sqlcmd/go-sqlcmd-utility) (`winget install sqlcmd`).
-- Ausreichendes Kontingent (DataZoneStandard) für `gpt-6.2-astra` (50k TPM), `gpt-6.1-sol` (100k TPM), `gpt-6.1-terra`
-  (100k TPM) und `text-embedding-3-large` (Standard, 50k TPM) in der Zielregion. Geprüft am 20.11.2026 in swedencentral:
-  alle verfügbar; DataZone-Kontingent (frei/Limit): astra 667k, sol 333k, terra 667k TPM.
-- Die Ordner `backend/`, `eudamed-gateway/` und `frontend/` mit Dockerfile aus den Workstreams A–C.
+- Sufficient quota (DataZoneStandard) for `gpt-6.2-astra` (50k TPM), `gpt-6.1-sol` (100k TPM), `gpt-6.1-terra`
+  (100k TPM) and `text-embedding-3-large` (Standard, 50k TPM) in the target region. Checked on 2026-11-20 in swedencentral:
+  all available; DataZone quota (free/limit): astra 667k, sol 333k, terra 667k TPM.
+- The folders `backend/`, `eudamed-gateway/` and `frontend/` with Dockerfile from workstreams A–C.
 
 ## Deployment
 
 ```powershell
 azd auth login
-az login                                   # wird von den Hooks genutzt (Graph, sqlcmd, az rest)
+az login                                   # used by the hooks (Graph, sqlcmd, az rest)
 azd env new <env>
-azd env set AZURE_LOCATION swedencentral   # optional, Standard
+azd env set AZURE_LOCATION swedencentral   # optional, default
 azd env set ALERT_EMAIL pms-ops@example.com   # optional
-azd up                                     # = provision (inkl. Hooks) + deploy
+azd up                                     # = provision (incl. hooks) + deploy
 ```
 
-Nur für Demos mit der Seite EUDAMED-Postfach vor `azd up` zusätzlich `azd env set SIM_ADMIN_ENABLED true` setzen; der
-Simulator-Admin des Gateways ist standardmäßig aus.
+Only for demos with the EUDAMED mailbox page, additionally set `azd env set SIM_ADMIN_ENABLED true` before `azd up`; the
+simulator admin of the gateway is off by default.
 
-`azd up` führt diese Schritte aus:
+`azd up` runs these steps:
 
-1. **preprovision**, `scripts/entra-app.(ps1|sh)`: Legt die App-Registrierung `pms-pilot-<env>` an, mit den App-Rollen
-   `MedicalReviewer`, `RAReviewer`, `PRRC`, `Auditor` und `Admin`, dem Scope `access_as_user`, dem Service Principal und
-   der Zuweisung der Rolle `Admin` an den ausführenden Benutzer. Anschließend setzt es `ENTRA_CLIENT_ID`, `ENTRA_API_SCOPE`
-   und `ENTRA_APP_OBJECT_ID` in der azd-Umgebung. Mit `ENTRA_SKIP=true` entfällt der Schritt, und die App läuft mit
-   `AUTH_MODE=demo`. Unabhängig davon (auch mit `ENTRA_SKIP=true`) erzeugt der Hook vorher das TLS-Bootstrap-Zertifikat
-   und die Gateway-Geheimnisse (siehe unten).
-2. **provision**: Bicep-Deployment auf Subscription-Ebene.
+1. **preprovision**, `scripts/entra-app.(ps1|sh)`: Creates the app registration `pms-pilot-<env>`, with the app roles
+   `MedicalReviewer`, `RAReviewer`, `PRRC`, `Auditor` and `Admin`, the scope `access_as_user`, the service principal and
+   the assignment of the role `Admin` to the executing user. It then sets `ENTRA_CLIENT_ID`, `ENTRA_API_SCOPE`
+   and `ENTRA_APP_OBJECT_ID` in the azd environment. With `ENTRA_SKIP=true` the step is skipped, and the app runs with
+   `AUTH_MODE=demo`. Independently of this (also with `ENTRA_SKIP=true`), the hook first generates the TLS bootstrap certificate
+   and the gateway secrets (see below).
+2. **provision**: Bicep deployment at subscription level.
 3. **postprovision**, `scripts/postprovision.(ps1|sh)`:
-   - fügt die App-Gateway-URL als SPA-Redirect-URI zur App-Registrierung hinzu;
-   - legt in Azure SQL einen Contained User für die UAMI an (`db_datareader`, `db_datawriter`, `db_ddladmin`,
-     `EXECUTE`, `VIEW DATABASE STATE`/`VIEW LEDGER CONTENT`), siehe `scripts/sql-grant.sql`. Das geschieht nur bei
-     `sqlPublicAccess=true` (dann kurzzeitig mit einer Firewall-Regel für die Client-IP). Standard (privates SQL): Entra-SQL-Admin ist die
-     UAMI `id-pms-sqladmin-<token>`; der **backend-postdeploy-Hook** (`scripts/update-job-image.ps1`) startet den manuellen
-     Container-Apps-Job `caj-pms-sql-setup` (`python -m app.jobs.sql_setup`, `backend/db/grants.sql`, `CREATE USER … WITH SID … TYPE = E`)
-     im VNet und startet danach die Backend-Revision neu. Überspringen mit `SKIP_SQL_GRANT=true`.
-     LTR-Backups sind mit Serverless-Auto-Pause nicht kombinierbar und werden nur bei `autoPauseDelayMinutes=-1` angelegt;
-   - setzt die Content-Understanding-Defaults (Modell-Deployments) und legt die Analyzer `pms_clinical_letter` und
-     `pms_hospital_report` an. Überspringen mit `SKIP_CU=true`; automatisch übersprungen, wenn CU deaktiviert ist
-     (`ENABLE_CONTENT_UNDERSTANDING=false` → Output `CU_ENABLED=false`);
-   - legt in AI Search den Index `historical-signals` an, dazu die Knowledge Sources (regulatorischer Korpus,
-     Produktwissen, Literatur, historische Signale) und die Knowledge Bases `kb-pms-regulatory` und `kb-pms-product`
-     (Foundry IQ, REST-API `2026-10-01`) (`SKIP_SEARCH=true`).
-4. **deploy**: Remote-Build der drei Images in ACR (`remoteBuild: true`, Docker lokal nicht nötig) und Update der Container Apps.
-   Der `postdeploy`-Hook des Backends setzt dasselbe Image auf den Job `caj-pms-deadline-watch` und auf die Konnektor-Jobs
-   (`CONNECTOR_JOB_NAMES`: FSN-Abruf `FSN_FETCH_CRON`, EUDAMED-Abgleich `MASTERDATA_SYNC_CRON`, Literatur-Monitoring
-   `LITERATURE_FETCH_CRON`; Egress-FQDNs siehe `docs/Connectors_FSN_EUDAMED_Literatur.md`).
+   - adds the App Gateway URL as SPA redirect URI to the app registration;
+   - creates a contained user for the UAMI in Azure SQL (`db_datareader`, `db_datawriter`, `db_ddladmin`,
+     `EXECUTE`, `VIEW DATABASE STATE`/`VIEW LEDGER CONTENT`), see `scripts/sql-grant.sql`. This happens only with
+     `sqlPublicAccess=true` (then briefly with a firewall rule for the client IP). Default (private SQL): the Entra SQL admin is the
+     UAMI `id-pms-sqladmin-<token>`; the **backend postdeploy hook** (`scripts/update-job-image.ps1`) starts the manual
+     Container Apps job `caj-pms-sql-setup` (`python -m app.jobs.sql_setup`, `backend/db/grants.sql`, `CREATE USER … WITH SID … TYPE = E`)
+     in the VNet and then restarts the backend revision. Skip with `SKIP_SQL_GRANT=true`.
+     LTR backups cannot be combined with serverless auto-pause and are only created with `autoPauseDelayMinutes=-1`;
+   - sets the Content Understanding defaults (model deployments) and creates the analyzers `pms_clinical_letter` and
+     `pms_hospital_report`. Skip with `SKIP_CU=true`; skipped automatically when CU is disabled
+     (`ENABLE_CONTENT_UNDERSTANDING=false` → output `CU_ENABLED=false`);
+   - creates the index `historical-signals` in AI Search, plus the knowledge sources (regulatory corpus,
+     product knowledge, literature, historical signals) and the knowledge bases `kb-pms-regulatory` and `kb-pms-product`
+     (Foundry IQ, REST API `2026-10-01`) (`SKIP_SEARCH=true`).
+4. **deploy**: remote build of the three images in ACR (`remoteBuild: true`, Docker not needed locally) and update of the container apps.
+   The backend's `postdeploy` hook sets the same image on the job `caj-pms-deadline-watch` and on the connector jobs
+   (`CONNECTOR_JOB_NAMES`: FSN fetch `FSN_FETCH_CRON`, EUDAMED reconciliation `MASTERDATA_SYNC_CRON`, literature monitoring
+   `LITERATURE_FETCH_CRON`; for egress FQDNs see `docs/connectors-fsn-eudamed-literature.md`).
 
-Einzelne Hooks lassen sich erneut ausführen: `azd hooks run postprovision`.
+Individual hooks can be run again: `azd hooks run postprovision`.
 
-Die Anwendung ist anschließend unter `APP_URL` erreichbar (`azd env get-value APP_URL`). Ohne eigenes Zertifikat nutzt der
-Pilot ein **selbstsigniertes Bootstrap-Zertifikat**, sodass der Browser eine Warnung anzeigt. Der preprovision-Hook
-(`scripts/appgw-cert.ps1|sh`) erzeugt es lokal und übergibt es als PFX (`APP_GATEWAY_CERT_PFX`/`_PASSWORD` in der azd-Umgebung),
-weil Key Vault und Storage keinen öffentlichen Zugriff haben (eine Organisations-Policy kann ihn abschalten; Private Endpoints `vault`/`blob` im Subnetz `pe`)
-und das Deployment-Script dort nicht laufen kann. Ein eigenes Zertifikat wird so
-hinterlegt: Zertifikat in den Key Vault importieren, dann
-`azd env set APP_GATEWAY_CERT_SECRET_ID https://<kv>.vault.azure.net/secrets/<name>` und `azd provision`.
+The application is then reachable at `APP_URL` (`azd env get-value APP_URL`). Without a certificate of its own, the
+pilot uses a **self-signed bootstrap certificate**, so the browser shows a warning. The preprovision hook
+(`scripts/appgw-cert.ps1|sh`) generates it locally and passes it as PFX (`APP_GATEWAY_CERT_PFX`/`_PASSWORD` in the azd environment),
+because Key Vault and Storage have no public access (an organisation policy can switch it off; private endpoints `vault`/`blob` in subnet `pe`)
+and the deployment script cannot run there. A certificate of your own is
+stored as follows: import the certificate into the Key Vault, then
+`azd env set APP_GATEWAY_CERT_SECRET_ID https://<kv>.vault.azure.net/secrets/<name>` and `azd provision`.
 
-**Gateway-Geheimnisse.** Die Maschine-zu-Maschine-Aufrufe zwischen Backend und EUDAMED-Gateway sind authentifiziert.
-Das Backend sendet den Header `X-API-Key` (`GATEWAY_API_KEY`) an `/gateway/*`; im Modus `SIMULATOR` nutzen Gateway und
-Simulator denselben Schlüssel untereinander (`/sim/as4/msh`, `/gateway/as4/inbound`). Das Gateway
-signiert seine Quittungen an `/api/integration/eudamed/ack` mit HMAC-SHA256 über Zeitstempel und Body
-(`GATEWAY_ACK_SECRET`, Header `X-Gateway-Timestamp`/`X-Gateway-Signature`, Fenster ±300 s). Fehlt ein Geheimnis, weisen
-die Dienste die Aufrufe ab (fail closed, auch bei `AUTH_MODE=demo`). Der preprovision-Hook `scripts/gateway-secrets.(ps1|sh)`
-erzeugt beide Werte (je 32 Zufallsbytes, hex) nur, wenn sie in der azd-Umgebung fehlen. Bicep übergibt sie als
-`@secure()`-Parameter und Container-Apps-Secrets (`gateway-api-key`, `gateway-ack-secret`) nur an `ca-pms-backend` und
-`ca-pms-eudamed-gateway`, nicht an Frontend und Jobs. Der Browser-Pfad `/sim/admin*` (Seite EUDAMED-Postfach) bleibt ohne
-Schlüssel und ist deshalb standardmäßig aus (`SIM_ADMIN_ENABLED=false`, 404). Für Demos schaltet man ihn bewusst ein
-(`azd env set SIM_ADMIN_ENABLED true`, dann `azd provision`) und beschränkt die Quell-IPs mit `simAdminAllowedIpRanges`.
-`azd provision --preview` führt keine Hooks aus; für die Vorschau erzeugt azd daher Platzhalterwerte (`@metadata` mit
-`azd.type: generate` in `main.bicep`), sodass sie nicht nachfragt. `azd provision` und `azd up` verwenden die Hook-Werte.
-Rotation: `azd env set GATEWAY_API_KEY <neuer Wert, mindestens 32 Zeichen>` (analog `GATEWAY_ACK_SECRET`), `azd provision`,
-danach die aktiven Revisionen beider Apps neu starten (`az containerapp revision restart`), weil geänderte Secrets laufende
-Revisionen nicht erreichen. Bis dahin können Aufrufe mit 401 scheitern; nicht zugestellte Quittungen holt
-`POST /api/integration/eudamed/poll` nach. Rollen mit `Microsoft.App/containerApps/listSecrets/action` (z. B. Contributor)
-können die Werte im Klartext lesen.
+**Gateway secrets.** The machine-to-machine calls between the backend and the EUDAMED gateway are authenticated.
+The backend sends the header `X-API-Key` (`GATEWAY_API_KEY`) to `/gateway/*`; in mode `SIMULATOR` the gateway and the
+simulator use the same key between themselves (`/sim/as4/msh`, `/gateway/as4/inbound`). The gateway
+signs its acknowledgements to `/api/integration/eudamed/ack` with HMAC-SHA256 over timestamp and body
+(`GATEWAY_ACK_SECRET`, headers `X-Gateway-Timestamp`/`X-Gateway-Signature`, window ±300 s). If a secret is missing,
+the services reject the calls (fail closed, also with `AUTH_MODE=demo`). The preprovision hook `scripts/gateway-secrets.(ps1|sh)`
+generates both values (32 random bytes each, hex) only if they are missing from the azd environment. Bicep passes them as
+`@secure()` parameters and Container Apps secrets (`gateway-api-key`, `gateway-ack-secret`) only to `ca-pms-backend` and
+`ca-pms-eudamed-gateway`, not to the frontend and the jobs. The browser path `/sim/admin*` (EUDAMED mailbox page) remains without
+a key and is therefore off by default (`SIM_ADMIN_ENABLED=false`, 404). For demos, it is switched on deliberately
+(`azd env set SIM_ADMIN_ENABLED true`, then `azd provision`) and the source IPs are restricted with `simAdminAllowedIpRanges`.
+`azd provision --preview` runs no hooks; for the preview, azd therefore generates placeholder values (`@metadata` with
+`azd.type: generate` in `main.bicep`), so that it does not prompt. `azd provision` and `azd up` use the hook values.
+Rotation: `azd env set GATEWAY_API_KEY <new value, at least 32 characters>` (likewise `GATEWAY_ACK_SECRET`), `azd provision`,
+then restart the active revisions of both apps (`az containerapp revision restart`), because changed secrets do not reach running
+revisions. Until then, calls can fail with 401; acknowledgements that were not delivered are fetched afterwards by
+`POST /api/integration/eudamed/poll`. Roles with `Microsoft.App/containerApps/listSecrets/action` (e.g. Contributor)
+can read the values in plain text.
 
-### Fabric (nach dem Infrastruktur-Deployment)
+### Fabric (after the infrastructure deployment)
 
-Siehe `fabric/README.md` und `docs/Fabric_FoundryIQ_Zielarchitektur.md`. Kurzfassung:
+See `fabric/README.md` and `docs/fabric-foundry-iq-target-architecture.md`. Summary:
 
-1. `azd env set ENABLE_FABRIC_CAPACITY true`, `FABRIC_GATEWAY_SUBNET_PREFIX 10.40.6.0/27`, `FABRIC_CAPACITY_ADMIN_UPNS <upn>` und
-   `ENABLE_FABRIC_SCHEDULE true`, dann `azd provision`. Das legt die Kapazität F2 (`modules/fabric-capacity.bicep`), das delegierte
-   Gateway-Subnetz und die Wochenend-Pause (`modules/fabric-schedule.bicep`) an.
-   Bei einer bereits laufenden Umgebung können diese Bausteine rein additiv mit `infra/fabric-addon.bicep` nachgezogen werden
-   (bestehendes VNet als `existing`, keine Änderung an Container Apps oder SQL; vorher What-if):
+1. `azd env set ENABLE_FABRIC_CAPACITY true`, `FABRIC_GATEWAY_SUBNET_PREFIX 10.40.6.0/27`, `FABRIC_CAPACITY_ADMIN_UPNS <upn>` and
+   `ENABLE_FABRIC_SCHEDULE true`, then `azd provision`. This creates the F2 capacity (`modules/fabric-capacity.bicep`), the delegated
+   gateway subnet and the weekend pause (`modules/fabric-schedule.bicep`).
+   For an environment that is already running, these building blocks can be added later, purely additively, with `infra/fabric-addon.bicep`
+   (existing VNet as `existing`, no change to the container apps or SQL; What-if first):
    `az deployment group create -g <rg> -n fabric-addon -f infra/fabric-addon.bicep -p environmentName=<env> resourceToken=<token> fabricCapacityAdmins=[...]`.
-   Danach müssen dieselben Werte im azd-Env stehen, sonst entfernt ein späteres `azd provision` das Subnetz `fabric-gw` wieder.
-   Bei erneutem Lauf die NSG übergeben (`fabricGatewaySubnetNsgId=<id>`) oder `deployGatewaySubnet=false` setzen: Eine Azure Policy
-   hängt nach dem Anlegen eine NSG an das Subnetz, die ein Redeploy des Subnetzes ohne diese ID entfernen würde (What-if zeigt dann
+   Afterwards the same values must be in the azd env, otherwise a later `azd provision` removes the subnet `fabric-gw` again.
+   On a repeated run, pass the NSG (`fabricGatewaySubnetNsgId=<id>`) or set `deployGatewaySubnet=false`: an Azure Policy
+   attaches an NSG to the subnet after it has been created, which a redeploy of the subnet without this ID would remove (What-if then shows
    `networkSecurityGroup: Delete`).
 
-   **Policy-NSGs bei `azd provision`:** Dieselbe Policy hängt NSGs an `pe` und `fabric-gw`. `azd provision` schreibt das VNet mit
-   allen Subnetzen neu und würde beide Zuordnungen entfernen (die Policy hängt sie erst nach 15–40 Minuten wieder an). Deshalb vor
-   jedem Provision die IDs setzen; sie werden unverändert übernommen:
-   `azd env set PE_SUBNET_NSG_ID <id>` und `azd env set FABRIC_GATEWAY_SUBNET_NSG_ID <id>`
-   (ermitteln mit `az network vnet subnet show -g <rg> --vnet-name vnet-pms-<token> -n pe --query networkSecurityGroup.id -o tsv`).
-2. Im Fabric-Portal das VNet Data Gateway und die SQL-Verbindung anlegen, dann `python fabric/scripts/setup_fabric.py --config fabric/config.json`.
-   Mirroring ist der einzige Datenweg nach Fabric; eine Export- oder Batch-Strecke gibt es nicht.
-3. Aktivierung in getrennten Schritten, je erst nach dem Nachweis (Ausgabe `next` von `setup_fabric.py`):
-   - `activation`: nur die ausgegebenen IDs per `azd env set` übernehmen, kein Schalter.
-   - `analyticsActivation`: `FABRIC_ANALYTICS_ENABLED=true` erst nach nachgewiesenem `SELECT` der App-MI am SQL-Endpoint.
-   - `dataAgentActivation`: `FABRIC_DATA_AGENT_ENDPOINT` und `FABRIC_DATA_AGENT_CLIENT_ID` nur gemeinsam und erst nach Gate 11
-     und erfolgreichem Test mit der App-Registrierung (SP-Test), danach `FABRIC_DATA_AGENT_ENABLED=true`.
-   Nach jedem Block `azd provision`.
+   **Policy NSGs with `azd provision`:** The same policy attaches NSGs to `pe` and `fabric-gw`. `azd provision` rewrites the VNet with
+   all subnets and would remove both associations (the policy reattaches them only after 15–40 minutes). Therefore, before
+   every provision, set the IDs; they are taken over unchanged:
+   `azd env set PE_SUBNET_NSG_ID <id>` and `azd env set FABRIC_GATEWAY_SUBNET_NSG_ID <id>`
+   (determine them with `az network vnet subnet show -g <rg> --vnet-name vnet-pms-<token> -n pe --query networkSecurityGroup.id -o tsv`).
+2. In the Fabric portal, create the VNet data gateway and the SQL connection, then `python fabric/scripts/setup_fabric.py --config fabric/config.json`.
+   Mirroring is the only data path to Fabric; there is no export or batch route.
+3. Activation in separate steps, each only after verification (output `next` of `setup_fabric.py`):
+   - `activation`: only take over the printed IDs with `azd env set`, no switch.
+   - `analyticsActivation`: `FABRIC_ANALYTICS_ENABLED=true` only after a proven `SELECT` by the app MI on the SQL endpoint.
+   - `dataAgentActivation`: `FABRIC_DATA_AGENT_ENDPOINT` and `FABRIC_DATA_AGENT_CLIENT_ID` only together and only after gate 11
+     and a successful test with the app registration (SP test), then `FABRIC_DATA_AGENT_ENABLED=true`.
+   After each block, `azd provision`.
 
-**Betrieb werktags, Wochenend-Pause:** Der Pilot läuft nur an Werktagen. Zwei Logic Apps (Consumption) mit der Managed Identity
-`id-pms-fabricops-<token>` (Contributor auf der Kapazität) pausieren die Kapazität **Fr 20:00** und setzen sie **Mo–Fr 06:00**
-(Europe/Berlin, `W. Europe Standard Time`, Sommerzeit automatisch) fort. Der Resume-Lauf ist idempotent: `resume` nur, wenn die
-Kapazität `Paused` ist; er wartet, bis sie `Active` ist, fragt `getMirroringStatus` ab und ruft die Fabric-REST-API
-`startMirroring` nur auf, wenn das Mirroring nicht `Running`/`Starting`/`Initializing` ist (nur wenn `FABRIC_WORKSPACE_ID` und
-`FABRIC_MIRRORED_DATABASE_ID` gesetzt sind; die Identität braucht dafür die Workspace-Rolle Contributor). Werktäglich, weil eine
-Umgebungsautomation außerhalb dieses Repos die Kapazität auch nachts pausieren kann; an Tagen mit aktiver
-Kapazität ist der Lauf ein No-op. Fallback: im Portal
-„Resume replication“. Während der Pause ist das Mirroring gestoppt und die Fabric-Items sind nicht erreichbar. Fallbearbeitung,
-Fristen (`caj-pms-deadline-watch`) und Audit laufen unverändert in Azure SQL; das Backend rechnet ohne Fabric auf SQL weiter
-(`calc_source = sql_fallback`). Risiko: Ist das SQL-Transaktionslog nach der Pause zu weit fortgeschritten, kann ein Reseed nötig
-sein (siehe `fabric/README.md`). Die Recurrence-Trigger haben einen festen `startTime` in der Vergangenheit, weil Logic Apps einen
-Zeitplan ohne `startTime` sofort beim Deployment ausführen.
+**Working-day operation, weekend pause:** The pilot runs only on working days. Two Logic Apps (Consumption) with the managed identity
+`id-pms-fabricops-<token>` (Contributor on the capacity) pause the capacity **Fri 20:00** and resume it **Mon–Fri 06:00**
+(Europe/Berlin, `W. Europe Standard Time`, daylight saving time automatically). The resume run is idempotent: `resume` only if the
+capacity is `Paused`; it waits until it is `Active`, queries `getMirroringStatus` and calls the Fabric REST API
+`startMirroring` only if mirroring is not `Running`/`Starting`/`Initializing` (only if `FABRIC_WORKSPACE_ID` and
+`FABRIC_MIRRORED_DATABASE_ID` are set; for this the identity needs the workspace role Contributor). Every working day, because an
+environment automation outside this repo can also pause the capacity at night; on days with an active
+capacity the run is a no-op. Fallback: in the portal
+"Resume replication". During the pause, mirroring is stopped and the Fabric items are not reachable. Case handling,
+deadlines (`caj-pms-deadline-watch`) and audit continue unchanged in Azure SQL; the backend keeps computing on SQL without Fabric
+(`calc_source = sql_fallback`). Risk: if the SQL transaction log has advanced too far after the pause, a reseed may be
+necessary (see `fabric/README.md`). The recurrence triggers have a fixed `startTime` in the past, because Logic Apps run a
+schedule without `startTime` immediately on deployment.
 
-**Vorbereitete Variante Nachtpause (`FABRIC_PAUSE_MODE=nightly`, Standard `weekend`):** Suspend zusätzlich Mo–Fr 20:00 (Resume
-ohnehin Mo–Fr 06:00); der Freitag-Suspend wird erst am Montag fortgesetzt, das Wochenende bleibt also pausiert. Hintergrund: Das VNet Data Gateway
-verbraucht 4 CU je laufendem Mitglied, F2 hat 2 CU; die geglättete Hintergrundlast wird durch tägliche Pausen begrenzt.
-Bei einer Pause wird die noch nicht abgetragene geglättete Last sofort abgerechnet. Kosten: [Kostenmodell, Abschnitt 8](../docs/implementation/cost-model.md#8-fabric-f2-capacity)
-(englisch). Umschalten ohne `azd provision` nur über das Schedule-Modul:
+**Prepared variant nightly pause (`FABRIC_PAUSE_MODE=nightly`, default `weekend`):** Suspend additionally Mon–Fri 20:00 (resume
+Mon–Fri 06:00 anyway); the Friday suspend is only resumed on Monday, so the weekend stays paused. Background: the VNet data gateway
+consumes 4 CU per running member, F2 has 2 CU; the smoothed background load is limited by daily pauses.
+At a pause, the smoothed load not yet burned down is billed immediately. Costs: [Cost model, section 8](../docs/implementation/cost-model.md#8-fabric-f2-capacity).
+Switch without `azd provision` only via the schedule module:
 `az deployment group create -g <rg> -n fabric-schedule -f infra/modules/fabric-schedule.bicep -p @<params> pauseMode=nightly`
-(der feste `startTime` verhindert einen Sofortlauf). Folge: Nach jedem Resume muss das Mirroring nachlaufen (ggf. Reseed).
+(the fixed `startTime` prevents an immediate run). Consequence: after every resume, mirroring has to catch up (reseed if necessary).
 
-**Morgenstart des Application Gateways (`ENABLE_APPGW_SCHEDULE`, Standard `true`):** Eine Umgebungsautomation außerhalb dieses
-Repos kann das Gateway nachts stoppen. Die Logic App `logic-pms-appgw-start-<token>`
-(`infra/modules/appgw-schedule.bicep`) startet es **Mo–Fr 06:00** (Europe/Berlin); am Wochenende bleibt es aus. Ablauf: GET auf das
-Gateway, `POST …/start` nur bei `operationalState = Stopped`, danach Warten bis `Running` (sonst schlägt der Lauf fehl). Das Gateway
-wird nie gestoppt. Least Privilege: System-assigned MI mit der Custom Role „PMS AppGW Start Operator“ (nur `read`, `start/action`
-und die beim Start geprüften `read`/`join`/`assign`-Aktionen), zugewiesen einzeln am Gateway, am Subnetz `appgw`, an der Public IP,
-an der WAF-Policy und an `id-pms-appgw-<token>`; kein Contributor. Gezielt ausrollen ohne `azd provision`:
-`az deployment group create -g <rg> -n appgw-schedule -f infra/modules/appgw-schedule.bicep -p @<params>`. Kontrolle: Run-History
-der Logic App (Mo–Fr 05:00 bzw. 04:00 UTC im Sommer), `operationalState` des Gateways, Activity Log „Start Application Gateway“.
+**Morning start of the Application Gateway (`ENABLE_APPGW_SCHEDULE`, default `true`):** An environment automation outside this
+repo can stop the gateway at night. The Logic App `logic-pms-appgw-start-<token>`
+(`infra/modules/appgw-schedule.bicep`) starts it **Mon–Fri 06:00** (Europe/Berlin); at the weekend it stays off. Sequence: GET on the
+gateway, `POST …/start` only if `operationalState = Stopped`, then wait until `Running` (otherwise the run fails). The gateway
+is never stopped. Least privilege: system-assigned MI with the custom role "PMS AppGW Start Operator" (only `read`, `start/action`
+and the `read`/`join`/`assign` actions checked at start), assigned individually on the gateway, the subnet `appgw`, the public IP,
+the WAF policy and `id-pms-appgw-<token>`; no Contributor. Targeted roll-out without `azd provision`:
+`az deployment group create -g <rg> -n appgw-schedule -f infra/modules/appgw-schedule.bicep -p @<params>`. Check: run history
+of the Logic App (Mon–Fri 05:00 or, in summer, 04:00 UTC), `operationalState` of the gateway, Activity Log "Start Application Gateway".
 
-### Validierung ohne Deployment
+### Validation without deployment
 
 ```powershell
-az bicep build --file infra/main.bicep              # Syntax/Typen
-azd provision --preview                              # What-if (benötigt Login)
+az bicep build --file infra/main.bicep              # syntax/types
+azd provision --preview                              # What-if (requires login)
 ```
 
-## Wichtige Parameter (`main.parameters.json` / `azd env set`)
+## Important parameters (`main.parameters.json` / `azd env set`)
 
-| Variable | Standard | Bedeutung |
+| Variable | Default | Meaning |
 |---|---|---|
-| `AZURE_LOCATION` | `swedencentral` | Region (EU-Datenresidenz) |
-| `AGENT_PROVIDER` | `foundry` | `foundry` (Foundry Agent Service) oder `mock` (Demo ohne Modelle) |
-| `EUDAMED_MODE` | `SIMULATOR` | `SIMULATOR`, `PLAYGROUND` oder `PRODUCTION` (Produktion erst in Phase 2) |
-| `GATEWAY_API_KEY` / `GATEWAY_ACK_SECRET` | vom preprovision-Hook erzeugt | Pflicht, mindestens 32 Zeichen: API-Schlüssel des Gateways bzw. HMAC-Schlüssel der Quittungen (siehe „Gateway-Geheimnisse“) |
-| `ENTRA_CLIENT_ID` / `ENTRA_API_SCOPE` | über den Hook gesetzt | Leer bedeutet `AUTH_MODE=demo` |
-| `APP_GATEWAY_CERT_SECRET_ID` | leer | Key-Vault-Secret-ID des eigenen TLS-Zertifikats |
-| `ALERT_EMAIL` | leer | Empfänger der Action Group |
-| `FABRIC_*` | leer | Anbindung des Fabric Data Agents (siehe oben) |
-| `ENABLE_FABRIC_CAPACITY` / `FABRIC_CAPACITY_SKU` / `FABRIC_CAPACITY_ADMINS` | `false` / `F2` / leer | Fabric-Kapazität; `FABRIC_CAPACITY_ADMIN_UPNS` (kommagetrennt) ergänzt die Admins. Benutzer per UPN, Service Principals/Managed Identities per Objekt-ID. `AZURE_PRINCIPAL_ID` wird nur bei `AZURE_PRINCIPAL_TYPE=ServicePrincipal` (Pipeline-SP) Admin; Benutzer immer über `FABRIC_CAPACITY_ADMIN_UPNS` |
-| `FABRIC_GATEWAY_SUBNET_PREFIX` | leer | Subnetz für das VNet Data Gateway (Mirroring ohne Public Access) |
-| `PE_SUBNET_NSG_ID` / `FABRIC_GATEWAY_SUBNET_NSG_ID` | leer | Resource-ID der per Azure Policy angehängten NSG an `pe` bzw. `fabric-gw`; gesetzt bleibt sie bei `azd provision` erhalten |
-| `ENABLE_FABRIC_SCHEDULE` / `FABRIC_MIRRORED_DATABASE_ID` | `true` / leer (greift nur mit `ENABLE_FABRIC_CAPACITY`; `false` = 24/7) | Suspend Fr 20:00, Resume Mo–Fr 06:00 (nur wenn pausiert) und `startMirroring`, falls das Mirroring nicht läuft |
-| `ENABLE_APPGW_SCHEDULE` | `true` | Startet das Application Gateway Mo–Fr 06:00, falls gestoppt (stoppt nie) |
-| `FABRIC_PAUSE_MODE` | `weekend` | `nightly` = zusätzlich Nachtpause Mo–Fr 20:00 – 06:00 (vorbereitet; Kosten im [Kostenmodell](../docs/implementation/cost-model.md#8-fabric-f2-capacity)) |
-| `FABRIC_ANALYTICS_ENABLED`, `FABRIC_DATA_AGENT_ENABLED` | `false` | Fabric als Berechnungsgrundlage bzw. Tool der Agenten (SQL = Fallback) |
-| `FOUNDRY_IQ_TOOLS_ENABLED`, `FOUNDRY_IQ_RETRIEVAL` | `false`, `auto` | Foundry-IQ-Retrieval der Medizin- und RA-Agenten |
-| `HISTORICAL_INDEX_LIVE_ENABLED` / `HISTORICAL_INDEX_SYNC_CRON` | `false` / `*/15 * * * *` | Suchindex `historical-signals` live: Backend pusht Signale nach dem Commit, Job `caj-pms-hist-index-sync` gleicht per Content-Hash ab. Seed-Profile bleiben. |
-| `FIND_SIMILAR_BACKEND` | `sql` | Kandidatenquelle von `find_similar`: `sql` oder `index` (Live-Index, SQL-Fallback). Die Bewertung bleibt im Backend. |
-| `AGENT_MODEL_*` / `AGENT_REASONING_*` | siehe „Modelle“ | Modell-Deployment und Reasoning-Effort je Agent |
-| `MEDICAL_VERIFIER_ENABLED` | `true` | Zweitmeinung (Verifier) für die medizinische Bewertung |
-| Bicep-Parameter `enableDatabaseLedger` | `false` | `true` = Ledger für die gesamte Datenbank (**irreversibel**). Standard: Das Backend legt gezielt Ledger-Tabellen an (`LEDGER = ON`, append-only für Audit-Events und Entscheidungen, updatable für Falldaten). |
-| `SIM_ADMIN_ENABLED` | `false` | Simulator-Admin `/sim/admin*` des Gateways (Browser, ohne Schlüssel) für die Seite EUDAMED-Postfach. Standardmäßig aus (404, die Seite zeigt einen Hinweis); für Demos bewusst einschalten: `azd env set SIM_ADMIN_ENABLED true`, dann `azd provision` |
-| Bicep-Parameter `simAdminAllowedIpRanges` | `[]` | Quell-IP-Bereiche für `/sim/admin*` (nur relevant mit `SIM_ADMIN_ENABLED=true`). **Leer = offen für alle Quelladressen (nur Demo).** Wer den Simulator-Admin in einer Umgebung mit anderen als synthetischen Daten einschaltet, setzt vorher Bereiche. |
-| `BLOCK_PUBLIC_INTEGRATION_PATHS` | `false` | `true` = WAF-Custom-Rule `BlockPublicIntegrationPaths` (Priorität 5) beantwortet `/gateway*`, `/sim*` und `/api/integration*` von außen mit 403. Backend ↔ Gateway laufen intern im ACA-Environment und sind nicht betroffen; die Seite „EUDAMED-Postfach (Simulator)“ ist dann ohne Funktion. Siehe „Integrationspfade schließen“. |
-| Bicep-Parameter `wafMode` | `Prevention` | `Detection` ist nur zur Fehlersuche gedacht |
-| `ENABLE_CONTENT_UNDERSTANDING` | `true` | `false` = Content Understanding wird nicht eingerichtet (keine Analyzer, leerer Endpoint, `CU_ENABLED=false`). Die AI-Services-Ressource bleibt für die Modelle bestehen. |
-| `EXTRACTION_MODE` | `auto` | `llm` (immer LLM-Extraktion), `cu` (immer CU), `auto` (LLM für Text, CU nur für Scans/Bilder). Ohne CU wird `cu` auf `llm` zurückgesetzt. |
+| `AZURE_LOCATION` | `swedencentral` | Region (EU data residency) |
+| `AGENT_PROVIDER` | `foundry` | `foundry` (Foundry Agent Service) or `mock` (demo without models) |
+| `EUDAMED_MODE` | `SIMULATOR` | `SIMULATOR`, `PLAYGROUND` or `PRODUCTION` (production only in Phase 2) |
+| `GATEWAY_API_KEY` / `GATEWAY_ACK_SECRET` | generated by the preprovision hook | Required, at least 32 characters: API key of the gateway and HMAC key of the acknowledgements, respectively (see "Gateway secrets") |
+| `ENTRA_CLIENT_ID` / `ENTRA_API_SCOPE` | set by the hook | Empty means `AUTH_MODE=demo` |
+| `APP_GATEWAY_CERT_SECRET_ID` | empty | Key Vault secret ID of your own TLS certificate |
+| `ALERT_EMAIL` | empty | Recipient of the action group |
+| `FABRIC_*` | empty | Connection of the Fabric data agent (see above) |
+| `ENABLE_FABRIC_CAPACITY` / `FABRIC_CAPACITY_SKU` / `FABRIC_CAPACITY_ADMINS` | `false` / `F2` / empty | Fabric capacity; `FABRIC_CAPACITY_ADMIN_UPNS` (comma-separated) adds to the admins. Users by UPN, service principals/managed identities by object ID. `AZURE_PRINCIPAL_ID` becomes admin only with `AZURE_PRINCIPAL_TYPE=ServicePrincipal` (pipeline SP); users always via `FABRIC_CAPACITY_ADMIN_UPNS` |
+| `FABRIC_GATEWAY_SUBNET_PREFIX` | empty | Subnet for the VNet data gateway (mirroring without public access) |
+| `PE_SUBNET_NSG_ID` / `FABRIC_GATEWAY_SUBNET_NSG_ID` | empty | Resource ID of the NSG attached by Azure Policy to `pe` or `fabric-gw`, respectively; when set, it is kept on `azd provision` |
+| `ENABLE_FABRIC_SCHEDULE` / `FABRIC_MIRRORED_DATABASE_ID` | `true` / empty (applies only with `ENABLE_FABRIC_CAPACITY`; `false` = 24/7) | Suspend Fri 20:00, resume Mon–Fri 06:00 (only if paused) and `startMirroring` if mirroring is not running |
+| `ENABLE_APPGW_SCHEDULE` | `true` | Starts the Application Gateway Mon–Fri 06:00 if stopped (never stops it) |
+| `FABRIC_PAUSE_MODE` | `weekend` | `nightly` = additional nightly pause Mon–Fri 20:00 – 06:00 (prepared; costs in the [Cost model](../docs/implementation/cost-model.md#8-fabric-f2-capacity)) |
+| `FABRIC_ANALYTICS_ENABLED`, `FABRIC_DATA_AGENT_ENABLED` | `false` | Fabric as calculation basis or as tool of the agents, respectively (SQL = fallback) |
+| `FOUNDRY_IQ_TOOLS_ENABLED`, `FOUNDRY_IQ_RETRIEVAL` | `false`, `auto` | Foundry IQ retrieval of the medical and RA agents |
+| `HISTORICAL_INDEX_LIVE_ENABLED` / `HISTORICAL_INDEX_SYNC_CRON` | `false` / `*/15 * * * *` | Search index `historical-signals` live: the backend pushes signals after the commit, the job `caj-pms-hist-index-sync` reconciles by content hash. Seed profiles remain. |
+| `FIND_SIMILAR_BACKEND` | `sql` | Candidate source of `find_similar`: `sql` or `index` (live index, SQL fallback). The assessment stays in the backend. |
+| `AGENT_MODEL_*` / `AGENT_REASONING_*` | see "Models" | Model deployment and reasoning effort per agent |
+| `MEDICAL_VERIFIER_ENABLED` | `true` | Second opinion (verifier) for the medical assessment |
+| Bicep parameter `enableDatabaseLedger` | `false` | `true` = ledger for the entire database (**irreversible**). Default: the backend creates ledger tables selectively (`LEDGER = ON`, append-only for audit events and decisions, updatable for case data). |
+| `SIM_ADMIN_ENABLED` | `false` | Simulator admin `/sim/admin*` of the gateway (browser, without key) for the EUDAMED mailbox page. Off by default (404, the page shows a notice); for demos switch it on deliberately: `azd env set SIM_ADMIN_ENABLED true`, then `azd provision` |
+| Bicep parameter `simAdminAllowedIpRanges` | `[]` | Source IP ranges for `/sim/admin*` (only relevant with `SIM_ADMIN_ENABLED=true`). **Empty = open to all source addresses (demo only).** Whoever switches on the simulator admin in an environment with data other than synthetic data sets ranges beforehand. |
+| `BLOCK_PUBLIC_INTEGRATION_PATHS` | `false` | `true` = WAF custom rule `BlockPublicIntegrationPaths` (priority 5) answers `/gateway*`, `/sim*` and `/api/integration*` from outside with 403. Backend ↔ gateway run internally in the ACA environment and are not affected; the page "EUDAMED mailbox (simulator)" then no longer works. See "Close the integration paths". |
+| Bicep parameter `wafMode` | `Prevention` | `Detection` is intended only for troubleshooting |
+| `ENABLE_CONTENT_UNDERSTANDING` | `true` | `false` = Content Understanding is not set up (no analyzers, empty endpoint, `CU_ENABLED=false`). The AI Services resource remains for the models. |
+| `EXTRACTION_MODE` | `auto` | `llm` (always LLM extraction), `cu` (always CU), `auto` (LLM for text, CU only for scans/images). Without CU, `cu` is reset to `llm`. |
 
-### Integrationspfade schließen (`BLOCK_PUBLIC_INTEGRATION_PATHS`)
+### Close the integration paths (`BLOCK_PUBLIC_INTEGRATION_PATHS`)
 
-Die Custom Rule `BlockPublicIntegrationPaths` (Priorität 5, Regex auf `RequestUri` nach `UrlDecode` + `Lowercase`) sperrt
-jeden Pfad, der ein Segment `gateway`, `sim` oder `integration` enthält. Damit greift sie auch für `//sim`, `/./sim` und
-`/%2e/sim`, die das Application Gateway wie `/sim` routet. `..`-Varianten blockt schon das DRS-Regelwerk. Health-Probes
-gehen direkt an die Backends, nicht über den WAF. Backend ↔ Gateway (`EUDAMED_GATEWAY_URL`, `BACKEND_URL`) laufen intern
-im Container Apps Environment; Einreichungen und der Ack-Callback sind daher nicht betroffen. Danach ohne Funktion: die
-Seite „EUDAMED-Postfach (Simulator)“ (`/sim/admin/*`). Die übrige Web-App nutzt nur `/api`.
+The custom rule `BlockPublicIntegrationPaths` (priority 5, regex on `RequestUri` after `UrlDecode` + `Lowercase`) blocks
+every path that contains a segment `gateway`, `sim` or `integration`. It therefore also applies to `//sim`, `/./sim` and
+`/%2e/sim`, which the Application Gateway routes like `/sim`. `..` variants are already blocked by the DRS rule set. Health probes
+go directly to the backends, not through the WAF. Backend ↔ gateway (`EUDAMED_GATEWAY_URL`, `BACKEND_URL`) run internally
+in the Container Apps environment; submissions and the ack callback are therefore not affected. No longer working afterwards: the
+page "EUDAMED mailbox (simulator)" (`/sim/admin/*`). The rest of the web app uses only `/api`.
 
 ```powershell
-# Status (read-only), Trockenlauf, Schließen, Wiederöffnen (Rollback); ändert nur customRules der WAF-Policy
+# Status (read-only), dry run, close, reopen (rollback); changes only customRules of the WAF policy
 ./infra/scripts/waf-integration-paths.ps1 -ResourceGroup <rg> -PolicyName <waf-policy> -Action Status
 ./infra/scripts/waf-integration-paths.ps1 -ResourceGroup <rg> -PolicyName <waf-policy> -Action Close -WhatIf -Verbose
 ./infra/scripts/waf-integration-paths.ps1 -ResourceGroup <rg> -PolicyName <waf-policy> -Action Close
-azd env set BLOCK_PUBLIC_INTEGRATION_PATHS true      # sonst entfernt das nächste azd provision die Regel wieder
+azd env set BLOCK_PUBLIC_INTEGRATION_PATHS true      # otherwise the next azd provision removes the rule again
 ./infra/scripts/waf-integration-paths.ps1 -ResourceGroup <rg> -PolicyName <waf-policy> -Action Open
 azd env set BLOCK_PUBLIC_INTEGRATION_PATHS false
 ```
 
-Alternativ für das Zurücknehmen: `az network application-gateway waf-policy custom-rule delete -g <rg> --policy-name <waf-policy> -n BlockPublicIntegrationPaths`.
-Prüfliste (`curl -sk --path-as-is -o NUL -w "%{http_code}" https://<APP_URL-Host><Pfad>`; vorher → nachher):
+Alternatively, for rolling back: `az network application-gateway waf-policy custom-rule delete -g <rg> --policy-name <waf-policy> -n BlockPublicIntegrationPaths`.
+Checklist (`curl -sk --path-as-is -o NUL -w "%{http_code}" https://<APP_URL-host><path>`; before → after):
 
-| Pfad | vorher | nachher |
+| Path | before | after |
 |---|---|---|
 | `GET /`, `GET /eudamed-sim` (SPA), `GET /api/health` | 200 | 200 |
-| `GET /sim/admin/status`, `//sim/admin/status`, `/./sim/admin/status`, `/%2e/sim/admin/status`, `/%73im/admin/status` | 404 (Standard, `SIM_ADMIN_ENABLED` aus); 200 nur mit `SIM_ADMIN_ENABLED=true` | 403 |
-| `GET /gateway/health` | 404 (Gateway) | 403 |
-| `POST /api/integration/eudamed/ack` mit `{}`, auch `/api//integration/…`, `/api/./integration/…` | 401 ohne gültige Gateway-Signatur, 503 ohne `GATEWAY_ACK_SECRET`; 404 „unknown submission“ erst mit gültiger Signatur | 403 |
-| `POST /api/integration/eudamed/poll` ohne Token | 401 | 403 |
+| `GET /sim/admin/status`, `//sim/admin/status`, `/./sim/admin/status`, `/%2e/sim/admin/status`, `/%73im/admin/status` | 404 (default, `SIM_ADMIN_ENABLED` off); 200 only with `SIM_ADMIN_ENABLED=true` | 403 |
+| `GET /gateway/health` | 404 (gateway) | 403 |
+| `POST /api/integration/eudamed/ack` with `{}`, also `/api//integration/…`, `/api/./integration/…` | 401 without a valid gateway signature, 503 without `GATEWAY_ACK_SECRET`; 404 "unknown submission" only with a valid signature | 403 |
+| `POST /api/integration/eudamed/poll` without token | 401 | 403 |
 
-Die Blocks erscheinen im Workbook „PMS Operations“ (WAF-Blocks) bzw. in `AGWFirewallLogs` mit `RuleId == "BlockPublicIntegrationPaths"`.
+The blocks appear in the workbook "PMS Operations" (WAF blocks) or in `AGWFirewallLogs` with `RuleId == "BlockPublicIntegrationPaths"`.
 
-### Regionen
+### Regions
 
-Standard ist **Sweden Central**: EU-Datenresidenz, breite Verfügbarkeit von Foundry-Modellen, Content Understanding,
-AI Search mit semantischem Ranker und Fabric. Mögliche Alternativen sind `westeurope`, `germanywestcentral` und `francecentral`.
-Vorher sind Modellkontingent und CU-Verfügbarkeit zu prüfen (`aiLocation` erlaubt eine abweichende Region nur für die
-AI-Ressource). `DataZoneStandard` hält die Inferenz in der EU-Datenzone. Für eine strikt regionale Verarbeitung ist `Standard`
-in `modules/ai-foundry.bicep` zu setzen. Die Fabric-Kapazität sollte in derselben Region liegen. Für GB/NI-Daten ist die
-EU-Residenz für den Piloten ausreichend, eine UK-Region (`uksouth`) ist Thema in Phase 2, falls die MHRA oder Kunden es fordern.
+The default is **Sweden Central**: EU data residency, broad availability of Foundry models, Content Understanding,
+AI Search with semantic ranker and Fabric. Possible alternatives are `westeurope`, `germanywestcentral` and `francecentral`.
+Model quota and CU availability must be checked beforehand (`aiLocation` allows a different region only for the
+AI resource). `DataZoneStandard` keeps inference in the EU data zone. For strictly regional processing, `Standard` must be set
+in `modules/ai-foundry.bicep`. The Fabric capacity should be in the same region. For GB/NI data, the
+EU residency is sufficient for the pilot; a UK region (`uksouth`) is a topic for Phase 2 if the MHRA or customers require it.
 
-### Modelle
+### Models
 
-Deployment-Name = Modellname, alle als `DataZoneStandard` (EU-Datenzone), `versionUpgradeOption: NoAutoUpgrade`:
+Deployment name = model name, all as `DataZoneStandard` (EU data zone), `versionUpgradeOption: NoAutoUpgrade`:
 
-| Deployment | Version | Kapazität | Genutzt von (Standard-Routing, Reasoning) |
+| Deployment | Version | Capacity | Used by (default routing, reasoning) |
 |---|---|---|---|
 | `gpt-6.2-astra` | 2026-11-17 | 50k TPM | Agent 2 Medical Assessment (`high`) |
-| `gpt-6.1-sol` | 2026-09-29 | 100k TPM | Medical-Verifier (`high`), Agent 3 Correlation (`medium`), Agent 4 Risk (`high`), Agent 5 PSUR (`high`), Chat-Fallback, Content Understanding |
-| `gpt-6.1-terra` | 2026-10-26 | 100k TPM | Agent 1 Intake (`low`), Agent 5 Reporting MIR/FSCA/Trend (`medium`), Literatur-Screening (`medium`), Mini-Fallback |
-| `text-embedding-3-large` | 1 | 50k TPM (Standard) | Vektorindex, Foundry IQ |
+| `gpt-6.1-sol` | 2026-09-29 | 100k TPM | Medical verifier (`high`), Agent 3 Correlation (`medium`), Agent 4 Risk (`high`), Agent 5 PSUR (`high`), chat fallback, Content Understanding |
+| `gpt-6.1-terra` | 2026-10-26 | 100k TPM | Agent 1 Intake (`low`), Agent 5 Reporting MIR/FSCA/Trend (`medium`), literature screening (`medium`), mini fallback |
+| `text-embedding-3-large` | 1 | 50k TPM (Standard) | Vector index, Foundry IQ |
 
-Das Routing je Agent ist über azd-Parameter änderbar (`AGENT_MODEL_*`, `AGENT_REASONING_*` mit `low|medium|high`,
-`MEDICAL_VERIFIER_ENABLED`). Ein geänderter Modellname muss als Deployment in `modules/ai-foundry.bicep` existieren.
-Content Understanding unterstützt als Completion-Modell `gpt-6.1-sol`, nicht aber `gpt-6.1-terra` oder `gpt-6.2-astra`;
-die Analyzer nutzen deshalb `gpt-6.1-sol`. Fallback, falls ein Modell in einer anderen Region fehlt: `gpt-6.1-sol` statt
-`gpt-6.2-astra` oder `GlobalStandard` (verlässt die EU-Datenzone, nur nach Freigabe).
+The routing per agent can be changed via azd parameters (`AGENT_MODEL_*`, `AGENT_REASONING_*` with `low|medium|high`,
+`MEDICAL_VERIFIER_ENABLED`). A changed model name must exist as a deployment in `modules/ai-foundry.bicep`.
+Content Understanding supports `gpt-6.1-sol` as completion model, but not `gpt-6.1-terra` or `gpt-6.2-astra`;
+the analyzers therefore use `gpt-6.1-sol`. Fallback if a model is missing in another region: `gpt-6.1-sol` instead of
+`gpt-6.2-astra` or `GlobalStandard` (leaves the EU data zone, only after approval).
 
-## Umgebungsvariablen je Container (Vertrag mit Workstreams A–C)
+## Environment variables per container (contract with workstreams A–C)
 
-**backend** (`ca-pms-backend`, Port 8000, Probe `/api/health`) und **Job** `caj-pms-deadline-watch`
-(Befehl `python -m app.jobs.deadline_watch`, gleiches Image, `OTEL_SERVICE_NAME=pms-deadline-watch`):
+**backend** (`ca-pms-backend`, port 8000, probe `/api/health`) and **job** `caj-pms-deadline-watch`
+(command `python -m app.jobs.deadline_watch`, same image, `OTEL_SERVICE_NAME=pms-deadline-watch`):
 
-| Variable | Wert / Beispiel |
+| Variable | Value / example |
 |---|---|
 | `APP_ENV` | `azure` |
 | `OTEL_SERVICE_NAME` | `pms-backend` |
-| `AZURE_CLIENT_ID` | Client-ID der UAMI (für `DefaultAzureCredential`/`ManagedIdentityCredential`) |
-| `APPLICATIONINSIGHTS_CONNECTION_STRING` | als Secret-Ref |
+| `AZURE_CLIENT_ID` | Client ID of the UAMI (for `DefaultAzureCredential`/`ManagedIdentityCredential`) |
+| `APPLICATIONINSIGHTS_CONNECTION_STRING` | as secret ref |
 | `AGENT_PROVIDER` | `foundry` \| `mock` |
 | `DATABASE_URL` | `mssql+pyodbc://<uamiClientId>@<server>.database.windows.net:1433/pmsdb?driver=ODBC+Driver+18+for+SQL+Server&Encrypt=yes&TrustServerCertificate=no&Authentication=ActiveDirectoryMsi` |
-| `AZURE_SQL_SERVER`, `AZURE_SQL_DATABASE` | FQDN, `pmsdb` (für token-basierte Verbindungen) |
+| `AZURE_SQL_SERVER`, `AZURE_SQL_DATABASE` | FQDN, `pmsdb` (for token-based connections) |
 | `AZURE_AI_PROJECT_ENDPOINT` | `https://<ai>.services.ai.azure.com/api/projects/<project>` |
 | `AZURE_OPENAI_ENDPOINT` | `https://<ai>.openai.azure.com/` |
 | `AZURE_AI_CHAT_DEPLOYMENT` / `AZURE_AI_CHAT_MINI_DEPLOYMENT` / `AZURE_AI_EMBEDDING_DEPLOYMENT` | Fallbacks: `gpt-6.1-sol` / `gpt-6.1-terra` / `text-embedding-3-large` |
@@ -317,106 +317,106 @@ die Analyzer nutzen deshalb `gpt-6.1-sol`. Fallback, falls ein Modell in einer a
 | `AGENT_REASONING_INTAKE` / `_MEDICAL` / `_MEDICAL_VERIFIER` / `_CORRELATION` / `_RISK` / `_REPORTING` / `_REPORTING_PSUR` | `low` / `high` / `high` / `medium` / `high` / `medium` / `high` |
 | `MEDICAL_VERIFIER_ENABLED` | `true` |
 | `AGENT_MODEL_LITERATURE` / `AGENT_REASONING_LITERATURE` | `gpt-6.1-terra` / `medium` |
-| `OWN_MANUFACTURER_SRN`, `CONNECTOR_CONTACT_EMAIL` | eigene SRN für den EUDAMED-Abgleich; Kontakt im User-Agent der Konnektoren |
+| `OWN_MANUFACTURER_SRN`, `CONNECTOR_CONTACT_EMAIL` | own SRN for the EUDAMED reconciliation; contact in the User-Agent of the connectors |
 | `AZURE_SEARCH_ENDPOINT` | `https://<search>.search.windows.net` |
 | `AZURE_SEARCH_HISTORICAL_INDEX` | `historical-signals` |
 | `AZURE_SEARCH_KB_REGULATORY` / `AZURE_SEARCH_KB_PRODUCT` | `kb-pms-regulatory` / `kb-pms-product` |
-| `AZURE_SEARCH_CONNECTION_NAME` | `aisearch` (Foundry-Projekt-Verbindung) |
-| `EXTRACTION_MODE` | `auto` \| `llm` \| `cu` (Standard `auto`: LLM-Extraktion, CU nur für Scans/Bilder) |
-| `CU_ENABLED` | `true`, wenn Content Understanding bereitgestellt ist, sonst `false` |
-| `CONTENT_UNDERSTANDING_ENDPOINT` | `https://<ai>.services.ai.azure.com/` (leer bei `CU_ENABLED=false`) |
+| `AZURE_SEARCH_CONNECTION_NAME` | `aisearch` (Foundry project connection) |
+| `EXTRACTION_MODE` | `auto` \| `llm` \| `cu` (default `auto`: LLM extraction, CU only for scans/images) |
+| `CU_ENABLED` | `true` if Content Understanding is deployed, otherwise `false` |
+| `CONTENT_UNDERSTANDING_ENDPOINT` | `https://<ai>.services.ai.azure.com/` (empty with `CU_ENABLED=false`) |
 | `CU_ANALYZER_CLINICAL_LETTER` / `CU_ANALYZER_HOSPITAL_REPORT` | `pms_clinical_letter` / `pms_hospital_report` |
-| `FABRIC_DATA_AGENT_ENABLED` | `true`, wenn eine Connection gesetzt ist, sonst `false` |
-| `FABRIC_DATA_AGENT_CONNECTION_NAME`, `FABRIC_WORKSPACE_ID`, `FABRIC_DATA_AGENT_ID` | aus dem Fabric-Setup |
-| `EUDAMED_GATEWAY_URL` | `https://ca-pms-eudamed-gateway.<envDomain>` (intern) |
-| `GATEWAY_API_KEY`, `GATEWAY_ACK_SECRET` | als Secret-Ref, nur App `ca-pms-backend` (nicht die Jobs): Schlüssel für Aufrufe des Gateways bzw. Prüfung der Quittungssignatur |
-| `GATEWAY_ACK_MAX_SKEW_SECONDS` | optional, Standard `300` (Zeitfenster der Quittungssignatur in Sekunden; in Bicep nicht gesetzt) |
+| `FABRIC_DATA_AGENT_ENABLED` | `true` if a connection is set, otherwise `false` |
+| `FABRIC_DATA_AGENT_CONNECTION_NAME`, `FABRIC_WORKSPACE_ID`, `FABRIC_DATA_AGENT_ID` | from the Fabric set-up |
+| `EUDAMED_GATEWAY_URL` | `https://ca-pms-eudamed-gateway.<envDomain>` (internal) |
+| `GATEWAY_API_KEY`, `GATEWAY_ACK_SECRET` | as secret ref, only app `ca-pms-backend` (not the jobs): key for calls to the gateway and for checking the acknowledgement signature, respectively |
+| `GATEWAY_ACK_MAX_SKEW_SECONDS` | optional, default `300` (time window of the acknowledgement signature in seconds; not set in Bicep) |
 | `AZURE_STORAGE_ACCOUNT_URL` | `https://<st>.blob.core.windows.net/` |
 | `AZURE_STORAGE_CONTAINER_SIGNALS` / `AZURE_STORAGE_CONTAINER_REPORTS` | `raw-signals` / `reports` |
 | `LEDGER_DIGEST_CONTAINER` | `sqldbledgerdigests` |
 | `AZURE_KEY_VAULT_URL` | `https://<kv>.vault.azure.net/` |
 | `AUTH_MODE` | `entra` \| `demo` |
-| `ENTRA_TENANT_ID`, `ENTRA_CLIENT_ID`, `ENTRA_API_AUDIENCE` | Tenant, App-ID, `api://<clientId>` |
+| `ENTRA_TENANT_ID`, `ENTRA_CLIENT_ID`, `ENTRA_API_AUDIENCE` | Tenant, app ID, `api://<clientId>` |
 | `CORS_ORIGINS`, `PUBLIC_BASE_URL` | `APP_URL` (App Gateway) |
 
-**eudamed-gateway** (`ca-pms-eudamed-gateway`, Port 8100, Probe `/health`):
+**eudamed-gateway** (`ca-pms-eudamed-gateway`, port 8100, probe `/health`):
 `APP_ENV`, `OTEL_SERVICE_NAME=eudamed-gateway`, `EUDAMED_MODE`, `BACKEND_URL=https://ca-pms-backend.<envDomain>`,
 `EVIDENCE_STORAGE_ACCOUNT_URL`, `EVIDENCE_CONTAINER=evidence`, `AZURE_STORAGE_ACCOUNT_URL`, `AZURE_KEY_VAULT_URL`,
-`SIM_ADMIN_ENABLED` (Parameter `simAdminEnabled`, Standard `false`), `PUBLIC_BASE_URL`, `AZURE_CLIENT_ID`,
-`APPLICATIONINSIGHTS_CONNECTION_STRING` sowie `GATEWAY_API_KEY` und `GATEWAY_ACK_SECRET` (Secret-Refs).
+`SIM_ADMIN_ENABLED` (parameter `simAdminEnabled`, default `false`), `PUBLIC_BASE_URL`, `AZURE_CLIENT_ID`,
+`APPLICATIONINSIGHTS_CONNECTION_STRING` as well as `GATEWAY_API_KEY` and `GATEWAY_ACK_SECRET` (secret refs).
 
-**frontend** (`ca-pms-frontend`, Port 80, Probe `/`; Laufzeitkonfiguration durch nginx/Entrypoint):
+**frontend** (`ca-pms-frontend`, port 80, probe `/`; runtime configuration by nginx/entrypoint):
 `API_BASE_URL=/api`, `VITE_API_BASE_URL=/api`, `GATEWAY_BASE_URL=/gateway`, `VITE_GATEWAY_BASE_URL=/gateway`,
 `VITE_SIM_BASE_URL=/sim`, `VITE_AUTH_MODE` (`entra`|`demo`), `VITE_AAD_CLIENT_ID`, `VITE_AAD_TENANT_ID`,
 `VITE_AAD_AUTHORITY`, `VITE_AAD_API_SCOPE` (`api://<clientId>/access_as_user`), `VITE_AAD_REDIRECT_URI`,
 `APPLICATIONINSIGHTS_CONNECTION_STRING`.
 
-> **Authentifizierung:** Der Pilot nutzt MSAL im SPA und validiert das JWT im Backend (App-Rollen im Claim `roles`).
-> Easy Auth der Container Apps wäre eine Alternative, passt hinter dem App Gateway aber schlechter (Host-Header bzw.
-> Redirect-URIs) und wird deshalb nicht aktiviert.
+> **Authentication:** The pilot uses MSAL in the SPA and validates the JWT in the backend (app roles in the claim `roles`).
+> Easy Auth of Container Apps would be an alternative, but fits less well behind the App Gateway (host header or
+> redirect URIs) and is therefore not enabled.
 
 ## Observability
 
-- **Application Insights** (Workspace-basiert) für alle Container über OpenTelemetry (Azure Monitor Distro). Das
-  Foundry-Projekt ist mit App Insights verbunden, sodass Agent-Tracing in Foundry und App Insights sichtbar ist.
-- **Telemetrie-Vertrag** (Workbook und Alerts verlassen sich darauf):
-  - Spans `invoke_agent <name>` mit `gen_ai.agent.name` (OpenTelemetry GenAI-Konvention)
-  - Metriken `signal_to_decision_seconds` (Histogramm), `ai_override_total` (Dimensionen `agent`, `field`),
+- **Application Insights** (workspace-based) for all containers via OpenTelemetry (Azure Monitor Distro). The
+  Foundry project is connected to App Insights, so agent tracing is visible in Foundry and App Insights.
+- **Telemetry contract** (the workbook and alerts rely on it):
+  - Spans `invoke_agent <name>` with `gen_ai.agent.name` (OpenTelemetry GenAI convention)
+  - Metrics `signal_to_decision_seconds` (histogram), `ai_override_total` (dimensions `agent`, `field`),
     `deadline_escalations_total` (`level`, `deadline_type`), `gateway_ack_total` (`ack_code`, `channel`),
     `agent_failures_total` (`agent`)
-- **Diagnoseeinstellungen** für App Gateway (Access-, Performance- und Firewall-Log), Container Apps (Konsole/System), SQL
-  (Auditing, Fehler, Timeouts), AI Services, Search, Key Vault und Storage → Log Analytics.
-- **Workbook „PMS Operations“**: Agent-Läufe, Latenz und Fehler je Agent, WAF-Blocks (Regel/Pfad/IP), Gateway-ackCodes,
-  Signal-bis-Entscheidung (P50/P95), AI-Override-Rate, Frist-Eskalationen, Container-Restarts.
-- **Alerts** (Log-Search-Alerts, Action Group `pms-oncall`): Frist-Eskalation ≥ 90 % (`deadline_escalations_total`),
-  Gateway-Fehler (ackCode `ERROR` bzw. 5xx) und Agent-Fehler (fehlgeschlagene Foundry-Agent-Runs, Fail-safe zur
-  manuellen Bewertung). Alerts für App-GW-Backend-Health und Job-Fehlschläge kommen in Phase 2 hinzu.
+- **Diagnostic settings** for App Gateway (access, performance and firewall log), Container Apps (console/system), SQL
+  (auditing, errors, timeouts), AI Services, Search, Key Vault and Storage → Log Analytics.
+- **Workbook "PMS Operations"**: agent runs, latency and errors per agent, WAF blocks (rule/path/IP), gateway ackCodes,
+  signal-to-decision (P50/P95), AI override rate, deadline escalations, container restarts.
+- **Alerts** (log search alerts, action group `pms-oncall`): deadline escalation ≥ 90 % (`deadline_escalations_total`),
+  gateway errors (ackCode `ERROR` or 5xx) and agent errors (failed Foundry agent runs, fail-safe to
+  manual assessment). Alerts for App GW backend health and job failures will be added in Phase 2.
 
-## Kosten (Pilot)
+## Costs (pilot)
 
-Listenpreise, Preisannahmen und Quellen stehen im [Kostenmodell](../docs/implementation/cost-model.md) (englisch):
-Modellkosten je Fall in Abschnitt 3, Fabric-Kapazität F2 in Abschnitt 8, Plattform in Abschnitt 9. Kostentreiber dieses
-Templates:
+List prices, price assumptions and sources are in the [Cost model](../docs/implementation/cost-model.md):
+model costs per case in section 3, Fabric F2 capacity in section 8, platform in section 9. Cost drivers of this
+template:
 
-- **Application Gateway WAF_v2** (1–2 Instanzen): größter Fixkostenblock; WAF ist Pflicht laut Konzept.
-- **Container Apps** (3 Apps, min. 1 Replica) und Job: `minReplicas: 0` spart Kosten, verursacht aber Kaltstarts.
-- **Azure SQL Serverless GP_S_Gen5_2**: läuft praktisch durchgehend mit Mindest-Compute, weil der Fristen-Job
-  `caj-pms-deadline-watch` alle 15 Minuten startet (Kostenmodell, Annahme A9); die konfigurierte Auto-Pause greift nicht.
-- **AI Search Basic**; Standard S1 bei größerem Korpus.
-- **Foundry-Modelle / Content Understanding** (optional): pro Token; CU pro Seite, nur bei Scans/Bildern
+- **Application Gateway WAF_v2** (1–2 instances): largest block of fixed costs; WAF is mandatory according to the concept.
+- **Container Apps** (3 apps, min. 1 replica) and job: `minReplicas: 0` saves costs but causes cold starts.
+- **Azure SQL Serverless GP_S_Gen5_2**: runs practically around the clock at minimum compute, because the deadline job
+  `caj-pms-deadline-watch` starts every 15 minutes (Cost model, assumption A9); the configured auto-pause does not take effect.
+- **AI Search Basic**; Standard S1 for a larger corpus.
+- **Foundry models / Content Understanding** (optional): per token; CU per page, only for scans/images
   (`EXTRACTION_MODE=auto`).
-- **Log Analytics / App Insights**: 90 Tage Aufbewahrung, Sampling im Backend.
+- **Log Analytics / App Insights**: 90-day retention, sampling in the backend.
 - **Storage, Key Vault, ACR Basic**.
-- **Fabric-Kapazität F2** (`ENABLE_FABRIC_CAPACITY`): Abrechnung je Laufzeitstunde, daher der Pausenbetrieb.
-  OneLake-Speicher wird auch während der Pause berechnet, die Logic Apps kosten nur Cent-Beträge. Ein VNet Data Gateway
-  verbraucht zusätzlich CU der Kapazität (offene Dimensionierungsfrage, siehe `docs/Fabric_FoundryIQ_Zielarchitektur.md`).
+- **Fabric F2 capacity** (`ENABLE_FABRIC_CAPACITY`): billed per hour of run time, hence the pause schedule.
+  OneLake storage is billed during the pause as well; the Logic Apps cost only cents. A VNet data gateway
+  additionally consumes CU of the capacity (open sizing question, see `docs/fabric-foundry-iq-target-architecture.md`).
 
-Kosten senken: Umgebung nach Demos mit `azd down --purge` entfernen. Die Fabric-Kapazität pausiert
-automatisch am Wochenende; mit `FABRIC_PAUSE_MODE=nightly` zusätzlich nachts, was die Mirroring-Nachlaufzeit verlängert.
+To reduce costs: remove the environment after demos with `azd down --purge`. The Fabric capacity pauses
+automatically at the weekend; with `FABRIC_PAUSE_MODE=nightly` also at night, which extends the mirroring catch-up time.
 
-## Phase 2: Härtung für den Produktivbetrieb
+## Phase 2: Hardening for production use
 
-1. **Netzwerkisolation:** Private Endpoints auch für ACR, AI Services, Search und Fabric (Private Link), dazu
-   `publicNetworkAccess: Disabled`, Azure Firewall bzw. NVA für Egress (UDR auf `snet-aca`),
-   Hub-Spoke und VPN/ExpressRoute für Admin-Zugriffe, Azure Bastion.
-2. **Foundry Standard Agent Setup** (eigener Cosmos DB, Storage und Search, BYO-VNet) statt Basic-Setup und Agent-Daten
-   im eigenen Tenant-Perimeter.
-3. **WORM-Policies sperren** (`locked`) und die Aufbewahrung an die MDR-Fristen anpassen (Lebensdauer des Produkts, mindestens
-   15 Jahre bei Implantaten). Dazu kommen Ledger-Verifikation als Zeitplan-Job und Azure Confidential Ledger für die externe
-   Digest-Verankerung.
-4. **Identitäten trennen:** eigene UAMI je Service, getrennte Migrations-Identität (DDL) und Laufzeit-Identität (DML),
-   PIM für Admin-Rollen und Conditional Access.
-5. **TLS:** öffentliches Zertifikat (Key Vault, Auto-Rotation), eigene Domain, Mindestversion TLS 1.2 (bereits gesetzt) bzw.
-   1.3, und Ende-zu-Ende-TLS mit eigenem Zertifikat auch intern.
-6. **Defender for Cloud** (Container, SQL, Storage, Key Vault, AI), Microsoft Sentinel und Purview (Datenkatalog,
-   Sensitivity Labels für Gesundheitsdaten).
-7. **PII-Schutz:** Azure AI Language PII Detection bzw. Redaktion vor dem Modell-Aufruf sowie Prompt Shields und Content Safety
-   (Foundry Guardrails) mit eigenen Policies.
-8. **Hochverfügbarkeit:** Zonen-redundantes ACA Environment, App Gateway mit mindestens 2 Instanzen und Zonen, SQL Business
-   Critical oder Zone-Redundant, Geo-Backup und eine DR-Region.
-9. **CI/CD:** GitHub Actions mit OIDC (`azd pipeline config`), Umgebungen Dev/Test/Prod, Policy-as-Code (Azure Policy,
-   MCSB, ggf. Initiative für ISO 13485 / IEC 62304-Nachweise) sowie Infrastruktur-Validierung (PSRule, what-if-Gates).
-10. **Modell-Lebenszyklus:** Umstellung auf gpt-5.x, Evaluierungen (Foundry Evaluations) als Release-Gate und Monitoring auf
-    Drift und Qualität.
-11. **EUDAMED/MHRA-Produktivanbindung:** Zertifikats-basierte Kommunikation (AS4 bzw. Access Point) mit Key-Vault-HSM
-    statt Simulator.
+1. **Network isolation:** private endpoints also for ACR, AI Services, Search and Fabric (Private Link), plus
+   `publicNetworkAccess: Disabled`, Azure Firewall or NVA for egress (UDR on `snet-aca`),
+   hub-spoke and VPN/ExpressRoute for admin access, Azure Bastion.
+2. **Foundry Standard Agent Setup** (own Cosmos DB, storage and search, BYO VNet) instead of the Basic setup, and agent data
+   inside your own tenant perimeter.
+3. **Lock the WORM policies** (`locked`) and align the retention with the MDR periods (lifetime of the product, at least
+   15 years for implants). In addition, ledger verification as a scheduled job and Azure Confidential Ledger for external
+   digest anchoring.
+4. **Separate the identities:** a dedicated UAMI per service, separate migration identity (DDL) and runtime identity (DML),
+   PIM for admin roles and Conditional Access.
+5. **TLS:** public certificate (Key Vault, auto-rotation), custom domain, minimum version TLS 1.2 (already set) or
+   1.3, and end-to-end TLS with its own certificate internally as well.
+6. **Defender for Cloud** (Containers, SQL, Storage, Key Vault, AI), Microsoft Sentinel and Purview (data catalogue,
+   sensitivity labels for health data).
+7. **PII protection:** Azure AI Language PII detection or redaction before the model call, as well as Prompt Shields and Content Safety
+   (Foundry Guardrails) with custom policies.
+8. **High availability:** zone-redundant ACA environment, App Gateway with at least 2 instances and zones, SQL Business
+   Critical or zone-redundant, geo-backup and a DR region.
+9. **CI/CD:** GitHub Actions with OIDC (`azd pipeline config`), Dev/Test/Prod environments, policy as code (Azure Policy,
+   MCSB, if applicable an initiative for ISO 13485 / IEC 62304 evidence) as well as infrastructure validation (PSRule, what-if gates).
+10. **Model lifecycle:** switch to gpt-5.x, evaluations (Foundry Evaluations) as a release gate, and monitoring for
+    drift and quality.
+11. **EUDAMED/MHRA production connection:** certificate-based communication (AS4 or access point) with Key Vault HSM
+    instead of the simulator.

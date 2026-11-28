@@ -103,7 +103,7 @@ All pages retrieved from Microsoft Learn on 2026-11-24. Product names and featur
 
 ## Public data sources of the connectors
 
-The connectors query only public sources, through official APIs where these exist. The terms of use were checked per source when the connectors were built and are recorded in the code and in the [connector documentation (German)](Connectors_FSN_EUDAMED_Literatur.md).
+The connectors query only public sources, through official APIs where these exist. The terms of use were checked per source when the connectors were built and are recorded in the code and in the [connector documentation](connectors-fsn-eudamed-literature.md).
 
 | Connector | Sources | Terms recorded in |
 |---|---|---|
@@ -115,7 +115,7 @@ Hosts without robots.txt checks are limited to an allow list of public APIs ([`b
 
 ## Public statistics and cases
 
-The README section "Why signals get lost" quotes these figures and summarises these cases, as the author's blog article does. The figures are the publishers', not Cohors measurements; the cases are summarised from authority sources only, without manufacturer or product names.
+The README section "Why signals get lost" quotes these figures and summarises these cases. The figures are the publishers', not Cohors measurements; the cases are summarised from authority sources only, without manufacturer or product names.
 
 | Source | Cited for | Status / Retrieved |
 |---|---|---|

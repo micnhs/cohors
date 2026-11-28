@@ -1,0 +1,39 @@
+%% Planned extension stage: simulated PLM connection and ontology extension (detail)
+flowchart LR
+  classDef sim fill:#e8f5e9,stroke:#2e7d32,color:#111
+  classDef plan fill:#fff4e5,stroke:#d97706,stroke-dasharray:5 3,color:#111
+  classDef now fill:#e3f2fd,stroke:#1565c0,color:#111
+  classDef ops fill:#f3e5f5,stroke:#6a1b9a,color:#111
+
+  subgraph REPO["Repository extensions/plm (local)"]
+    GEN["generate_plm_testdata.py<br/>Seed 20251114"]:::sim
+    LZ["landing_zone_out/<br/>12 tables · 85 rows<br/>manifest.json (SHA-256)"]:::sim
+    TST["16 Tests<br/>Integrity, controls"]:::sim
+    UPL["upload_landing_zone.py<br/>Dry run by default"]:::sim
+  end
+
+  INFRA["Infra<br/>after green Fabric proof"]:::ops
+
+  subgraph ONE["OneLake · Item PlmSimulation"]
+    LZO["Files/LandingZone/plm.schema/&lt;table&gt;<br/>_metadata.json + 0001.csv + 0002.csv"]:::plan
+    DELTA["Delta tables plm.*<br/>SQL analytics endpoint"]:::plan
+  end
+
+  subgraph ONT["Ontology extension (draft)"]
+    CHG["ChangeItem → Lot<br/>Effectivity lot / date"]:::plan
+    PART["Part → DeviceMaster<br/>via basic_udi_di"]:::plan
+    RISK["RiskRef / DesignVerification<br/>Hazard, DV per lot"]:::plan
+  end
+
+  LOT["Existing: Signal / Case → Lot<br/>(pms_ontology.dim_lot)"]:::now
+
+  GEN --> LZ
+  LZ --> TST
+  LZ --> UPL
+  UPL -- "--execute" --> INFRA
+  INFRA -- "DefaultAzureCredential<br/>onelake.dfs" --> LZO
+  LZO -- "Replication<br/>__rowMarker__ = Upsert" --> DELTA
+  DELTA --> CHG
+  DELTA --> PART
+  DELTA --> RISK
+  CHG --> LOT

@@ -1,11 +1,11 @@
 # Foundry agent definition – applied by foundry/scripts/create_or_update_agents.py
 name: pms-medical-assessment
 backend_name: medical_assessment
-version: 1.5.1
+version: 1.6.0
 model: ${AGENT_MODEL_MEDICAL:-gpt-6.2-astra}
 reasoning_effort: ${AGENT_REASONING_MEDICAL:-high}
 description: >-
-  Medizinische Bewertung (Schaden, Schweregrad, IMDRF A/E/F, Kausalität MDCG 2023-3) inkl. ausführlicher medizinisch-technischer Begründung (9 Abschnitte, mit Zitaten).
+  Medical assessment (harm, severity, IMDRF A/E/F, causality per MDCG 2023-3) including a detailed medical-technical rationale (9 sections, with citations).
 instructions_file: ../prompts/medical_assessment.md
 response_format: json_object
 tools:

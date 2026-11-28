@@ -23,15 +23,15 @@ AGENT_NAMES = (
 )
 
 AGENT_VERSIONS = {
-    "signal_intake": "1.2.0",
-    "medical_assessment": "1.5.1",
-    "medical_verifier": "1.3.1",
-    "medical_reconciliation": "1.0.0",
-    "correlation": "1.3.0",
-    "risk_criticality": "1.4.0",
-    "regulatory_reporting": "1.1.0",
-    "deadline_watch": "1.0.0",
-    "literature_screening": "1.0.0",
+    "signal_intake": "1.3.0",
+    "medical_assessment": "1.6.0",
+    "medical_verifier": "1.4.0",
+    "medical_reconciliation": "1.1.0",
+    "correlation": "1.4.0",
+    "risk_criticality": "1.5.0",
+    "regulatory_reporting": "1.2.0",
+    "deadline_watch": "1.1.0",
+    "literature_screening": "1.1.0",
 }
 
 

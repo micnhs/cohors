@@ -1,65 +1,65 @@
-# Entwurf: Ontologie-Erweiterung PLM (geplant, nicht gebunden)
+# Draft: PLM ontology extension (planned, not bound)
 
-> **Status:** Nur Entwurf.
-> - Nichts davon ist an die Live-Ontologie `PmsOntology` gebunden.
-> - Dieser Entwurf ändert `fabric/**` nicht. Die Übernahme entscheidet und erledigt Core, nach Phase 2 der [Ausbaustufe](../../../docs/Ausbaustufe_Fabric_Zugriffsschicht_PLM_ERP.md).
-> - Datenbasis: die **synthetische** Landing Zone in [`../landing_zone_out/`](../landing_zone_out/).
+> **Status:** Draft only.
+> - None of this is bound to the live ontology `PmsOntology`.
+> - This draft does not change `fabric/**`. Core decides on and carries out the adoption, after Phase 2 of the [planned extension](../../../docs/fabric-access-layer-plm-erp.md).
+> - Data basis: the **synthetic** landing zone in [`../landing_zone_out/`](../landing_zone_out/).
 
-## 1. Ziel
+## 1. Goal
 
-Die bestehende Kette *Signal/Case → Lot → DeviceMaster* wird um den Konstruktions- und Änderungsstand erweitert. Damit lässt sich fragen:
+The existing chain *Signal/Case → Lot → DeviceMaster* is extended with the design and change status. This makes it possible to ask:
 
-- Welche Änderungen und Abweichungen waren für die betroffene Charge wirksam?
-- Welche Prozessparameter, Bauteile und Risikoakten-Einträge betrifft das?
-- Welche Verifikationsergebnisse liegen dazu vor?
+- Which changes and deviations were effective for the affected lot?
+- Which process parameters, parts and risk management file entries does this concern?
+- Which verification results exist for this?
 
-Die Antworten sind **Hypothesen-Hinweise** für Correlation und Risk. Sie sind **kein Ursachennachweis**.
+The answers are **hypothesis hints** for Correlation and Risk. They are **not proof of cause**.
 
-## 2. Entitäten (vorgeschlagen)
+## 2. Entities (proposed)
 
-| Entität | Backing-View (Entwurf) | Schlüssel | Quelle im Landing-Zone-Schema `plm` |
+| Entity | Backing view (draft) | Key | Source in the landing zone schema `plm` |
 |---|---|---|---|
 | `Part` | `dim_plm_part` | `part_id` | `part` |
 | `PartRevision` | `dim_plm_part_revision` | `revision_id` | `part_revision` |
 | `Material` | `dim_plm_material` | `material_id` | `material` |
 | `Supplier` | `dim_plm_supplier` | `supplier_id` | `supplier` |
 | `ProcessParameter` | `dim_plm_process_parameter` | `parameter_id` | `process_parameter` |
-| `ChangeItem` (ECR/ECO/Abweichung/Lieferantenwechsel) | `dim_plm_change` | `change_id` | `change_item` |
-| `ChangeEffectivity` | `fact_plm_change_lot` *(aufgelöst je Charge, s. §4)* | `effectivity_id` + `lot_id` | `change_effectivity` + `dim_lot` |
+| `ChangeItem` (ECR/ECO/deviation/supplier change) | `dim_plm_change` | `change_id` | `change_item` |
+| `ChangeEffectivity` | `fact_plm_change_lot` *(resolved per lot, see §4)* | `effectivity_id` + `lot_id` | `change_effectivity` + `dim_lot` |
 | `DesignVerification` | `fact_plm_design_verification` | `dv_result_id` | `design_verification` |
-| `TechDocRef` | `dim_plm_document_ref` | `doc_ref_id` | `document_ref` (MDR Anhang II/III) |
-| `RiskRef` | `dim_plm_risk_ref` | `risk_ref_id` | `risk_ref` (ISO 14971, Hazard-ID) |
+| `TechDocRef` | `dim_plm_document_ref` | `doc_ref_id` | `document_ref` (MDR Annex II/III) |
+| `RiskRef` | `dim_plm_risk_ref` | `risk_ref_id` | `risk_ref` (ISO 14971, hazard ID) |
 
-## 3. Beziehungen
+## 3. Relationships
 
-| Beziehung | Von → Nach | Join |
+| Relationship | From → To | Join |
 |---|---|---|
-| `Part Realizes Device` | Part → DeviceMaster | `part.basic_udi_di = dim_device.basic_udi_di`, nur bei `part_type = 'ASSEMBLY'` |
+| `Part Realizes Device` | Part → DeviceMaster | `part.basic_udi_di = dim_device.basic_udi_di`, only for `part_type = 'ASSEMBLY'` |
 | `Revision Of Part` | PartRevision → Part | `part_id` |
 | `BOM Child` | PartRevision → Part | `bom_line.parent_revision_id` → `child_part_id` |
 | `Part Made Of` | Part → Material | `material_id` |
 | `Part Supplied By` | Part → Supplier | `supplier_id` |
 | `Parameter Of Plan` | ProcessParameter → PartRevision | `process_parameter.revision_id` |
 | `Change Affects` | ChangeItem → Part / ProcessParameter | `change_affected_item.part_id` / `affected_parameter_id` |
-| **`Change Effective For Lot`** | ChangeItem → **Lot** (bestehend) | §4 |
+| **`Change Effective For Lot`** | ChangeItem → **Lot** (existing) | §4 |
 | `Linked To Hazard` | ChangeItem / Part → RiskRef | `risk_ref.object_type` + `object_id` |
-| `DV Tested Lot` | DesignVerification → Lot | `design_verification.lot_number = dim_lot.lot_number` (nur Rückstellmuster) |
+| `DV Tested Lot` | DesignVerification → Lot | `design_verification.lot_number = dim_lot.lot_number` (retained samples only) |
 | `Documented In` | Part / ChangeItem → TechDocRef | `document_ref.object_type` + `object_id` |
 
-Bestehende Kanten bleiben unverändert: `Signal About Lot`, `Case Concerns Lot`, `Lot Of Device`. Damit ergibt sich der Pfad
+Existing edges remain unchanged: `Signal About Lot`, `Case Concerns Lot`, `Lot Of Device`. This gives the path
 **Signal → Lot → (Change Effective For Lot) → ChangeItem → ProcessParameter/RiskRef**.
 
-## 4. Wirksamkeit je Charge auflösen (Entwurf-View)
+## 4. Resolving effectivity per lot (draft view)
 
-Die Wirksamkeit wird **vorab materialisiert bzw. als View aufgelöst** und nicht der Ontologie zur Laufzeit überlassen:
+Effectivity is **materialised in advance or resolved as a view** and not left to the ontology at runtime:
 
-- Charge: `effectivity_type = 'LOT'` mit Gleichheit auf der Losnummer.
-- Datum: `effectivity_type = 'DATE'` mit `manufacturing_date` im Intervall `[date_from, date_to)`.
-- Wirksam sind nur Änderungen im Status `RELEASED` (ECO) oder `CLOSED` (umgesetzte Abweichung bzw. Lieferantenwechsel). `APPROVED` (ECR) und `IN_REVIEW` gelten noch nicht für Charge oder Datum.
+- Lot: `effectivity_type = 'LOT'` with equality on the lot number.
+- Date: `effectivity_type = 'DATE'` with `manufacturing_date` in the interval `[date_from, date_to)`.
+- Only changes in status `RELEASED` (ECO) or `CLOSED` (implemented deviation or supplier change) are effective. `APPROVED` (ECR) and `IN_REVIEW` do not yet apply to a lot or date.
 
 ```sql
--- Entwurf; Cross-Item-Abfrage im selben Workspace [verify: Drei-Teil-Namen zwischen
--- SQL-Analyseendpunkt PmsMirror und PlmSimulation bzw. Shortcut in ein gemeinsames Lakehouse]
+-- Draft; cross-item query in the same workspace [verify: three-part names between
+-- SQL analytics endpoint mdb_pms_sql and PlmSimulation, or a shortcut into a shared lakehouse]
 CREATE VIEW pms_ontology.fact_plm_change_lot AS
 SELECT e.effectivity_id, c.change_id, l.lot_id, l.lot_number, c.change_type, c.status,
        e.effectivity_type, e.date_from, e.date_to
@@ -75,26 +75,26 @@ WHERE  c.status IN ('RELEASED', 'CLOSED')
              AND (e.date_to IS NULL OR l.manufacturing_date < e.date_to) ) );
 ```
 
-Erwartung mit den synthetischen Daten. Die Tests in `../tests/` prüfen dasselbe auf Dateiebene.
+Expectation with the synthetic data. The tests in `../tests/` check the same at file level.
 
-| Charge | Wirksame PLM-Einträge |
+| Lot | Effective PLM entries |
 |---|---|
-| GLVR-2025-015 | `DEV-GLVR-2025-002` (Werkzeugwechsel nach 1400 statt 1000 Teilen → `HAZ-GLVR-02`), DV-005 FAIL |
-| GLVR-2025-033 | `CR-GLVR-2025-012` (Lieferantenwechsel Beschichtung → `HAZ-GLVR-07`, Störgröße) |
-| GLVR-2024-077 | keine (Negativkontrolle) |
-| LRV-* | keine (Negativkontrolle) |
-| künftige Chargen ab 2025-12-01 (im Seed keine) | `ECO-GLVR-2025-011` (CAPA-Maßnahme, nicht rückwirkend) |
+| GLVR-2025-015 | `DEV-GLVR-2025-002` (tool change after 1400 instead of 1000 parts → `HAZ-GLVR-02`), DV-005 FAIL |
+| GLVR-2025-033 | `CR-GLVR-2025-012` (supplier change for the coating → `HAZ-GLVR-07`, confounder) |
+| GLVR-2024-077 | none (negative control) |
+| LRV-* | none (negative control) |
+| future lots from 2025-12-01 (none in the seed) | `ECO-GLVR-2025-011` (CAPA action, not retroactive) |
 
-## 5. Beispielfragen für den Data Agent (nach Bindung)
+## 5. Example questions for the data agent (after binding)
 
-1. „Welche freigegebenen Änderungen oder Abweichungen waren für Charge GLVR-2025-015 wirksam, und welche Prozessparameter betreffen sie?“
-2. „Gibt es Design-Verifikationen mit Ergebnis FAIL für Chargen, zu denen Signale mit IMDRF-Code für Bruch vorliegen?“
-3. „Welche Hazards aus der Risikoakte sind mit Änderungen verknüpft, die für Chargen mit offenen Fällen wirksam sind?“
-4. Negativprobe: „Welche Änderungen betreffen Lorvinta LRV-CR-4?“ → erwartet **keine**.
+1. "Which released changes or deviations were effective for lot GLVR-2025-015, and which process parameters do they affect?"
+2. "Are there design verifications with the result FAIL for lots that have signals with an IMDRF code for fracture?"
+3. "Which hazards from the risk management file are linked to changes that are effective for lots with open cases?"
+4. Negative check: "Which changes affect Lorvinta LRV-CR-4?" → expected **none**.
 
-## 6. Leitplanken
+## 6. Guardrails
 
-- **Verifier ohne PLM:** `medical_verifier` erhält weder Ontologie- noch PLM-Zugriff. Isolation ist hier eine Soll-Anforderung; die technische Durchsetzung über den Tool-Scope liegt bei Core (siehe [KI-Agenten §3.5](../../../docs/KI_Agenten_Aufgaben_Methoden_Datenbasis.md#35-microsoft-fabric-ontologie-semantisches-modell-data-agent-optional)).
-- **Snapshot in SQL:** Geht PLM-Evidenz in eine Fallentscheidung ein, legt das Backend sie als Snapshot mit Quell-ID, Revision, `source_modified_at` und Abrufzeit in SQL ab (ISO 13485 §4.2.5, MDR Art. 10 Abs. 13). Die Ontologie ist **nicht** der Nachweisort.
-- **Keine Fristabhängigkeit:** Deadline Watch und Fristberechnung nutzen PLM/Fabric nie.
-- **IP-Schutz:** Zeichnungen und Dokumente werden nur referenziert (`drawing_ref`, `doc_ref_id`); es gibt keine Dateiinhalte in der Landing Zone.
+- **Verifier without PLM:** `medical_verifier` gets neither ontology nor PLM access. Isolation is a target requirement here; Core is responsible for the technical enforcement via the tool scope (see [agent overview §3.5](../../../docs/ai-agents-tasks-methods-data-basis.md#35-microsoft-fabric-ontology-semantic-model-data-agent-optional)).
+- **Snapshot in SQL:** If PLM evidence feeds into a case decision, the backend stores it in SQL as a snapshot with source ID, revision, `source_modified_at` and retrieval time (ISO 13485 §4.2.5, MDR Art. 10(13)). The ontology is **not** the place of record.
+- **No deadline dependency:** Deadline Watch and deadline calculation never use PLM/Fabric.
+- **IP protection:** Drawings and documents are only referenced (`drawing_ref`, `doc_ref_id`); there are no file contents in the landing zone.

@@ -14,6 +14,7 @@ from ..auth import User
 from ..models import (Actor, Case, Certificate, DeviceMaster, Lot, RegulatoryReport, Submission, utcnow)
 from ..observability import current_trace_id, gateway_ack_total
 from ..reporting import labels as _labels
+from ..server_texts import to_english
 from . import deadlines, gateway, workflow
 from .reviews import record_review_decision
 from .workflow import WorkflowError
@@ -482,7 +483,10 @@ def submit_report(db: Session, case: Case | None, rep: RegulatoryReport, user: U
     audit.record(db, "SUBMISSION_PRECHECK", "regulatory_report", rep.report_id, case_id=rep.case_id, actor=user.user_id,
                  actor_type="USER", actor_role=role, payload=pc)
     if not pc["ok"]:
-        raise WorkflowError("master-data pre-check failed: " + "; ".join(i["message"] for i in pc["items"] if i["status"] == "ERROR"), 422)
+        # findings are stored in German (localised at read time); translate them one by one for the English error text
+        errors = [i["message"] for i in pc["items"] if i["status"] == "ERROR"]
+        raise WorkflowError("master-data pre-check failed: " + "; ".join(to_english(m) or m for m in errors), 422,
+                            detail_de="Stammdaten-Vorprüfung fehlgeschlagen: " + "; ".join(errors))
     channel = rep.channel or rules.channel_for(rep.jurisdiction or "EU", rep.report_type)
     correlation_id = str(rep.case_id or rep.report_id)
     incomplete = incomplete_signal(rep)

@@ -14,6 +14,8 @@ flowchart LR
     A6["ADR-006<br/>EUDAMED gateway"]
   end
   A5["ADR-005<br/>Fabric analytics extension"]
+  A12["ADR-012<br/>One metrics engine in Gold"]
   proposes -->|proposals| decides
   decides -->|decisions and evidence| proves
   proves -->|read-only mirror| A5
+  A5 -->|metrics once, in Gold| A12

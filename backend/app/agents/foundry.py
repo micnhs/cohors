@@ -192,11 +192,11 @@ class FoundryProvider:
         if fab is not None:
             grounding["fabric_analytics"] = fab.preretrieve(ctx)
         content = ("Input (JSON):\n" + json.dumps(ctx, ensure_ascii=False, default=str)
-                   + ("\nTool-Ergebnisse (deterministisch, vom Backend vorberechnet):\n"
+                   + ("\nTool results (deterministic, precomputed by the backend):\n"
                       + json.dumps(grounding, ensure_ascii=False, default=str) if grounding else "")
                    + (kb.instruction() if kb is not None else "")
                    + (fab.instruction() if fab is not None else "")
-                   + "\nAntworte ausschließlich mit einem JSON-Objekt gemäß Output-Schema."
+                   + "\nRespond only with a JSON object that conforms to the output schema."
                    + output_language_instruction(ctx.get("output_language")))
         try:
             resp = self.openai.chat.completions.create(
@@ -232,13 +232,13 @@ class FoundryProvider:
         if kb is not None and kb.mode == "agent_tool":
             functions["search_knowledge_base"] = kb.as_function()
         elif kb is not None:
-            kb_context = ("\nWissensbasis-Treffer (kb_retrieval):\n"
+            kb_context = ("\nKnowledge base hits (kb_retrieval):\n"
                           + json.dumps(kb.preretrieve(ctx), ensure_ascii=False, default=str))
         fab = self._fabric_toolbox(agent_name, prof.key, prof.invocation, tools)
         if fab is not None and fab.mode == "agent_tool":
             functions["query_pms_analytics"] = fab.as_function()
         elif fab is not None:
-            kb_context += ("\nPMS-Analytik (fabric_analytics):\n"
+            kb_context += ("\nPMS analytics (fabric_analytics):\n"
                            + json.dumps(fab.preretrieve(ctx), ensure_ascii=False, default=str))
         usage = {"input_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0}
         from ..learning import overlay
@@ -247,7 +247,7 @@ class FoundryProvider:
                    + kb_context + (kb.instruction() if kb is not None else "")
                    + (fab.instruction() if fab is not None else "")
                    + overlay.prompt_suffix(agent_name)  # released learning-loop snippets (agent instructions are baked)
-                   + "\nAntworte ausschließlich mit einem JSON-Objekt gemäß Output-Schema."
+                   + "\nRespond only with a JSON object that conforms to the output schema."
                    + output_language_instruction(ctx.get("output_language")))
         try:
             resp = self.openai.responses.create(input=[{"role": "user", "content": content}], extra_body=ref)

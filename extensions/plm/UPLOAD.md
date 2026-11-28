@@ -1,45 +1,45 @@
-# Upload der synthetischen PLM-Landing-Zone – Kurzanleitung für Infra
+# Upload of the synthetic PLM landing zone – quick guide for Infra
 
-> **Synthetische Testdaten.** Den Upload führt **Infra** aus.
+> **Synthetic test data.** The upload is performed by **Infra**.
 >
-> Voraussetzungen:
-> - Der Pilot-Workspace steht.
-> - Der Fabric-Nachweis für Mittwoch ist **grün**: Mirroring `Replicating`, `ontology-context` bestanden.
+> Prerequisites:
+> - The pilot workspace is in place.
+> - The Fabric proof for Wednesday is **green**: mirroring `Replicating`, `ontology-context` passed.
 >
-> Dieses Repository lädt nichts automatisch hoch. Nur in den **Pilot-Workspace** hochladen, nie in einen produktiven.
+> This repository uploads nothing automatically. Upload only to the **pilot workspace**, never to a production one.
 
-## 1. Vorbedingungen
+## 1. Preconditions
 
-| Prüfung | Nachweis |
+| Check | Evidence |
 |---|---|
-| Fabric-Nachweis grün | Protokoll von `setup_fabric.py` mit bestandenen Gates (siehe `docs/Installation.md` §4) |
-| Kapazität läuft | Kein Upload am Wochenende: Die F2-Kapazität ist Fr 20:00 – Mo 06:00 pausiert (`docs/Installation.md` §6.1). |
-| Eigenes Item | Es gibt ein **neues** Item „Mirrored Database“ mit Open Mirroring (Vorschlag: `PlmSimulation`), getrennt vom SQL-Mirroring `PmsMirror`. |
-| Rechte | Das ausführende Konto bzw. die Identität hat Workspace-Rolle **Contributor** oder höher (Schreibzugriff auf das Item). |
-| Werkzeuge | `pip install azure-identity azure-storage-file-datalake`, `az login` in den Pilot-Tenant |
+| Fabric proof green | Log of `setup_fabric.py` with passed gates (see `docs/Installation.md` §4) |
+| Capacity is running | No upload at the weekend: the F2 capacity is paused Fri 20:00 – Mon 06:00 (`docs/Installation.md` §6.1). |
+| Separate item | There is a **new** item "Mirrored Database" with Open Mirroring (proposal: `PlmSimulation`), separate from the SQL mirroring `mdb_pms_sql`. |
+| Permissions | The executing account or identity has the workspace role **Contributor** or higher (write access to the item). |
+| Tools | `pip install azure-identity azure-storage-file-datalake`, `az login` to the pilot tenant |
 
-## 2. Item anlegen und IDs ermitteln (Portal, manuell)
+## 2. Create the item and determine the IDs (portal, manual)
 
-1. Im Pilot-Workspace **Neu → Mirrored Database (Open mirroring)** anlegen.
-   Siehe [Tutorial: open mirrored database](https://learn.microsoft.com/fabric/mirroring/open-mirroring-tutorial).
-2. Auf der **Home**-Seite des Items steht die Landing-Zone-URL.
-   - Schema: `https://onelake.dfs.fabric.microsoft.com/<workspace-id>/<mirrored-db-id>/Files/LandingZone`
-   - Beide GUIDs notieren.
+1. In the pilot workspace, create **New → Mirrored Database (Open mirroring)**.
+   See [Tutorial: open mirrored database](https://learn.microsoft.com/fabric/mirroring/open-mirroring-tutorial).
+2. The landing zone URL is shown on the item's **Home** page.
+   - Pattern: `https://onelake.dfs.fabric.microsoft.com/<workspace-id>/<mirrored-db-id>/Files/LandingZone`
+   - Note down both GUIDs.
 
-## 3. Lokal prüfen (Dry-Run)
+## 3. Check locally (dry run)
 
 ```powershell
-python extensions\plm\generate_plm_testdata.py          # optional: identische Dateien neu erzeugen
+python extensions\plm\generate_plm_testdata.py          # optional: regenerate identical files
 python -m pytest extensions\plm\tests -q
 python extensions\plm\upload_landing_zone.py --workspace-id <workspace-id> --mirrored-db-id <mirrored-db-id>
 ```
 
-Der Dry-Run prüft:
-- Manifest und SHA-256 je Datei.
-- Kennzeichnung `dataOrigin = SYNTHETIC`.
-- Lückenlose 20-stellige Dateifolge.
+The dry run checks:
+- Manifest and SHA-256 per file.
+- Marking `dataOrigin = SYNTHETIC`.
+- Gap-free 20-digit file sequence.
 
-Danach gibt er die Upload-Reihenfolge aus. Hochgeladen wird **nichts**.
+It then outputs the upload order. **Nothing** is uploaded.
 
 ## 4. Upload
 
@@ -47,18 +47,18 @@ Danach gibt er die Upload-Reihenfolge aus. Hochgeladen wird **nichts**.
 python extensions\plm\upload_landing_zone.py --workspace-id <workspace-id> --mirrored-db-id <mirrored-db-id> --execute
 ```
 
-Reihenfolge:
+Order:
 1. `_partnerEvents.json`
-2. Je Tabelle `_metadata.json`
-3. Je Tabelle die Datendateien `…001.csv`, dann `…002.csv`
+2. `_metadata.json` per table
+3. Per table, the data files `…001.csv`, then `…002.csv`
 
-Vorhandene Dateien werden **nie überschrieben**, sondern übersprungen. `keyColumns` sind nach dem ersten Upload unveränderlich.
-Ist eine Korrektur nötig: Tabellenordner im Portal löschen, dann neu hochladen. Das baut die Tabelle neu auf.
+Existing files are **never overwritten**; they are skipped. `keyColumns` are immutable after the first upload.
+If a correction is needed: delete the table folder in the portal, then upload again. This rebuilds the table.
 
-## 5. Erfolgskontrolle (nur lesend)
+## 5. Success check (read-only)
 
-- Im Item: Replikationsstatus **Running**; 12 Tabellen im Schema `plm`.
-- Erwartete Zeilenzahlen nach Anwendung von Datei 2 (laut `manifest.json`; Updates ändern die Anzahl nicht):
+- In the item: replication status **Running**; 12 tables in the schema `plm`.
+- Expected row counts after applying file 2 (according to `manifest.json`; updates do not change the count):
   - `part` 11
   - `part_revision` 12
   - `bom_line` 13
@@ -71,26 +71,26 @@ Ist eine Korrektur nötig: Tabellenordner im Portal löschen, dann neu hochladen
   - `design_verification` 5
   - `document_ref` 7
   - `risk_ref` 7
-- Stichprobe im SQL-Analyseendpunkt des Items:
+- Spot check in the item's SQL analytics endpoint:
 
   ```sql
   SELECT change_id, status, approved_on FROM plm.change_item WHERE change_id = 'ECO-GLVR-2025-011';
-  -- erwartet: RELEASED, 2025-11-17
+  -- expected: RELEASED, 2025-11-17
   ```
-- Die Dateien wandern nach `_ProcessedFiles` und werden nach 7 Tagen gelöscht. Das ist normal.
+- The files move to `_ProcessedFiles` and are deleted after 7 days. This is normal.
 
-## 6. Noch nicht live geprüft `[verify]`
+## 6. Not yet checked live `[verify]`
 
-Beim ersten Upload dokumentieren:
-- CSV mit `SchemaDefinition` und `FileFormat = DelimitedText` wird angenommen.
-- Erstladung ohne `__rowMarker__`, dann Inkrement mit `__rowMarker__`: Die Spalte erscheint nicht als Datenspalte.
-- `IDate` und `DateTime` werden korrekt typisiert.
+Document at the first upload:
+- CSV with `SchemaDefinition` and `FileFormat = DelimitedText` is accepted.
+- Initial load without `__rowMarker__`, then increment with `__rowMarker__`: the column does not appear as a data column.
+- `IDate` and `DateTime` are typed correctly.
 
-Schlägt etwas fehl:
-- Statusmeldung des Items sichern.
-- Tabellenordner löschen.
-- Kein Workaround in Produktivumgebungen; Rückmeldung an das Dokumentationsteam.
+If something fails:
+- Save the item's status message.
+- Delete the table folder.
+- No workaround in production environments; report back to the documentation team.
 
-## 7. Rückbau
+## 7. Teardown
 
-Das Item `PlmSimulation` löschen. Es enthält nur synthetische Daten und hat keine Abhängigkeit zu Cohors-Backend, Agenten oder SQL.
+Delete the item `PlmSimulation`. It contains only synthetic data and has no dependency on the Cohors backend, agents or SQL.

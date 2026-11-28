@@ -1,5 +1,5 @@
 /**
- * Eval2 / MDR Art. 87 – additive API-Felder gemäß Backend-Vertrag v1 (docs/API_Vertrag_Eval2_MDR87.md).
+ * Eval2 / MDR Art. 87 – additive API-Felder gemäß Backend-Vertrag v1 (docs/api-contract-eval2-mdr87.md).
  *
  * Alle Felder sind optional; fehlen sie, verhält sich die UI wie bisher. Fachregeln (Dissens-Richtung, Schutzfristen,
  * Pflichtangaben, Vollständigkeit) rechnet ausschließlich das Backend; die UI zeigt sie an und schickt die

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from conftest import as_user
-from test_review_features import MED, RA, AUD, _audit, _inject
+from test_review_features import MED, RA, PRRC, AUD, _audit, _inject
 
 ADMIN = as_user("admin")
 
@@ -172,3 +172,44 @@ def test_learning_loop_errors_are_localized(client):
     assert to_english("Begründung erforderlich.") == "Justification required."
     assert to_english("Evaluation-Gate muss vor dem Release bestanden sein (letzter Lauf: FAILED).") \
         == "The evaluation gate must be passed before release (last run: FAILED)."
+
+
+def test_master_data_precheck_error_lists_the_findings_in_the_request_language(client, db):
+    from sqlalchemy import select
+
+    from app.models import Actor, DeviceMaster
+    from app.reporting import MANUFACTURER_SRN
+    from app.server_texts import to_english
+
+    _, case = _inject(client, externalRef="I18N-PRECHECK")
+    cid = case["id"]
+    r = client.post(f"/api/cases/{cid}/medical-review", json={"action": "ACCEPT", "justification": "ok"}, headers=MED)
+    assert r.status_code == 200, r.text
+    r = client.post(f"/api/cases/{cid}/ra-review", json={"decision": "REPORTABLE", "reportType": "MIR_INITIAL",
+                                                         "jurisdictions": ["IE"], "channels": ["HPRA"], "justification": "Art. 87"},
+                    headers=RA)
+    assert r.status_code == 200, r.text
+    rid = r.json()["reports"][0]["id"]
+    r = client.post(f"/api/cases/{cid}/reports/{rid}/approve", json={}, headers=PRRC)
+    assert r.status_code == 200, r.text
+    db.scalar(select(Actor).where(Actor.srn == MANUFACTURER_SRN)).status = "SUSPENDED"
+    db.scalar(select(DeviceMaster).where(DeviceMaster.udi_di == "05391234500017")).registered_in_eudamed = False
+    db.commit()
+
+    url = f"/api/cases/{cid}/reports/{rid}/submit"
+    en = client.post(url, json={}, headers={**RA, "Accept-Language": "en"})
+    de = client.post(url, json={}, headers={**RA, "Accept-Language": "de"})
+    assert en.status_code == de.status_code == 422, en.text
+    en, de = en.json(), de.json()
+    assert en["code"] == de["code"] == "MASTER_DATA_PRECHECK_FAILED" and en["detail"] == de["detail"]
+    assert en["lang"] == "en" and en["message"] == en["detailEn"]
+    assert en["detailEn"].startswith(f"Master-data pre-check failed: Manufacturer {MANUFACTURER_SRN} status SUSPENDED; "
+                                     "AortaValve TX: not registered in EUDAMED")
+    assert not any(w in en["detail"] for w in ("Hersteller", "nicht", "registriert", "Zertifikat"))
+    assert de["lang"] == "de" and de["message"] == de["detailDe"]
+    assert de["detailDe"].startswith(f"Stammdaten-Vorprüfung fehlgeschlagen: Hersteller {MANUFACTURER_SRN} Status SUSPENDED; "
+                                     "AortaValve TX: nicht in EUDAMED registriert")
+    assert to_english(f"Hersteller {MANUFACTURER_SRN} aktiv") == f"Manufacturer {MANUFACTURER_SRN} active"
+    assert to_english("Hersteller-SRN XX-MF-000000001 unbekannt") == "Manufacturer SRN XX-MF-000000001 unknown"
+    assert to_english("Produkt noch nicht identifiziert – freigegebene unvollständige Meldung (Art. 87(6) MDR); UDI-DI- und "
+                      "Registrierungsprüfung mit der Folge- bzw. Abschlussmeldung").startswith("Device not yet identified")

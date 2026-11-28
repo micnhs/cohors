@@ -13,10 +13,12 @@ control of its quality management system (Art. 10(9); ISO 13485 §4.2.5). The pe
 compliance (PRRC) must ensure that the PMS and reporting obligations are met (Art. 15(3)(c) and (d)). Every record
 below names the PMS step it serves, the obligation that drives it and the role that is accountable.
 
-The records document decisions that were already taken and implemented in the pilot. Only
-[ADR-010](ADR-010-model-selection-and-eval-gate.md) also names new work: the follow-up that Michael Niehues decided on
-2026-11-24 (a candidate mode for the gate, an A/A series for its tolerance, four-eyes approval of twin cases), marked
-as such and *open*. The records follow one line of argument:
+The records document decisions that were already taken and implemented in the pilot, with one exception:
+[ADR-012](ADR-012-one-metrics-engine-in-gold.md) records a decision that Michael Niehues took on 2026-11-26 and that
+is not implemented before publication (*open*); the [pilot change plan](../pilot-change-plan-data-and-identity.md)
+describes its steps. [ADR-010](ADR-010-model-selection-and-eval-gate.md) also names new work: the follow-up that
+Michael Niehues decided on 2026-11-24 (a candidate mode for the gate, an A/A series for its tolerance, four-eyes
+approval of twin cases), marked as such and *open*. The records follow one line of argument:
 
 > Compliance by construction in post-market surveillance: the model proposes, a deterministic core decides, the
 > ledger proves.
@@ -34,10 +36,12 @@ as such and *open*. The records follow one line of argument:
 | [ADR-007](ADR-007-deadline-clock.md) | Deadline clock starts at the awareness date and is guarded against relaxation | Reportability decision and initial report; MDR Art. 87(3) to (7) | Accepted | 2026-11-19 | Must |
 | [ADR-008](ADR-008-blinded-verifier.md) | A blinded verifier gives a second medical opinion; a person resolves the dissent | Medical assessment of serious incidents; MDR Art. 87(1) and (7), ISO 13485 §8.2.2 | Accepted | 2026-11-20 | Should |
 | [ADR-010](ADR-010-model-selection-and-eval-gate.md) | Model profile per agent; learned rule and prompt changes released only after four-eyes approval and an evaluation gate | Change control of the AI components; MDR Art. 10(9), Annex III Section 1(b), ISO 13485 §4.1.6, §7.3.9 | Accepted | 2026-11-20 | Should |
+| [ADR-012](ADR-012-one-metrics-engine-in-gold.md) | One metrics engine in Gold: the indicators are computed once, and every consumer reads the same metric tables | Trend reporting, PSUR inputs, rate context of the correlation and risk agents; MDR Art. 86(1), 88(1), Annex III Section 1(b) | Accepted | 2026-11-26 | Should |
 
-The date is the day the decision was first implemented. Later amendments are listed in each record.
-Must and Should follow the agreed scope of the artifact: ADR-001 to ADR-007 are mandatory, ADR-008 and ADR-010
-deepen it. ADR-009 and ADR-011 are not part of this artifact; their numbers are not reused.
+The date is the day the decision was first implemented; for ADR-012 it is the day of the decision, because the record
+is not implemented yet (*open*). Later amendments are listed in each record.
+Must and Should follow the agreed scope of the artifact: ADR-001 to ADR-007 are mandatory, ADR-008, ADR-010 and
+ADR-012 deepen it. ADR-009 and ADR-011 are not part of this artifact; their numbers are not reused.
 
 ## Decision map
 
@@ -60,9 +64,11 @@ flowchart LR
     A6["ADR-006<br/>EUDAMED gateway"]
   end
   A5["ADR-005<br/>Fabric analytics extension"]
+  A12["ADR-012<br/>One metrics engine in Gold"]
   proposes -->|proposals| decides
   decides -->|decisions and evidence| proves
   proves -->|read-only mirror| A5
+  A5 -->|metrics once, in Gold| A12
 ```
 
 *Source: [adr-decision-map.mmd](../diagrams/adr-decision-map.mmd).*
@@ -81,7 +87,11 @@ flowchart LR
   43 synthetic signals on 2026-11-21 against one deployed backend revision (pilot deployment of 2026-11-21). Later
   changes, among them the protective deadline, the human resolution of AI dissent, serious public health threats (SPHT)
   raised by agents alone as a proposal only, and the inherited evaluation-data flag, are implemented and tested with
-  mock agents only. Their effect with the deployed models is open; it needs a new evaluation run.
+  mock agents. Their effect with the deployed models is open; it needs a new evaluation run. As of 2026-11-27, values
+  labelled measured with [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)
+  come from observations in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human
+  decision. That follow-up observed the protective deadline and the SPHT proposal with deployed models; the human
+  resolution of AI dissent and the inherited evaluation-data flag are not measured with deployed models.
 - **Two markers.** An `AUTHOR-INPUT` comment marks a rationale or judgement that the repository does not evidence and
   that Michael Niehues supplies. Once he has supplied it, his text replaces the comment and is attributed to him as
   decision owner, with the date. `PENDING` marks a value or an effect that waits for a planned deployment or proof;
@@ -93,7 +103,7 @@ flowchart LR
 
 ## Scope and disclaimer
 
-Cohors is a reference architecture and pilot, not a medical device and not a validated computerised system (no
+Cohors is a prototype, not a medical device and not a validated computerised system (no
 installation, operational or performance qualification has been performed). It runs on synthetic case data for a
 fictional manufacturer. Nothing here is legal advice; a manufacturer's own quality management system, procedures and
 notified body remain decisive.
@@ -111,5 +121,5 @@ another one sets the old record to "Superseded by ADR-NNN" instead of editing it
 - [System overview](../architecture/system-overview.md)
 - [Test results](../evaluation/test-results.md)
 - [Glossary](../glossary.md)
-- [Architekturkonzept PMS-Pilot](../Architekturkonzept_PMS_Pilot.md) (German)
-- [API-Vertrag Eval2 / MDR Art. 87](../API_Vertrag_Eval2_MDR87.md) (German)
+- [Architecture concept of the PMS pilot](../architecture-concept-pms-pilot.md)
+- [API contract Eval2 / MDR Art. 87](../api-contract-eval2-mdr87.md)

@@ -1,7 +1,7 @@
 [project]
 name = "eudamed-gateway"
 version = "0.1.0"
-description = "PMS pilot – EUDAMED submission gateway, AS4/M2M client and EUDAMED access point simulator"
+description = "PMS prototype – EUDAMED submission gateway, AS4/M2M client and EUDAMED access point simulator"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

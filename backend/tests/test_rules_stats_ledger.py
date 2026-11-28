@@ -207,20 +207,21 @@ def test_sql_ledger_verified_against_digest_storage(client, monkeypatch):
 
 def test_legacy_certificate_precheck_art120(db):
     """Same rule as the gateway: expired legacy certificate -> ERROR unless a running Art. 120(2) extension covers it."""
-    from datetime import date, timedelta
+    from datetime import timedelta
 
     from sqlalchemy import select
 
     from app.models import Certificate, RegulatoryReport
-    from app.services.submissions import precheck
+    from app.services.submissions import _now, precheck
 
+    today = _now().date()  # the UTC date precheck uses; the local date.today() can differ around midnight
     rep = RegulatoryReport(payload={"devices": [{"udiDi": "05391234500079"}]})
     cert_items = lambda r: [i for i in r["items"] if i["entity"] == "CERTIFICATE"]  # noqa: E731
-    res = precheck(db, rep)
+    res = precheck(db, rep, today=today)
     assert res["ok"] is False and cert_items(res)[0]["status"] == "ERROR"
     cert = db.scalar(select(Certificate).where(Certificate.certificate_number == "NB9901-MDD-2019-0042"))
-    cert.transition_extended_until = date.today() + timedelta(days=365)
-    res = precheck(db, rep)
+    cert.transition_extended_until = today + timedelta(days=365)
+    res = precheck(db, rep, today=today)
     assert cert_items(res)[0]["status"] == "WARNING" and "Art. 120(2)" in cert_items(res)[0]["message"]
-    cert.transition_extended_until = date.today() - timedelta(days=1)
-    assert cert_items(precheck(db, rep))[0]["status"] == "ERROR"
+    cert.transition_extended_until = today - timedelta(days=1)
+    assert cert_items(precheck(db, rep, today=today))[0]["status"] == "ERROR"

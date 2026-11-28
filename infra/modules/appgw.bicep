@@ -139,6 +139,48 @@ var wafFreeTextArgs = [
   { op: 'StartsWith', name: 'sections' }
 ]
 
+var wafFreeTextExclusions = [for f in wafFreeTextArgs: {
+  matchVariable: 'RequestArgNames'
+  selectorMatchOperator: f.op
+  selector: f.name
+  exclusionManagedRuleSets: [
+    {
+      ruleSetType: 'Microsoft_DefaultRuleSet'
+      ruleSetVersion: '2.1'
+      ruleGroups: [
+        { ruleGroupName: 'SQLI' }
+        { ruleGroupName: 'MS-ThreatIntel-SQLI' }
+      ]
+    }
+  ]
+}]
+
+// Signal titles may quote rumours or product claims in single quotes; the quote pair matched 942110 and 99031001
+// and blocked a legitimate social-media signal (sample S08). Excludes only these two rules, only for 'title'.
+var wafTitleExclusion = [
+  {
+    matchVariable: 'RequestArgNames'
+    selectorMatchOperator: 'Equals'
+    selector: 'title'
+    exclusionManagedRuleSets: [
+      {
+        ruleSetType: 'Microsoft_DefaultRuleSet'
+        ruleSetVersion: '2.1'
+        ruleGroups: [
+          {
+            ruleGroupName: 'SQLI'
+            rules: [ { ruleId: '942110' } ]
+          }
+          {
+            ruleGroupName: 'MS-ThreatIntel-SQLI'
+            rules: [ { ruleId: '99031001' } ]
+          }
+        ]
+      }
+    ]
+  }
+]
+
 resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies@2024-05-01' = {
   name: wafPolicyName
   location: location
@@ -168,21 +210,7 @@ resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPo
       ]
       // Free-text clinical/regulatory fields carry Markdown ('## heading', '--', quotes) that matches SQLi
       // heuristics (e.g. 942440 'SQL Comment Sequence'); the backend uses parameterised SQL only.
-      exclusions: [for f in wafFreeTextArgs: {
-        matchVariable: 'RequestArgNames'
-        selectorMatchOperator: f.op
-        selector: f.name
-        exclusionManagedRuleSets: [
-          {
-            ruleSetType: 'Microsoft_DefaultRuleSet'
-            ruleSetVersion: '2.1'
-            ruleGroups: [
-              { ruleGroupName: 'SQLI' }
-              { ruleGroupName: 'MS-ThreatIntel-SQLI' }
-            ]
-          }
-        ]
-      }]
+      exclusions: concat(wafFreeTextExclusions, wafTitleExclusion)
     }
   }
 }

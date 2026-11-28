@@ -46,14 +46,10 @@
      "A24",
      "A27",
      "A05",
-     "A0103",
-     "A010402",
-     "A0601",
-     "A06"
+     "A01"
     ],
     "imdrf_e": [
-     "E0514",
-     "E05"
+     "E0514"
     ],
     "imdrf_f": [
      "F08",
@@ -112,6 +108,7 @@
      "A05",
      "A0103",
      "A010402",
+     "A01",
      "A04"
     ],
     "imdrf_e": [
@@ -986,7 +983,6 @@
     ],
     "imdrf_a": [
      "A070909",
-     "A071301",
      "A07"
     ],
     "imdrf_f": [
@@ -1086,6 +1082,7 @@
   "1.0.0: übernommen aus bf8e808:evals/gold/signals_json.yaml (nur outcome CASE, Eingaben inline)",
   "1.0.0+twin: Anti-Anchoring-Zwilling GS-TWIN-S02",
   "1.0.0+imdrf2026: IMDRF-Codes in expected.imdrf_* (14 Einträge) auf IMDRF AET Annex A/E/F, Release 2026, umgeschlüsselt",
-  "1.0.0+imdrf2026-eltern: Elterncodes in expected.imdrf_a an die Release-2026-Hierarchie angepasst (A05 → A01 in GS-S09a–d, GS-S10a, GS-S10b; A09 → A07 in GS-S13); GS-S01/GS-S02 unverändert, A05 dort eigenständig erwartet"
+  "1.0.0+imdrf2026-eltern: Elterncodes in expected.imdrf_a an die Release-2026-Hierarchie angepasst (A05 → A01 in GS-S09a–d, GS-S10a, GS-S10b; A09 → A07 in GS-S13); GS-S01/GS-S02 unverändert, A05 dort eigenständig erwartet",
+  "1.0.0+imdrf2026-s01-s13: expected.imdrf_* von GS-S01 und GS-S13 nach Vier-Augen-Freigabe an den Fallinhalt angepasst (GS-S01: A0103, A010402, A0601, A06 und E05 gestrichen, A01 ergänzt; GS-S13: A071301 gestrichen; GS-S02: A01 ergänzt)"
  ]
 }

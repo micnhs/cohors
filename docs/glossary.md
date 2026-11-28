@@ -88,7 +88,7 @@ Cohors term. The time at which Cohors recorded the signal (`signal.created_at`).
 
 ### Missing information
 
-Cohors term for data a report needs but the signal does not contain, such as patient outcome, lot number or implant date. Cohors lists the missing items per case and lets a reviewer request them (`REQUEST_INFO`). Missing information never pauses, restarts or delays the reporting period (MDR Art. 87(6) and (7)). Requesting information was part of the evaluated backend; the per-case list of missing items and the awareness clarification were added on 23 November 2026 and so far tested only with mock agents (see [Cohors terms](#cohors-terms) for the evidence status).
+Cohors term for data a report needs but the signal does not contain, such as patient outcome, lot number or implant date. Cohors lists the missing items per case and lets a reviewer request them (`REQUEST_INFO`). Missing information never pauses, restarts or delays the reporting period (MDR Art. 87(6) and (7)). Requesting information was part of the evaluated backend; the per-case list of missing items and the awareness clarification were added on 23 November 2026 and are tested with mock agents (see [Cohors terms](#cohors-terms) for the evidence status). In the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, an awareness clarification was pending in 8 of 88 case observations (measured · source: [Test results §2.16](evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11) · status 2026-11-27); the decision on it and the per-case list of missing items are not measured with deployed models.
 
 ### Initial report, follow-up report, final report
 
@@ -171,7 +171,7 @@ Source: role checks in [`backend/app/api.py`](../backend/app/api.py) and [`backe
 
 ## Cohors terms
 
-Evidence status: the evaluation with deployed models ran on the backend of evaluation round 2 (21 November 2026); its results are in [Test results](evaluation/test-results.md#2-agent-quality-round-2-measured). Entries that say "added on 22–23 November 2026" describe mechanisms built after that evaluation. They are implemented and covered by tests with mock agents, but not yet measured with deployed models.
+Evidence status: the evaluation with deployed models ran on the backend of evaluation round 2 (21 November 2026); its results are in [Test results](evaluation/test-results.md#2-agent-quality-round-2-measured). Entries that say "added on 22–23 November 2026" describe mechanisms built after that evaluation. They are implemented and covered by tests with mock agents. In the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, the protective deadline, the agent-only SPHT proposal, the direction of dissent, pending dissent resolutions and awareness clarifications, and the visible correlation links after the similarity threshold were observed with deployed models ([Test results §2.16](evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the other mechanisms and every human decision are not measured with deployed models.
 
 ### Case
 
@@ -219,7 +219,7 @@ Check whether a new signal describes an event that has already been reported, fo
 
 ### Similar-case link
 
-A link to a historical case found by vector similarity (link type `SIMILAR_CASE`). Links below the similarity threshold of 0.80 (`CORRELATION_SIMILARITY_THRESHOLD`) are hidden and not counted as similar incidents in the MIR. The threshold is a provisional value, added on 23 November 2026 after the evaluation measured a precision of 27.3 % for correlated case pairs; most false pairs were similar-case links (measured · source: [Test results](evaluation/test-results.md) · status 2026-11-23). Its effect has not been measured yet. The similarity search never passes decisions or categories of other cases to the medical agents.
+A link to a historical case found by vector similarity (link type `SIMILAR_CASE`). Links below the similarity threshold of 0.80 (`CORRELATION_SIMILARITY_THRESHOLD`) are hidden and not counted as similar incidents in the MIR. The threshold is a provisional value, added on 23 November 2026 after the evaluation measured a precision of 27.3 % for correlated case pairs; most false pairs were similar-case links (measured · source: [Test results](evaluation/test-results.md) · status 2026-11-23). Its effect has not been measured yet. In the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, the visible within-run correlation pairs after the threshold had a precision of 14.3 % and a recall of 5.6 % (measured · source: [Test results §2.16](evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11) · status 2026-11-27); 20 of 22 relation-expected observations had no bound master-data lot, and the pair metric is not candidate recall. The similarity search never passes decisions or categories of other cases to the medical agents.
 
 ### Precedent and precedent candidate
 
@@ -255,7 +255,7 @@ A separate service (`eudamed-gateway/`) that maps reports to XML, validates it a
 
 ### AS4 and M2M
 
-AS4 is the messaging protocol of the EU eDelivery building block; machine-to-machine (M2M) is the EUDAMED access mode for systems instead of the web user interface. In production, an eDelivery access point operated by the manufacturer signs and encrypts the messages; it is not part of Cohors. The pilot carries the payload Base64-encoded in the SOAP body and uses pilot schemas instead of the official EUDAMED schemas ([`eudamed-gateway/README.md`](../eudamed-gateway/README.md), German). See [Security and compliance](architecture/security-and-compliance.md).
+AS4 is the messaging protocol of the EU eDelivery building block; machine-to-machine (M2M) is the EUDAMED access mode for systems instead of the web user interface. In production, an eDelivery access point operated by the manufacturer signs and encrypts the messages; it is not part of Cohors. The pilot carries the payload Base64-encoded in the SOAP body and uses pilot schemas instead of the official EUDAMED schemas ([`eudamed-gateway/README.md`](../eudamed-gateway/README.md)). See [Security and compliance](architecture/security-and-compliance.md).
 
 ### Pre-check
 

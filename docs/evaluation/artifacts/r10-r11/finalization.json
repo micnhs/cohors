@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "analysis_completed_at": "2026-11-27T06:03:07.545311+00:00",
+  "analysis_power_released_at": "2026-11-27T06:03:07.543345+00:00",
+  "analysis_monitor_events": 0,
+  "analysis_monitor_failure": false,
+  "validated_result_manifest_sha256": "4b89a0497a5200b2cb1b9bfd33160b4e0781601b75129b40f53319dba0d33ef8",
+  "final_publication_manifest_sha256": "1681d826b7981ea2fb13d2e8b9f77ed03b5f899ff97239b1a2fee2f4a8f35524",
+  "result_validation_sha256": "eb712255618fbcb91fefadb4201ee494134c077fb276d0ce4ca34c480ae21746",
+  "scientific_results_unchanged_since_validation": true,
+  "shared_egress_and_credential_cleanup": "Transferred to the Project/Azure session after Core's screenshot handoff; not claimed removed.",
+  "further_collection_or_judging": "Not authorized; no replay performed.",
+  "schema": 2,
+  "prior_finalization_sha256": "886351fba15dad3a8f50111b0c48adeb747a7ea589fc06c6cabae22967fd69e4",
+  "prior_publication": {
+    "status": "complete",
+    "analysis_completed_at": "2026-11-27T06:03:07.545311+00:00",
+    "analysis_power_released_at": "2026-11-27T06:03:07.543345+00:00",
+    "analysis_monitor_events": 0,
+    "analysis_monitor_failure": false,
+    "validated_result_manifest_sha256": "4b89a0497a5200b2cb1b9bfd33160b4e0781601b75129b40f53319dba0d33ef8",
+    "final_publication_manifest_sha256": "24df800d435ed1792d4c8c85317b0b47291e8797fc4ad5c726df8a02497ce4c0",
+    "result_validation_sha256": "bc651e2642f3d95e67b42bb1f27aab8d30314d742e41ae1ea980d7bd0b5faae2",
+    "scientific_results_unchanged_since_validation": true,
+    "shared_egress_and_credential_cleanup": "Transferred to the Project/Azure session after Core's screenshot handoff; not claimed removed.",
+    "further_collection_or_judging": "Not authorized; no replay performed."
+  },
+  "release_projection_completed_at": "2026-11-27T08:28:18.469023+00:00",
+  "release_projection": "Release-only fixture identity markers and English private source metadata; no rerun."
+}

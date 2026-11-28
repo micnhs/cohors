@@ -1,7 +1,7 @@
 """Authority adapters: list new FSNs, enrich them from detail pages and fetch the original document.
 
 Every adapter returns plain ``entry`` dicts (listing hints) and never interprets them – normalisation and matching
-happen in ``fsn_service``. Terms of use / robots findings are documented in docs/Connectors_FSN_EUDAMED_Literatur.md.
+happen in ``fsn_service``. Terms of use / robots findings are documented in docs/connectors-fsn-eudamed-literature.md.
 
 MHRA   gov.uk Search + Content API (JSON, OGL v3). Weekly "Field Safety Notices: <dates>" pages list each FSN.
        The manufacturer letters live on mhra-gov.filecamp.com whose robots.txt disallows everything -> link only.

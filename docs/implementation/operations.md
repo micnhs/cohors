@@ -8,9 +8,9 @@
 - Which records are backed up and for how long, and where does that fall short of the retention period of the MDR?
 - How do I apply updates, renew the gateway certificate and run the schedules of the Application Gateway and the Fabric capacity?
 
-**PMS relation.** *Process step:* running the post-market surveillance (PMS) system between deployments: watching reporting deadlines, keeping records, noticing failures and applying changes. *Obligation:* the manufacturer shall "plan, establish, document, implement, maintain and update a post-market surveillance system", which is an "integral part of the manufacturer's quality management system" (MDR Art. 83(1)); this page covers *maintain* and *update*. A serious incident is reported immediately and at the latest 15 days after the manufacturer becomes aware of it (Art. 87(3)); the limit is 10 days in the event of death or an unanticipated serious deterioration in a person's state of health (Art. 87(5)) and 2 days in the event of a serious public health threat (Art. 87(4)). Cohors counts these deadlines in calendar days, weekends included ([Installation (German)](../Installation.md), line 447). The PMS documentation is part of the technical documentation (Art. 10(4), Annex III), which must stay available; for implantable devices "the period shall be at least 15 years after the last device has been placed on the market" (Art. 10(8)). *Role:* the platform team runs the platform and its checks. QA adopts the routine checks, decides on retention and approves changes. The person responsible for regulatory compliance (PRRC, Art. 15) receives deadline escalations from 75 % on and is informed of controlled changes. The Auditor verifies the ledger. Legal source: Regulation (EU) 2017/745, consolidated version of 10 January 2025, [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20250110), accessed 2026-11-23.
+**PMS relation.** *Process step:* running the post-market surveillance (PMS) system between deployments: watching reporting deadlines, keeping records, noticing failures and applying changes. *Obligation:* the manufacturer shall "plan, establish, document, implement, maintain and update a post-market surveillance system", which is an "integral part of the manufacturer's quality management system" (MDR Art. 83(1)); this page covers *maintain* and *update*. A serious incident is reported immediately and at the latest 15 days after the manufacturer becomes aware of it (Art. 87(3)); the limit is 10 days in the event of death or an unanticipated serious deterioration in a person's state of health (Art. 87(5)) and 2 days in the event of a serious public health threat (Art. 87(4)). Cohors counts these deadlines in calendar days, weekends included ([Installation](../Installation.md), line 447). The PMS documentation is part of the technical documentation (Art. 10(4), Annex III), which must stay available; for implantable devices "the period shall be at least 15 years after the last device has been placed on the market" (Art. 10(8)). *Role:* the platform team runs the platform and its checks. QA adopts the routine checks, decides on retention and approves changes. The person responsible for regulatory compliance (PRRC, Art. 15) receives deadline escalations from 75 % on and is informed of controlled changes. The Auditor verifies the ledger. Legal source: Regulation (EU) 2017/745, consolidated version of 10 January 2025, [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0745-20250110), accessed 2026-11-23.
 
-> Cohors is a reference architecture, not a medical device. It is not validated under ISO 13485 or IEC 62304, it is not legal advice, and it ships with synthetic data only. The manufacturer in all samples, Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), is fictional.
+> Cohors is a prototype, not a medical device. It is not validated under ISO 13485 or IEC 62304, it is not legal advice, and it ships with synthetic data only. The manufacturer in all samples, Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), is fictional.
 
 ## How to read this page
 
@@ -117,7 +117,7 @@ All alert rules notify one action group, `<prefix>-ag-pms`, with one e-mail rece
 
 A rule fires on one result or more (:96-98) and resolves itself when the condition is gone (:106). Query validation is skipped, because the tables exist only after the first telemetry (:107-108). Rule names and descriptions are German (:31-32, :46-47, :62-63).
 
-The workbook *PMS Operations* (`infra/modules/workbook.bicep:4`) shows the same signals over time; its content, with German titles, is `infra/workbooks/pms-operations.workbook.json` (`workbook.bicep:15`). Log Analytics keeps logs and metrics for 90 days (`infra/modules/monitoring.bicep:6`). Requests that the WAF blocks, including those of the custom rules `BlockPublicIntegrationPaths` and `RestrictSimulatorAdmin`, appear in the table `AGWFirewallLogs` (`infra/modules/appgw.bicep:473-478`) and in the workbook section *WAF-Blocks je Regel* (`pms-operations.workbook.json:227-229`).
+The workbook *PMS Operations* (`infra/modules/workbook.bicep:4`) shows the same signals over time; its content, with German titles, is `infra/workbooks/pms-operations.workbook.json` (`workbook.bicep:15`). Log Analytics keeps logs and metrics for 90 days (`infra/modules/monitoring.bicep:6`). Requests that the WAF blocks, including those of the custom rules `BlockPublicIntegrationPaths` and `RestrictSimulatorAdmin`, appear in the table `AGWFirewallLogs` (`infra/modules/appgw.bicep:501-506`) and in the workbook section *WAF-Blocks je Regel* (`pms-operations.workbook.json:227-229`).
 
 To check that mails arrive, open the action group in the Azure portal and select **Test**; Microsoft Learn ("Action groups") describes the test notification, which carries "Test" in the subject. To list the rules (untested in this artifact):
 
@@ -153,7 +153,7 @@ The response (`api.py:721-727`) has `verified` (true only if hash chain and ledg
 
 In Azure, expect `method` `sp_verify_database_ledger_from_digest_storage`. If it shows `sp_verify_database_ledger` with `freshDigest: true`, no digest location is configured, and the ledger was checked only in itself. Treat that as a finding: keep the response and inform QA. If the comparison with the stored digests fails, the response has `verified: false` and the error in `error`.
 
-Microsoft Learn ("Database verification") recommends "scheduling the ledger verification regularly to avoid a restore of the database from days or months ago after tampering was detected", and running it "during a maintenance window or off peak hours". It also asks to check the digest locations, so that a privileged user hasn't moved them "to an unprotected storage location, such as Azure Storage, without a configured and locked immutability policy". In Cohors, verification runs only when someone starts it, and every role may start it (`READ_ROLES = ROLES`, `backend/app/auth.py:118`); the [Installation guide (German)](../Installation.md), line 431, assigns it to the Auditor. The immutability policy of the digest container is unlocked ([Backup and retention](#backup-and-retention)).
+Microsoft Learn ("Database verification") recommends "scheduling the ledger verification regularly to avoid a restore of the database from days or months ago after tampering was detected", and running it "during a maintenance window or off peak hours". It also asks to check the digest locations, so that a privileged user hasn't moved them "to an unprotected storage location, such as Azure Storage, without a configured and locked immutability policy". In Cohors, verification runs only when someone starts it, and every role may start it (`READ_ROLES = ROLES`, `backend/app/auth.py:118`); the [Installation guide](../Installation.md), line 431, assigns it to the Auditor. The immutability policy of the digest container is unlocked ([Backup and retention](#backup-and-retention)).
 
 ## Backup and retention
 
@@ -194,12 +194,12 @@ Main file: `azure.yaml`.
 |---|---|---|
 | Code of a service | `azd deploy <service>`, or `azd deploy` for all | Backend: the image is built in Azure (`remoteBuild`, :21). The postdeploy hook (:22-32) runs `infra/scripts/update-job-image.ps1`. It updates the image of the deadline, connector and SQL setup jobs (`update-job-image.ps1:9-21`), starts the SQL setup job and fails if it doesn't succeed (`:24-34`), then restarts the backend revision (`:36-38`). With `AZURE_SQL_PUBLIC_ACCESS=true` or `SKIP_SQL_GRANT=true` it stops after the image update (`:22`). |
 | Infrastructure or an azd variable | `azd provision --preview`, then `azd provision` | The preview runs no hooks. `azd provision` runs the preprovision hook (app registration, missing EUDAMED gateway secrets and, if needed, the pilot certificate; :48-60) and the postprovision hook (SQL users and ledger, Content Understanding analyzers, search indexes, Foundry IQ, redirect URI; :61-73). |
-| ⚑ Agent definition, prompt or model | Evaluation, then `foundry/scripts/create_or_update_agents.py`, then `azd deploy backend` ([deployment guide, step 6](./deployment-guide.md#6-create-the-foundry-agents)) | "Jede Änderung an Modell, Prompt oder Tool ist eine Änderung im Sinne der Validierung" (every change to model, prompt or tool is a change in terms of validation; [Installation (German)](../Installation.md), line 428). |
+| ⚑ Agent definition, prompt or model | Evaluation, then `foundry/scripts/create_or_update_agents.py`, then `azd deploy backend` ([deployment guide, step 6](./deployment-guide.md#6-create-the-foundry-agents)) | "Every change to model, prompt or tool is a change in terms of validation" ([Installation](../Installation.md), line 428). |
 | ⚑ Rule pack | New version of `backend/app/rules/packs/<EU, GB, IE or NI>.yaml`, tests, `azd deploy backend` | The rule-pack version is written to every run and decision (`backend/app/rules/packs/EU.yaml:2`; current `EU-MDR-2026.11.2`, :4). |
 | ⚑ A setting marked ⚑ in the [Configuration reference](./configuration-reference.md#settings-that-change-the-pms-process-) | `azd env set`, then `azd provision` | A new revision of the container apps |
 | Profile L | `git pull`, then `docker compose up --build --detach --wait` | The volumes and their data stay. |
 
-Never use these as an update: `docker compose down -v`, `azd down`, deleting `backend/data/`, or emptying tables. They are reset commands that delete PMS records ([Installation (German)](../Installation.md), lines 434-435).
+Never use these as an update: `docker compose down -v`, `azd down`, deleting `backend/data/`, or emptying tables. They are reset commands that delete PMS records ([Installation](../Installation.md), lines 434-435).
 
 ⚑ A controlled change, as proposed here: describe the change and its effect on the PMS process; QA approves it and the PRRC is informed; run the preview, the tests and, for agents, the evaluation; deploy; run the [smoke checks](./deployment-guide.md#7-run-the-smoke-checks); record the versions (commit, rule pack, agent version). The learning loop never activates a change by itself: proposals stay `PROPOSED` until four-eyes approval and a passed evaluation gate (`backend/app/main.py:48-49`).
 
@@ -236,7 +236,7 @@ foreach ($app in (azd env get-value SERVICE_BACKEND_NAME), (azd env get-value SE
 }
 ```
 
-Until both apps run with the new values, submissions can fail with 502 and acknowledgements with 401. Fetch missing statuses with `POST /api/integration/eudamed/poll` (roles RAReviewer, PRRC or Admin; `backend/app/api.py:938-939`). While `BLOCK_PUBLIC_INTEGRATION_PATHS` is `true`, the WAF answers this call from the internet with 403. Then open the integration paths for the call and close them again. The script changes only the WAF policy `waf-pms-<token>` (`infra/main.bicep:939`), without `azd provision`; the variable stays `true`, so every `azd provision` closes the paths as well ([infra/README](../../infra/README.md#integrationspfade-schließen-block_public_integration_paths), German). These commands change the deployment (untested in this artifact):
+Until both apps run with the new values, submissions can fail with 502 and acknowledgements with 401. Fetch missing statuses with `POST /api/integration/eudamed/poll` (roles RAReviewer, PRRC or Admin; `backend/app/api.py:938-939`). While `BLOCK_PUBLIC_INTEGRATION_PATHS` is `true`, the WAF answers this call from the internet with 403. Then open the integration paths for the call and close them again. The script changes only the WAF policy `waf-pms-<token>` (`infra/main.bicep:939`), without `azd provision`; the variable stays `true`, so every `azd provision` closes the paths as well ([infra/README](../../infra/README.md#close-the-integration-paths-block_public_integration_paths)). These commands change the deployment (untested in this artifact):
 
 ```powershell
 $rg = azd env get-value AZURE_RESOURCE_GROUP
@@ -277,9 +277,9 @@ Fabric serves the trend analysis of Art. 88. With `ENABLE_FABRIC_SCHEDULE=true` 
 | `logic-pms-fabric-suspend-<token>` | Friday 20:00; with `FABRIC_PAUSE_MODE=nightly` Monday to Friday 20:00 (:23-27, :39, :90-102) | Suspends the capacity |
 | `logic-pms-fabric-resume-<token>` | Monday to Friday 06:00 (:40, :202-214) | Resumes the capacity only if it is paused and waits until it is active. Then it starts mirroring unless `getMirroringStatus` reports `Running`, `Starting` or `Initializing` (:4-5); without `FABRIC_WORKSPACE_ID` and `FABRIC_MIRRORED_DATABASE_ID` it only resumes (:29-32, :37). |
 
-Paused time per week, estimated from the schedule (2026-11-24): `weekend` mode pauses 58 of 168 hours (about 35 %); `nightly` mode pauses 98 hours (about 58 %). The mirroring restart needs the workspace role Contributor for the identity, assigned by hand ([Fabric README (German)](../../fabric/README.md), lines 139-140).
+Paused time per week, estimated from the schedule (2026-11-24): `weekend` mode pauses 58 of 168 hours (about 35 %); `nightly` mode pauses 98 hours (about 58 %). The mirroring restart needs the workspace role Contributor for the identity, assigned by hand ([Fabric README](../../fabric/README.md), lines 139-140).
 
-During the pause, mirroring stops, and the mirrored database, Power BI and the data agent are unreachable. The backend computes trends on Azure SQL (`calc_source = sql_fallback`). Case handling, deadlines, alerts and audit always run on Azure SQL and never depend on Fabric ([Fabric README (German)](../../fabric/README.md), lines 282-286).
+During the pause, mirroring stops, and the mirrored database, Power BI and the data agent are unreachable. The backend computes trends on Azure SQL (`calc_source = sql_fallback`). Case handling, deadlines, alerts and audit always run on Azure SQL and never depend on Fabric ([Fabric README](../../fabric/README.md), lines 282-286).
 
 After the resume, check the mirroring in the Fabric portal under *Monitor replication*, or with the REST call `getMirroringStatus` (`Running`). The backend returns to `calc_source = fabric` by itself once the data is current (lines 285-296). If the mirroring stays `Paused`, select *Resume replication* on the mirrored database. Don't select *Stop replication* and then *Start replication*: that reads all tables again (lines 297-301). During the pause the transaction log of Azure SQL grows, because it can be truncated only after the changes are replicated. A full log would make writes to the database fail; the automatic reseed of the mirroring prevents that, truncates the log and starts the mirroring over from a new snapshot, so after a long pause the mirroring may seed from the start (lines 302-315).
 
@@ -301,7 +301,7 @@ To pause or resume by hand, follow Microsoft Learn, "Pause and resume your Fabri
 
 Profile F only. Main file: `backend/app/jobs/fabric_consistency.py`.
 
-The check compares the data in Fabric with Azure SQL. Run it weekly on a weekday while mirroring runs, with the command in the [deployment guide](./deployment-guide.md#gono-go-before-switching-fabric-on). Exit code 0 means consistent, 1 differences, 2 not conclusive because the mirror lags or the data changed during the check (:85-89, :103-107, :130-132). During the capacity pause it ends with exit code 1, like a difference; that is no consistency finding ([Fabric README (German)](../../fabric/README.md), lines 318-319). Keep the output as evidence.
+The check compares the data in Fabric with Azure SQL. Run it weekly on a weekday while mirroring runs, with the command in the [deployment guide](./deployment-guide.md#gono-go-before-switching-fabric-on). Exit code 0 means consistent, 1 differences, 2 not conclusive because the mirror lags or the data changed during the check (:85-89, :103-107, :130-132). During the capacity pause it ends with exit code 1, like a difference; that is no consistency finding ([Fabric README](../../fabric/README.md), lines 318-319). Keep the output as evidence.
 
 ## Troubleshooting
 
@@ -334,7 +334,7 @@ Facts found while writing this page; proposals for fixes are tracked outside thi
 - No alert rule watches failed or missing runs of the deadline job or the connector jobs.
 - Without `ALERT_EMAIL` the alerts have no receiver (`infra/modules/alerts.bicep:16`).
 - Alert names and descriptions, workbook titles and the `message` of the ledger verification are German.
-- Every role may call `/api/audit/verify` (`backend/app/auth.py:118`); the [Installation guide (German)](../Installation.md), line 431, names the Auditor.
+- Every role may call `/api/audit/verify` (`backend/app/auth.py:118`); the [Installation guide](../Installation.md), line 431, names the Auditor.
 - Ledger verification runs only on demand; Microsoft Learn recommends scheduling it.
 - In Profile L, and in Azure without a digest location, the ledger is verified only against a freshly generated digest (`backend/app/audit.py:190-197`).
 - The gateway start runs Monday to Friday only.
@@ -342,7 +342,7 @@ Facts found while writing this page; proposals for fixes are tracked outside thi
 - Cohors has no restore procedure, no restore test and no export procedure.
 - Nothing renews the gateway certificate (`infra/scripts/appgw-cert.ps1:26`).
 - The names of the Fabric Logic Apps have no azd output.
-- `infra/modules/fabric-schedule.bicep:11-12` says that `fabric/scripts` adds the identity to the Fabric workspace. `setup_fabric.py` grants a workspace role only to the managed identity of the SQL server (`fabric/scripts/setup_fabric.py:34-37`); the [Fabric README (German)](../../fabric/README.md), lines 139-140, asks for the role by hand.
+- `infra/modules/fabric-schedule.bicep:11-12` says that `fabric/scripts` adds the identity to the Fabric workspace. `setup_fabric.py` grants a workspace role only to the managed identity of the SQL server (`fabric/scripts/setup_fabric.py:34-37`); the [Fabric README](../../fabric/README.md), lines 139-140, asks for the role by hand.
 - The EUDAMED gateway secrets are Container Apps secrets, not Key Vault secrets; nothing reminds anyone to rotate them, and the rotation steps are untested.
 
 ## Sources
@@ -374,6 +374,6 @@ Facts found while writing this page; proposals for fixes are tracked outside thi
 - [`scripts/preflight.py`](../../scripts/preflight.py): read-only checks before a deployment
 - [Sample scenarios](../../samples/SCENARIOS.md): synthetic signals and what they show
 - [Security and compliance](../architecture/security-and-compliance.md)
-- [Installation (German)](../Installation.md)
-- [Infrastructure README (German)](../../infra/README.md)
-- [Fabric README (German)](../../fabric/README.md)
+- [Installation](../Installation.md)
+- [Infrastructure README](../../infra/README.md)
+- [Fabric README](../../fabric/README.md)

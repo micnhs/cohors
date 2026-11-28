@@ -14,7 +14,7 @@
   },
   "dashboard": {
     "welcomeTitle": "Welcome to Cohors",
-    "welcomeText": "PMS pilot for Class III implants – signals, vigilance cases, deadlines and reports in one place.",
+    "welcomeText": "PMS prototype for Class III implants – signals, vigilance cases, deadlines and reports in one place.",
     "title": "Dashboard",
     "subtitle": "Overview of vigilance cases, deadlines and submissions (EU MDR 2017/745, UK MDR 2002)",
     "kpiOpenCases": "Open cases",

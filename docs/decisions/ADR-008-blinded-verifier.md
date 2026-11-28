@@ -71,14 +71,19 @@ the medical agent but never its result. Its verifier definition (version 1.1.0) 
 and the historical-signals index among its tools, and the evaluation report records neither the definition versions
 that were live during the runs nor the tools the verifier called. Everything after that, the limited knowledge search,
 the allowlist, directed dissent, the protective deadline and the resolution by the medical reviewer, is implemented
-and tested with mock agents only. Its effect with the deployed models is open; it needs a new evaluation run.
+and tested with mock agents only. Its effect with the deployed models is open; it needs a new evaluation run. As of
+2026-11-27, in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, 29
+of 88 case observations had semantic dissent (33.0 %), 13 of 88 carried the under-reporting-risk flag, 19 of 88 had a
+pending dissent resolution and one provisional deadline was stricter than its proposal due to a stricter verifier
+(measured, [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the limited
+knowledge search, the allowlist and the resolution by the medical reviewer are not measured with deployed models.
 
 ## Decision drivers
 
 | ID | Driver | Origin |
 |---|---|---|
 | D1 | A lax assessment is flagged before the reportability decision: a serious incident judged as not serious, or a deadline that is too long | MDR Art. 87(1), 87(7); MDCG 2023-3 Rev.2, questions 1 and 2; ISO 13485 §8.2.2, §8.2.3 |
-| D2 | The second opinion errs independently: same case, but never the first result, precedents, case history or statistics | Anchoring; [API contract](../API_Vertrag_Eval2_MDR87.md) (German), §2; requirement recorded 2026-11-22 |
+| D2 | The second opinion errs independently: same case, but never the first result, precedents, case history or statistics | Anchoring; [API contract](../api-contract-eval2-mdr87.md), §2; requirement recorded 2026-11-22 |
 | D3 | A person decides which opinion counts; no model overrides another | MDR Art. 15(3)(d); [ADR-003](ADR-003-human-in-the-loop.md) |
 | D4 | Review effort stays proportionate: the second opinion adds few cases that a person must work through | Measured dissent rate, see Evidence; [ADR-003](ADR-003-human-in-the-loop.md), driver D3 |
 | D5 | Cost and latency per case stay acceptable | [Cost model](../implementation/cost-model.md) |
@@ -130,9 +135,17 @@ Notes on the ratings:
   the second model wins (§2). The rule was also chosen on the same data on which it was recomputed.
 - **Option 6, D1 Strong:** as built, the stricter verifier deadline protects the clock at once, and the case cannot be
   accepted until a person resolves the dissent. Both are implemented and tested with mock agents only. How often the
-  medical reviewer then adopts the stricter opinion has not been measured and is open; it needs a new run.
+  medical reviewer then adopts the stricter opinion has not been measured and is open; it needs a new run. As of
+  2026-11-27, in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision,
+  one provisional deadline was stricter than its proposal due to a stricter verifier and 19 of 88 case observations had
+  a pending dissent resolution (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the resolutions are
+  not measured with deployed models.
 - **Option 6, D4 Partial:** every dissent in category, deadline or reportability needs a justified resolution,
-  whatever its direction. How many cases that is under the current rules is open; it needs a new run.
+  whatever its direction. How many cases that is under the current rules is open; it needs a new run. As of 2026-11-27,
+  in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, 19 of 88
+  case observations had a pending dissent resolution (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)).
 - **D5:** every second opinion costs one more agent run per case. In evaluation round 2, the verifier used a mean of
   15,170 tokens per case with a median run time of 41.3 s; the first medical assessment used 8,182 tokens (measured,
   2026-11-21). Costs are in the [cost model](../implementation/cost-model.md).
@@ -141,8 +154,8 @@ Options 2, 3 and 5 were not built as designs; their ratings are expectations, fo
 round 2. Option 3 falls short of the independence the design asks for: the verifier is to be independent of the first
 assessment and of earlier case decisions, and a critic that reads the first result is not. Severity and causality
 errors lead directly to a missed or wrong report, so the second opinion is there to make the uncertainty visible and
-to point the medical reviewer to the disputed cases ([agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md),
-section 2.4; [Foundry README](../../foundry/README.md); both German).
+to point the medical reviewer to the disputed cases ([agent overview](../ai-agents-tasks-methods-data-basis.md),
+section 2.4; [Foundry README](../../foundry/README.md)).
 
 ## Decision
 
@@ -157,7 +170,7 @@ medical assessment, and leaves the resolution of any dissent in a decision field
    uses the same boundary ([ADR-010](ADR-010-model-selection-and-eval-gate.md)), and provisioning aborts if an agent
    definition declares a tool outside the allowlist. The verifier may look up the device, read the hazards from risk
    management and search regulatory and product knowledge
-   ([agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md), German, section 2.4).
+   ([agent overview](../ai-agents-tasks-methods-data-basis.md), section 2.4).
 2. **Compared after the precedents.** The verifier runs after the precedent reconciliation and is compared with the
    final medical assessment. If the first assessment had agreed with the verifier in a dissent field, that field is
    marked as driven by precedents, so the reviewer sees when precedents moved the result away from the independent
@@ -186,8 +199,11 @@ Why: only a blinded second opinion can catch a lax error that the first agent ma
 person may decide which opinion counts (D3). The direction turns 30 undirected flags into a pointer at under-reporting:
 in evaluation round 2, the verifier was stricter than the result in all 4 lax cases (measured). The deadline guard
 keeps the clock safe while the person decides. The direction, the guard and the resolution are tested with mock
-agents only. The price is one more agent run per case and a justified resolution whenever the two opinions differ in
-a decision field.
+agents only. As of 2026-11-27, the direction and the guard were observed with deployed models in the cleanroom follow-up
+(r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision
+([test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the resolution is not
+measured with deployed models. The price is one more agent run per case and a justified resolution whenever the two
+opinions differ in a decision field.
 
 ```mermaid
 flowchart LR
@@ -216,9 +232,15 @@ flowchart LR
 
 - A lax assessment becomes visible with its direction. In evaluation round 2, still with undirected dissent, the
   verifier was stricter than the result in all 4 lax cases (measured, 2026-11-21); the direction is computed since
-  2026-11-23 and tested with mock agents only.
+  2026-11-23 and tested with mock agents only. As of 2026-11-27, in the cleanroom follow-up (r10/r11) on a dated
+  derivative of v1.0.0-capstone, before any human decision, 13 of 88 case observations carried the under-reporting-risk
+  flag, and the proposals had 2 conservative and 0 lax discrepancies for category, reportability and deadline (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)).
 - The deadline is protected from the moment of dissent, without letting a model change the category (implemented
-  2026-11-23, tested with mock agents only).
+  2026-11-23, tested with mock agents only). As of 2026-11-27, in the cleanroom follow-up (r10/r11) on a dated
+  derivative of v1.0.0-capstone, before any human decision, one provisional deadline was stricter than its proposal due
+  to a stricter verifier (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)).
 - Deviations that come from precedents are visible as such.
 - Every dissent, code mismatch and resolution is an audit event with both assessments, the models used and the
   justification.
@@ -232,7 +254,11 @@ flowchart LR
   precedent stage (measured, evaluation round 2, 2026-11-21).
 - More work for the medical reviewer: every dissent in a decision field needs a justified resolution before the case
   can be accepted. In evaluation round 2, before the change to directed dissent, 30 of 86 cases had dissent (measured,
-  2026-11-21). The share under the current rules is open; it needs a new run.
+  2026-11-21). The share under the current rules is open; it needs a new run. As of 2026-11-27, in the cleanroom
+  follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, 29 of 88 case observations
+  had semantic dissent (33.0 %) and 19 of 88 had a pending dissent resolution (measured,
+  [test results, section 2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); the resolutions
+  themselves are not measured with deployed models.
 - The estimated gains of option 5 (reportability 91.9 % to 96.5 %, no lax errors) are not realised automatically. They
   depend on the medical reviewer adopting the stricter opinion.
 - The verifier is no safety net against over-reporting: it did not object to any of the 3 conservative errors in
@@ -255,7 +281,7 @@ flowchart LR
 | A difference only in IMDRF codes is a code mismatch, not dissent | Code, test | `backend/app/agents/consensus.py`; `backend/tests/test_eval_fixes.py::test_imdrf_only_difference_is_code_mismatch_not_dissent` | 2026-11-21 |
 | Verifier definition without the knowledge bases and the historical-signals index; knowledge search limited to regulatory and product knowledge; committed after the evaluation runs of the day | Agent definition | `foundry/agents/medical_verifier.yaml` | 2026-11-21 |
 | Allowlist per agent; the verifier gets no history or statistics; context and tools isolated in the backend and the provider; the evaluation gate uses the same boundary; provisioning rejects a violating definition | Code, test (mock agents) | `backend/app/agents/tools.py`; `backend/tests/test_agent_isolation.py` (7 tests) | 2026-11-23 |
-| The verifier runs after the precedent stage but blind, without the results of stages 1 and 2, precedents, similar signals, statistics and Fabric context, and on a different model than the medical agent; the isolation is enforced in code and takes effect live only once the agents are provisioned again | Design document | [Agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md) (German), sections 1.1, 1.2 and 2.4 | 2026-11-23 |
+| The verifier runs after the precedent stage but blind, without the results of stages 1 and 2, precedents, similar signals, statistics and Fabric context, and on a different model than the medical agent; the isolation is enforced in code and takes effect live only once the agents are provisioned again | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), sections 1.1, 1.2 and 2.4 | 2026-11-23 |
 | Direction per field and overall; resolution rules; invalid resolutions rejected; keeping the primary assessment leaves the protective deadline for RA; a re-run resets the resolution | Code, test (mock agents) | `backend/app/services/dissent.py`; `backend/tests/test_dissent_resolution.py` (8 tests) | 2026-11-23 |
 | 59 of 59 tests in the nine related test files passed in a local run with mock agents (measured): isolation, dissent resolution, consensus, evaluation fixes, knowledge search, similarity threshold, historical index, agent definitions, learning loop | Test run | `backend/tests/`: `test_agent_isolation.py`, `test_dissent_resolution.py`, `test_models_consensus.py`, `test_eval_fixes.py`, `test_foundry_iq.py`, `test_correlation_threshold.py`, `test_historical_index.py`, `test_foundry_defs.py`, `test_learning.py` | 2026-11-24 |
 | Verifier definition in the evaluated backend revision: version 1.1.0, with the similar-signal search and the historical-signals index among its tools; the definition versions live during the runs and the verifier's tool calls were not recorded | Agent definition | `foundry/agents/medical_verifier.yaml` as of the pilot deployment of 2026-11-21; [Test results](../evaluation/test-results.md#28-dissent-and-human-review-effort) | 2026-11-21 |
@@ -263,7 +289,7 @@ flowchart LR
 | The verifier was stricter than the result in all 4 lax reportability cases and did not object to the 3 conservative errors | Measurement (measured) | [Test results](../evaluation/test-results.md#28-dissent-and-human-review-effort); same runs | 2026-11-21 |
 | With the stricter verifier category applied on directed dissent: 8 of 86 cases changed; reportability 91.9 % to 96.5 % (83 of 86, 95 % confidence interval 90.1 to 99.3); lax errors 4 to 0; confirmation by a new run is open | Measurement (estimated) | [Test results](../evaluation/test-results.md#25-what-if-stricter-verifier-category-on-directed-dissent-estimated); evaluation report, recomputed on evaluation round 2 | 2026-11-22 |
 | Verifier median run time 41.3 s; mean 15,170 tokens per case | Measurement (measured) | [Test results](../evaluation/test-results.md); evaluation round 2, same runs | 2026-11-21 |
-| Directed dissent, protective deadline and human resolution; provisional verifier category rejected; no general rule that the second model wins | Decision record | [API contract](../API_Vertrag_Eval2_MDR87.md) (German), §2 | 2026-11-23 |
+| Directed dissent, protective deadline and human resolution; provisional verifier category rejected; no general rule that the second model wins | Decision record | [API contract](../api-contract-eval2-mdr87.md), §2 | 2026-11-23 |
 
 ## Revisit when
 
@@ -275,7 +301,7 @@ flowchart LR
 - The verifier and the medical agent are moved to the same model, or a model change reduces the independence of their
   errors ([ADR-010](ADR-010-model-selection-and-eval-gate.md)).
 - Normative knowledge bases without historical signals become available to hosted agents
-  ([agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md), German, section 3.4).
+  ([agent overview](../ai-agents-tasks-methods-data-basis.md), section 3.4).
 - A verifier failure goes unnoticed in practice; then failures need an alert.
 
 ## Sources
@@ -299,5 +325,5 @@ flowchart LR
 - [ADR-007: Deadline clock](ADR-007-deadline-clock.md): the protective deadline.
 - [ADR-010: Model selection and evaluation gate](ADR-010-model-selection-and-eval-gate.md): the verifier's model and
   the shared isolation boundary.
-- [API contract](../API_Vertrag_Eval2_MDR87.md) (German): §2 on directed dissent and the verifier's independence.
+- [API contract](../api-contract-eval2-mdr87.md): §2 on directed dissent and the verifier's independence.
 - [Decision index](README.md).

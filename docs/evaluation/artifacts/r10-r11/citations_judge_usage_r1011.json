@@ -1,0 +1,10 @@
+{
+  "model": "gpt-6.1-sol",
+  "endpoint": "https://<ENVIRONMENT_HOST>",
+  "kb_dir": ".worktrees\\v101\\backend\\app\\seed_data\\knowledge",
+  "api_version": "2024-10-21",
+  "min_interval_s": 5.0,
+  "kb_snapshot": null,
+  "prompt": 141064,
+  "completion": 10073
+}

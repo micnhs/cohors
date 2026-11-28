@@ -1,11 +1,13 @@
-"""Generate the PMS pilot architecture diagram (draw.io + SVG + PNG) with the official Azure Architecture Icons.
+"""Generate the PMS pilot architecture diagram (draw.io + SVG + PNG) with official Microsoft icons.
 
 Usage:
-    python docs/architecture/generate_architecture.py [--icons-dir <dir>] [--no-png]
+    python docs/architecture/generate_architecture.py [--icons-dir <dir>] [--fabric-icons-dir <dir>] [--no-png]
 
-The icon package (https://learn.microsoft.com/azure/architecture/icons/) is downloaded to a local cache
-if --icons-dir is not given. Icons are embedded (data URIs) into the generated files; the raw icon
-package is not committed. All sizing values mirror the Bicep defaults in /infra (see README.md).
+Azure services use the Azure Architecture Icons V25 (https://learn.microsoft.com/azure/architecture/icons/),
+Microsoft Fabric items the npm package @fabric-msft/svg-icons 6.1.0 (MIT,
+https://learn.microsoft.com/fabric/fundamentals/icons). Both packages are downloaded to a local cache if
+--icons-dir / --fabric-icons-dir is not given. Icons are embedded (data URIs) into the generated files; the
+raw icon packages are not committed. All sizing values mirror the Bicep defaults in /infra (see README.md).
 The PNG is rendered from the SVG with headless Microsoft Edge (or Chrome) if available.
 """
 from __future__ import annotations
@@ -14,8 +16,10 @@ import argparse
 import base64
 import html
 import io
+import re
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import time
 import urllib.request
@@ -23,19 +27,22 @@ import zipfile
 from pathlib import Path
 
 ICON_ZIP_URL = "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip"
+FABRIC_ICONS_URL = "https://registry.npmjs.org/@fabric-msft/svg-icons/-/svg-icons-6.1.0.tgz"
 OUT_DIR = Path(__file__).resolve().parent
 BASENAME = "pms-pilot-architecture"
 W, H = 2620, 2440
 ICON = 64
 
 # ----------------------------------------------------------------------------------------------
-# Icons (file names from Azure_Public_Service_Icons V25). Fabric items have no icon in this set;
-# the closest official Azure icons are used as substitutes (documented in README.md).
+# Icons. An icon stands only for the Microsoft product that provides or hosts the building block.
+# ICONS: file names from Azure_Public_Service_Icons V25. FABRIC_ICONS: file names from
+# @fabric-msft/svg-icons 6.1.0 (dist/svg). The Fabric set has no item icon for the SQL analytics
+# endpoint or the ontology; both are shown with the Microsoft Fabric icon.
 # ----------------------------------------------------------------------------------------------
 ICONS = {
     "users": "10230-icon-service-Users.svg",
     "entra": "10232-icon-service-App-Registrations.svg",
-    "deployer": "10825-icon-service-Powershell.svg",
+    "deployer": "10796-icon-service-Dev-Console.svg",
     "globe": "10808-icon-service-Globe-Success.svg",
     "pip": "10069-icon-service-Public-IP-Addresses.svg",
     "appgw": "10076-icon-service-Application-Gateways.svg",
@@ -44,7 +51,6 @@ ICONS = {
     "subnet": "02742-icon-service-Subnet.svg",
     "acaenv": "02989-icon-service-Container-Apps-Environments.svg",
     "app": "02884-icon-service-Worker-Container-App.svg",
-    "job": "00010-icon-service-Scheduler-Job-Collections.svg",
     "dns": "10064-icon-service-DNS-Zones.svg",
     "mi": "10227-icon-service-Managed-Identities.svg",
     "kv": "10245-icon-service-Key-Vaults.svg",
@@ -61,11 +67,13 @@ ICONS = {
     "workbook": "02189-icon-service-Azure-Workbooks.svg",
     "alerts": "00002-icon-service-Alerts.svg",
     "monitor": "00001-icon-service-Monitor.svg",
-    "sqlep": "00036-icon-service-SQL-Data-Warehouses.svg",
-    "ontology": "10318-icon-service-Resource-Graph-Explorer.svg",
-    "pbi": "03332-icon-service-Power-BI-Embedded.svg",
-    "agent": "10165-icon-service-Bot-Services.svg",
     "fas": "038470523-icon-service-Foundry-Agent-Service.svg",
+}
+FABRIC_ICONS = {
+    "fabric": "fabric_48_color.svg",
+    "mirrored_database": "mirrored_generic_database_64_item.svg",
+    "semantic_model": "semantic_model_64_item.svg",
+    "data_agent": "data_agent_64_item.svg",
 }
 
 # ----------------------------------------------------------------------------------------------
@@ -73,79 +81,79 @@ ICONS = {
 # ----------------------------------------------------------------------------------------------
 # group: id, x, y, w, h, title, style kind, header icon
 GROUPS = [
-    ("ext", 20, 80, 300, 1730, "Extern / Internet", "ext", None),
-    ("auth", 35, 840, 270, 600, "Behörden (Meldekanäle)", "ext2", None),
-    ("azure", 350, 80, 1745, 1730, "Azure-Abonnement · Region swedencentral (EU) · Ressourcengruppe rg-pms-<env> · azd + Bicep", "azure", None),
+    ("ext", 20, 80, 300, 1730, "External / internet", "ext", None),
+    ("auth", 35, 840, 270, 600, "Authorities (reporting channels)", "ext2", None),
+    ("azure", 350, 80, 1745, 1730, "Azure subscription · region swedencentral (EU) · resource group rg-pms-<env> · azd + Bicep", "azure", None),
     ("vnet", 380, 130, 920, 870, "VNet vnet-pms-*  10.40.0.0/16", "vnet", "vnet"),
-    ("snagw", 400, 175, 880, 215, "Subnetz appgw 10.40.0.0/24 · NSG: GatewayManager 65200-65535, AzureLoadBalancer, Internet 80/443", "subnet", "subnet"),
-    ("snaca", 400, 410, 880, 480, "Subnetz aca 10.40.2.0/23 · delegiert an Microsoft.App/environments · NSG: nur aus 10.40.0.0/24", "subnet", "subnet"),
-    ("acaenv", 420, 455, 840, 420, "Container Apps Environment cae-pms-* · internal (ILB, keine öffentliche IP) · Workload-Profil Consumption", "aca", "acaenv"),
-    ("ident", 380, 1030, 920, 185, "Identität, Secrets & Build", "plain", None),
-    ("data", 1380, 105, 700, 345, "Daten & Audit · nur Private Endpoints (Subnetz pe 10.40.4.0/24), Entra/RBAC", "plain", None),
-    ("ai", 1380, 480, 700, 445, "Azure AI Foundry · Agenten, Modelle & Wissen (EU Data Zone)", "plain", None),
-    ("obs", 380, 1230, 1700, 205, "Observability", "plain", "monitor"),
-    ("agents", 380, 1460, 1700, 335, "KI-Agenten · Deployment & Laufzeit: Orchestrierung im Backend, Agenten 1–5 im Foundry Agent Service, "
-     "Agent 6 als Container Apps Job (Code-Stand Backend)", "agents", None),
+    ("snagw", 400, 175, 880, 215, "Subnet appgw 10.40.0.0/24 · NSG: GatewayManager 65200-65535, AzureLoadBalancer, Internet 80/443", "subnet", "subnet"),
+    ("snaca", 400, 410, 880, 480, "Subnet aca 10.40.2.0/23 · delegated to Microsoft.App/environments · NSG: only from 10.40.0.0/24", "subnet", "subnet"),
+    ("acaenv", 420, 455, 840, 420, "Container Apps Environment cae-pms-* · internal (ILB, no public IP) · workload profile Consumption", "aca", "acaenv"),
+    ("ident", 380, 1030, 920, 185, "Identity, secrets & build", "plain", None),
+    ("data", 1380, 105, 700, 345, "Data & audit · private endpoints only (subnet pe 10.40.4.0/24), Entra/RBAC", "plain", None),
+    ("ai", 1380, 480, 700, 445, "Microsoft Foundry · agents, models & knowledge (EU Data Zone)", "plain", None),
+    ("obs", 380, 1230, 1700, 205, "Observability · Azure Monitor", "plain", "monitor"),
+    ("agents", 380, 1460, 1700, 335, "AI agents · deployment & runtime: orchestration in the backend, agents 1–5 in the Foundry Agent Service, "
+     "agent 6 as a Container Apps Job (current backend code)", "agents", None),
     ("orch", 395, 1495, 270, 285, "ca-pms-backend (Container App)", "aca", "app"),
-    ("fas", 685, 1495, 1130, 285, "Foundry Agent Service · ais-pms-* / Projekt pms-pilot (↑ Flüsse 10, 13) · Agenten pms-<name>, "
-     "Prompts aus foundry/prompts", "fas", "fas"),
-    ("jobgrp", 1835, 1495, 230, 285, "Container Apps Job (↑ 8, 18)", "aca", "job"),
-    ("fabric", 2120, 80, 480, 1730, "Microsoft Fabric (SaaS) · Kapazität F2, werktags · swedencentral", "fabric", None),
+    ("fas", 685, 1495, 1130, 285, "Foundry Agent Service · ais-pms-* / project pms-pilot (↑ flows 10, 13) · agents pms-<name>, "
+     "prompts from foundry/prompts", "fas", "fas"),
+    ("jobgrp", 1835, 1495, 230, 285, "Container Apps Job (↑ 8, 18)", "aca", "app"),
+    ("fabric", 2120, 80, 480, 1730, "Microsoft Fabric (SaaS) · capacity F2, weekdays · swedencentral", "fabric", None),
 ]
 
 # node: id, icon, cx, y (top of icon), title, detail lines, label position (b=bottom, r=right)
 NODES = [
-    ("users", "users", 170, 130, "PMS-Nutzer (Browser, SPA)", ["MedicalReviewer · RAReviewer", "PRRC · Auditor · Admin"], "b"),
-    ("entra", "entra", 170, 380, "Microsoft Entra ID", ["App-Registrierung (SPA + API)", "5 App-Rollen, Scope access_as_user", "MSAL-Konfiguration (azd env)"], "b"),
-    ("deployer", "deployer", 170, 630, "Entwickler / azd", ["azd up · Remote Build", "Hooks: Entra-App, SQL-User,", "CU-Analyzer, Indizes, Fabric"], "b"),
-    ("eudamed", "globe", 170, 890, "EUDAMED (EU / NI)", ["AS4/M2M Access Point", "Pilot: Simulator /sim (intern)"], "b"),
+    ("users", "users", 170, 130, "PMS users (browser, SPA)", ["MedicalReviewer · RAReviewer", "PRRC · Auditor · Admin"], "b"),
+    ("entra", "entra", 170, 380, "Microsoft Entra ID", ["App registration (SPA + API)", "5 app roles, scope access_as_user", "MSAL configuration (azd env)"], "b"),
+    ("deployer", "deployer", 170, 630, "Developer / azd", ["azd up · remote build", "Hooks: Entra app, SQL users,", "CU analyzers, indexes, Fabric"], "b"),
+    ("eudamed", "globe", 170, 890, "EUDAMED (EU / NI)", ["AS4/M2M Access Point", "Pilot: simulator /sim (internal)"], "b"),
     ("hpra", "globe", 170, 1060, "HPRA (IE)", ["national interim · Phase 2"], "b"),
     ("mhra", "globe", 170, 1210, "MHRA MORE (GB, NI)", ["UK MDR Part 4A · Phase 2"], "b"),
-    ("pip", "pip", 480, 225, "Public IP pip-agw-*", ["Standard · Static", "DNS-Label (FQDN)"], "b"),
-    ("appgw", "appgw", 770, 225, "Application Gateway agw-pms-*", ["WAF_v2 · Autoscale 1–2 Instanzen", "Listener 443 (TLS AppGwSslPolicy20220101)", "80 → 301 HTTPS · Pfad-Routing"], "b"),
-    ("waf", "waf", 1110, 225, "WAF-Policy", ["Prevention · Microsoft DRS 2.1", "Bot Manager 1.1", "/sim/admin* optional IP-Filter"], "b"),
-    ("frontend", "app", 530, 525, "ca-pms-frontend", ["nginx :80 · 0.25 vCPU / 0.5 GiB", "Replicas 1–3 (HTTP-Scale)"], "b"),
-    ("backend", "app", 800, 525, "ca-pms-backend", ["FastAPI :8000 · 1.0 vCPU / 2 GiB", "Replicas 1–3 · Orchestrator Agenten 1–5"], "b"),
-    ("gateway", "app", 1100, 525, "ca-pms-eudamed-gateway", ["FastAPI :8100 · 0.5 vCPU / 1 GiB", "Replicas 1–3 · AS4-Client + Simulator"], "b"),
-    ("job", "job", 800, 720, "caj-pms-deadline-watch (Job) = Agent 6", ["Cron */15 * * * * · 0.5 vCPU / 1 GiB", "Backend-Image · Timeout 600 s · Retry 1"], "b"),
-    ("dns", "dns", 520, 920, "Private DNS-Zone <env-default-domain>", ["*.<domain> → statische ILB-IP der ACA-Umgebung (VNet-Link)"], "r"),
-    ("miapp", "mi", 470, 1065, "id-pms-app (UAMI)", ["Apps + Job: AcrPull, KV Secrets User,", "Blob Data Contributor, AI/Search-Rollen"], "b"),
-    ("miagw", "mi", 760, 1065, "id-pms-agw (UAMI)", ["App Gateway: KV Secrets User,", "Certificates Officer (Bootstrap)"], "b"),
-    ("kv", "kv", 1000, 1065, "Key Vault kv-pms-*", ["Standard · RBAC · Soft-Delete 30 d", "TLS-Zertifikat (self-signed Bootstrap)"], "b"),
-    ("acr", "acr", 1205, 1065, "ACR crpms*", ["Basic · Remote Build"], "b"),
-    ("sql", "sql", 1540, 180, "Azure SQL sql-pms-* / DB pms", ["GP_S_Gen5_2 Serverless 0.5–2 vCore", "Auto-Pause 60 min · Entra-only Auth", "Ledger-Tabellen · Auditing → LAW", "LTR nur ohne Auto-Pause (Phase 2)"], "b"),
-    ("storage", "storage", 1890, 180, "Storage stpms*", ["Standard_ZRS · Hot · nur Entra (RBAC)", "raw-signals · reports · knowledge", "evidence (WORM 365 d)", "sqldbledgerdigests (WORM 365 d)"], "b"),
-    ("foundry", "foundry", 1500, 540, "Foundry ais-pms-* (AI Services S0)", ["Projekt pms-pilot · Agent Service", "Agenten pms-* (1–5) · Verbindungen:", "aisearch, appinsights, pmsstorage"], "b"),
-    ("fiq", "fiq", 1740, 540, "Foundry IQ (Knowledge Bases)", ["Regulatorik · Produkt", "Literatur · hist. Signale"], "b"),
-    ("search", "search", 1975, 540, "AI Search srch-pms-*", ["Basic · 1 Replica · 1 Partition", "Knowledge Sources +", "Vektorindex hist. Signale"], "b"),
-    ("models", "models", 1500, 770, "Modell-Deployments (DataZoneStandard)", ["gpt-6.2-astra 50k · gpt-6.1-sol 100k TPM", "gpt-6.1-terra · 100k TPM", "text-embedding-3-large · Std · 50k"], "b"),
-    ("cu", "cu", 1800, 770, "Content Understanding (optional)", ["nur Scans/Bilder · EXTRACTION_MODE=auto", "Analyzer pms-clinical-letter", "Analyzer pms-hospital-report"], "b"),
-    ("law", "law", 520, 1290, "Log Analytics log-pms-*", ["PerGB2018 · 90 Tage"], "b"),
+    ("pip", "pip", 480, 225, "Public IP pip-agw-*", ["Standard · Static", "DNS label (FQDN)"], "b"),
+    ("appgw", "appgw", 770, 225, "Application Gateway agw-pms-*", ["WAF_v2 · autoscale 1–2 instances", "Listener 443 (TLS AppGwSslPolicy20220101)", "80 → 301 HTTPS · path routing"], "b"),
+    ("waf", "waf", 1110, 225, "WAF policy", ["Prevention · Microsoft DRS 2.1", "Bot Manager 1.1", "/sim/admin* optional IP filter"], "b"),
+    ("frontend", "app", 530, 525, "ca-pms-frontend", ["Container App", "nginx :80 · 0.25 vCPU / 0.5 GiB", "Replicas 1–3 (HTTP scaling)"], "b"),
+    ("backend", "app", 800, 525, "ca-pms-backend", ["Container App", "FastAPI :8000 · 1.0 vCPU / 2 GiB", "Replicas 1–3 · orchestrator agents 1–5"], "b"),
+    ("gateway", "app", 1100, 525, "ca-pms-eudamed-gateway", ["Container App", "FastAPI :8100 · 0.5 vCPU / 1 GiB", "Replicas 1–3 · AS4 client + simulator"], "b"),
+    ("job", "app", 800, 720, "caj-pms-deadline-watch = Agent 6", ["Container Apps Job", "Cron */15 * * * * · 0.5 vCPU / 1 GiB", "Backend image · timeout 600 s · retry 1"], "b"),
+    ("dns", "dns", 520, 920, "Private DNS zone <env-default-domain>", ["*.<domain> → static ILB IP of the ACA environment (VNet link)"], "r"),
+    ("miapp", "mi", 470, 1065, "id-pms-app", ["User-assigned managed identity", "Apps + Job: AcrPull, KV Secrets User,", "Blob Data Contributor, AI/Search roles"], "b"),
+    ("miagw", "mi", 760, 1065, "id-pms-agw", ["User-assigned managed identity", "App Gateway: KV Secrets User,", "Certificates Officer (bootstrap)"], "b"),
+    ("kv", "kv", 1000, 1065, "Key Vault kv-pms-*", ["Standard · RBAC · soft delete 30 d", "TLS certificate (self-signed bootstrap)"], "b"),
+    ("acr", "acr", 1205, 1065, "crpms*", ["Container Registry", "Basic · remote build"], "b"),
+    ("sql", "sql", 1540, 180, "Azure SQL sql-pms-* / DB pms", ["GP_S_Gen5_2 Serverless 0.5–2 vCore", "Auto-pause 60 min · Entra-only auth", "Ledger tables · auditing → LAW", "LTR only without auto-pause (Phase 2)"], "b"),
+    ("storage", "storage", 1890, 180, "Storage stpms*", ["Standard_ZRS · Hot · Entra only (RBAC)", "raw-signals · reports · knowledge", "evidence (WORM 365 d)", "sqldbledgerdigests (WORM 365 d)"], "b"),
+    ("foundry", "foundry", 1500, 540, "Foundry ais-pms-* (AI Services S0)", ["Project pms-pilot · Agent Service", "Agents pms-* (1–5) · connections:", "aisearch, appinsights, pmsstorage"], "b"),
+    ("fiq", "fiq", 1740, 540, "Foundry IQ (Knowledge Bases)", ["Regulatory · product", "Literature · hist. signals"], "b"),
+    ("search", "search", 1975, 540, "AI Search srch-pms-*", ["Basic · 1 Replica · 1 Partition", "Knowledge Sources +", "Vector index hist. signals"], "b"),
+    ("models", "models", 1500, 770, "Foundry Models (DataZoneStandard)", ["gpt-6.2-astra 50k · gpt-6.1-sol 100k TPM", "gpt-6.1-terra · 100k TPM", "text-embedding-3-large · Std · 50k"], "b"),
+    ("cu", "cu", 1800, 770, "Content Understanding (optional)", ["scans/images only · EXTRACTION_MODE=auto", "Analyzer pms_clinical_letter", "Analyzer pms_hospital_report"], "b"),
+    ("law", "law", 520, 1290, "Log Analytics log-pms-*", ["PerGB2018 · 90 days"], "b"),
     ("appi", "appi", 820, 1290, "Application Insights appi-pms-*", ["workspace-based · OpenTelemetry"], "b"),
-    ("workbook", "workbook", 1120, 1290, "Workbook „PMS Operations“", ["Agent-Läufe, Latenz, Fehler, WAF,", "ackCodes, KPI-Metriken"], "b"),
-    ("alerts", "alerts", 1420, 1290, "3 Alert-Regeln + Action Group", ["Frist ≥ 90 % · Gateway-Fehler", "Agent-Fehler"], "b"),
-    ("diag", "monitor", 1760, 1290, "Diagnoseeinstellungen → LAW", ["App GW/WAF · ACA · SQL", "Storage · Key Vault"], "b"),
-    ("mirror", "sql", 2360, 135, "Mirrored Azure SQL DB mdb_pms_sql", ["kontinuierlich werktags → OneLake (Delta)", "Wochenend-Pause Fr 20:00–Mo 06:00 (Logic Apps)", "Ledger-Historie bleibt in Azure SQL"], "b"),
-    ("sqlep", "sqlep", 2360, 400, "SQL-Analytics-Endpoint (Mirror)", ["Views pms_analytics.*: Raten, Baseline,", "Poisson, CUSUM, KPIs · pms_ontology.*"], "b"),
-    ("semantic", "pbi", 2360, 680, "Semantisches Modell PmsAnalytics", ["DAX: Poisson, Trend-Flag, CUSUM, KPIs", "Direct Lake · Views per DirectQuery"], "b"),
-    ("ontology", "ontology", 2360, 870, "Fabric IQ Ontologie", ["11 Entitätstypen (Actor … PmsPlanIndicator)", "live an Views pms_ontology.* gebunden"], "b"),
-    ("orchestrator", "app", 530, 1535, "Workflow-Orchestrator", ["deterministisch · services/pipeline.py",
-     "AGENT_PROVIDER=foundry | mock", "PII, Dedup, Statistik, Regelpakete"], "b"),
-    ("sql_ref", "sql", 460, 1690, "Azure SQL (Ledger) ↑", ["audit_event, Fälle"], "b"),
-    ("appi_ref", "appi", 600, 1690, "App Insights ↑", ["agent_span, Metriken"], "b"),
-    ("ag1", "fas", 805, 1535, "1 Signal Intake & Triage", ["pms-signal-intake · gpt-6.1-terra (low)", "Tools: lookup_device, Dedup",
-     "LLM-Extrakt (CU nur Scans) + PII", "vorab im Backend · L4"], "b"),
+    ("workbook", "workbook", 1120, 1290, 'Workbook "PMS Operations"', ["Agent runs, latency, errors, WAF,", "ackCodes, KPI metrics"], "b"),
+    ("alerts", "alerts", 1420, 1290, "3 alert rules + action group", ["Deadline ≥ 90 % · gateway errors", "Agent errors"], "b"),
+    ("diag", "monitor", 1760, 1290, "Diagnostic settings → LAW", ["App GW/WAF · ACA · SQL", "Storage · Key Vault"], "b"),
+    ("mirror", "mirrored_database", 2360, 135, "Mirrored Database mdb_pms_sql", ["continuous on weekdays → OneLake (Delta)", "Weekend pause Fri 20:00–Mon 06:00 (Logic Apps)", "Ledger history stays in Azure SQL"], "b"),
+    ("sqlep", "fabric", 2360, 400, "Fabric SQL analytics endpoint (mirror)", ["Views pms_analytics.*: rates, baseline,", "Poisson, CUSUM, KPIs · pms_ontology.*"], "b"),
+    ("semantic", "semantic_model", 2360, 680, "Semantic model PmsAnalytics", ["DAX: Poisson, trend flag, CUSUM, KPIs", "Direct Lake · views via DirectQuery"], "b"),
+    ("ontology", "fabric", 2360, 870, "Fabric IQ ontology", ["11 entity types (Actor … PmsPlanIndicator)", "bound live to views pms_ontology.*"], "b"),
+    ("orchestrator", "app", 530, 1535, "Workflow orchestrator", ["deterministic · services/pipeline.py",
+     "AGENT_PROVIDER=foundry | mock", "PII, dedup, statistics, rule packs"], "b"),
+    ("sql_ref", "sql", 460, 1690, "Azure SQL (Ledger) ↑", ["audit_event, cases"], "b"),
+    ("appi_ref", "appi", 600, 1690, "Application Insights ↑", ["agent_span, metrics"], "b"),
+    ("ag1", "fas", 805, 1535, "1 Signal Intake & Triage", ["pms-signal-intake · gpt-6.1-terra (low)", "Tools: lookup_device, dedup",
+     "LLM extraction (CU scans only) + PII", "beforehand in the backend · L4"], "b"),
     ("ag2", "fas", 1022, 1535, "2 Medical Assessment", ["gpt-6.2-astra (high)", "+ Verifier gpt-6.1-sol (high)", "Tools: risk_management_hazard,",
-     "find_similar_signals, KB-Suche", "(Flag; astra: Backend-Vorabruf)", "L2 · MedicalReviewer"], "b"),
-    ("ag3", "fas", 1239, 1535, "3 Correlation & Detection", ["pms-correlation · gpt-6.1-sol (med)", "Kandidaten: SQL oder Index",
-     "Tools: AI Search hist. Signale,", "query_pms_analytics (Flag) · L4"], "b"),
-    ("ag4", "fas", 1456, 1535, "4 Risk & Criticality", ["pms-risk-criticality · gpt-6.1-sol (high)", "event_series + Regelpakete",
-     "EU/IE/GB/NI im Backend (autoritativ)", "Flag: query_pms_analytics, KB-Suche", "LLM nur Narrativ · L2"], "b"),
-    ("ag5", "fas", 1673, 1535, "5 Regulatory Reporting", ["gpt-6.1-terra (med) · PSUR gpt-6.1-sol", "Entwurf MIR / FSCA / Trend",
-     "Einreichung: Backend → Gateway", "Flag: KB-Suche", "nach PRRC-Freigabe · L3"], "b"),
-    ("ag6", "job", 1950, 1535, "6 Deadline Watch", ["app.jobs.deadline_watch", "deterministisch · kein LLM",
-     "Cron */15 · SQL-Fristen", "Eskalation 50/75/90/100 %", "Autonomie L4"], "b"),
-    ("dataagent", "agent", 2360, 1060, "Fabric Data Agent", ["Quellen: PmsAnalytics + Ontologie", "Tool für Agenten 3/4 (query_pms_analytics)"], "b"),
+     "find_similar_signals, KB search", "(flag; astra: backend pre-fetch)", "L2 · MedicalReviewer"], "b"),
+    ("ag3", "fas", 1239, 1535, "3 Correlation & Detection", ["pms-correlation · gpt-6.1-sol (med)", "Candidates: SQL or index",
+     "Tools: AI Search hist. signals,", "query_pms_analytics (flag) · L4"], "b"),
+    ("ag4", "fas", 1456, 1535, "4 Risk & Criticality", ["pms-risk-criticality · gpt-6.1-sol (high)", "event_series + rule packs",
+     "EU/IE/GB/NI in the backend (authoritative)", "Flag: query_pms_analytics, KB search", "LLM narrative only · L2"], "b"),
+    ("ag5", "fas", 1673, 1535, "5 Regulatory Reporting", ["gpt-6.1-terra (med) · PSUR gpt-6.1-sol", "Draft MIR / FSCA / trend",
+     "Submission: backend → gateway", "Flag: KB search", "after PRRC approval · L3"], "b"),
+    ("ag6", "app", 1950, 1535, "6 Deadline Watch", ["app.jobs.deadline_watch", "deterministic · no LLM",
+     "Cron */15 · SQL deadlines", "Escalation 50/75/90/100 %", "Autonomy L4"], "b"),
+    ("dataagent", "data_agent", 2360, 1060, "Fabric Data Agent", ["Sources: PmsAnalytics + ontology", "Tool for agents 3/4 (query_pms_analytics)"], "b"),
 ]
 
 # edge kind -> (color, dash pattern, width)
@@ -209,47 +217,47 @@ EDGES = [
 ]
 
 FLOWS = {
-    1: "Nutzer → Public IP / App Gateway: HTTPS 443 (TLS ≥ 1.2); HTTP 80 → 301 HTTPS; WAF prüft jede Anfrage",
-    2: "Browser ↔ Entra ID: OIDC/OAuth 2.0 Auth-Code + PKCE (MSAL); Access-Token mit App-Rollen, Backend validiert JWT (JWKS)",
-    3: "Public IP → App-Gateway-Listener (Frontend-IP-Konfiguration); WAF-Policy ist dem Gateway zugeordnet",
-    4: "App GW → frontend: Pfad /* · HTTPS 443 (Re-Encrypt, Host-Header = App-FQDN) → :80 · Probe /",
-    5: "App GW → backend: Pfad /api/* · HTTPS 443 → :8000 · Probe /api/health",
-    6: "App GW → eudamed-gateway: /gateway/*, /sim/* · HTTPS 443 → :8100 · Probe /health",
-    7: "backend ↔ eudamed-gateway: interner ACA-Ingress HTTPS (EUDAMED_GATEWAY_URL / BACKEND_URL-Callback)",
-    8: "Apps + Job → Azure SQL: TDS 1433 (TLS), Entra-Token der UAMI; Fall-, Entscheidungs-, Ledger-Tabellen",
+    1: "Users → Public IP / App Gateway: HTTPS 443 (TLS ≥ 1.2); HTTP 80 → 301 HTTPS; WAF inspects every request",
+    2: "Browser ↔ Entra ID: OIDC/OAuth 2.0 auth code + PKCE (MSAL); access token with app roles, backend validates JWT (JWKS)",
+    3: "Public IP → App Gateway listener (frontend IP configuration); WAF policy is associated with the gateway",
+    4: "App GW → frontend: path /* · HTTPS 443 (re-encrypt, host header = app FQDN) → :80 · probe /",
+    5: "App GW → backend: path /api/* · HTTPS 443 → :8000 · probe /api/health",
+    6: "App GW → eudamed-gateway: /gateway/*, /sim/* · HTTPS 443 → :8100 · probe /health",
+    7: "backend ↔ eudamed-gateway: internal ACA ingress HTTPS (EUDAMED_GATEWAY_URL / BACKEND_URL callback)",
+    8: "Apps + Job → Azure SQL: TDS 1433 (TLS), Entra token of the UAMI; case, decision and ledger tables",
     9: "Apps → Storage: HTTPS 443 Blob (Storage Blob Data Contributor): raw-signals, evidence, reports",
-    10: "backend → Foundry-Projekt: HTTPS 443 Agent-Service-API für die Agenten 1–5 (Azure AI User, Cognitive Services OpenAI User)",
-    11: "backend → Content Understanding: HTTPS 443 Analyze – optional, nur Scans/Bilder (EXTRACTION_MODE=auto, CU_ENABLED; Standard: LLM-Extraktion) (Cognitive Services User)",
-    12: "backend → AI Search: HTTPS 443 Push in historical-signals (HISTORICAL_INDEX_LIVE_ENABLED), optional find_similar per Index (FIND_SIMILAR_BACKEND=index, SQL-Fallback) (Search Index Data Contributor)",
-    13: "Foundry Agent Service → Modelle: Inferenz je Agent über AGENT_MODEL_*/AGENT_REASONING_* (gpt-6.2-astra, gpt-6.1-sol, gpt-6.1-terra), Embeddings (EU Data Zone)",
-    14: "Agenten → Foundry IQ Knowledge Base: Function-Tool search_knowledge_base, vom Backend ausgeführt und auditiert (FOUNDRY_IQ_TOOLS_ENABLED, Standard aus; astra: Backend-Vorabruf)",
-    15: "Foundry IQ → AI Search: Knowledge Sources / Indizes (Regulatorik, Produkt, Literatur, Signale)",
-    16: "AI Search (System-MI) → Modelle: Vektorisierung + Query-Planung (Cognitive Services OpenAI User)",
-    17: "Content Understanding (optional) → Modelle: generative Feldextraktion (UDI, Lot, Datum, Ereignis, Outcome …)",
-    18: "Apps + Job → Application Insights: OpenTelemetry (Traces, Logs, Metriken wie signal_to_decision_seconds)",
-    19: "Foundry → Application Insights: Agent-Tracing (Projektverbindung appinsights)",
-    20: "Application Insights → Log Analytics (workspace-based); Workbook + Alerts werten per KQL aus",
-    21: "Apps + Job → id-pms-app: Token über Managed-Identity-Endpunkt; RBAC auf ACR, KV, Storage, AI, Search",
-    22: "App Gateway ↔ id-pms-agw: Identität für den Key-Vault-Zugriff",
-    23: "id-pms-agw → Key Vault: TLS-Zertifikat als versionsloses Secret (Bootstrap per Deployment-Script)",
-    24: "ACR → Container Apps / Job: Image-Pull HTTPS 443 (AcrPull über id-pms-app)",
-    25: "azd → ARM / ACR (Remote Build) + postprovision: SQL-Benutzer/Rollen, CU-Analyzer, Suchindizes, Fabric-Setup",
-    26: "eudamed-gateway → Behörden (Phase 2): HTTPS 443 AS4 (ebMS3/SOAP, signiert) zu EUDAMED bzw. HPRA/MHRA MORE; Pilot: EUDAMED_MODE=SIMULATOR",
-    27: "Azure SQL (Server-MI) → Storage: automatische Ledger-Digests nach sqldbledgerdigests (WORM-Policy)",
-    28: "Azure SQL → Fabric Mirroring: kontinuierlich werktags, Wochenend-Pause Fr 20–Mo 06 (Change Feed → OneLake, Delta) über VNet Data Gateway (Subnetz fabric-gw) und Private Endpoint, kein öffentlicher Zugriff; Server-SAMI",
-    29: "Mirrored DB → SQL-Analytics-Endpoint: gespiegelte Tabellen pms.* + Views pms_analytics.* / pms_ontology.* (deploy_sql_views.py)",
-    30: "AI Search (System-MI) → Storage knowledge: Indexer / Blob Knowledge Source (Storage Blob Data Reader)",
-    31: "Agenten 3/4 → Fabric Data Agent: Function-Tool query_pms_analytics, vom Backend mit App-Identität ausgeführt (FABRIC_DATA_AGENT_ENABLED, Standard aus); gehostetes fabric_dataagent (OBO) nur interaktiv",
-    32: "backend → SQL-Analytics-Endpoint: TDS 1433, Token id-pms-app (FABRIC_ANALYTICS_ENABLED); bei Ausfall oder Wochenend-Pause rechnet das Backend auf Azure SQL (calc_source=sql_fallback)",
-    33: "Views pms_analytics.* → Semantisches Modell PmsAnalytics: Direct Lake on SQL (Views mit DirectQuery-Fallback)",
-    34: "Views pms_ontology.* → Ontologie: Datenbindung der Entitätstypen und Beziehungen (live)",
-    35: "Semantisches Modell → Data Agent: Datenquelle (DAX)",
-    36: "Ontologie → Data Agent: Geschäftssemantik (Fabric IQ)",
-    37: "Orchestrator → Foundry Agent Service: Thread + Run je Agent pms-<name> (azure-ai-agents, Token id-pms-app, Azure AI User)",
-    38: "Agent → Function-Tool-Calls, ausgeführt im Backend gegen Azure SQL: lookup_device, find_similar_signals, event_series, risk_management_hazard; per Flag search_knowledge_base, query_pms_analytics",
-    39: "Reihenfolge, gesteuert vom Orchestrator: 1 → 2 → 3 → 4 → 5; HITL-Gates Medical-/RA-Review und PRRC-Freigabe (4-Augen)",
-    40: "Orchestrator → Azure SQL Ledger: jeder Agent-Run (Modell, Prompt-Hash, Regelset, KB-Snapshot) als audit_event (append-only)",
-    41: "Orchestrator → Application Insights: OTel-Span je Agent-Run (agent_span), agent_failures_total; Foundry-Tracing zusätzlich über 19",
+    10: "backend → Foundry project: HTTPS 443 Agent Service API for agents 1–5 (Azure AI User, Cognitive Services OpenAI User)",
+    11: "backend → Content Understanding: HTTPS 443 Analyze – optional, scans/images only (EXTRACTION_MODE=auto, CU_ENABLED; default: LLM extraction) (Cognitive Services User)",
+    12: "backend → AI Search: HTTPS 443 push to historical-signals (HISTORICAL_INDEX_LIVE_ENABLED), optional find_similar via index (FIND_SIMILAR_BACKEND=index, SQL fallback) (Search Index Data Contributor)",
+    13: "Foundry Agent Service → models: inference per agent via AGENT_MODEL_*/AGENT_REASONING_* (gpt-6.2-astra, gpt-6.1-sol, gpt-6.1-terra), embeddings (EU Data Zone)",
+    14: "Agents → Foundry IQ Knowledge Base: function tool search_knowledge_base, executed and audited by the backend (FOUNDRY_IQ_TOOLS_ENABLED, default off; astra: backend pre-fetch)",
+    15: "Foundry IQ → AI Search: Knowledge Sources / indexes (regulatory, product, literature, signals)",
+    16: "AI Search (system MI) → models: vectorization + query planning (Cognitive Services OpenAI User)",
+    17: "Content Understanding (optional) → models: generative field extraction (UDI, lot, date, event, outcome …)",
+    18: "Apps + Job → Application Insights: OpenTelemetry (traces, logs, metrics such as signal_to_decision_seconds)",
+    19: "Foundry → Application Insights: agent tracing (project connection appinsights)",
+    20: "Application Insights → Log Analytics (workspace-based); workbook + alerts evaluate via KQL",
+    21: "Apps + Job → id-pms-app: token via managed identity endpoint; RBAC on ACR, KV, Storage, AI, Search",
+    22: "App Gateway ↔ id-pms-agw: identity for Key Vault access",
+    23: "id-pms-agw → Key Vault: TLS certificate as versionless secret (bootstrap via deployment script)",
+    24: "ACR → Container Apps / Job: image pull HTTPS 443 (AcrPull via id-pms-app)",
+    25: "azd → ARM / ACR (remote build) + postprovision: SQL users/roles, CU analyzers, search indexes, Fabric setup",
+    26: "eudamed-gateway → authorities (Phase 2): HTTPS 443 AS4 (ebMS3/SOAP, signed) to EUDAMED or HPRA/MHRA MORE; pilot: EUDAMED_MODE=SIMULATOR",
+    27: "Azure SQL (server MI) → Storage: automatic ledger digests to sqldbledgerdigests (WORM policy)",
+    28: "Azure SQL → Fabric mirroring: continuous on weekdays, weekend pause Fri 20–Mon 06 (change feed → OneLake, Delta) via VNet data gateway (subnet fabric-gw) and private endpoint, no public access; server SAMI",
+    29: "Mirrored DB → SQL analytics endpoint: mirrored tables pms.* + views pms_analytics.* / pms_ontology.* (deploy_sql_views.py)",
+    30: "AI Search (system MI) → Storage knowledge: indexer / blob knowledge source (Storage Blob Data Reader)",
+    31: "Agents 3/4 → Fabric Data Agent: function tool query_pms_analytics, executed by the backend with the app identity (FABRIC_DATA_AGENT_ENABLED, default off); hosted fabric_dataagent (OBO) interactive only",
+    32: "backend → SQL analytics endpoint: TDS 1433, token id-pms-app (FABRIC_ANALYTICS_ENABLED); during an outage or the weekend pause, the backend computes on Azure SQL (calc_source=sql_fallback)",
+    33: "Views pms_analytics.* → semantic model PmsAnalytics: Direct Lake on SQL (views with DirectQuery fallback)",
+    34: "Views pms_ontology.* → ontology: data binding of entity types and relationships (live)",
+    35: "Semantic model → data agent: data source (DAX)",
+    36: "Ontology → data agent: business semantics (Fabric IQ)",
+    37: "Orchestrator → Foundry Agent Service: thread + run per agent pms-<name> (azure-ai-agents, token id-pms-app, Azure AI User)",
+    38: "Agent → function tool calls, executed in the backend against Azure SQL: lookup_device, find_similar_signals, event_series, risk_management_hazard; via flag search_knowledge_base, query_pms_analytics",
+    39: "Sequence, controlled by the orchestrator: 1 → 2 → 3 → 4 → 5; HITL gates medical/RA review and PRRC approval (four-eyes)",
+    40: "Orchestrator → Azure SQL Ledger: every agent run (model, prompt hash, rule set, KB snapshot) as audit_event (append-only)",
+    41: "Orchestrator → Application Insights: OTel span per agent run (agent_span), agent_failures_total; Foundry tracing additionally via 19",
 }
 
 # group kind -> (fill, stroke, dash, title color)
@@ -266,12 +274,12 @@ GROUP_STYLE = {
     "fas": ("#F4EFFB", "#8661C5", "6 3", "#5C2E91"),
 }
 
-TITLE = "PMS-Pilot Klasse-III-Implantate (EU · IE · GB · NI) – Azure-Lösungsarchitektur, KI-Agenten, Netzwerk & Sizing"
-SUBTITLE = ("Quelle: infra/*.bicep (Standardparameter) und Architekturkonzept. Einziger öffentlicher Eingang: Application Gateway WAF_v2. "
-            "SQL, Storage und Key Vault nur über Private Endpoints (Subnetz pe); übrige PaaS-Dienste mit Entra/RBAC. Firewall und VPN = Phase 2.")
+TITLE = "PMS pilot for class III implants (EU · IE · GB · NI) – Azure solution architecture, AI agents, network & sizing"
+SUBTITLE = ("Source: infra/*.bicep (default parameters) and architecture concept. Only public ingress: Application Gateway WAF_v2. "
+            "SQL, Storage and Key Vault only via private endpoints (subnet pe); other PaaS services with Entra/RBAC. Firewall and VPN = Phase 2.")
 LEGEND_Y = 1840
-LEGEND_KINDS = [("https", "HTTPS / API-Aufruf"), ("internal", "dienstintern"), ("data", "Daten / Replikation"),
-                ("identity", "Identität / Token / RBAC"), ("telemetry", "Telemetrie"), ("external", "extern / Phase 2")]
+LEGEND_KINDS = [("https", "HTTPS / API call"), ("internal", "service-internal"), ("data", "data / replication"),
+                ("identity", "identity / token / RBAC"), ("telemetry", "telemetry"), ("external", "external / Phase 2")]
 
 
 def load_icons(icons_dir: Path | None) -> dict[str, bytes]:
@@ -286,6 +294,36 @@ def load_icons(icons_dir: Path | None) -> dict[str, bytes]:
     if missing:
         raise SystemExit(f"Icons not found: {missing}")
     return {k: index[n].read_bytes() for k, n in ICONS.items()}
+
+
+def _with_viewbox(svg: bytes) -> bytes:
+    # The Fabric SVGs only declare width/height; add the matching viewBox so they scale. The graphic is unchanged.
+    end = svg.index(b">")
+    head = svg[:end]
+    if b"viewBox=" in head:
+        return svg
+    w = re.search(rb'\swidth="([0-9.]+)"', head).group(1)
+    h = re.search(rb'\sheight="([0-9.]+)"', head).group(1)
+    return head + b' viewBox="0 0 ' + w + b" " + h + b'"' + svg[end:]
+
+
+def load_fabric_icons(icons_dir: Path | None) -> dict[str, bytes]:
+    if icons_dir is None:
+        icons_dir = Path(tempfile.gettempdir()) / "fabric-svg-icons-6.1.0"
+        if not icons_dir.exists():
+            print(f"Downloading {FABRIC_ICONS_URL} ...")
+            data = urllib.request.urlopen(FABRIC_ICONS_URL, timeout=120).read()
+            icons_dir.mkdir(parents=True)
+            with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+                for m in tar.getmembers():
+                    parts = m.name.split("/")
+                    if m.isfile() and parts[:3] == ["package", "dist", "svg"] and len(parts) == 4 and parts[3].endswith(".svg"):
+                        (icons_dir / parts[3]).write_bytes(tar.extractfile(m).read())
+    index = {p.name: p for p in icons_dir.rglob("*.svg")}
+    missing = [n for n in FABRIC_ICONS.values() if n not in index]
+    if missing:
+        raise SystemExit(f"Fabric icons not found: {missing}")
+    return {k: _with_viewbox(index[n].read_bytes()) for k, n in FABRIC_ICONS.items()}
 
 
 def node_size(n) -> int:
@@ -381,7 +419,7 @@ def build_svg(icons: dict[str, bytes]) -> str:
         o.append(f'<text x="{bx}" y="{by + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">{no}</text>')
 
     o.append(f'<rect x="20" y="{LEGEND_Y}" width="{W - 40}" height="{H - LEGEND_Y - 20}" rx="6" fill="#FAFAFA" stroke="#C8C6C4"/>')
-    o.append(f'<text x="35" y="{LEGEND_Y + 24}" font-size="15" font-weight="600" fill="#201F1E">Kommunikationsflüsse (Nummern im Diagramm)</text>')
+    o.append(f'<text x="35" y="{LEGEND_Y + 24}" font-size="15" font-weight="600" fill="#201F1E">Communication flows (numbers in the diagram)</text>')
     lx = 900
     for kind, txt in LEGEND_KINDS:
         color, dash, width = KINDS[kind]
@@ -461,7 +499,7 @@ def build_drawio(icons: dict[str, bytes]) -> str:
                bx - 11, by - 11, 22, 22)
 
     vertex("", "rounded=1;arcSize=1;html=1;fillColor=#FAFAFA;strokeColor=#C8C6C4;", 20, LEGEND_Y, W - 40, H - LEGEND_Y - 20)
-    vertex("Kommunikationsflüsse (Nummern im Diagramm)", "text;html=1;fontSize=15;fontStyle=1;align=left;", 35, LEGEND_Y + 6, 600, 26)
+    vertex("Communication flows (numbers in the diagram)", "text;html=1;fontSize=15;fontStyle=1;align=left;", 35, LEGEND_Y + 6, 600, 26)
     lx = 900
     for kind, txt in LEGEND_KINDS:
         color, dash, width = KINDS[kind]
@@ -475,7 +513,7 @@ def build_drawio(icons: dict[str, bytes]) -> str:
         vertex(str(no), f"ellipse;html=1;fillColor={flow_color(no)};strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=10;", x, y - 14, 20, 20)
         vertex(esc(txt), "text;html=1;fontSize=12;align=left;verticalAlign=middle;", x + 26, y - 14, 1250, 20)
 
-    return ('<mxfile host="generate_architecture.py"><diagram id="pms-arch" name="PMS-Pilot Architektur">'
+    return ('<mxfile host="generate_architecture.py"><diagram id="pms-arch" name="PMS pilot architecture">'
             f'<mxGraphModel dx="{W}" dy="{H}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" '
             f'pageScale="1" pageWidth="{W}" pageHeight="{H}" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
             + "".join(cells) + "</root></mxGraphModel></diagram></mxfile>")
@@ -535,9 +573,10 @@ def render_png(svg_path: Path, png_path: Path, scale: float = 1.5) -> bool:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--icons-dir", type=Path, default=None)
+    ap.add_argument("--fabric-icons-dir", type=Path, default=None)
     ap.add_argument("--no-png", action="store_true")
     args = ap.parse_args()
-    icons = load_icons(args.icons_dir)
+    icons = load_icons(args.icons_dir) | load_fabric_icons(args.fabric_icons_dir)
     svg_path = OUT_DIR / f"{BASENAME}.svg"
     svg_path.write_text(build_svg(icons), encoding="utf-8")
     (OUT_DIR / f"{BASENAME}.drawio").write_text(build_drawio(icons), encoding="utf-8")

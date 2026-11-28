@@ -32,7 +32,7 @@ async def run_precheck(rt, result: MappingResult, jurisdiction: str, channel: st
     checks: list[dict[str, Any]] = []
     if jurisdiction == "GB":
         checks.append(_check("EUDAMED_MASTER_DATA", NA, None,
-                             "GB (Great Britain) is outside EUDAMED - MHRA device registration applies (not checked by the pilot)"))
+                             "GB (Great Britain) is outside EUDAMED - MHRA device registration applies (not checked by the prototype)"))
         return _summary(checks)
     warning_days = rt.settings.certificate_warning_days
     try:

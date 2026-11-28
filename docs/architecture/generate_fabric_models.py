@@ -1,16 +1,19 @@
-"""Erzeugt zwei Diagramme (SVG + PNG) aus den Fabric-Artefakten in /fabric:
+"""Generate two diagrams (SVG + PNG) from the Fabric artifacts in /fabric:
 
-* pms-ontology.svg/.png        – Fabric-IQ-Ontologie "PmsOntology" (Entitäten, Beziehungen, Regeln, Live-Bindung)
-* pms-semantic-model.svg/.png  – Semantisches Modell "PmsAnalytics" (Tabellen, Beziehungen, Measures)
+* pms-ontology.svg/.png        – Fabric IQ ontology "PmsOntology" (entities, relationships, rules, live binding)
+* pms-semantic-model.svg/.png  – Semantic model "PmsAnalytics" (tables, relationships, measures)
 
-Entitäten, Eigenschaften, Beziehungen, Regeln, Tabellen, Spalten, Quellen und Measures werden direkt aus
-fabric/ontology/PmsOntology.Ontology und fabric/semantic-model/PmsAnalytics.SemanticModel gelesen. Hier stehen nur
-Layout und deutsche Beschriftungen. Fehlt dafür ein Eintrag (z. B. neue Entität oder neues Measure), bricht das Skript
-mit einer Meldung ab, damit das Diagramm nicht still vom Modell abweicht.
-Aufruf: python docs/architecture/generate_fabric_models.py
+Entities, properties, relationships, rules, tables, columns, sources and measures are read directly from
+fabric/ontology/PmsOntology.Ontology and fabric/semantic-model/PmsAnalytics.SemanticModel. This script holds only
+the layout and the English labels. If an entry is missing (e.g. a new entity or measure), the script aborts
+with a message so that the diagram does not silently drift from the model. The rule statements in rules/*.tmdl are
+German model text: the diagram shows their English translations from RULE_STATEMENTS, marked as translated, and the
+script aborts as soon as a statement no longer matches the SHA-256 stored with its translation.
+Usage: python docs/architecture/generate_fabric_models.py
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import math
 import sys
@@ -32,10 +35,10 @@ MIRROR = "mdb_pms_sql"
 
 esc = html.escape
 FONT = "Segoe UI, Arial, sans-serif"
-ROW = 19          # Zeilenhöhe Eigenschaften
-HEAD = 50         # Kopf (Name + Untertitel)
-TAG = 22          # Bindungsleiste
-MAX_ROWS = 10     # sichtbare Eigenschaften je Box, Rest als „… +n weitere“
+ROW = 19          # row height (properties)
+HEAD = 50         # header (name + subtitle)
+TAG = 22          # binding bar
+MAX_ROWS = 10     # visible properties per box, the rest as "… +n more"
 
 
 def text_w(s: str, size: float = 12) -> float:
@@ -43,7 +46,7 @@ def text_w(s: str, size: float = 12) -> float:
 
 
 # ----------------------------------------------------------------------------------------------
-# TMDL lesen (nur die hier benötigten Objekte)
+# Read TMDL (only the objects needed here)
 # ----------------------------------------------------------------------------------------------
 
 def _name(raw: str) -> str:
@@ -60,7 +63,7 @@ def _lines(path: Path) -> list[str]:
 
 
 def read_tables(def_dir: Path) -> dict[str, dict]:
-    """tables/*.tmdl: Spalten, Measures (mit displayFolder) und Partitionsquelle."""
+    """tables/*.tmdl: columns, measures (with displayFolder) and partition source."""
     tables = {}
     for fp in sorted((def_dir / "tables").glob("*.tmdl")):
         t = {"columns": [], "measures": [], "mode": "", "schema": "", "entity": ""}
@@ -152,11 +155,11 @@ def require(mapping: dict, keys, what: str) -> None:
     missing = sorted(set(keys) - set(mapping))
     stale = sorted(set(mapping) - set(keys))
     if missing or stale:
-        raise SystemExit(f"{what}: Layout/Beschriftung passt nicht zum Modell – fehlt: {missing or '-'}, veraltet: {stale or '-'}")
+        raise SystemExit(f"{what}: layout/labels do not match the model – missing: {missing or '-'}, stale: {stale or '-'}")
 
 
 # ----------------------------------------------------------------------------------------------
-# Generische Bausteine
+# Generic building blocks
 # ----------------------------------------------------------------------------------------------
 
 class Box:
@@ -175,7 +178,7 @@ class Box:
         return self.y + self.h / 2
 
     def border_point(self, tx, ty):
-        """Schnittpunkt der Linie Mittelpunkt→(tx,ty) mit dem Rechteckrand."""
+        """Intersection of the line center→(tx,ty) with the rectangle border."""
         dx, dy = tx - self.cx, ty - self.cy
         if dx == 0 and dy == 0:
             return self.cx, self.cy
@@ -205,7 +208,7 @@ class Box:
                 o.append(f'<text x="{self.x + 38}" y="{y}" font-size="12" fill="#3B3A39">{esc(name)}</text>')
             y += ROW
         if self.more:
-            o.append(f'<text x="{self.x + 38}" y="{y}" font-size="11.5" font-style="italic" fill="#8A8886">… +{self.more} weitere</text>')
+            o.append(f'<text x="{self.x + 38}" y="{y}" font-size="11.5" font-style="italic" fill="#8A8886">… +{self.more} more</text>')
         for i, b in enumerate(self.badges):
             bx = self.x + self.w - 22 - i * 34
             o.append(f'<rect x="{bx - 14}" y="{self.y - 11}" width="30" height="20" rx="10" fill="#C239B3"/>'
@@ -260,7 +263,7 @@ def svg_doc(w, h, body, title, subtitle) -> str:
 
 
 def wrap(s: str, width_px: float, size: float = 12) -> list[str]:
-    words, lines, cur = s.split(), [], ""
+    words, lines, cur = s.split(" "), [], ""  # plain spaces only: "\u00a0" keeps words together
     for wd in words:
         cand = (cur + " " + wd).strip()
         if text_w(cand, size) > width_px and cur:
@@ -281,7 +284,7 @@ def legend_box(x, y, color, text) -> str:
 def render_png(svg_path: Path, png_path: Path, w: int, h: int, scale: float = 1.5) -> bool:
     browser = find_browser()
     if not browser:
-        print("Kein Edge/Chrome gefunden – PNG übersprungen.")
+        print("No Edge/Chrome found – PNG skipped.")
         return False
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         page = Path(tmp) / "render.html"
@@ -306,12 +309,12 @@ def render_png(svg_path: Path, png_path: Path, w: int, h: int, scale: float = 1.
             try:
                 proc.wait(timeout=15)
             except subprocess.TimeoutExpired:
-                print("Warnung: Headless-Browser wurde nicht sauber beendet.")
+                print("Warning: headless browser did not exit cleanly.")
     return png_path.exists()
 
 
 # ----------------------------------------------------------------------------------------------
-# 1) Ontologie PmsOntology
+# 1) Ontology PmsOntology
 # ----------------------------------------------------------------------------------------------
 
 C_MASTER = {"head": "#0F6CBD", "stroke": "#0F6CBD", "text": "#FFFFFF"}
@@ -319,37 +322,59 @@ C_VIG = {"head": "#CA5010", "stroke": "#CA5010", "text": "#FFFFFF"}
 C_REP = {"head": "#107C10", "stroke": "#107C10", "text": "#FFFFFF"}
 C_PLAN = {"head": "#5C2E91", "stroke": "#5C2E91", "text": "#FFFFFF"}
 
-ENTITY_LAYOUT = {  # Entität: (x, y, Untertitel, Domäne)
-    "Actor": (60, 130, "Wirtschaftsakteur (SRN)", C_MASTER),
-    "Certificate": (520, 130, "Zertifikat der Benannten Stelle", C_MASTER),
+ENTITY_LAYOUT = {  # entity: (x, y, subtitle, domain)
+    "Actor": (60, 130, "Economic operator (SRN)", C_MASTER),
+    "Certificate": (520, 130, "Notified body certificate", C_MASTER),
     "RegulatoryReport": (1000, 130, "MIR · FSCA · Trend/MTR · PSR · PSUR", C_REP),
-    "Submission": (1480, 130, "Übermittlung EUDAMED/MHRA", C_REP),
-    "DeviceMaster": (60, 560, "Produktstamm Klasse III", C_MASTER),
-    "Case": (1000, 560, "Vigilanzfall / Vorkommnis", C_VIG),
-    "TrendSignal": (1480, 560, "Statistisches Trendsignal", C_VIG),
-    "PmsPlanIndicator": (1930, 560, "Indikator aus dem PMS-Plan", C_PLAN),
-    "Lot": (60, 1010, "Charge / Serie (UDI-PI)", C_MASTER),
-    "Signal": (520, 1010, "Eingangssignal (Klinik, Literatur, …)", C_VIG),
-    "ImdrfCode": (1480, 1010, "IMDRF-Code (Annex A/E/F)", C_MASTER),
+    "Submission": (1480, 130, "Submission to EUDAMED/MHRA", C_REP),
+    "DeviceMaster": (60, 560, "Class III device master data", C_MASTER),
+    "Case": (1000, 560, "Vigilance case / incident", C_VIG),
+    "TrendSignal": (1480, 560, "Statistical trend signal", C_VIG),
+    "PmsPlanIndicator": (1930, 560, "Indicator from the PMS plan", C_PLAN),
+    "Lot": (60, 1010, "Lot / serial number (UDI-PI)", C_MASTER),
+    "Signal": (520, 1010, "Incoming signal (hospital, literature, …)", C_VIG),
+    "ImdrfCode": (1480, 1010, "IMDRF code (Annex A/E/F)", C_MASTER),
 }
-RELATIONSHIP_LABELS = {  # entityRelationship: (Beschriftung, Optionen)
-    "Certificate Issued To Actor": ("ausgestellt für", {}),
-    "Device Manufactured By": ("hergestellt von", {}),
-    "Device Covered By Certificate": ("abgedeckt durch", {}),
-    "Lot Of Device": ("Charge von", {}),
-    "Signal About Device": ("betrifft Produkt", {"lab_t": 0.45}),
-    "Signal About Lot": ("betrifft Charge", {}),
-    "Case Concerns Device": ("betrifft Produkt", {"lab_t": 0.55}),
-    "Case Concerns Lot": ("betrifft Charge", {"lab_t": 0.3}),
-    "Case Based On Signal": ("basiert auf", {"lab_t": 0.55}),
-    "Case Coded As": ("kodiert als", {"lab_t": 0.4}),
-    "Report For Case": ("Bericht zu", {}),
-    "Submission Of Report": ("übermittelt", {}),
-    "Trend Signal For Indicator": ("misst Indikator", {}),
-    "Trend Signal For Code": ("für Code", {}),
-    "Trend Signal Raised Case": ("löst Fall aus", {"lab_t": 0.62}),
+RELATIONSHIP_LABELS = {  # entityRelationship: (label, options)
+    "Certificate Issued To Actor": ("issued to", {}),
+    "Device Manufactured By": ("manufactured by", {}),
+    "Device Covered By Certificate": ("covered by", {}),
+    "Lot Of Device": ("lot of", {}),
+    "Signal About Device": ("concerns device", {"lab_t": 0.45}),
+    "Signal About Lot": ("concerns lot", {}),
+    "Case Concerns Device": ("concerns device", {"lab_t": 0.55}),
+    "Case Concerns Lot": ("concerns lot", {"lab_t": 0.3}),
+    "Case Based On Signal": ("based on", {"lab_t": 0.55}),
+    "Case Coded As": ("coded as", {"lab_t": 0.4}),
+    "Report For Case": ("report for", {}),
+    "Submission Of Report": ("submits", {}),
+    "Trend Signal For Indicator": ("for indicator", {}),
+    "Trend Signal For Code": ("for code", {}),
+    "Trend Signal Raised Case": ("raises case", {"lab_t": 0.62}),
 }
 RULE_ORDER = ["IncidentRateDenominator", "SeriousIncidentReportingDeadline", "TrendBreachRequiresCase"]
+# rules/*.tmdl state the rules in German (deployed model text, unchanged). The diagram shows these English
+# translations; the SHA-256 of the German statement makes the script abort as soon as the model text changes.
+RULE_STATEMENTS = {  # rule: (SHA-256 of the German statement, English translation)
+    "IncidentRateDenominator": (
+        "5104b74c8e73def559475675969e7a5d202ba88d2fa61d12baecb396fa1105f3",
+        "The incidence rate per 1,000 implants of a PMS plan indicator counts countable signals (Signal.is_countable = 1: "
+        "no duplicate, no evaluation data, source HOSPITAL, PATIENT or EUDAMED, event date and device known) in the "
+        "quarter of the event date (event_quarter) per device family, optionally filtered by IMDRF code, market "
+        "(= jurisdiction) and serious_only (true = serious only, false = non-serious only). The denominator is the number "
+        "of units implanted in the same quarter (lot_exposure.period_start in the quarter, not cumulative; from "
+        "pms_analytics). Cases are not the counting unit. Rates are reported to 4 decimal places; baseline = the "
+        "preceding baseline_quarters quarters, pooled (sum of events / sum of implants)."),
+    "SeriousIncidentReportingDeadline": (
+        "b9666ad91a1a533d081c3cf89f254c02868ce06783db5e19bc27a86b00a30759",
+        "A serious incident (Case.is_serious) must be reported no later than 15 days after awareness_date; 2 days in the "
+        "event of a serious public health threat, 10 days in the event of death or an unanticipated serious "
+        "deterioration in a person's state of health (Art. 87 MDR)."),
+    "TrendBreachRequiresCase": (
+        "e190e71dfefc0cb439bfb2a2553191e656fd51497321821b58b650974704df62",
+        "A trend signal with is_breach = true must raise a case (Trend Signal Raised Case) and leads to a trend report "
+        "under Art. 88 MDR."),
+}
 
 
 def pk(n):
@@ -366,9 +391,17 @@ def plain(n):
 
 def ontology():
     entities, relationships, rules, tables = read_ontology()
-    require(ENTITY_LAYOUT, entities, "Ontologie-Entitäten")
-    require(RELATIONSHIP_LABELS, [r["name"] for r in relationships], "Ontologie-Beziehungen")
-    require(dict.fromkeys(RULE_ORDER), [r["name"] for r in rules], "Ontologie-Regeln")
+    require(ENTITY_LAYOUT, entities, "Ontology entities")
+    require(RELATIONSHIP_LABELS, [r["name"] for r in relationships], "Ontology relationships")
+    require(dict.fromkeys(RULE_ORDER), [r["name"] for r in rules], "Ontology rules")
+    require(RULE_STATEMENTS, [r["name"] for r in rules], "Ontology rule translations")
+    for r in rules:
+        digest, english = RULE_STATEMENTS[r["name"]]
+        actual = hashlib.sha256(r["statement"].encode("utf-8")).hexdigest()
+        if actual != digest:
+            raise SystemExit(f"Ontology rule {r['name']}: the statement in rules/*.tmdl has changed (SHA-256 {actual}) – "
+                             "update the English translation and its hash in RULE_STATEMENTS.")
+        r["statement"] = english
     rules.sort(key=lambda r: RULE_ORDER.index(r["name"]))
     rule_id = {r["name"]: f"R{i + 1}" for i, r in enumerate(rules)}
     ent_badges = {e: [] for e in entities}
@@ -399,36 +432,37 @@ def ontology():
         body.append(edge_svg(E[r["fromEntity"]], E[r["toEntity"]], label, end_a="n", end_b="m" if link else "1", badge=badge, **kw))
     body += [e.svg() for e in E.values()]
 
-    # Legende Domänen
+    # Legend: domains
     lx, ly = 60, 1370
-    body.append(f'<text x="{lx}" y="{ly}" font-size="15" font-weight="600" fill="#201F1E">Legende</text>')
-    items = [(C_MASTER, "Stammdaten (Produkt, Akteur, Code)"), (C_VIG, "Vigilanz (Signal, Fall, Trend)"),
-             (C_REP, "Regulatorisches Reporting"), (C_PLAN, "PMS-Plan")]
+    body.append(f'<text x="{lx}" y="{ly}" font-size="15" font-weight="600" fill="#201F1E">Legend</text>')
+    items = [(C_MASTER, "Master data (device, actor, code)"), (C_VIG, "Vigilance (signal, case, trend)"),
+             (C_REP, "Regulatory reporting"), (C_PLAN, "PMS plan")]
     for i, (c, t) in enumerate(items):
         body.append(legend_box(lx, ly + 18 + i * 26, c, t))
     y = ly + 18 + 4 * 26
     body.append(f'<text x="{lx}" y="{y + 13}" font-size="12" font-weight="700" fill="#A4262C">PK</text>'
-                f'<text x="{lx + 32}" y="{y + 13}" font-size="12.5" fill="#323130">Schlüsseleigenschaft (keyProperty)   </text>'
+                f'<text x="{lx + 32}" y="{y + 13}" font-size="12.5" fill="#323130">Key property (keyProperty)   </text>'
                 f'<text x="{lx + 260}" y="{y + 13}" font-size="12" font-weight="700" fill="#5C2E91">FK</text>'
-                f'<text x="{lx + 290}" y="{y + 13}" font-size="12.5" fill="#323130">Verweis auf andere Entität</text>')
+                f'<text x="{lx + 290}" y="{y + 13}" font-size="12.5" fill="#323130">Reference to another entity</text>')
     y += 26
     body.append(f'<rect x="{lx}" y="{y}" width="172" height="18" fill="#E6F4F1"/><text x="{lx + 8}" y="{y + 13}" font-size="11" '
                 f'font-weight="600" fill="#0B6A5B">⇄ pms_ontology.&lt;view&gt;</text>'
-                f'<text x="{lx + 184}" y="{y + 13}" font-size="12.5" fill="#323130">Bindung (backingTable) an View am Mirror {MIRROR}</text>')
+                f'<text x="{lx + 184}" y="{y + 13}" font-size="12.5" fill="#323130">Binding (backingTable) to a view on mirror {MIRROR}</text>')
     y += 26
-    body.append(f'<text x="{lx}" y="{y + 13}" font-size="12.5" fill="#323130">Pfeil = entityRelationship (from → to), Kardinalität n → 1 '
-                'bzw. n : m über Verknüpfungs-View</text>')
+    body.append(f'<text x="{lx}" y="{y + 13}" font-size="12.5" fill="#323130">Arrow = entityRelationship (from → to), cardinality n → 1 '
+                'or n : m via link view</text>')
 
-    # Regeln (Text und Bezüge direkt aus rules/*.tmdl)
+    # Rules (references straight from rules/*.tmdl, statements from RULE_STATEMENTS)
     rx, ry = 720, 1350
-    body.append(f'<text x="{rx}" y="{ry + 20}" font-size="15" font-weight="600" fill="#201F1E">Ontologie-Regeln (rules/*.tmdl)</text>')
+    body.append(f'<text x="{rx}" y="{ry + 20}" font-size="15" font-weight="600" fill="#201F1E">Ontology rules (rules/*.tmdl)'
+                '<tspan font-size="12.5" font-weight="400" fill="#605E5C"> – statements translated from the German model text</tspan></text>')
     rw = (W - rx - 40 - 2 * 18) / 3
     for i, r in enumerate(rules):
         x = rx + i * (rw + 18)
         refs = [f"{e}.{', '.join(props)}" if props else e for e, props in r["entities"].items()]
-        refs += [f"Beziehung „{RELATIONSHIP_LABELS[rel][0]}“" for rel in r["relationships"]]
+        refs += [f'relationship "{RELATIONSHIP_LABELS[rel][0]}"'.replace(" ", "\u00a0") for rel in r["relationships"]]
         lines = wrap(r["statement"], rw - 24, 12)
-        refl = wrap("Bezug: " + " · ".join(refs), rw - 24, 11)
+        refl = wrap("Refs: " + " · ".join(refs), rw - 24, 11)
         hh = 46 + 17 * len(lines) + 16 * len(refl) + 10
         y = ry + 34
         body.append(f'<rect x="{x}" y="{y}" width="{rw:.0f}" height="{hh}" rx="6" fill="#FDF3FB" stroke="#C239B3" stroke-width="1.4"/>'
@@ -440,37 +474,38 @@ def ontology():
             body.append(f'<text x="{x + 12}" y="{ty}" font-size="12" fill="#323130">{esc(s)}</text>')
             ty += 17
         for s in refl:
+            s = s.replace("\u00a0", " ")
             body.append(f'<text x="{x + 12}" y="{ty + 4}" font-size="11" font-style="italic" fill="#8A3B82">{esc(s)}</text>')
             ty += 16
-        H = max(H, ty + 40)  # the canvas grows with the rule text, which comes verbatim from rules/*.tmdl
+        H = max(H, ty + 40)  # the canvas grows with the rule text (the English translations in RULE_STATEMENTS)
 
-    # Live-Bindung an den Mirror (rechte untere Ecke)
+    # Live binding to the mirror (bottom right corner)
     by_table = {e["table"]: name for name, e in entities.items()}
-    by_table.update({r["table"]: f"„{RELATIONSHIP_LABELS[r['name']][0]}“ (n:m)" for r in relationships if r.get("table")})
+    by_table.update({r["table"]: f'"{RELATIONSHIP_LABELS[r["name"]][0]}" (n:m)' for r in relationships if r.get("table")})
     missing = [t for t in tables if t not in by_table]
     if missing:
-        raise SystemExit(f"Ontologie-Tabellen ohne Entität/Beziehung: {missing}")
+        raise SystemExit(f"Ontology tables without entity/relationship: {missing}")
     gx, gy, gw = 1930, 1010, 340
     gh = 58 + 19 * len(tables) + 8
     body.append(f'<rect x="{gx}" y="{gy}" width="{gw}" height="{gh}" rx="8" fill="#fff" stroke="#0B6A5B" stroke-width="1.6"/>'
                 f'<rect x="{gx}" y="{gy}" width="{gw}" height="44" rx="8" fill="#0B6A5B"/><rect x="{gx}" y="{gy + 30}" width="{gw}" height="14" fill="#0B6A5B"/>'
-                f'<text x="{gx + 12}" y="{gy + 20}" font-size="14.5" font-weight="700" fill="#fff">Mirror {MIRROR} · SQL-Endpoint</text>'
-                f'<text x="{gx + 12}" y="{gy + 37}" font-size="11.5" fill="#fff">View pms_ontology.* → Entität / Beziehung</text>')
+                f'<text x="{gx + 12}" y="{gy + 20}" font-size="14.5" font-weight="700" fill="#fff">Mirror {MIRROR} · SQL endpoint</text>'
+                f'<text x="{gx + 12}" y="{gy + 37}" font-size="11.5" fill="#fff">View pms_ontology.* → entity / relationship</text>')
     y = gy + 62
     for t in tables:
         body.append(f'<text x="{gx + 12}" y="{y}" font-size="12" fill="#0B6A5B" font-weight="600">{t}</text>'
                     f'<text x="{gx + 185}" y="{y}" font-size="12" fill="#323130">→ {esc(by_table[t])}</text>')
         y += 19
 
-    title = "Fabric IQ Ontologie „PmsOntology“ – Entitäten, Beziehungen, Regeln und Live-Bindung"
-    sub = (f"Quelle: fabric/ontology/PmsOntology.Ontology ({len(entities)} Entitäten, {len(relationships)} Beziehungen, {len(rules)} Regeln) · "
-           f"Daten: Views pms_ontology.* am SQL-Analytics-Endpoint des Mirrors {MIRROR} (kontinuierliches Mirroring werktags, Wochenend-Pause Fr 20:00–Mo 06:00) · "
-           "Nutzung: Fabric Data Agent → Foundry-Agenten 3/4")
+    title = 'Fabric IQ ontology "PmsOntology" – entities, relationships, rules and live binding'
+    sub = (f"Source: fabric/ontology/PmsOntology.Ontology ({len(entities)} entities, {len(relationships)} relationships, {len(rules)} rules) · "
+           f"Data: views pms_ontology.* at the SQL analytics endpoint of mirror {MIRROR} (continuous mirroring on weekdays, weekend pause Fri 20:00–Mon 06:00) · "
+           "Used by: Fabric Data Agent → Foundry agents 3/4")
     return W, H, svg_doc(W, H, "".join(body), title, sub)
 
 
 # ----------------------------------------------------------------------------------------------
-# 2) Semantisches Modell PmsAnalytics
+# 2) Semantic model PmsAnalytics
 # ----------------------------------------------------------------------------------------------
 
 C_MIRROR = {"head": "#0F6CBD", "stroke": "#0F6CBD", "text": "#FFFFFF"}
@@ -478,60 +513,60 @@ C_TREND = {"head": "#5C2E91", "stroke": "#5C2E91", "text": "#FFFFFF"}
 C_KPI = {"head": "#CA5010", "stroke": "#CA5010", "text": "#FFFFFF"}
 C_STATE = {"head": "#038387", "stroke": "#038387", "text": "#FFFFFF"}
 
-TABLE_LAYOUT = {  # Tabelle: (x, y, Breite, Untertitel)
-    "plan_indicator": (60, 160, 300, "Indikatoren des PMS-Plans"),
-    "indicator": (520, 160, 330, "Ergebnis je Indikator (aktuelles Quartal)"),
-    "indicator_series": (1010, 130, 310, "Quartalsreihe je Indikator"),
-    "indicator_cusum": (1010, 470, 310, "Erwartung und CUSUM je Quartal"),
-    "family_rate": (1400, 130, 300, "Rate je Produktfamilie und Quartal"),
-    "kpi_open_cases": (60, 820, 330, "offene Fälle je Status"),
-    "kpi_ai_override": (470, 820, 330, "Entscheidungen und KI-Übersteuerungen"),
-    "kpi_submissions": (880, 820, 330, "Übermittlungen je Ack-Code"),
-    "kpi_reports": (60, 1030, 330, "Berichte je Typ und Status"),
-    "kpi_reportability": (470, 1030, 330, "Meldeentscheidungen je Kategorie"),
-    "kpi_submission_timing": (880, 1030, 330, "Übermittlungen und Ack-Zeit je Kanal"),
-    "data_freshness": (1290, 1030, 330, "Datenstand: replizierter Heartbeat"),
+TABLE_LAYOUT = {  # table: (x, y, width, subtitle)
+    "plan_indicator": (60, 160, 300, "Indicators of the PMS plan"),
+    "indicator": (520, 160, 330, "Result per indicator (current quarter)"),
+    "indicator_series": (1010, 130, 310, "Quarterly series per indicator"),
+    "indicator_cusum": (1010, 470, 310, "Expectation and CUSUM per quarter"),
+    "family_rate": (1400, 130, 300, "Rate per device family and quarter"),
+    "kpi_open_cases": (60, 820, 330, "Open cases per status"),
+    "kpi_ai_override": (470, 820, 330, "Decisions and AI overrides"),
+    "kpi_submissions": (880, 820, 330, "Submissions per ack code"),
+    "kpi_reports": (60, 1030, 330, "Reports per type and status"),
+    "kpi_reportability": (470, 1030, 330, "Reportability decisions per category"),
+    "kpi_submission_timing": (880, 1030, 330, "Submissions and ack time per channel"),
+    "data_freshness": (1290, 1030, 330, "Data state: replicated heartbeat"),
 }
-MEASURE_DE = {
-    "Family Events": "Ereignisse je Produktfamilie",
-    "Family Implants": "Implantate (Exposure) je Familie",
-    "Family Rate per 1000": "Ereignisse × 1000 / Implantate",
-    "Current Events": "Ereignisse im aktuellen Quartal",
-    "Current Implants": "Implantate im aktuellen Quartal",
-    "Baseline Events": "Ereignisse der Baseline-Quartale",
-    "Baseline Implants": "Implantate der Baseline-Quartale",
-    "Rate per 1000": "aktuelle Rate je 1000 Implantate",
-    "Baseline Rate per 1000": "Baseline-Rate je 1000 Implantate",
-    "Expected Events": "Baseline-Rate × aktuelle Implantate",
-    "Observed to Expected Ratio": "beobachtet / erwartet (O/E)",
-    "Poisson p-Value": "1 − POISSON.DIST(n − 1; λ; kumulativ)",
-    "Plan Threshold": "Schwelle aus dem PMS-Plan",
-    "Trend Flag": "Regel je Methode, Rundung wie Backend",
-    "CUSUM S": "oberer CUSUM (k = 0,5) mit Reset",
-    "CUSUM Earlier Max": "max. CUSUM vor dem aktuellen Quartal",
-    "Indicators": "Anzahl Indikatoren",
-    "Indicators in Breach": "Indikatoren mit Trend Flag",
-    "Consistency Deviations": "DAX ↔ View-Ergebnis, Soll 0",
-    "Open Cases": "offene Fälle",
-    "AI Override Rate %": "Anteil übersteuerter KI-Vorschläge",
-    "Submission Count": "Übermittlungen",
-    "Submissions Acknowledged": "Übermittlungen mit Ack-Code",
-    "Report Count": "Berichte",
-    "Approved Reports": "freigegebene Berichte",
-    "MIR Reports": "MIR (alle Berichtsstufen)",
+MEASURE_LABELS = {
+    "Family Events": "Events per device family",
+    "Family Implants": "Implants (exposure) per family",
+    "Family Rate per 1000": "Events × 1000 / implants",
+    "Current Events": "Events in the current quarter",
+    "Current Implants": "Implants in the current quarter",
+    "Baseline Events": "Events in the baseline quarters",
+    "Baseline Implants": "Implants in the baseline quarters",
+    "Rate per 1000": "Current rate per 1000 implants",
+    "Baseline Rate per 1000": "Baseline rate per 1000 implants",
+    "Expected Events": "Baseline rate × current implants",
+    "Observed to Expected Ratio": "Observed / expected (O/E)",
+    "Poisson p-Value": "1 − POISSON.DIST(n − 1, λ, cumulative)",
+    "Plan Threshold": "Threshold from the PMS plan",
+    "Trend Flag": "Rule per method, rounding as in the backend",
+    "CUSUM S": "Upper CUSUM (k = 0.5) with reset",
+    "CUSUM Earlier Max": "Max. CUSUM before the current quarter",
+    "Indicators": "Number of indicators",
+    "Indicators in Breach": "Indicators with Trend Flag",
+    "Consistency Deviations": "DAX ↔ view result, target 0",
+    "Open Cases": "Open cases",
+    "AI Override Rate %": "Share of overridden AI proposals",
+    "Submission Count": "Submissions",
+    "Submissions Acknowledged": "Submissions with ack code",
+    "Report Count": "Reports",
+    "Approved Reports": "Approved reports",
+    "MIR Reports": "MIR (all report stages)",
     "FSCA Reports": "FSCA",
-    "Trend Reports (MTR)": "Trendberichte (MTR)",
-    "PSR Reports": "PSR (Sammelmeldungen)",
+    "Trend Reports (MTR)": "Trend reports (MTR)",
+    "PSR Reports": "PSR (periodic summary reports)",
     "PSUR Reports": "PSUR",
-    "Reportability Decisions": "Meldeentscheidungen",
-    "Reportable Share %": "Anteil meldepflichtig",
-    "Submissions per Channel": "Übermittlungen je Kanal",
-    "Acknowledged Submissions": "bestätigte Übermittlungen",
-    "Avg Ack Time (h)": "Ø Zeit bis zur Bestätigung",
-    "Data As Of": "letzter replizierter Heartbeat (UTC)",
-    "Data Lag Seconds": "Sekunden seit diesem Heartbeat",
+    "Reportability Decisions": "Reportability decisions",
+    "Reportable Share %": "Share of reportable decisions",
+    "Submissions per Channel": "Submissions per channel",
+    "Acknowledged Submissions": "Acknowledged submissions",
+    "Avg Ack Time (h)": "Average time to acknowledgement",
+    "Data As Of": "Last replicated heartbeat (UTC)",
+    "Data Lag Seconds": "Seconds since this heartbeat",
     "Data Freshness": "current / delayed / unverified",
-    "Last Change Replicated": "letzte replizierte Fachänderung (nur Info)",
+    "Last Change Replicated": "Last replicated business change (info only)",
 }
 FOLDER_COLORS = {"0 Data State": "#038387", "1 Rates": "#0F6CBD", "2 Trend (Art. 88)": "#5C2E91", "3 Operations": "#CA5010",
                  "4 Reporting": "#107C10", "9 Consistency": "#605E5C"}
@@ -540,12 +575,12 @@ FOLDER_COLORS = {"0 Data State": "#038387", "1 Rates": "#0F6CBD", "2 Trend (Art.
 def semantic_model():
     tables = read_tables(SEM_DEF)
     rels = read_relationships(SEM_DEF / "relationships.tmdl")
-    require(TABLE_LAYOUT, tables, "Tabellen des semantischen Modells")
+    require(TABLE_LAYOUT, tables, "Semantic model tables")
     measures = [(m, t) for t in tables.values() for m in t["measures"]]
-    require(MEASURE_DE, [m["name"] for m, _ in measures], "Measures des semantischen Modells")
+    require(MEASURE_LABELS, [m["name"] for m, _ in measures], "Semantic model measures")
     unknown = sorted({m["folder"] for m, _ in measures} - set(FOLDER_COLORS))
     if unknown:
-        raise SystemExit(f"displayFolder ohne Farbe: {unknown}")
+        raise SystemExit(f"displayFolder without color: {unknown}")
 
     W, H = 2330, 1330
     to_cols = {r["to"] for r in rels}
@@ -554,32 +589,32 @@ def semantic_model():
     for name, t in tables.items():
         x, y, w, sub = TABLE_LAYOUT[name]
         if t["mode"] != "directLake" or not t["schema"]:
-            raise SystemExit(f"Tabelle {name}: erwartet Direct-Lake-Partition mit Quelle, gefunden mode={t['mode']!r}")
+            raise SystemExit(f"Table {name}: expected a Direct Lake partition with a source, found mode={t['mode']!r}")
         rows = [pk(c) if (name, c) in to_cols else fk(c) if (name, c) in from_cols else plain(c) for c in t["columns"]]
         rows.sort(key=lambda r: {"key": 0, "fk": 1}.get(r[1], 2))
         rows, more = limit_rows(rows)
         n = len(t["measures"])
         col = (C_MIRROR if t["schema"] == "pms" else C_KPI if name.startswith("kpi_")
                else C_STATE if name == "data_freshness" else C_TREND)
-        T[name] = Box(name, x, y, w, name, f"{sub} · {n} Measures" if n else sub, f"⇄ {t['schema']}.{t['entity']}", rows, col, more)
+        T[name] = Box(name, x, y, w, name, f"{sub} · {n} measure{'s' if n != 1 else ''}" if n else sub, f"⇄ {t['schema']}.{t['entity']}", rows, col, more)
 
-    body = ['<text x="60" y="118" font-size="15" font-weight="600" fill="#201F1E">Trend nach MDR Art. 88: Raten, Baseline, Poisson, CUSUM</text>',
-            '<text x="60" y="800" font-size="15" font-weight="600" fill="#201F1E">Betriebs- und Reporting-KPIs, Datenstand (eigenständige Tabellen ohne Beziehungen)</text>']
+    body = ['<text x="60" y="118" font-size="15" font-weight="600" fill="#201F1E">Trend under Art. 88 MDR: rates, baseline, Poisson, CUSUM</text>',
+            '<text x="60" y="800" font-size="15" font-weight="600" fill="#201F1E">Operations and reporting KPIs, data state (standalone tables without relationships)</text>']
     for r in rels:
         a, b = T[r["from"][0]], T[r["to"][0]]
-        label = r["from"][1] + ("\nbeidseitige Filterung" if r["both"] else "")
-        # Kurze waagerechte Kante: Beschriftung oberhalb, damit Pfeil und Kardinalitäten sichtbar bleiben
+        label = r["from"][1] + ("\nbidirectional filtering" if r["both"] else "")
+        # Short horizontal edge: label above it so that the arrow and cardinalities stay visible
         offset = (0, -34) if abs(a.cy - b.cy) < 40 else (0, 0)
         body.append(edge_svg(a, b, label, end_a="*", end_b="1", offset=offset))
     body += [t.svg() for t in T.values()]
 
-    # Measures nach displayFolder
+    # Measures by displayFolder
     mx, my, mw = 1760, 100, 530
     folders = sorted({m["folder"] for m, _ in measures})
     mh = 64 + len(measures) * 19 + len(folders) * 34 + 10
     body.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="8" fill="#fff" stroke="#5C2E91" stroke-width="1.6"/>'
                 f'<text x="{mx + 14}" y="{my + 26}" font-size="16" font-weight="700" fill="#201F1E">Measures ({len(measures)})</text>'
-                f'<text x="{mx + 14}" y="{my + 46}" font-size="11.5" fill="#605E5C">gruppiert nach displayFolder · Anzahl je Heimattabelle im Tabellenkopf</text>')
+                f'<text x="{mx + 14}" y="{my + 46}" font-size="11.5" fill="#605E5C">grouped by displayFolder · count per home table in the table header</text>')
     y = my + 64
     for folder in folders:
         body.append(f'<rect x="{mx + 10}" y="{y}" width="{mw - 20}" height="24" rx="4" fill="{FOLDER_COLORS[folder]}"/>'
@@ -589,29 +624,29 @@ def semantic_model():
             if m["folder"] != folder:
                 continue
             body.append(f'<text x="{mx + 22}" y="{y + 9}" font-size="12" font-weight="600" fill="#201F1E">{esc(m["name"])}</text>'
-                        f'<text x="{mx + 250}" y="{y + 9}" font-size="11.5" fill="#605E5C">{esc(MEASURE_DE[m["name"]])}</text>')
+                        f'<text x="{mx + 250}" y="{y + 9}" font-size="11.5" fill="#605E5C">{esc(MEASURE_LABELS[m["name"]])}</text>')
             y += 19
     if my + mh > H:
-        raise SystemExit(f"Measure-Liste passt nicht ins Diagramm (H={H}).")
+        raise SystemExit(f"Measure list does not fit into the diagram (H={H}).")
 
-    # Legende / Hinweise
+    # Legend / notes
     lx, ly = 60, 1235
-    body.append(f'<text x="{lx}" y="{ly}" font-size="15" font-weight="600" fill="#201F1E">Legende</text>')
-    notes = [(C_MIRROR, "gespiegelte Tabelle pms.* (Direct Lake)"), (C_TREND, "View pms_analytics.* zum Trend"),
-             (C_KPI, "View pms_analytics.* für KPIs"), (C_STATE, "View pms_analytics.v_data_freshness")]
+    body.append(f'<text x="{lx}" y="{ly}" font-size="15" font-weight="600" fill="#201F1E">Legend</text>')
+    notes = [(C_MIRROR, "Mirrored table pms.* (Direct Lake)"), (C_TREND, "View pms_analytics.* for trend"),
+             (C_KPI, "View pms_analytics.* for KPIs"), (C_STATE, "View pms_analytics.v_data_freshness")]
     for i, (c, t) in enumerate(notes):
         body.append(legend_box(lx + i * 380, ly + 14, c, t))
     body.append(f'<text x="{lx}" y="{ly + 56}" font-size="12.5" fill="#323130">'
-                f'Speichermodus: Direct Lake on SQL am SQL-Analytics-Endpoint des Mirrors {MIRROR} (directLakeBehavior: automatic). '
-                'Views fallen automatisch auf DirectQuery zurück. Beziehungen: * : 1, Beschriftung = Schlüsselspalte.</text>')
+                f'Storage mode: Direct Lake on SQL at the SQL analytics endpoint of mirror {MIRROR} (directLakeBehavior: automatic). '
+                'Views fall back to DirectQuery automatically. Relationships: * : 1, label = key column.</text>')
     body.append(f'<text x="{lx}" y="{ly + 78}" font-size="12.5" fill="#323130">'
-                'Nutzung: Power-BI-Berichte (MTR, PSR, PSUR), Fabric Data Agent (datasource.analytics-model.json) → Foundry-Agenten 3/4. '
-                'Das Backend liest dieselben Views per TDS, nur wenn v_replication_watermark mit Azure SQL übereinstimmt; '
-                'sonst oder bei Ausfall rechnet es auf Azure SQL (calc_source = sql_fallback).</text>')
+                'Used by: Power BI reports (MTR, PSR, PSUR), Fabric Data Agent (datasource.analytics-model.json) → Foundry agents 3/4. '
+                'The backend reads the same views via TDS only if v_replication_watermark matches Azure SQL; '
+                'otherwise, or during an outage, it computes on Azure SQL (calc_source = sql_fallback).</text>')
 
-    title = "Semantisches Modell „PmsAnalytics“ – Tabellen, Beziehungen und Measures"
-    sub = (f"Quelle: fabric/semantic-model/PmsAnalytics.SemanticModel ({len(tables)} Tabellen, {len(rels)} Beziehungen, "
-           f"{len(measures)} Measures) · Daten: Views pms_analytics.* und Tabelle pms.pms_plan_indicator am Mirror {MIRROR}")
+    title = 'Semantic model "PmsAnalytics" – tables, relationships and measures'
+    sub = (f"Source: fabric/semantic-model/PmsAnalytics.SemanticModel ({len(tables)} tables, {len(rels)} relationships, "
+           f"{len(measures)} measures) · Data: views pms_analytics.* and table pms.pms_plan_indicator on mirror {MIRROR}")
     return W, H, svg_doc(W, H, "".join(body), title, sub)
 
 
@@ -621,7 +656,7 @@ def main():
         sp = OUT / f"{name}.svg"
         sp.write_text(svg, encoding="utf-8")
         ok = render_png(sp, OUT / f"{name}.png", w, h)
-        print(f"{sp.name} ({w}x{h}) – PNG {'ok' if ok else 'fehlt'}")
+        print(f"{sp.name} ({w}x{h}) – PNG {'ok' if ok else 'missing'}")
 
 
 if __name__ == "__main__":

@@ -75,10 +75,10 @@ def prompt_suffix(agent: str) -> str:
     if not items:
         return ""
     lines = "\n".join(f"- [{x['id']}] {x['snippet']}" for x in items)
-    return ("\n\n## Freigegebene Lernhinweise (Change Control, Lernkreislauf)\n"
-            "Die folgenden Hinweise wurden aus geprüften Korrekturmustern abgeleitet und per Vier-Augen-Freigabe und "
-            "Evaluation-Gate freigegeben. Sie ergänzen die obigen Regeln, heben harte Regeln (MDR Art. 87, Regelwerk) "
-            f"aber nie auf.\n{lines}\n")
+    return ("\n\n## Released learning notes (change control, learning loop)\n"
+            "The following notes were derived from reviewed correction patterns and released through four-eyes approval "
+            "and the evaluation gate. They supplement the rules above but never override hard rules (Art. 87 MDR, rule set)."
+            f"\n{lines}\n")
 
 
 def ruleset_suffix() -> str:

@@ -279,7 +279,7 @@ The AS4 client retries transport errors three times with 0.5 s backoff (configur
 | TC-20 | `reject` (NACK) | SpinaDisc C / SDC-2025-012 | SPHT, 2 d | measured: submit → FAILED, ackCode ERROR, case SUBMISSION_FAILED → edit report (version 2, case REPORT_DRAFTED) → re-approve → resubmit → ACKNOWLEDGED (ackCode WARNING from the certificate pre-check), case ACKNOWLEDGED |
 | TC-21 | `timeout_once` | Lorvinta / LRV-2025-014 | 15 d | measured: retry absorbs the timeout; ACKNOWLEDGED on the first submit, no SUBMISSION_ERROR audit event |
 | TC-22 | `schemaError` | Gelvaro Pro / GLVR-2024-077 | SPHT, 2 d | measured: FAILED/ERROR → edit (v2) → re-approve → ACKNOWLEDGED (SUCCESS) |
-| TC-23 | duplicate submit | Jelmoran DES / JLD-2025-112 | 15 d | measured: first submit ACKNOWLEDGED; second submit 409 CONFLICT "only APPROVED reports can be submitted" (`backend/app/services/submissions.py:477`); one message in the simulator inbox, one submission |
+| TC-23 | duplicate submit | Jelmoran DES / JLD-2025-112 | 15 d | measured: first submit ACKNOWLEDGED; second submit 409 CONFLICT "only APPROVED reports can be submitted" (`backend/app/services/submissions.py:478`); one message in the simulator inbox, one submission |
 | TC-24 | `expired_token` | AortaValve TX / AVTX-2025-047 | SPHT, 2 d | measured: FAILED/ERROR → edit (v2) → re-approve → ACKNOWLEDGED (SUCCESS) |
 | TC-25 | `unavailable_once` (503) | Dunvoral ICD / DVL-2504-012 | 15 d | measured: retry absorbs the 503; ACKNOWLEDGED on the first submit |
 | TC-26 | auth error (wrong or missing gateway API key) | Jelmoran DES / JLD-2025-161 | SPHT, 2 d | expected: the EUDAMED gateway answers 401 for a missing or wrong key and 503 if it has no key configured; the backend answers the submission with 502, records `SUBMISSION_ERROR` and the report stays APPROVED (`eudamed-gateway/tests/test_auth.py`, `backend/tests/test_gateway_auth.py`). The runner cannot change the backend's key, so its run takes the normal path (ACKNOWLEDGED). Manual check: `curl.exe -i $GW/gateway/submissions` gives 401. |
@@ -289,8 +289,8 @@ Notes on the transitions:
 - **Resend after a NACK.** The gateway derives an idempotency key from the report and
   version. In the live pilot, resending the same version replays the stored NACK, so the
   measured runs above edit the report first. Editing raises the report version
-  (`backend/app/services/submissions.py:181-183`) and needs a new four-eyes approval
-  (`submissions.py:196`). With the gateway fix, the same request after a NACK or FAILED
+  (`backend/app/services/submissions.py:182-184`) and needs a new four-eyes approval
+  (`submissions.py:197`). With the gateway fix, the same request after a NACK or FAILED
   creates a new attempt instead; replay is kept for ACKNOWLEDGED, QUEUED and SENT only.
   Measured on the local stack with `run_testcases.py --variant gateway-fix` for TC-20, TC-22
   and TC-24: FAILED/ERROR → re-approve without edit → resubmit → gateway attempt 2 linked to
@@ -299,7 +299,7 @@ Notes on the transitions:
   for APPROVED reports, so a FAILED report needs a new approval either way. See
   [finding 1](#findings-from-the-measured-runs).
 - **ACK handling.** Acknowledgements are pulled via `POST /api/integration/eudamed/poll` and
-  processed in `submissions.py:543`; a repeated ACK callback can add a second
+  processed in `submissions.py:547`; a repeated ACK callback can add a second
   `GATEWAY_ACK` audit event without changing the status (measured).
 - **Why 2 days.** The gateway carriers are serious incidents. TC-20, TC-22, TC-24 and TC-26
   were classified SPHT on the measured run because of the risk agent's **rate signal**:
@@ -362,13 +362,13 @@ configured in `backend/app/rules/packs/EU.yaml:18-21` (SPHT 2, death/serious det
    master-data pre-check (`backend/app/errors.py:46`, MASTER_DATA_PRECHECK_FAILED) only after
    follow-up 1 supplied the UDI-DI. With the fix, an approved incomplete MIR initial or
    follow-up without device identification gives WARNING instead of a blocker in the backend
-   (`backend/app/services/submissions.py:428-432`, `backend/tests/test_incomplete_precheck.py`)
+   (`backend/app/services/submissions.py:429-433`, `backend/tests/test_incomplete_precheck.py`)
    and WARNING `DEVICE_IDENTIFIED` in the gateway (`eudamed-gateway/app/precheck.py:60`,
    `eudamed-gateway/tests/test_incomplete_mir.py`); FINAL types stay strict (422). Measured on
    the local stack for the TC-15 variant: before the fix, `MASTER_DATA_PRECHECK_FAILED`
-   ("UDI-DI nicht in den Stammdaten"); with the fix, ACK WARNING with `incompleteReport`, then
-   the follow-up with UDI-DI → ACK SUCCESS, original due date unchanged. The fix is not
-   deployed to the live pilot (PENDING).
+   ("UDI-DI nicht in den Stammdaten", German program output); with the fix, ACK WARNING with
+   `incompleteReport`, then the follow-up with UDI-DI → ACK SUCCESS, original due date
+   unchanged. The fix is not deployed to the live pilot (PENDING).
 3. **Unknown device leads to 10 days.** With no device identified, no anticipated hazard can
    be matched, and the stricter 10-day deadline applies (measured, TC-15). This is
    conservative and consistent with Art. 87, but it should be stated in the reviewer guidance.

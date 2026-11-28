@@ -11,16 +11,16 @@
 This page explains the assessment and decision steps of the [post-market surveillance process](../post-market-surveillance.md#one-case-from-signal-to-report): from a recorded [signal](../glossary.md#signal) to the decision whether an incident must be reported under MDR Art. 87, including the trend view under Art. 88. [Agents](../glossary.md#agent) draft and propose. The [medical reviewer, the regulatory affairs (RA) reviewer and the person responsible for regulatory compliance (PRRC)](../post-market-surveillance.md#roles-and-responsibilities) decide. The orchestration is plain Python code in the backend, not an agent framework or a group chat. It fixes the order of the agents, the [deadline clock](../glossary.md#deadline-clock) and the human gates ([ADR-002](../decisions/ADR-002-orchestration.md)).
 
 > [!IMPORTANT]
-> Cohors is a reference architecture and accelerator. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+> Cohors is a prototype. It is not a medical device and has not been validated under ISO 13485 or IEC 62304. This page is not legal advice. Cases, people, clinics, the manufacturer and its products in the examples are fictional. IMDRF codes and terms, references to the MDR and MDCG guidance (paraphrased) and the MHRA and ANSM excerpts in the connector test fixtures are real public content; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
-**Evidence status.** Measurements with deployed models exist only for the backend of [evaluation round 2](../evaluation/test-results.md#2-agent-quality-round-2-measured) (21 November 2026). Mechanisms added on 22 and 23 November 2026 are implemented and covered by tests with mock agents (status 2026-11-23); they have not yet been measured with deployed models. This page marks them as **mock-tested**. Everything else described here was part of the measured backend. All measured values are in [Test results](../evaluation/test-results.md).
+**Evidence status.** *Mock-tested* marks mechanisms added after the backend of [evaluation round 2](../evaluation/test-results.md#2-agent-quality-round-2-measured) (21 November 2026): implemented and covered by tests with mock agents (status 2026-11-23). *Mock-tested; observed in r10/r11* marks those of them that were observed with deployed models in the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision ([Test results §2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11)); their individual effects are not isolated. The other mock-tested mechanisms and every human decision are not measured with deployed models. Everything else described here was part of the measured backend. All measured values are in [Test results](../evaluation/test-results.md).
 
 ## Division of work between agents and core
 
 Each agent handles one PMS step ([ADR-001](../decisions/ADR-001-multi-agent-design.md)) and returns a JSON proposal. The [deterministic core](../glossary.md#deterministic-core) handles everything with legal effect: the reporting category and deadline from the [rule pack](../glossary.md#rule-pack), the case state, the deadline clock, the approvals and the [ledger](../glossary.md#ledger). Three rules divide the work:
 
 1. **Agents cannot change the record.** Their tools only read. The backend validates each output, stores it as a proposal and records the run in the ledger.
-2. **The proposed category and deadline come from rules.** The rule pack classifies the case from the medical facts that the medical assessment extracts, such as outcomes, seriousness and device relation. The risk agent and learned rules can only tighten this result; the strictest category and the shortest deadline win. A serious public health threat (SPHT) that only an agent sees becomes a proposal with a two-day protective deadline (mock-tested).
+2. **The proposed category and deadline come from rules.** The rule pack classifies the case from the medical facts that the medical assessment extracts, such as outcomes, seriousness and device relation. The risk agent and learned rules can only tighten this result; the strictest category and the shortest deadline win. A serious public health threat (SPHT) that only an agent sees becomes a proposal with a two-day protective deadline (mock-tested; observed in r10/r11).
 3. **A failed agent never delays the clock.** If a core agent fails, the case goes to a [fail-safe](../glossary.md#fail-safe) with a 10-day deadline, or a stricter one that is already running, and is assessed manually.
 
 ## What is an agent and what is not
@@ -40,7 +40,7 @@ Microsoft Agent Framework guidance says: "If you can write a function to handle 
 | Deadline monitoring and escalation | Code: [Deadline Watch](#deadline-watch) ([`deadline_watch.py`](../../backend/app/jobs/deadline_watch.py) l. 23). An agent definition with this name exists in [`foundry/agents`](../../foundry/agents/), but the job does not call it. | Escalation must work when no model is available |
 | Dispatch to the authority | Code: [EUDAMED gateway](../../eudamed-gateway/) | Message format and transport are fixed by EUDAMED |
 
-The blog article treats intake as a deterministic service. Cohors splits it: code records the signal and its awareness date, and the field extraction is an agent proposal. Principle by principle, with what Cohors does not build: [Design principles](system-overview.md#design-principles).
+Cohors splits intake: code records the signal and its awareness date, and the field extraction is an agent proposal. Principle by principle, with what Cohors does not build: [Design principles](system-overview.md#design-principles).
 
 ## Agents and their proposals
 
@@ -124,7 +124,7 @@ Source: [`architecture-agent-pipeline.mmd`](../diagrams/architecture-agent-pipel
 5. **Statistics snapshot.** The backend computes event series and rates once. Correlation and risk receive the same numbers (`test_eval_fixes.py::test_correlation_and_risk_use_same_statistics_snapshot`).
 6. **Correlation.** The backend finds similar signals and same-lot events. The agent adds notifications, a summary and a technical assessment.
 7. **Risk and criticality.** The deterministic risk path classifies the case with the rule pack, applies learned rules that can only tighten, and tests the event rate with a Poisson test at α = 0.05 ([`agents/mock.py`](../../backend/app/agents/mock.py) `MockProvider.risk`, also used with deployed models). The risk agent's category enters as one more source, so it can only make the result stricter.
-8. **Decision support.** On success, the case becomes `AI_ASSESSED`. The backend builds the proposal, runs the SPHT check and sets the protective deadline (both mock-tested), then moves the case to `MEDICAL_REVIEW`.
+8. **Decision support.** On success, the case becomes `AI_ASSESSED`. The backend builds the proposal, runs the SPHT check and sets the protective deadline (both mock-tested; observed in r10/r11), then moves the case to `MEDICAL_REVIEW`.
 9. **Fail-safe.** If a core step failed, the case goes to the fail-safe instead (see [Fail-safe and re-run](#fail-safe-and-re-run)).
 10. **Evaluation data.** The case inherits the evaluation-data marking of its signal, so test cases never trigger deadlines or alerts (mock-tested; the marking itself is part of the measured backend, `test_eval_fixes.py::test_eval_data_marking_hides_cases_cancels_deadlines_and_is_audited`).
 
@@ -162,7 +162,7 @@ The [blinded verifier](../glossary.md#blinded-verifier) gives a second medical o
 - **Precedent-driven fields** list the dissent that exists only because stage 2 changed stage 1.
 - Each dissent is counted in the metric `medical_dissent_total`.
 
-**Direction and resolution** (mock-tested). [`services/dissent.py`](../../backend/app/services/dissent.py) adds a direction per field: is the verifier stricter or laxer? If the verifier's opinion implies a shorter deadline, the protective deadline takes it at once ([`services/deadlines.py`](../../backend/app/services/deadlines.py) `protection_target`, `test_dissent_resolution.py::test_serious_dissent_is_directed_with_protective_deadline`). If the dissent needs a resolution, the medical reviewer chooses one of three options, each with a justification:
+**Direction and resolution** (mock-tested; direction observed in r10/r11). [`services/dissent.py`](../../backend/app/services/dissent.py) adds a direction per field: is the verifier stricter or laxer? If the verifier's opinion implies a shorter deadline, the protective deadline takes it at once ([`services/deadlines.py`](../../backend/app/services/deadlines.py) `protection_target`, `test_dissent_resolution.py::test_serious_dissent_is_directed_with_protective_deadline`). If the dissent needs a resolution, the medical reviewer chooses one of three options, each with a justification:
 
 | Resolution | Effect |
 |---|---|
@@ -186,7 +186,7 @@ Stage 2 reconciles the independent stage-1 result with up to three precedents th
 
 [`agents/consensus.py`](../../backend/app/agents/consensus.py) `resolve_conservative` combines the rule result, learned rules and agent opinions. The strictest category and the shortest deadline win (`test_models_consensus.py::test_conservative_resolution_takes_stricter_category_and_shorter_deadline`).
 
-The [SPHT](../glossary.md#serious-public-health-threat-spht) category has the shortest legal deadline, two days. Cohors therefore treats it with extra care (mock-tested; [`services/spht.py`](../../backend/app/services/spht.py)):
+The [SPHT](../glossary.md#serious-public-health-threat-spht) category has the shortest legal deadline, two days. Cohors therefore treats it with extra care (mock-tested; agent-only proposals observed in r10/r11; [`services/spht.py`](../../backend/app/services/spht.py)):
 
 - Only rule criteria can confirm an SPHT (`CONFIRMED_BY_RULE`). Examples from the EU rule pack are at least 3 events of the same lot within 90 days, or defined keywords.
 - An SPHT that only an agent or a rate statistic suggests is a proposal. It starts a two-day protective deadline, but the category does not change (`test_models_consensus.py::test_agent_only_spht_is_a_proposal_not_a_category`).
@@ -226,8 +226,8 @@ A **re-run** (`request_rerun`) is possible for incident cases in `AI_FAILED`, `M
 | Blinded verifier and dissent detection | Unnoticed disagreement on reportability | `agents/consensus.py` `compare_medical` | measured backend |
 | Fail-safe | A failed agent delaying the clock | `services/pipeline.py` `activate_failsafe` | measured backend; device conflict mock-tested |
 | Agent boundary and tool allowlist | Verifier anchoring; tools outside the agent's role | `agents/tools.py` `agent_boundary` | mock-tested |
-| Protective deadline | A deadline relaxed without a person | `services/deadlines.py` | mock-tested |
-| Rule-only SPHT confirmation | An agent alone setting the two-day category | `services/spht.py` | mock-tested |
+| Protective deadline | A deadline relaxed without a person | `services/deadlines.py` | mock-tested; observed in r10/r11 |
+| Rule-only SPHT confirmation | An agent alone setting the two-day category | `services/spht.py` | mock-tested; observed in r10/r11 |
 | Dissent resolution | A model overriding another model | `services/dissent.py` | mock-tested |
 | Human gates | A state change without the responsible role | `services/workflow.py` `HUMAN_GATES` | measured backend |
 | PRRC approval, not by the author | Self-approval of a report | `services/submissions.py` `approve_report` | measured backend |
@@ -333,7 +333,7 @@ The pack also lists the seriousness outcomes of MDR Art. 2(58) and the reporting
 
 ### Protective deadline and deadline modes
 
-The [protective deadline](../glossary.md#protective-deadline) is set at the first assessment, before any person has looked at the case (mock-tested, [`services/deadlines.py`](../../backend/app/services/deadlines.py)).
+The [protective deadline](../glossary.md#protective-deadline) is set at the first assessment, before any person has looked at the case (mock-tested; observed in r10/r11; [`services/deadlines.py`](../../backend/app/services/deadlines.py)).
 
 - **Base:** the agents' proposal, the fail-safe deadline, or, if information is insufficient, the 15-day default. The deadline keeps running while information is missing (`test_info_gaps.py::test_request_info_and_fulfilment_keep_the_deadline`).
 - **Hints only tighten:** hints from the medical assessment (death, unanticipated serious deterioration, therapy loss, SPHT) and a stricter verifier deadline shorten the deadline. Hints act only on an existing base; the verifier deadline always counts. An SPHT that only agents see sets the two-day deadline with the reason `DEADLINE_PROTECTION_SPHT_PROPOSED`. The category itself does not change (`test_deadline_guard.py::test_protection_target_base_verifier_and_proposal`, `test_deadline_guard.py::test_protection_target_hints_win_over_insufficient_default`).
@@ -384,11 +384,11 @@ The order of the PMS steps follows from the MDR and the manufacturer's QMS. It s
 | Precision of correlated case pairs 27.3 % | measured | [Test results](../evaluation/test-results.md), status 2026-11-23 |
 | A/B evaluation of agent quality | open | [Test results](../evaluation/test-results.md), status 2026-11-23 |
 
-The similarity threshold of 0.80 (`CORRELATION_SIMILARITY_THRESHOLD` in [`config.py`](../../backend/app/config.py)) was set after the precision measurement. It is provisional and mock-tested; its effect has not been measured.
+The similarity threshold of 0.80 (`CORRELATION_SIMILARITY_THRESHOLD` in [`config.py`](../../backend/app/config.py)) was set after the precision measurement. It is provisional (mock-tested; observed in r10/r11), and its effect has not been measured. In the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, the visible within-run correlation pairs after the threshold had a precision of 14.3 % and a recall of 5.6 % (measured · source: [Test results §2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11) · status 2026-11-27); 20 of 22 relation-expected observations had no bound master-data lot, and the pair metric is not candidate recall.
 
 ## Known limits
 
-- **Measured scope.** Isolation, protective deadline, SPHT check, dissent resolution and the second-person checks are mock-tested only. On 24 November 2026 the pilot deployment, including its Foundry agents, was updated to these changes; measuring their effect with it is open ([Test results](../evaluation/test-results.md#7-pending-and-open)).
+- **Measured scope.** On 24 November 2026 the pilot deployment, including its Foundry agents, was updated to these changes. In the cleanroom follow-up (r10/r11) on a dated derivative of v1.0.0-capstone, before any human decision, the protective deadline, the SPHT check and the direction of dissent were observed with deployed models: 20 provisional deadlines were stricter than their proposals (15 due to an agent-only SPHT proposal, four due to insufficient information and one due to a stricter verifier), 15 of 88 case observations required an SPHT review, 13 of 88 carried the under-reporting-risk flag and 19 of 88 were pending a dissent resolution (measured · source: [Test results §2.16](../evaluation/test-results.md#216-cleanroom-follow-up-r10-and-r11) · status 2026-11-27). Their individual effects are not isolated; measuring them is open ([Test results](../evaluation/test-results.md#7-pending-and-open)). The isolation of the verifier, the resolution of dissent and the second-person checks remain mock-tested only and are not measured with deployed models: the isolation reported in §2.16 is that of the runs, and all cases were captured before any human decision.
 - **Prompt hash.** The run record hashes the prompt in the repository, not the instructions of the deployed Foundry agent. The backend creates an agent version only if none exists ([`agents/foundry.py`](../../backend/app/agents/foundry.py) l. 81–93), so a changed prompt reaches a deployed agent only when [`create_or_update_agents.py`](../../foundry/scripts/create_or_update_agents.py) runs again; no azd hook runs it.
 - **Placement of the deterministic risk path.** It lives in `agents/mock.py` (`MockProvider.risk`) and is used with deployed models too. The name suggests test code; moving it into the core is proposed.
 - **Evaluation coverage.** `evals.py` does not yet evaluate the verifier and the reconciliation.
@@ -404,5 +404,5 @@ The similarity threshold of 0.80 (`CORRELATION_SIMILARITY_THRESHOLD` in [`config
 - [Regulatory requirements](../regulatory-requirements.md#vigilance-mdr-art-87-to-89): the obligations behind states, gates and deadlines.
 - [ADR-002](../decisions/ADR-002-orchestration.md), [ADR-003](../decisions/ADR-003-human-in-the-loop.md), [ADR-007](../decisions/ADR-007-deadline-clock.md), [ADR-008](../decisions/ADR-008-blinded-verifier.md): orchestration, human gates, deadline clock and blinded verifier.
 - [Test results](../evaluation/test-results.md): all measured values.
-- [API contract Eval2 / MDR Art. 87 (German)](../API_Vertrag_Eval2_MDR87.md): the detailed contract for deadlines, dissent and awareness.
+- [API contract Eval2 / MDR Art. 87](../api-contract-eval2-mdr87.md): the detailed contract for deadlines, dissent and awareness.
 - [Glossary](../glossary.md): terms used on this page.

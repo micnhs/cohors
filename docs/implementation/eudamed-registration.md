@@ -10,7 +10,7 @@
 
 **PMS relation.** *Process step:* the preconditions for electronic vigilance and PMS reporting. *Obligation:* manufacturers register as actors (MDR Art. 31) and register their devices with a Basic UDI-DI (Art. 29) before placing them on the market. Notified bodies enter the certificates they issue (Art. 56(5)). For class III and implantable devices a summary of safety and clinical performance (SSCP) is made available through EUDAMED (Art. 32). Serious incidents, FSCAs, trend reports and PSURs go through the electronic system (Art. 86(2), 87, 88, 92). *Role:* this page is for the regulatory affairs team, the PRRC (Art. 15) and the platform team. The steps in sections 2 to 4 are regulatory acts done in the EUDAMED web interface; Cohors does not perform them. Section 5 sets up the technical channel the [EUDAMED gateway](eudamed-gateway.md) uses.
 
-> Cohors is a reference architecture, not a medical device, and this page is not legal advice. Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), its notified body `9901`, its devices, party IDs and certificates are **fictional** and serve only as examples. Real identifiers are assigned by EUDAMED, the notified body and the issuing entities.
+> Cohors is a prototype, not a medical device, and this page is not legal advice. Example Cardio-Ortho Ltd (SRN `IE-MF-000012345`), its notified body `9901`, its devices, party IDs and certificates are **fictional** and serve only as examples. Real identifiers are assigned by EUDAMED, the notified body and the issuing entities.
 
 **Evidence labels.** *observed*: seen on an official page or in the code, with source. *configured*: a setting in Cohors. *estimated*: an assessment without measurement. *PENDING*: not verifiable at the time of writing. Official pages were retrieved on 2026-11-24.
 
@@ -287,4 +287,4 @@ All retrieved 2026-11-24 unless marked *PENDING*.
 - [ADR-007: deadline clock](../decisions/ADR-007-deadline-clock.md)
 - [Configuration reference](configuration-reference.md#eudamed-gateway-and-simulator)
 - [Deployment guide](deployment-guide.md)
-- [Connectors: FSN, EUDAMED, literature](../Connectors_FSN_EUDAMED_Literatur.md)
+- [Connectors: FSN, EUDAMED, literature](../connectors-fsn-eudamed-literature.md)

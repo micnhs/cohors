@@ -1,0 +1,24 @@
+flowchart TB
+    ORC{{Backend orchestrator}} -->|Case context + grounding| M1[medical_assessment<br/>Stage 1 · astra · high]
+    GR[(Grounding from backend<br/>RMF excerpt only · allowlist:<br/>no statistics/technical data)] --> M1
+    M1 --> N[[Normalizer<br/>IMDRF binding · therapy loss]]
+    N --> Q{Precedents<br/>available?}
+    PI[(pms-precedents<br/>AI Search, fallback SQL<br/>max. 3, QA-approved)] --> M2
+    Q -->|yes| M2[medical_reconciliation<br/>Stage 2 · astra · high]
+    M2 --> G[[Guard<br/>hard rule fields locked]]
+    Q -->|no| F[Final med. assessment]
+    G --> F
+    F -->|then: blind context<br/>isolate_ctx · allowlist| V[medical_verifier 1.4.0<br/>blind · sol · high]
+    KB[(hosted: product-knowledge<br/>regulatory-corpus only via<br/>search_knowledge_base · flag<br/>SQL: RMF · master data<br/>no similar signals · live from 24 Nov)] --- V
+    F --> C[[consensus.compare_medical]]
+    V --> C
+    C -->|Dissent| L[(Ledger MEDICAL_DISSENT)]
+    C --> ORC2{{next: correlation}}
+    L --> HR[/Medical Review/]
+
+    classDef agent fill:#dbeafe,stroke:#1d4ed8;
+    classDef data fill:#fef3c7,stroke:#b45309;
+    classDef human fill:#dcfce7,stroke:#15803d;
+    class M1,M2,V agent;
+    class GR,PI,KB,L data;
+    class HR human;

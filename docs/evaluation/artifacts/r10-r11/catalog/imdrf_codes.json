@@ -1,0 +1,240 @@
+[
+  {
+    "annex": "A",
+    "imdrf_code": "A01",
+    "term": "Patient Device Interaction Problem",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A0103",
+    "term": "Loosening of Implant not Related to Bone-Ingrowth",
+    "parent_code": "A01",
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A010402",
+    "term": "Migration",
+    "parent_code": "A01",
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A04",
+    "term": "Material Integrity Problem",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A040101",
+    "term": "Fracture",
+    "parent_code": "A04",
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A05",
+    "term": "Mechanical Problem",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A06",
+    "term": "Optical Problem",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A0601",
+    "term": "Misfocusing",
+    "parent_code": "A06",
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A07",
+    "term": "Electrical /Electronic Property Problem",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A070504",
+    "term": "Premature Discharge of Battery",
+    "parent_code": "A07",
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A070909",
+    "term": "Oversensing",
+    "parent_code": "A07",
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A071301",
+    "term": "Failure to Deliver Shock/Stimulation",
+    "parent_code": "A07",
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A09",
+    "term": "Output Problem",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A18",
+    "term": "Contamination /Decontamination Problem",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A24",
+    "term": "No Apparent Device Problem",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A26",
+    "term": "Insufficient Device Problem Information",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "A",
+    "imdrf_code": "A27",
+    "term": "Appropriate Device Problem Term/Code not Available",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex A, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E0514",
+    "term": "Thrombosis/Thrombus",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E0601",
+    "term": "Arrhythmia",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E061202",
+    "term": "Myocardial Infarction",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E1614",
+    "term": "Joint Dislocation",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E1615",
+    "term": "Joint Laxity",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E1627",
+    "term": "Osteolysis",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E2330",
+    "term": "Pain",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E2401",
+    "term": "Insufficient Information",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "E",
+    "imdrf_code": "E2402",
+    "term": "Appropriate Clinical Signs, Symptoms and Conditions Term/Code not Available",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex E, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "F",
+    "imdrf_code": "F02",
+    "term": "Death",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex F, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "F",
+    "imdrf_code": "F08",
+    "term": "Hospitalization or Prolonged Hospitalization",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex F, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "F",
+    "imdrf_code": "F11",
+    "term": "Non-Serious Injury/ Illness/ Impairment",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex F, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "F",
+    "imdrf_code": "F12",
+    "term": "Serious Injury/ Illness/ Impairment",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex F, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "F",
+    "imdrf_code": "F19",
+    "term": "Surgical Intervention",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex F, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "F",
+    "imdrf_code": "F24",
+    "term": "Insufficient Health Impact Information",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex F, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "F",
+    "imdrf_code": "F28",
+    "term": "Appropriate Health Impact Term/Code not Available",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex F, Release 2026 (IMDRF/AE WG/N43)"
+  },
+  {
+    "annex": "F",
+    "imdrf_code": "F29",
+    "term": "Death not Related to Reported Adverse Event",
+    "parent_code": null,
+    "definition": "IMDRF AET Annex F, Release 2026 (IMDRF/AE WG/N43)"
+  }
+]

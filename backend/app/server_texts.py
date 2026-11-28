@@ -87,6 +87,13 @@ _PATTERNS: list[tuple[re.Pattern, str]] = [(re.compile(p), en) for p, en in [
     (r"^(\d+) Einträge über FSN_MAX_ITEMS_PER_RUN – nächster Lauf$", r"\1 entries above FSN_MAX_ITEMS_PER_RUN – next run"),
     (r"^Ein (\S+)-Abruf läuft bereits$", r"A \1 fetch is already running"),
     # submission master-data pre-check
+    (r"^Hersteller-SRN (\S+) unbekannt$", r"Manufacturer SRN \1 unknown"),
+    (r"^Hersteller (\S+) Status (\S+)$", r"Manufacturer \1 status \2"),
+    (r"^Hersteller (\S+) aktiv$", r"Manufacturer \1 active"),
+    (r"^Produkt noch nicht identifiziert – freigegebene unvollständige Meldung \(Art\. 87\(6\) MDR\); UDI-DI- und "
+     r"Registrierungsprüfung mit der Folge- bzw\. Abschlussmeldung$",
+     "Device not yet identified – approved incomplete report (Art. 87(6) MDR); UDI-DI and registration check with the "
+     "follow-up or final report"),
     (r"^UDI-DI (\S+) nicht in den Stammdaten$", r"UDI-DI \1 not in master data"),
     (r"^(.+): nicht in EUDAMED registriert \(Legacy-Produkt\)$", r"\1: not registered in EUDAMED (legacy device)"),
     (r"^(.+): nicht in EUDAMED registriert$", r"\1: not registered in EUDAMED"),

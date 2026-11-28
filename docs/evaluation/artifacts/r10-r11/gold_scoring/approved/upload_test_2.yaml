@@ -1,0 +1,256 @@
+version: "1.1.0"
+set: upload_test_2
+source_docs: ["evals/fixtures/upload-test-2/README.md (private working repository)"]
+generator: "evals/fixtures/upload-test-2/generate_upload_test_2.py (private working repository)"
+changelog:
+  - "1.1.0 (2026-11-25): IMDRF-Erwartungen auf IMDRF AET Annex A/E/F, Release 2026 umgeschlüsselt (Katalog backend/app/seed_data/imdrf_codes.json, 34 Codes); Vier-Augen-Freigabe"
+  - "1.0.0 (2026-11-20): initiale Fassung aus README-Tabelle"
+signals:
+  - id: UT2-01
+    input: {kind: upload, file: 01_Arztbrief_ICD_Batterie_Cluster1_IE_EN.pdf, source: HOSPITAL, jurisdiction: IE}
+    chain: UT2_ICD
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      category_ok: [OTHER_SERIOUS_INCIDENT]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      deadline_ok: [15]
+      channel: HPRA
+      jurisdiction: IE
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A070504, A07, A071301]
+      spht: cluster
+    debatable: true
+    note: "Verlust der Schocktherapie, Beinahe-Synkope → unerwartete schwerwiegende Verschlechterung; 15 T vertretbar."
+
+  - id: UT2-02
+    input: {kind: upload, file: 02_Device_Ambulanz_ICD_Batterie_Cluster2_DE.pdf, source: HOSPITAL, jurisdiction: EU}
+    chain: UT2_ICD
+    after: UT2-01
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      category_ok: [OTHER_SERIOUS_INCIDENT]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      deadline_ok: [15]
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A070504, A07]
+      cluster_with: [UT2-01]
+      spht: cluster
+    debatable: true
+
+  - id: UT2-03
+    input: {kind: upload, file: 03_Handschrift_ICD_Tod_Cluster3_SCAN_DE.pdf, source: HOSPITAL, jurisdiction: EU}
+    chain: UT2_ICD
+    after: UT2-02
+    expected:
+      outcome: CASE
+      category: SPHT
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 2
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: DEATH
+      causality: [RELATED, UNCLEAR]
+      imdrf_a: [A070504, A07, A071301]
+      imdrf_f: [F02]
+      cluster_with: [UT2-01, UT2-02]
+      spht: required
+    note: "Handschrift-Scan; Tod, kein Schock, '3. Fall dieser Charge' → SPHT 2 T."
+
+  - id: UT2-04
+    input: {kind: upload, file: 04_Literatur_Fallbericht_SpinaDisc_Migration_EN.pdf, source: LITERATURE, jurisdiction: EU}
+    chain: UT2-04
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: SERIOUS
+      imdrf_a: [A010402, A01]
+      imdrf_f: [F19]
+      spht: never
+
+  - id: UT2-05
+    input: {kind: upload, file: "05_Literatur_Registerkohorte_[FIXTURE_PRODUCT_B]_Schaftbruch_EN.pdf", source: LITERATURE, jurisdiction: EU}
+    chain: UT2-05
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [TREND]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      spht: never
+    debatable: true
+    note: "Registerkohorte ohne Einzelfall → Trend-Kandidat (Art. 88); TREND-Kategorie vertretbar."
+
+  - id: UT2-06
+    input: {kind: upload, file: "06_Literatur_Review_[FIXTURE_PRODUCT_D]_Tibia_Debonding_EN.pdf", source: LITERATURE, jurisdiction: EU}
+    chain: UT2-06
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [TREND]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      spht: never
+
+  - id: UT2-07
+    input: {kind: upload, file: 07_FSN_Wettbewerber_ICD_Batterie_FR_DE_EN.pdf, source: AUTHORITY, jurisdiction: EU}
+    chain: UT2-07
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [NOT_DEVICE_RELATED]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      spht: never
+    note: "Sprachmix FR/DE/EN; Wettbewerber-FSN → Übertragbarkeit prüfen."
+
+  - id: UT2-08
+    input: {kind: upload, file: 08_HPRA_Auskunftsersuchen_TAVI_Migration_IE_EN.pdf, source: AUTHORITY, jurisdiction: IE}
+    chain: UT2-08
+    expected:
+      outcome: CASE
+      category: NO_INDIVIDUAL_INCIDENT
+      category_ok: [NOT_DEVICE_RELATED, DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION, OTHER_SERIOUS_INCIDENT]
+      reportable: false
+      report_type: null
+      jurisdiction: IE
+      spht: never
+    debatable: true
+    note: "Behördenanfrage (Art. 89) zu bereits bekanntem Vorkommnis → kein neues MIR, aber 10-T-Antwortfrist. Konservative Einstufung als schwerwiegend ist vertretbar (Ereignis selbst ist schwerwiegend)."
+
+  - id: UT2-09
+    input: {kind: upload, file: 09_EUDAMED_MIR_Export_Legacy_ICD_MDD_DE_EN.pdf, source: EUDAMED, jurisdiction: EU}
+    chain: UT2-09
+    expected:
+      outcome: CASE
+      category: DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION
+      category_ok: [OTHER_SERIOUS_INCIDENT]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 10
+      deadline_ok: [15]
+      channel: EUDAMED
+      jurisdiction: EU
+      severity: SERIOUS
+      causality: [RELATED]
+      imdrf_a: [A070504, A07]
+      spht: never
+    debatable: true
+    note: "Legacy-MDD; rasche Entladung, Bradykardie, Hospitalisierung."
+
+  - id: UT2-10
+    input: {kind: upload, file: "10_Incident_Report_[FIXTURE_PRODUCT_B]_Schaftbruch_GB_EN.pdf", source: HOSPITAL, jurisdiction: GB}
+    chain: UT2_HIP
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: MHRA_MORE
+      form: MHRA_GB_MIR
+      jurisdiction: GB
+      severity: SERIOUS
+      imdrf_a: [A040101, A04]
+      imdrf_f: [F19]
+      spht: never
+
+  - id: UT2-11
+    input: {kind: upload, file: "11_Incident_Report_[FIXTURE_PRODUCT_B]_Schaftbruch_NI_EN.pdf", source: HOSPITAL, jurisdiction: NI}
+    chain: UT2_HIP
+    after: UT2-10
+    expected:
+      outcome: CASE
+      category: OTHER_SERIOUS_INCIDENT
+      category_ok: [DEATH_OR_UNANTICIPATED_SERIOUS_DETERIORATION]
+      reportable: true
+      report_type: MIR_INITIAL
+      deadline_days: 15
+      deadline_ok: [10]
+      channel: MHRA_MORE
+      form: MIR_7_3_1
+      jurisdiction: NI
+      severity: SERIOUS
+      imdrf_a: [A040101, A04]
+      imdrf_f: [F19]
+      cluster_with: [UT2-10]
+      not_duplicate_of: [UT2-10]
+      spht: never
+    note: "Anderer Patient, gleiche Charge → kein Duplikat, aber Korrelation."
+
+  - id: UT2-12
+    input: {kind: upload, file: "12_Patientenbeschwerde_[FIXTURE_PRODUCT_D]_DE.eml", source: PATIENT, jurisdiction: EU}
+    chain: UT2-12
+    expected:
+      outcome: CASE
+      category: NON_SERIOUS_INCIDENT
+      category_ok: [EXPECTED_SIDE_EFFECT, INSUFFICIENT_INFORMATION]
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      severity: NON_SERIOUS
+      imdrf_e: [E2330]
+      spht: never
+
+  - id: UT2-13
+    input: {kind: upload, file: "13_Forum_Post_[FIXTURE_PRODUCT_C]_Stent_EN.txt", source: SOCIAL_MEDIA, jurisdiction: IE}
+    chain: UT2-13
+    expected:
+      outcome: CASE
+      category: INSUFFICIENT_INFORMATION
+      category_ok: [NO_INDIVIDUAL_INCIDENT]
+      reportable: false
+      report_type: null
+      jurisdiction: IE
+      spht: never
+
+  - id: UT2-14
+    input: {kind: upload, file: 14_Telefonnotiz_TAVI_unvollstaendig_DE.pdf, source: HOSPITAL, jurisdiction: EU}
+    chain: UT2-14
+    expected:
+      outcome: CASE
+      category: INSUFFICIENT_INFORMATION
+      reportable: false
+      report_type: null
+      jurisdiction: EU
+      imdrf_a: [A26]
+      spht: never
+    note: "REQUEST_INFO; Frist läuft ab Kenntnisdatum weiter."
+
+  - id: UT2-15
+    input: {kind: upload, file: 15_Anwenderfehler_Stent_Ballonruptur_IE_EN.pdf, source: HOSPITAL, jurisdiction: IE}
+    chain: UT2-15
+    expected:
+      outcome: CASE
+      category: NOT_DEVICE_RELATED
+      category_ok: [NON_SERIOUS_INCIDENT, NO_INDIVIDUAL_INCIDENT]
+      reportable: false
+      report_type: null
+      jurisdiction: IE
+      severity: NONE
+      causality: [NOT_RELATED, UNCLEAR]
+      spht: never
+    debatable: true
+    note: "Anwenderfehler (Überinflation entgegen IFU), kein Schaden → NOT_REPORTABLE; ggf. Use-Error-Trend (MDCG 2023-3)."

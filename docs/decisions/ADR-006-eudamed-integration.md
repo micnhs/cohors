@@ -204,7 +204,7 @@ flowchart LR
   vigilance and PSUR schemas are available; that work is open.
 - Production needs an own eDelivery access point, the onboarding by the manufacturer's local actor administrator with
   a security key per module, and a successful submission in the Playground before production use (architecture
-  concept, assumption A4, German). None of this exists and no real submission has been made; all of it is open.
+  concept, assumption A4). None of this exists and no real submission has been made; all of it is open.
 - The simulator simplifies: the payload travels Base64-encoded in the message body instead of as a compressed
   attachment, the master-data answer is synchronous, and signing and encryption are left to the access point. A
   green test against the simulator does not prove that EUDAMED accepts a message.
@@ -241,11 +241,11 @@ flowchart LR
 |---|---|---|---|
 | Pilot schemas and mappers; AS4 envelopes, client with retries and simulator; gateway interface with pre-check, routing, evidence and callback | Code | `eudamed-gateway/schemas/`, `eudamed-gateway/app/mapping/`, `eudamed-gateway/app/as4/`, `eudamed-gateway/app/simulator/` | 2026-11-19 |
 | Tests for mapping and schema, envelope, simulator acknowledgement flow, faults, pre-check and paging | Test | `eudamed-gateway/tests` | 2026-11-19 |
-| Modes, prerequisites for Playground and production, deviations from the real protocol | Document | [Gateway README](../../eudamed-gateway/README.md) (German) | 2026-11-19 |
+| Modes, prerequisites for Playground and production, deviations from the real protocol | Document | [Gateway README](../../eudamed-gateway/README.md) | 2026-11-19 |
 | Legacy-certificate rule identical in gateway and backend | Code | `eudamed-gateway/app/certificates.py`, `backend/app/services/submissions.py` | 2026-11-20 |
 | Read-only master-data sync from the public data interface; personal data removed; differences become review items | Code | `backend/app/connectors/eudamed.py` | 2026-11-20 |
 | Submission only by RA or PRRC, only for approved reports, with pre-check and audit events for submission, failure and acknowledgement | Code | `backend/app/services/submissions.py` (`submit_report`, `handle_ack`) | 2026-11-23 (last change) |
-| A report goes to the gateway only after the PRRC release; in the pilot the submission is simulated, and master data are read from the public EUDAMED interface | Design document | [Agent overview](../KI_Agenten_Aufgaben_Methoden_Datenbasis.md) (German), sections 1.1 and 4 | 2026-11-23 |
+| A report goes to the gateway only after the PRRC release; in the pilot the submission is simulated, and master data are read from the public EUDAMED interface | Design document | [Agent overview](../ai-agents-tasks-methods-data-basis.md), sections 1.1 and 4 | 2026-11-23 |
 | Gateway tests before the authentication change of 2026-11-24: 73 of 73 passed in a local run (measured) | Test run | `eudamed-gateway/tests` | 2026-11-23 |
 | Shared key on every route under `/gateway` and on the AS4 endpoint of the simulator, `/health` and `/sim/admin` without a key; acknowledgement callback signed with HMAC-SHA256 and checked within 300 seconds (configured), also in the demo sign-in mode; both sides fail closed without a configured secret; both secrets passed to backend and gateway as Container Apps secrets; rotation documented as a manual step | Code, test | `eudamed-gateway/app/security.py`, `eudamed-gateway/app/main.py`, `backend/app/gateway_auth.py`, `backend/app/config.py`, `infra/main.bicep`, `infra/scripts/gateway-secrets.ps1`, `eudamed-gateway/tests/test_auth.py`, `backend/tests/test_gateway_auth.py` | 2026-11-24 |
 | Simulator admin API: off by default (404), switched on deliberately for demos with `SIM_ADMIN_ENABLED=true`, locally and in the infrastructure parameters; unavailable in production mode; optional rule for source address ranges at the public entry point, empty by default (configured) | Code, configuration, test | `eudamed-gateway/app/config.py`, `eudamed-gateway/app/simulator/admin.py`, `eudamed-gateway/app/main.py`, `docker-compose.yml`, `infra/main.bicep`, `infra/main.parameters.json`, `infra/modules/appgw.bicep`, `eudamed-gateway/tests/test_auth.py` | 2026-11-25 (last change) |
@@ -253,7 +253,7 @@ flowchart LR
 | Gateway tests with the authentication change of 2026-11-24 and the admin API off by default (2026-11-25), in a trial merge with the other changes planned for this release: 100 of 100 passed in a local run (measured) | Test run | `eudamed-gateway/tests`, among them `eudamed-gateway/tests/test_auth.py` | 2026-11-25 |
 | Backend tests with the authentication change of 2026-11-24, in a trial merge with the other changes of that day: 337 passed (measured) | Test run | [Test results](../evaluation/test-results.md#1-automated-tests-measured), source T2; `backend/tests`, among them `backend/tests/test_gateway_auth.py` | 2026-11-24 |
 | Master-data connector tests: 3 of 3 passed in a local run (measured) | Test run | `backend/tests/test_connectors_eudamed.py` | 2026-11-23 |
-| Simulator inbox: mode, fault injection, master-data pulls and one vigilance report acknowledged with "SUCCESS" | Screenshot | [EUDAMED inbox (simulator)](../screenshots/11-eudamed-sim.png) | 2026-11-20 |
+| Simulator inbox: "Modus" (mode), "Fehlerinjektion" (fault injection), master-data pulls and one vigilance report acknowledged with "SUCCESS" | Screenshot | ["EUDAMED-Postfach (Simulator)"](../screenshots/11-eudamed-sim.png) (EUDAMED mailbox, simulator) | 2026-11-20 |
 
 ## Revisit when
 
@@ -298,7 +298,7 @@ flowchart LR
   gateway.
 - [EUDAMED registration and certificates](../implementation/eudamed-registration.md): the registrations a submission
   needs and the gradual roll-out of EUDAMED.
-- [Architecture concept](../Architekturkonzept_PMS_Pilot.md) (German), §7 and assumptions A3 and A4.
-- [Connectors for field safety notices, EUDAMED and literature](../Connectors_FSN_EUDAMED_Literatur.md) (German).
+- [Architecture concept](../architecture-concept-pms-pilot.md), §7 and assumptions A3 and A4.
+- [Connectors for field safety notices, EUDAMED and literature](../connectors-fsn-eudamed-literature.md).
 - [System overview](../architecture/system-overview.md).
 - [Decision index](README.md).

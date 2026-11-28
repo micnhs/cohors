@@ -126,8 +126,8 @@ def transcribe_with_vision(images: list[tuple[bytes, str]]) -> tuple[str, str] |
         client = AzureOpenAI(azure_endpoint=s.openai_endpoint, api_version="2025-04-01-preview",
                              azure_ad_token_provider=get_bearer_token_provider(
                                  DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default"))
-        content: list[dict] = [{"type": "text", "text": "Transkribiere dieses medizinische Dokument vollständig und "
-                                                         "wortgetreu als Klartext. Nichts ergänzen oder interpretieren."}]
+        content: list[dict] = [{"type": "text", "text": "Transcribe this medical document completely and verbatim "
+                                                         "as plain text. Do not add or interpret anything."}]
         content += [{"type": "image_url", "image_url": {"url": f"data:{mime};base64,{base64.b64encode(data).decode()}"}}
                     for data, mime in images]
         prof = model_profile("signal_intake")

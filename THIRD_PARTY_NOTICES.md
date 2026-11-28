@@ -89,11 +89,11 @@ MDCG guidance documents state:
 
 **Content in this repository.** WOFF2 subsets of the font (font family "Recursive Variable"), Base64-encoded in `@font-face` rules inside eight SVG diagrams:
 
-- `docs/diagrams/ki-agenten-korrelation-risiko.svg`
-- `docs/diagrams/ki-agenten-medizin.svg`
-- `docs/diagrams/ki-agenten-uebersicht.svg`
-- `docs/diagrams/ausbau/ausbau-plm-detail.svg`
-- `docs/diagrams/ausbau/ausbau-uebersicht.svg`
+- `docs/diagrams/ai-agents-correlation-risk.svg`
+- `docs/diagrams/ai-agents-medical.svg`
+- `docs/diagrams/ai-agents-overview.svg`
+- `docs/diagrams/extension/extension-overview.svg`
+- `docs/diagrams/extension/extension-plm-detail.svg`
 - `docs/diagrams/readme/architektur-uebersicht.svg`
 - `docs/diagrams/readme/fabric-datenfluss.svg`
 - `docs/diagrams/readme/prozess-end-to-end.svg`
@@ -105,6 +105,27 @@ Subsetting and format conversion make the subsets Modified Versions in the sense
 **Terms.** The full text of the SIL Open Font License, Version 1.1, is in [licenses/OFL-Recursive.txt](licenses/OFL-Recursive.txt), an unchanged copy of the upstream `OFL.txt`. Among other conditions, the Font Software may not be sold by itself, each copy must contain the copyright notice and the license, and Modified Versions must be distributed entirely under the OFL.
 
 **License.** The font data inside the SVG files is licensed under the SIL Open Font License, Version 1.1, not under the MIT License of this repository. The diagrams themselves (shapes, text and layout) are covered by the MIT License.
+
+## Microsoft architecture icons
+
+**Source.** Official Microsoft icon sets for architecture diagrams on Microsoft Learn (date = last update of the page):
+
+- Azure Architecture Icons V25, <https://learn.microsoft.com/en-us/azure/architecture/icons/> (5 November 2026), package `Azure_Public_Service_Icons_V25.zip` with Terms of Use and FAQ;
+- Microsoft Fabric icons, <https://learn.microsoft.com/en-us/fabric/fundamentals/icons> (17 February 2026), npm package `@fabric-msft/svg-icons` 6.1.0;
+- Microsoft Entra architecture icons, <https://learn.microsoft.com/en-us/entra/architecture/architecture-icons> (15 June 2026), package "Microsoft Entra architecture icons - Oct 2023";
+- Microsoft 365 architecture icons, <https://learn.microsoft.com/en-us/previous-versions/microsoft-365/solutions/architecture-icons-templates> (13 March 2026, archived page), Content Icons 2024.
+
+**Content in this repository.** 73 icons, graphically unchanged, embedded as SVG data URIs in the thirteen diagram sources `docs/production-architecture/diagrams/*.drawio` and contained in the exported `.svg` and `.png` files. Section 11.3 of [docs/production-architecture/sources-and-icons.md](docs/production-architecture/sources-and-icons.md) lists the icon used for each building block. The pilot diagrams `docs/architecture/pms-pilot-architecture` and `docs/diagrams/cohors-architecture`, `cohors-network`, `cohors-agents-dataflow` and `pilot-target-architecture` (each `.drawio`, `.svg` and `.png`) contain 44 unchanged icons in the same way: 37 from the Azure Architecture Icons V25 package, 6 from the npm package `@fabric-msft/svg-icons` 6.1.0 and 1 from the package "Microsoft Entra architecture icons - Oct 2023"; 24 of them (17 Azure, 6 Fabric, 1 Entra) also appear in the production architecture diagrams.
+
+**Terms.** The Azure icons page states:
+
+> Microsoft permits the use of these icons in architectural diagrams, training materials, or documentation. You can copy, distribute, and display the icons only for the permitted use unless granted explicit permission by Microsoft. Microsoft reserves all other rights.
+
+The Fabric, Entra and Microsoft 365 pages state the same terms; the Entra page has "might" and the Microsoft 365 page "may" instead of "can". The guidelines on the Azure, Fabric and Entra pages and the FAQ in the Azure package also ask not to crop, flip, rotate or distort the icons, to label each icon with the product name and not to use Microsoft product icons to represent one's own product or service. The npm package `@fabric-msft/svg-icons` is in addition licensed under the MIT License, Copyright (c) 2025 Microsoft Corporation; the full text is in [licenses/MIT-fabric-msft-svg-icons.txt](licenses/MIT-fabric-msft-svg-icons.txt), an unchanged copy of the package's `LICENSE` file.
+
+**Use in the diagrams.** The icons stand only for the Microsoft products and services that provide or host the building blocks shown or, as generic symbols, for systems, organisations, people and concepts, never for Cohors itself.
+
+**License.** The icons are not covered by the MIT License of this repository; they remain subject to Microsoft's terms above. The diagrams themselves (shapes, text and layout) are covered by the MIT License.
 
 ## certifi
 

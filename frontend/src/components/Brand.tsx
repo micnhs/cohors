@@ -4,7 +4,7 @@ import { tr } from '../i18n';
 
 export const BRAND = {
   name: 'Cohors',
-  product: 'Cohors – PMS-Pilot',
+  product: 'Cohors – PMS prototype',
   get footer() {
     return tr('common:brand.footer');
   },

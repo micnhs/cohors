@@ -1,0 +1,1104 @@
+# Cohors data contract (contract as code)
+#
+# One versioned description of the data that the worker, the Data MCP, the semantic model and the agents may use:
+# entities, keys across system boundaries, relationships, the IMDRF hierarchy as a dimension, metric definitions and
+# a trust tier per field.
+#
+# Derived from the pilot ontology (fabric/ontology/PmsOntology.Ontology/), its views
+# (fabric/sql-endpoint/pms_ontology.sql), the pilot statistics (backend/app/stats.py), the system of record
+# (backend/app/models.py) and the synthetic PLM landing zone with its ontology draft (extensions/plm/).
+#
+# Status: draft. Nothing reads this file at runtime in the pilot. backend/tests/test_data_contract.py checks it
+# against the pilot ontology, the views and the backend.
+# Trust tiers, data owners and target entities are proposals until open items O81 and O84 are closed.
+# Open items (O77-O88, O106) and decision items (DI1-DI8, DI13) are defined in the production change concept
+# (docs/production-architecture/data-and-identity-change-concept.md).
+# Background: docs/decisions/ADR-012-one-metrics-engine-in-gold.md and docs/pilot-change-plan-data-and-identity.md.
+# Explanation of the structure: contracts/README.md.
+
+contract:
+  name: cohors-data-contract
+  version: 1.0.1
+  status: draft
+  date: "2026-11-27"
+  decision_owner: Michael Niehues
+  decisions: [DI2, DI3, DI5, DI6, DI13]
+  open_items: [O81, O84, O106]
+  change_control:
+    review: >-
+      Pull request with four-eyes review by RA, QA and the data owner of every changed entity.
+    versioning:
+      major: Removing or renaming an entity, field or relationship; changing a key; changing a trust tier.
+      minor: Adding an entity, field, relationship, dimension or metric.
+      patch: Descriptions, synonyms and notes only.
+    audit: >-
+      Every case snapshot and every Data MCP audit entry records the contract version [assumption].
+  derived_artifacts:
+    status: Described for release 1.0.1, not generated.
+    items:
+      - Data MCP tool schemas (released entities, metrics, dimensions and relationship paths)
+      - Gold contract tests (keys, types, relationship targets, trust tiers)
+      - Semantic model descriptions and synonyms
+      - Agent instructions and Data Agent instructions
+      - Gold documentation
+  fabric_ontology_import: >-
+    Option, not a dependency. Fabric IQ can import RDF/OWL; the import is reviewed with the Fabric IQ review (DI8, O85).
+  synonyms: >-
+    English synonyms only. The pilot ontology also carries German synonyms; localized synonyms are maintained with the
+    semantic model.
+  sources:
+    - fabric/ontology/PmsOntology.Ontology/
+    - fabric/sql-endpoint/pms_ontology.sql
+    - fabric/sql-endpoint/pms_analytics.sql
+    - backend/app/stats.py
+    - backend/app/models.py
+    - backend/app/seed_data/imdrf_codes.json
+    - extensions/plm/ontology/README.md
+    - docs/fabric-access-layer-plm-erp.md
+
+trust_tiers:
+  default: T2
+  assigned_by: Data owners, per field (O84). A field with unknown provenance is T2.
+  principle: >-
+    Trust belongs to the field, not to the system. Internal systems hold text that third parties wrote, for example
+    complaint texts, CRM notes or supplier messages.
+  spotlighting: >-
+    Spotlighting means that the worker or the Data MCP wraps each untrusted field in delimiters and marks its text
+    (datamarking) before the field reaches a prompt. The Foundry Spotlighting control (preview) is only available for
+    models used through the Chat Completions API, so it does not cover agents called through the Responses API
+    (Microsoft Learn: Prompt Shields in Microsoft Foundry, retrieved 2026-11-26).
+  tiers:
+    T0:
+      definition: Structured and typed, with a fixed value range.
+      examples: [UDI-DI, lot number, date, quantity, IMDRF code, metric value]
+      check: Schema, type, length and range. No Prompt Shields.
+      on_hit: Drop the record and log it.
+    T1:
+      definition: Free text written internally, with documented provenance.
+      examples: [PLM change description, LIMS comment]
+      check: >-
+        Prompt Shields (document attacks) plus spotlighting, always. The evaluation gate measures the false-block rate
+        on German T1 text (O84).
+      on_hit: Withhold the field from the agent, flag the case and assess it without the field.
+    T2:
+      definition: Free text written externally, or containing parts that third parties wrote.
+      examples: [incident report, attachment, literature, QMS complaint description]
+      check: >-
+        Prompt Shields plus spotlighting, as in the production concept. The pilot has neither yet
+        (docs/architecture/security-and-compliance.md).
+      on_hit: AI_FAILED and manual assessment.
+  data_mcp: >-
+    The Data MCP returns T1 fields only on explicit request and only if the agent role allows it. The worker checks the
+    free text from its function tools, and the Data MCP checks the free text in its own results, in both stages, each
+    with Prompt Shields and spotlighting. API Management is not the check point. No agent role receives T2 fields
+    through the Data MCP in contract 1.0.1 [assumption].
+
+# Satellite data reaches agents only through Gold. The Data MCP reads Gold only, and in stage 1 every Data MCP call
+# goes through the worker. Whether agents may use MCP servers directly or only through the worker, also for live
+# access to satellite systems and for write access, is decided by the decision owner once the change concept is
+# complete (O88).
+systems:
+  SOR:
+    name: System of record (Azure SQL with ledger tables), mirrored to OneLake
+    status: pilot
+  PLM:
+    name: Product lifecycle management (parts, changes with effectivity, design verification)
+    status: target
+    note: Synthetic landing zone in extensions/plm/; not bound to the pilot ontology.
+  ERP:
+    name: Enterprise resource planning (lot master, genealogy, shipments, QM notifications)
+    status: target
+    note: Column selection (market, country, quantity, date) and GDPR review before any connection.
+  QMS:
+    name: Quality management system (complaints, CAPA)
+    status: target
+  LIMS:
+    name: Laboratory information management system (test results)
+    status: target
+  IMDRF_CATALOG:
+    name: IMDRF adverse event terminology, held as a seed catalogue in the pilot
+    status: pilot
+  EUDAMED:
+    name: EUDAMED (simulator in the pilot)
+    status: pilot
+
+gold:
+  description: >-
+    Materialized Gold layer in OneLake (Delta tables). Target state; the pilot reads views on the mirror instead.
+  materialization: Materialized lake views in Spark SQL, or notebooks (O78).
+  semantic_model: Direct Lake on OneLake; DAX aggregates and displays only (ADR-012, O79).
+  access: >-
+    The worker and the Data MCP read Gold through the SQL analytics endpoint in user identity mode. Every reading
+    identity sits in exactly one OneLake security role (O80).
+  data_state:
+    description: >-
+      Stamp per Gold table version (production concept D5). It replaces the pilot's reconciliation over 10 tables,
+      the mirror heartbeat, the circuit breaker and the recomputation in Azure SQL.
+    fields: [source, last_applied_change, materialized_at, schema_version, row_count]
+    note: Field list taken from the production change concept [assumption].
+  snapshot_fields: [contract_version, gold_table, delta_version, data_state, query_id, sha256]
+  tables:
+    from_change_concept:
+      - gold.dim_product
+      - gold.dim_lot
+      - gold.dim_component_lot
+      - gold.dim_supplier
+      - gold.dim_change
+      - gold.fact_signal
+      - gold.fact_case
+      - gold.dim_imdrf
+      - gold.fact_complaint
+      - gold.dim_capa
+      - gold.fact_test_result
+      - gold.fact_exposure
+      - gold.fact_report
+      - gold.kpi_trend_art88
+    added_by_this_contract:
+      - gold.dim_actor
+      - gold.dim_certificate
+      - gold.dim_pms_plan_indicator
+      - gold.fact_trend_signal
+      - gold.fact_submission
+      - gold.fact_case_signal
+      - gold.fact_case_imdrf
+      - gold.fact_lot_component_lot
+      - gold.fact_change_effectivity
+      - gold.fact_change_lot
+
+# Deadlines are not part of the contract: the deadline clock never reads Gold or the Data MCP (ADR-007). The SPHT
+# check reads the case rate context (metrics.definitions.case_rate_context), which the worker computes on the system
+# of record (DI13); a missing value never counts as a criterion that is not met (pilot change plan, step 2; O106).
+# systems: the systems that hold the entity or refer to it by key.
+# Field types: string, boolean, date, datetime, int64, double. in_gold: false marks a field that stays in the system
+# of record and out of Gold, as in the pilot views; it reaches agents only through the worker, with the existing
+# protection layers. T2 fields in Gold are closed to every agent role (trust_tiers.data_mcp).
+entities:
+  Actor:
+    description: Economic operator or notified body.
+    status: pilot
+    pilot_entity: Actor
+    pilot_view: dim_actor
+    sor_table: actor
+    gold_table: gold.dim_actor
+    systems: [SOR, EUDAMED]
+    key: [actor_id]
+    cross_system_keys:
+      - {system: EUDAMED, fields: [srn], note: "Single registration number."}
+    data_owner: RA
+    synonyms: [economic operator, manufacturer]
+    fields:
+      actor_id: {type: string, tier: T0}
+      srn: {type: string, tier: T0}
+      role: {type: string, tier: T0, values: [MANUFACTURER, AUTHORISED_REPRESENTATIVE, IMPORTER, NB]}
+      name: {type: string, tier: T1}
+      country: {type: string, tier: T0}
+      status: {type: string, tier: T0}
+
+  Certificate:
+    description: Notified-body certificate that covers a device.
+    status: pilot
+    pilot_entity: Certificate
+    pilot_view: dim_certificate
+    sor_table: certificate
+    gold_table: gold.dim_certificate
+    systems: [SOR, EUDAMED]
+    key: [certificate_id]
+    cross_system_keys:
+      - {system: EUDAMED, fields: [nb_number, certificate_number]}
+    data_owner: RA
+    synonyms: [NB certificate]
+    fields:
+      certificate_id: {type: string, tier: T0}
+      nb_number: {type: string, tier: T0}
+      certificate_number: {type: string, tier: T0}
+      certificate_type: {type: string, tier: T0}
+      valid_until: {type: datetime, tier: T0}
+      actor_id: {type: string, tier: T0}
+
+  Device:
+    description: Device master record with Basic UDI-DI and UDI-DI.
+    status: pilot
+    pilot_entity: DeviceMaster
+    pilot_view: dim_device
+    sor_table: device_master
+    gold_table: gold.dim_product
+    systems: [SOR, PLM, EUDAMED]
+    key: [device_id]
+    cross_system_keys:
+      - {system: PLM, fields: [basic_udi_di], note: "part.basic_udi_di, assemblies only (part_type ASSEMBLY)."}
+      - {system: EUDAMED, fields: [basic_udi_di, udi_di]}
+    data_owner: RA
+    synonyms: [product, device master, implant]
+    fields:
+      device_id: {type: string, tier: T0}
+      basic_udi_di: {type: string, tier: T0}
+      udi_di: {type: string, tier: T0}
+      trade_name: {type: string, tier: T1}
+      device_family: {type: string, tier: T0}
+      risk_class: {type: string, tier: T0}
+      emdn_code: {type: string, tier: T0}
+      legacy_flag: {type: boolean, tier: T0}
+      actor_id: {type: string, tier: T0}
+      certificate_id: {type: string, tier: T0}
+
+  Lot:
+    description: Lot or series of a device (UDI-PI).
+    status: pilot
+    pilot_entity: Lot
+    pilot_view: dim_lot
+    sor_table: lot
+    gold_table: gold.dim_lot
+    systems: [SOR, ERP, PLM]
+    key: [lot_id]
+    cross_system_keys:
+      - {system: ERP, fields: [lot_number], note: "Lot or batch master, genealogy and shipments."}
+      - {system: PLM, fields: [lot_number], note: "change_effectivity.lot_number and design_verification.lot_number."}
+    data_owner: Operations (ERP)
+    synonyms: [batch, series]
+    fields:
+      lot_id: {type: string, tier: T0}
+      device_id: {type: string, tier: T0}
+      lot_number: {type: string, tier: T0}
+      udi_pi: {type: string, tier: T0}
+      manufacturing_date: {type: datetime, tier: T0}
+      device_family: {type: string, tier: T0}
+
+  Exposure:
+    description: >-
+      Units sold and implanted per lot, market and period. Denominator of the incident rate. Not modelled in the
+      pilot ontology; the pilot reads it in pms_analytics.v_exposure_countable.
+    status: pilot
+    sor_table: lot_exposure
+    gold_table: gold.fact_exposure
+    systems: [SOR, ERP]
+    key: [exposure_id]
+    note: Joined to ERP shipments through Lot.lot_number.
+    data_owner: Operations (ERP)
+    synonyms: [units implanted, implant exposure]
+    fields:
+      exposure_id: {type: string, tier: T0}
+      lot_id: {type: string, tier: T0}
+      market: {type: string, tier: T0}
+      period_start: {type: date, tier: T0}
+      period_end: {type: date, tier: T0}
+      units_sold: {type: int64, tier: T0}
+      units_implanted: {type: int64, tier: T0}
+
+  ImdrfCode:
+    description: Code of the IMDRF adverse event terminology. Forms the IMDRF dimension (dimensions.imdrf_code).
+    status: pilot
+    pilot_entity: ImdrfCode
+    pilot_view: dim_imdrf_code
+    sor_table: imdrf_code
+    gold_table: gold.dim_imdrf
+    systems: [IMDRF_CATALOG]
+    key: [imdrf_code]
+    data_owner: RA
+    synonyms: [IMDRF code, event code]
+    fields:
+      imdrf_code: {type: string, tier: T0}
+      annex: {type: string, tier: T0, values: [A, B, C, D, E, F, G], note: "The pilot seed holds annexes A, E and F."}
+      term: {type: string, tier: T0, note: "Fixed by the catalogue release and checked against it."}
+      definition: {type: string, tier: T0, note: "Fixed by the catalogue release. The pilot seed names the source only."}
+      parent_code: {type: string, tier: T0}
+
+  PmsPlanIndicator:
+    description: Indicator of the versioned PMS plan with method, threshold and scope.
+    status: pilot
+    pilot_entity: PmsPlanIndicator
+    pilot_view: dim_pms_plan_indicator
+    sor_table: pms_plan_indicator
+    gold_table: gold.dim_pms_plan_indicator
+    systems: [SOR]
+    key: [indicator_id]
+    data_owner: PMS lead
+    synonyms: [PMS plan indicator, indicator]
+    fields:
+      indicator_id: {type: string, tier: T0}
+      name: {type: string, tier: T1}
+      method: {type: string, tier: T0, values: [POISSON, CUSUM, THRESHOLD]}
+      threshold: {type: double, tier: T0}
+      observation_window: {type: string, tier: T0}
+      device_family: {type: string, tier: T0}
+      plan_version: {type: string, tier: T0}
+      code: {type: string, tier: T0}
+      alpha: {type: double, tier: T0}
+      baseline_quarters: {type: int64, tier: T0}
+      imdrf_code: {type: string, tier: T0}
+      market: {type: string, tier: T0}
+      serious_only: {type: boolean, tier: T0, note: "true = serious only, false = non-serious only, empty = all."}
+
+  Signal:
+    description: Incoming signal, for example a field report, literature, an authority notice or a quality test.
+    status: pilot
+    pilot_entity: Signal
+    pilot_view: fact_signal
+    sor_table: signal
+    gold_table: gold.fact_signal
+    systems: [SOR]
+    key: [signal_id]
+    data_owner: Vigilance
+    synonyms: [notification, incoming signal]
+    fields:
+      signal_id: {type: string, tier: T0}
+      source: {type: string, tier: T0, values: [HOSPITAL, LITERATURE, AUTHORITY, EUDAMED, QUALITY_TEST, PATIENT, SOCIAL_MEDIA]}
+      raw_document_ref: {type: string, tier: T0}
+      device_id: {type: string, tier: T0}
+      lot_id: {type: string, tier: T0}
+      jurisdiction: {type: string, tier: T0}
+      awareness_date: {type: datetime, tier: T0}
+      extraction_confidence: {type: double, tier: T0}
+      status: {type: string, tier: T0}
+      fiscal_quarter: {type: string, tier: T0}
+      device_family: {type: string, tier: T0}
+      event_date: {type: datetime, tier: T0}
+      event_quarter: {type: string, tier: T0}
+      imdrf_code: {type: string, tier: T0}
+      is_serious: {type: boolean, tier: T0}
+      duplicate_of_signal_id: {type: string, tier: T0}
+      is_duplicate: {type: int64, tier: T0}
+      is_countable: {type: int64, tier: T0}
+      title: {type: string, tier: T2, in_gold: false}
+      narrative: {type: string, tier: T2, in_gold: false}
+      extracted_fields: {type: string, tier: T2, in_gold: false, note: "Fields extracted from the incoming document."}
+      submitted_fields: {type: string, tier: T2, in_gold: false, note: "Fields as the reporter submitted them."}
+
+  Case:
+    description: Vigilance case built from one or more signals.
+    status: pilot
+    pilot_entity: Case
+    pilot_view: fact_case
+    sor_table: case
+    gold_table: gold.fact_case
+    systems: [SOR]
+    key: [case_id]
+    data_owner: Vigilance
+    synonyms: [incident, vigilance case]
+    fields:
+      case_id: {type: string, tier: T0}
+      case_number: {type: string, tier: T0}
+      status: {type: string, tier: T0, note: "Workflow status; values are not enumerated in contract 1.0.1."}
+      device_id: {type: string, tier: T0}
+      lot_id: {type: string, tier: T0}
+      device_family: {type: string, tier: T0}
+      market: {type: string, tier: T0}
+      is_serious: {type: boolean, tier: T0}
+      event_date: {type: datetime, tier: T0}
+      awareness_date: {type: datetime, tier: T0}
+      closed_at: {type: datetime, tier: T0}
+      final_category: {type: string, tier: T0, note: "Category of the human decision; values are not enumerated in contract 1.0.1."}
+      is_reportable: {type: int64, tier: T0}
+      ai_overridden: {type: int64, tier: T0}
+      signal_to_decision_hours: {type: double, tier: T0}
+      fiscal_quarter: {type: string, tier: T0}
+      current_decision_at: {type: datetime, tier: T0}
+      ever_reportable: {type: int64, tier: T0}
+      ever_ai_overridden: {type: int64, tier: T0}
+      title: {type: string, tier: T2, in_gold: false}
+      event_description: {type: string, tier: T2, in_gold: false}
+      patient_pseudonym: {type: string, tier: T2, in_gold: false, personal_data: true}
+
+  Report:
+    description: Regulatory report for a case, or a trend, PSR or PSUR report.
+    status: pilot
+    pilot_entity: RegulatoryReport
+    pilot_view: fact_report
+    sor_table: regulatory_report
+    gold_table: gold.fact_report
+    systems: [SOR]
+    key: [report_id]
+    data_owner: RA
+    synonyms: [regulatory report, MIR, PSUR, trend report]
+    fields:
+      report_id: {type: string, tier: T0}
+      case_id: {type: string, tier: T0}
+      report_type: {type: string, tier: T0, values: [MIR_INITIAL, MIR_FOLLOWUP, MIR_FINAL, FSCA, TREND, PSR, PSUR]}
+      version: {type: string, tier: T0}
+      channel: {type: string, tier: T0}
+      status: {type: string, tier: T0}
+      device_family: {type: string, tier: T0}
+      created_at: {type: datetime, tier: T0}
+      approved_at: {type: datetime, tier: T0}
+      title: {type: string, tier: T2, in_gold: false}
+      rendered_markdown: {type: string, tier: T2, in_gold: false, note: "Report text; contains parts of the signal narratives."}
+      follow_up_reason: {type: string, tier: T2, in_gold: false}
+
+  Submission:
+    description: Transmission of a report to EUDAMED, with acknowledgement.
+    status: pilot
+    pilot_entity: Submission
+    pilot_view: fact_submission
+    sor_table: submission
+    gold_table: gold.fact_submission
+    systems: [SOR, EUDAMED]
+    key: [submission_id]
+    cross_system_keys:
+      - {system: EUDAMED, fields: [eudamed_reference, message_id]}
+    data_owner: RA
+    synonyms: [transmission, filing]
+    fields:
+      submission_id: {type: string, tier: T0}
+      report_id: {type: string, tier: T0}
+      message_id: {type: string, tier: T0}
+      correlation_id: {type: string, tier: T0}
+      channel: {type: string, tier: T0}
+      ack_code: {type: string, tier: T0}
+      eudamed_reference: {type: string, tier: T0}
+      submitted_at: {type: datetime, tier: T0}
+      acknowledged_at: {type: datetime, tier: T0}
+      error: {type: string, tier: T2, in_gold: false, note: "Error text returned by the receiving side."}
+
+  TrendSignal:
+    description: Result of a PMS-plan indicator for a window; a breach raises a trend case (MDR Art. 88).
+    status: pilot
+    pilot_entity: TrendSignal
+    pilot_view: fact_trend_signal
+    sor_table: trend_signal
+    gold_table: gold.fact_trend_signal
+    systems: [SOR]
+    key: [trend_signal_id]
+    data_owner: PMS lead
+    synonyms: [trend, trend signal]
+    fields:
+      trend_signal_id: {type: string, tier: T0}
+      indicator_id: {type: string, tier: T0}
+      device_family: {type: string, tier: T0}
+      imdrf_code: {type: string, tier: T0}
+      market: {type: string, tier: T0}
+      window_start: {type: datetime, tier: T0}
+      window_end: {type: datetime, tier: T0}
+      value: {type: double, tier: T0}
+      threshold: {type: double, tier: T0}
+      is_breach: {type: boolean, tier: T0}
+      method: {type: string, tier: T0, values: [POISSON, CUSUM, THRESHOLD]}
+      case_id: {type: string, tier: T0}
+
+  # Target entities: no source is bound in the pilot. Fields are proposals for the data owners (O84).
+  ComponentLot:
+    description: Lot of a purchased or manufactured component that goes into finished-product lots.
+    status: target
+    gold_table: gold.dim_component_lot
+    systems: [ERP, PLM]
+    key: [component_lot_id]
+    cross_system_keys:
+      - {system: ERP, fields: [component_lot_number], note: "Genealogy from component lots to the finished-product lot."}
+      - {system: PLM, fields: [part_number]}
+    data_owner: Supply chain
+    synonyms: [component batch, supplier lot]
+    fields:
+      component_lot_id: {type: string, tier: T0}
+      component_lot_number: {type: string, tier: T0}
+      part_number: {type: string, tier: T0}
+      supplier_id: {type: string, tier: T0}
+      goods_receipt_date: {type: date, tier: T0}
+      quantity: {type: int64, tier: T0}
+
+  Supplier:
+    description: Supplier of parts, materials or services.
+    status: target
+    gold_table: gold.dim_supplier
+    systems: [PLM, ERP]
+    key: [supplier_id]
+    cross_system_keys:
+      - {system: PLM, fields: [supplier_id]}
+      - {system: ERP, fields: [supplier_id], note: "Mapping to the ERP vendor number is open."}
+    data_owner: Supply chain
+    synonyms: [vendor]
+    fields:
+      supplier_id: {type: string, tier: T0}
+      name: {type: string, tier: T1}
+      country: {type: string, tier: T0}
+      qualification_status: {type: string, tier: T0, note: "Synthetic PLM values: INTERNAL, QUALIFIED."}
+
+  Change:
+    description: Engineering change request or order, deviation or supplier change.
+    status: target
+    gold_table: gold.dim_change
+    systems: [PLM]
+    key: [change_id]
+    cross_system_keys:
+      - {system: PLM, fields: [change_id]}
+    data_owner: R&D change management
+    synonyms: [ECR, ECO, deviation, supplier change, engineering change]
+    fields:
+      change_id: {type: string, tier: T0}
+      change_type: {type: string, tier: T0, note: "Synthetic PLM values: ECR, ECO, DEVIATION, SUPPLIER_CHANGE."}
+      title: {type: string, tier: T1}
+      reason: {type: string, tier: T1}
+      status: {type: string, tier: T0, note: "Only RELEASED (ECO) and CLOSED (deviation, supplier change) are effective."}
+      created_on: {type: date, tier: T0}
+      approved_on: {type: date, tier: T0}
+      parent_change_id: {type: string, tier: T0}
+      capa_ref: {type: string, tier: T0}
+
+  Complaint:
+    description: Complaint recorded in the QMS.
+    status: target
+    gold_table: gold.fact_complaint
+    systems: [QMS]
+    key: [complaint_id]
+    cross_system_keys:
+      - {system: QMS, fields: [complaint_id]}
+    data_owner: QA
+    synonyms: [customer complaint, QM notification]
+    fields:
+      complaint_id: {type: string, tier: T0}
+      received_on: {type: date, tier: T0}
+      device_id: {type: string, tier: T0}
+      lot_id: {type: string, tier: T0}
+      market: {type: string, tier: T0}
+      imdrf_code: {type: string, tier: T0}
+      capa_id: {type: string, tier: T0}
+      description: {type: string, tier: T2, note: "Written by the complainant or quoted from them."}
+
+  Capa:
+    description: Corrective and preventive action.
+    status: target
+    gold_table: gold.dim_capa
+    systems: [QMS, PLM]
+    key: [capa_id]
+    cross_system_keys:
+      - {system: QMS, fields: [capa_id]}
+      - {system: PLM, fields: [capa_id], note: "change_item.capa_ref."}
+    data_owner: QA
+    synonyms: [corrective and preventive action]
+    fields:
+      capa_id: {type: string, tier: T0}
+      status: {type: string, tier: T0}
+      opened_on: {type: date, tier: T0}
+      closed_on: {type: date, tier: T0}
+      problem_statement:
+        type: string
+        tier: T2
+        note: >-
+          Written internally, but often quotes complaint text. T1 only once the data owner confirms that quotes are
+          kept out of the field (O84).
+
+  TestResult:
+    description: Result of a design verification or a laboratory test, for example of a retained sample of a lot.
+    status: target
+    gold_table: gold.fact_test_result
+    systems: [LIMS, PLM]
+    key: [test_result_id]
+    cross_system_keys:
+      - {system: PLM, fields: [test_result_id], note: "design_verification.dv_result_id."}
+      - {system: LIMS, fields: [test_result_id]}
+    data_owner: QC laboratory and R&D
+    synonyms: [design verification, lab result]
+    fields:
+      test_result_id: {type: string, tier: T0}
+      test_id: {type: string, tier: T0}
+      standard: {type: string, tier: T0}
+      criterion: {type: string, tier: T1}
+      measured: {type: string, tier: T1, note: "Free-form measured value in the synthetic PLM."}
+      result: {type: string, tier: T0, note: "Synthetic PLM values: PASS, PASS_MARGINAL, FAIL."}
+      specimen_source: {type: string, tier: T0, note: "Synthetic PLM values: DESIGN, RETAINED_SAMPLE."}
+      lot_id: {type: string, tier: T0, note: "Resolved from design_verification.lot_number; retained samples only."}
+      report_ref: {type: string, tier: T0}
+      lab_comment: {type: string, tier: T1, note: "LIMS comment."}
+
+# Relationships are named in snake_case. status pilot: in the pilot data (pilot_name = name in the pilot ontology);
+# target: no source bound yet; derived: computed by the worker, not a stored key.
+# join: for a foreign key, from_key is a field of the from entity and to_key the key of the to entity. With via, the
+# bridge table holds from_key (key of the from entity) and to_key (key of the to entity).
+# The Data MCP may follow every relationship in both directions, within the limits of data_mcp.
+relationships:
+  certificate_issued_to_actor:
+    from: Certificate
+    to: Actor
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Certificate Issued To Actor
+    join: {from_key: actor_id, to_key: actor_id}
+
+  device_manufactured_by_actor:
+    from: Device
+    to: Actor
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Device Manufactured By
+    join: {from_key: actor_id, to_key: actor_id}
+
+  device_covered_by_certificate:
+    from: Device
+    to: Certificate
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Device Covered By Certificate
+    join: {from_key: certificate_id, to_key: certificate_id}
+
+  lot_of_device:
+    from: Lot
+    to: Device
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Lot Of Device
+    join: {from_key: device_id, to_key: device_id}
+
+  exposure_of_lot:
+    from: Exposure
+    to: Lot
+    cardinality: many_to_one
+    status: pilot
+    note: Foreign key in the system of record; not modelled in the pilot ontology.
+    join: {from_key: lot_id, to_key: lot_id}
+
+  signal_about_device:
+    from: Signal
+    to: Device
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Signal About Device
+    join: {from_key: device_id, to_key: device_id}
+
+  signal_about_lot:
+    from: Signal
+    to: Lot
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Signal About Lot
+    join: {from_key: lot_id, to_key: lot_id}
+
+  case_concerns_device:
+    from: Case
+    to: Device
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Case Concerns Device
+    join: {from_key: device_id, to_key: device_id}
+
+  case_concerns_lot:
+    from: Case
+    to: Lot
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Case Concerns Lot
+    join: {from_key: lot_id, to_key: lot_id}
+
+  case_based_on_signal:
+    from: Case
+    to: Signal
+    cardinality: many_to_many
+    status: pilot
+    pilot_name: Case Based On Signal
+    pilot_view: fact_case_signal
+    sor_table: case_signal
+    via: gold.fact_case_signal
+    join: {from_key: case_id, to_key: signal_id}
+    attributes:
+      link_type: {type: string, tier: T0, values: [PRIMARY, DUPLICATE, CLUSTER]}
+
+  case_coded_with_imdrf_code:
+    from: Case
+    to: ImdrfCode
+    cardinality: many_to_many
+    status: pilot
+    pilot_name: Case Coded As
+    pilot_view: fact_case_imdrf
+    sor_table: case_imdrf
+    via: gold.fact_case_imdrf
+    join: {from_key: case_id, to_key: imdrf_code}
+    attributes:
+      annex: {type: string, tier: T0}
+
+  report_for_case:
+    from: Report
+    to: Case
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Report For Case
+    join: {from_key: case_id, to_key: case_id}
+
+  submission_of_report:
+    from: Submission
+    to: Report
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Submission Of Report
+    join: {from_key: report_id, to_key: report_id}
+
+  trend_signal_for_indicator:
+    from: TrendSignal
+    to: PmsPlanIndicator
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Trend Signal For Indicator
+    join: {from_key: indicator_id, to_key: indicator_id}
+
+  trend_signal_for_imdrf_code:
+    from: TrendSignal
+    to: ImdrfCode
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Trend Signal For Code
+    join: {from_key: imdrf_code, to_key: imdrf_code}
+
+  trend_signal_raised_case:
+    from: TrendSignal
+    to: Case
+    cardinality: many_to_one
+    status: pilot
+    pilot_name: Trend Signal Raised Case
+    join: {from_key: case_id, to_key: case_id}
+    rule: A breach (is_breach true) requires a case and leads to a trend report under MDR Art. 88.
+
+  imdrf_code_child_of:
+    from: ImdrfCode
+    to: ImdrfCode
+    cardinality: many_to_one
+    status: pilot
+    note: parent_code is in the pilot view; the pilot ontology does not model the relationship.
+    join: {from_key: parent_code, to_key: imdrf_code}
+
+  lot_contains_component_lot:
+    from: Lot
+    to: ComponentLot
+    cardinality: many_to_many
+    status: target
+    via: gold.fact_lot_component_lot
+    join: {from_key: lot_id, to_key: component_lot_id}
+    attributes:
+      quantity: {type: int64, tier: T0}
+    note: ERP genealogy. Answers which other lots share a component lot.
+
+  component_lot_supplied_by:
+    from: ComponentLot
+    to: Supplier
+    cardinality: many_to_one
+    status: target
+    join: {from_key: supplier_id, to_key: supplier_id}
+
+  change_effective_for_product:
+    from: Change
+    to: Device
+    cardinality: many_to_many
+    status: target
+    via: gold.fact_change_effectivity
+    join: {from_key: change_id, to_key: device_id}
+    attributes:
+      effectivity_id: {type: string, tier: T0}
+      effectivity_type: {type: string, tier: T0, values: [LOT, DATE]}
+      lot_number: {type: string, tier: T0}
+      effective_from: {type: date, tier: T0}
+      effective_to: {type: date, tier: T0}
+    note: >-
+      PLM change_effectivity. device_model resolves to the device through part.basic_udi_di (assemblies only).
+
+  change_effective_for_lot:
+    from: Change
+    to: Lot
+    cardinality: many_to_many
+    status: target
+    via: gold.fact_change_lot
+    join: {from_key: change_id, to_key: lot_id}
+    attributes:
+      effectivity_id: {type: string, tier: T0}
+      effectivity_type: {type: string, tier: T0, values: [LOT, DATE]}
+    rule: >-
+      Materialized in Gold, not resolved at query time. LOT: lot_number is equal. DATE: manufacturing_date lies in
+      [effective_from, effective_to). Only RELEASED or CLOSED changes are effective; APPROVED and IN_REVIEW are not.
+    note: Draft view fact_plm_change_lot in extensions/plm/ontology/README.md (Change Effective For Lot).
+
+  complaint_leads_to_capa:
+    from: Complaint
+    to: Capa
+    cardinality: many_to_one
+    status: target
+    join: {from_key: capa_id, to_key: capa_id}
+
+  complaint_concerns_lot:
+    from: Complaint
+    to: Lot
+    cardinality: many_to_one
+    status: target
+    note: Proposed by this contract.
+    join: {from_key: lot_id, to_key: lot_id}
+
+  change_references_capa:
+    from: Change
+    to: Capa
+    cardinality: many_to_one
+    status: target
+    note: Proposed by this contract; change_item.capa_ref in the synthetic PLM.
+    join: {from_key: capa_ref, to_key: capa_id}
+
+  test_result_for_lot:
+    from: TestResult
+    to: Lot
+    cardinality: many_to_one
+    status: target
+    note: Proposed by this contract; DV Tested Lot in the PLM ontology draft (retained samples only).
+    join: {from_key: lot_id, to_key: lot_id}
+
+  case_similar_to_case:
+    from: Case
+    to: Case
+    cardinality: many_to_many
+    status: derived
+    derived_from: >-
+      Similarity links of the correlation step (kind SIMILAR_CASE, scored by find_similar). In the pilot they point
+      to similar signals of other cases; the link between the cases is an assumption of this contract.
+    min_similarity: 0.80
+    filter: >-
+      Applied on read: links below the threshold are not shown and not counted; the stored agent output stays unchanged
+      (decided on 2026-11-23 in API contract v1.6, docs/api-contract-eval2-mdr87.md section 6, CORRELATION_SIMILARITY_THRESHOLD).
+    traversable_by_data_mcp: false
+    note: Not traversable through the Data MCP in contract 1.0.1 [assumption].
+
+dimensions:
+  imdrf_code:
+    entity: ImdrfCode
+    description: IMDRF adverse event terminology as a hierarchical dimension.
+    hierarchy:
+      relationship: imdrf_code_child_of
+      parent_field: parent_code
+      note: >-
+        Codes carry the annex letter, so imdrf_code alone is unique. The pilot seed has up to three levels.
+    catalog: IMDRF AET Annex <letter>, Release 2026 (IMDRF/AE WG/N43), as named per code in the pilot seed
+    annexes:
+      A: {name: Medical Device Problem, in_pilot: true}
+      B: {name: Type of Investigation, in_pilot: false}
+      C: {name: Investigation Findings, in_pilot: false}
+      D: {name: Investigation Conclusion, in_pilot: false}
+      E: {name: Health Effects - Clinical Signs and Symptoms or Conditions, in_pilot: true}
+      F: {name: Health Effects - Health Impact, in_pilot: true}
+      G: {name: Medical Device Component, in_pilot: false}
+    note: The pilot seed holds terms but not the official definitions; the catalogue release is the reference.
+  quarter:
+    description: Calendar quarter in UTC, from Signal.event_date and Exposure.period_start. Format YYYY-Qn.
+  market:
+    description: Two-letter market code from Signal.jurisdiction and Exposure.market, trimmed and upper-cased.
+  device_family:
+    description: Device family from Device.device_family.
+  lot:
+    description: Lot from Lot.lot_id. Allowed in query_metric for the lots in the case scope only.
+  seriousness:
+    description: Signal.is_serious. Indicators filter it with PmsPlanIndicator.serious_only.
+
+metrics:
+  engine: >-
+    Computed once in Gold (ADR-012). Every consumer reads the same metric table; the semantic model aggregates and
+    displays only. Exception DI13: the worker computes the case rate context (definitions.case_rate_context).
+  oracle: >-
+    backend/app/stats.py is the test oracle in CI. Gold and the oracle must agree under the rounding rule (O77).
+  stats_version: stats-1.0.0
+  method_source: >-
+    Method, threshold, alpha and baseline window come from the versioned PMS plan (PmsPlanIndicator.plan_version).
+  rounding: >-
+    Rates, confidence bounds, expected counts and the CUSUM path to 4 decimals, p-values to 6. Python rounds exact
+    ties half to even, T-SQL and DAX half away from zero; the rule for Gold is open (O77).
+  exploratory: >-
+    A cut that the PMS plan does not define is exploratory. It is marked as such and is a hypothesis, not a trend
+    finding under MDR Art. 88.
+  gold_table: gold.kpi_trend_art88
+  columns:
+    indicator_id: {type: string, tier: T0}
+    indicator_code: {type: string, tier: T0, oracle_field: indicator}
+    plan_version: {type: string, tier: T0}
+    device_family: {type: string, tier: T0}
+    imdrf_code: {type: string, tier: T0}
+    market: {type: string, tier: T0}
+    serious_only: {type: boolean, tier: T0}
+    period: {type: string, tier: T0}
+    method: {type: string, tier: T0, oracle_field: method}
+    numerator: {type: int64, tier: T0, oracle_field: current_events}
+    denominator: {type: int64, tier: T0, oracle_field: current_exposure}
+    rate_per_1000: {type: double, tier: T0, oracle_field: current_rate_per_1000}
+    ci_low: {type: double, tier: T0, oracle_field: ci_low}
+    ci_high: {type: double, tier: T0, oracle_field: ci_high}
+    baseline_events: {type: int64, tier: T0, oracle_field: baseline_events}
+    baseline_exposure: {type: int64, tier: T0, oracle_field: baseline_exposure}
+    baseline_rate_per_1000: {type: double, tier: T0, oracle_field: baseline_rate_per_1000}
+    expected: {type: double, tier: T0, oracle_field: expected}
+    p_value: {type: double, tier: T0, oracle_field: p_value}
+    cusum_s: {type: double, tier: T0, oracle_field: cusum, note: "Last value of the CUSUM path; CUSUM only."}
+    threshold: {type: double, tier: T0, oracle_field: threshold}
+    threshold_result: {type: boolean, tier: T0, oracle_field: breach}
+    method_version: {type: string, tier: T0, oracle_field: stats_version}
+    data_state: {type: string, tier: T0, note: "Data-state stamp of the inputs (gold.data_state)."}
+    computed_at: {type: datetime, tier: T0}
+  definitions:
+    countable_signal_count:
+      description: >-
+        Signals that are not duplicates and not evaluation data, from source HOSPITAL, PATIENT or EUDAMED, with the
+        event date set. Counted per event quarter; markets and IMDRF codes trimmed and upper-cased.
+      allowed_dimensions: [device_family, lot, quarter, imdrf_code, market, seriousness]
+    units_implanted:
+      description: >-
+        Sum of Exposure.units_implanted with period_start in the quarter; not cumulative.
+      allowed_dimensions: [device_family, lot, quarter, market]
+    incident_rate_per_1000:
+      description: Countable signals per 1,000 units implanted in the same quarter.
+      numerator: countable_signal_count
+      denominator: units_implanted
+      formula: numerator / denominator x 1000, rounded to 4 decimals; empty when the denominator is 0
+      confidence_interval: >-
+        Exact Garwood 95% interval of the count k: lower bound the gamma quantile 0.025 with shape k (0 when k is 0),
+        upper bound the gamma quantile 0.975 with shape k + 1, both per 1,000 units implanted and to 4 decimals.
+      allowed_dimensions: [device_family, quarter, imdrf_code, market, seriousness]
+    art88_indicator_result:
+      description: >-
+        Result of a PMS-plan indicator for the current quarter. The series holds the current quarter and the
+        baseline_quarters preceding quarters; the baseline rate pools the preceding quarters.
+      allowed_dimensions: [device_family, quarter, imdrf_code, market, seriousness]
+      methods:
+        THRESHOLD:
+          rule: Breach when rate_per_1000 of the current quarter is above the threshold.
+        POISSON:
+          rule: >-
+            expected = baseline rate x units implanted / 1000. One-sided exact Poisson test P(X >= observed), p to 6
+            decimals. Breach when p is below the threshold if the threshold is below 1, otherwise below alpha (0.05 by
+            default). No test when the baseline rate is 0 or missing.
+        CUSUM:
+          rule: >-
+            Upper CUSUM over the whole series. e_t = baseline rate x units implanted / 1000, z_t = (o_t - e_t) /
+            sqrt(e_t) (o_t when e_t is 0), S_t = max(0, S_t-1 + z_t - k) with k = 0.5 and h = threshold (4.0 when
+            unset or 0). Breach when the first alarm (S > h) falls in the current quarter or the last S is above h.
+    case_rate_context:
+      description: >-
+        Rate context of one case for the correlation and risk agents and for the rate criterion of the SPHT check.
+        One POISSON result for the device family and the primary IMDRF code of the signal (all codes when the code
+        starts with E24 or A26), across all markets and seriousness levels, over the current quarter and the 8
+        preceding quarters. It is not a PMS-plan indicator and is therefore exploratory. Under DI13, an exception to
+        ADR-012, the worker computes it at assessment time on the system of record with the versioned stats.py that
+        serves as the CI reference, as the pilot does today (backend/app/agents/tools.py, stats_snapshot); the
+        current quarter includes the signal being assessed when it is countable. The pilot fallbacks
+        (backend/app/agents/mock.py, backend/app/agents/foundry.py) go in the target.
+      method: POISSON
+      alpha: 0.05
+      baseline_quarters: 8
+      allowed_dimensions: [device_family, quarter, imdrf_code]
+      fields_read_by_spht_check: [p_value, current_rate_per_1000, baseline_rate_per_1000]
+      gold_table: null
+      note: >-
+        No Gold table (DI13). A missing value is flagged and never counts as a criterion that is not met; whether it
+        counts as open or only flags the case is O106.
+
+data_mcp:
+  status: Target. Proof of concept in stage 1 (through the worker), see docs/pilot-change-plan-data-and-identity.md.
+  hosting: Azure Container Apps with internal ingress in its own delegated subnet.
+  reads: >-
+    Gold only, through the SQL analytics endpoint. The server builds parameterized queries; the model never sends
+    SQL text.
+  tools:
+    describe_model:
+      purpose: Describe the released entities, fields, relationships, dimensions and metrics, filtered by the caller's role.
+    query_metric:
+      purpose: >-
+        Return a defined metric for its allowed dimensions and filters. The server builds the query; no computation
+        of its own.
+    follow_relationships:
+      purpose: Follow declared relationships from a start object, in either direction.
+      limits: {max_depth: 3, max_objects: 200}
+    read_records:
+      purpose: Read records of an entity in the case scope.
+      limits: {max_rows_per_call: 50}
+  case_scope: >-
+    The current case's device family, lots and period. Outside it, only metrics and counts. The worker issues a
+    short-lived case ticket per case and agent step; the Data MCP checks it with the caller's identity.
+  budget_per_agent_step:
+    max_queries: 12
+    max_rows: 500
+    max_seconds_per_query: 30
+    note: Assumption. When the budget is exhausted, the Data MCP rejects further queries.
+  tool_rounds: The limit of 8 tool rounds per agent step (backend/app/agents/foundry.py) still applies.
+  audit_fields: [query_id, agent_id, case_id, trace_id, tool, parameters, data_state, row_count, sha256, contract_version]
+  result_storage: Open (O87).
+  evidence: >-
+    Results are hypotheses. Agents cite query IDs; the worker verifies them and stores a snapshot. Queries that are
+    not adopted stay in the audit only. Confirmation uses the method in the PMS plan.
+  free_text: >-
+    See trust_tiers.data_mcp. Foundry guardrails on tool responses are a preview feature and take effect only for
+    tools that support moderation; function tools and MCP tools are not among them (Microsoft Learn, retrieved
+    2026-11-26). They do not replace the check in trust_tiers.
+  authentication:
+    stage_1: >-
+      Planned path. The agent requests a function tool, and the worker calls the Data MCP with its managed identity.
+      It passes agent and case ticket as checked parameters. No preview feature is needed.
+    stage_2: >-
+      Not part of the pilot change plan; the production change concept lists it as the target path, not released
+      (O88). The agent would call the Data MCP with its own agent identity through the Foundry MCP tool, without a
+      user. A release would need O33, O83, an acceptance test, a demonstrated benefit (O82) and the decision owner's
+      decision on direct or worker-mediated MCP access (O88), which follows the completed change concept. With
+      direct access, the Data MCP itself would have to create the context snapshots and their hashes. Foundry caches
+      connection details and credentials for two minutes by default, so an emergency stop would sit in the Data MCP.
+      require_approval never [assumption].
+    switch: >-
+      Per agent and reversible, only if stage 2 is released. Tool contract, budget, audit and evidence adoption are
+      the same in both stages.
+    checks:
+      stage_1: [issuer, audience (app ID URI), worker managed identity, case ticket, agent role policy]
+      stage_2: [issuer, audience (app ID URI), agent allowlist, app role, case ticket]
+    downstream: >-
+      No token passthrough. One managed identity per agent role, each in exactly one OneLake security role.
+
+# Agent roles of the 9 agents that remain once the deadline_watch agent definition is removed (the deterministic
+# deadline job stays). Gold data per role is an assumption of the production change concept.
+# app_role names the role's Data MCP policy and its managed identity towards Fabric. In stage 1 the worker passes the
+# agent; an Entra app role on the agent identity would be used only if stage 2 is released.
+agent_roles:
+  correlation:
+    tracks: [decision, investigation]
+    data_mcp_tools: [describe_model, query_metric, follow_relationships, read_records]
+    app_role: Data.Correlation
+    gold_entities: [Lot, ComponentLot, Supplier, Change, Complaint, Capa, TestResult, Case, ImdrfCode]
+    metrics: true
+    free_text_tiers: [T1]
+    note: Records in the case scope only.
+  risk_criticality:
+    tracks: [decision, investigation]
+    data_mcp_tools: [describe_model, query_metric, follow_relationships]
+    app_role: Data.Risk
+    gold_entities: [Exposure, Case, ImdrfCode]
+    metrics: true
+    free_text_tiers: []
+  regulatory_reporting_psur:
+    tracks: [decision, investigation]
+    data_mcp_tools: [describe_model, query_metric]
+    app_role: Data.Metrics
+    gold_entities: [Exposure]
+    metrics: true
+    free_text_tiers: []
+    note: >-
+      Metric tables and exposure, aggregates only. The worker passes the PSUR figures as a snapshot; the agent writes
+      the free-text sections.
+  signal_intake:
+    tracks: [decision]
+    data_mcp_tools: []
+    gold_entities: []
+    metrics: false
+    free_text_tiers: []
+  medical_assessment:
+    tracks: [decision]
+    data_mcp_tools: []
+    gold_entities: []
+    metrics: false
+    free_text_tiers: []
+    note: Context precomputed by the worker.
+  medical_reconciliation:
+    tracks: [decision]
+    data_mcp_tools: []
+    gold_entities: []
+    metrics: false
+    free_text_tiers: []
+    note: Context precomputed by the worker.
+  medical_verifier:
+    tracks: [decision]
+    blinded: true
+    data_mcp_tools: []
+    gold_entities: []
+    metrics: false
+    free_text_tiers: []
+    note: No OneLake context (ADR-008).
+  regulatory_reporting:
+    tracks: [decision]
+    data_mcp_tools: []
+    gold_entities: []
+    metrics: false
+    free_text_tiers: []
+  literature_screening:
+    tracks: [decision]
+    data_mcp_tools: []
+    gold_entities: []
+    metrics: false
+    free_text_tiers: []

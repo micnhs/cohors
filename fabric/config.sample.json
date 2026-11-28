@@ -1,15 +1,15 @@
 {
-  "$comment": "Kopieren nach fabric/config.json und anpassen; Werte aus 'azd env get-values' übernehmen. Ablauf von scripts/setup_fabric.py: Workspace und Kapazität -> Mirroring (einziger Datenweg nach Fabric) -> Berechtigung der SQL-Server-Identität (Gate) -> Start und Tabellenstatus -> SQL-Analytics-Endpoint -> Views pms_analytics und pms_ontology -> PmsAnalytics -> PmsOntology -> Data Agent -> Ontologie-Kontext (Gate). Exit-Code 0 = vollständig, 1 = Fehler (failedStep), 3 = Gate: die in 'gate' genannte Aktion ausführen und das Skript erneut starten. capacityId leer lassen, um die bestehende Kapazitätszuweisung des Workspace beizubehalten.",
-  "$commentSqlServerPrincipalId": "Objekt-ID der systemzugewiesenen Identität des Azure-SQL-Servers (azd-Output AZURE_SQL_SERVER_PRINCIPAL_ID). Sie braucht Read und Write auf der gespiegelten Datenbank, bevor das Mirroring startet.",
-  "capacityId": "<FABRIC_CAPACITY_ID aus 'azd env get-values' (F2)>",
+  "$comment": "Copy to fabric/config.json and adjust; take the values from 'azd env get-values'. Steps of scripts/setup_fabric.py: workspace and capacity -> mirroring (the only data path into Fabric) -> permission of the SQL server identity (gate) -> start and table status -> SQL analytics endpoint -> views pms_analytics and pms_ontology -> PmsAnalytics -> PmsOntology -> data agent -> ontology context (gate). Exit code 0 = complete, 1 = error (failedStep), 3 = gate: perform the action named in 'gate' and run the script again. Leave capacityId empty to keep the existing capacity assignment of the workspace.",
+  "$commentSqlServerPrincipalId": "Object ID of the system-assigned identity of the Azure SQL server (azd output AZURE_SQL_SERVER_PRINCIPAL_ID). It needs Read and Write on the mirrored database before mirroring starts.",
+  "capacityId": "<FABRIC_CAPACITY_ID from 'azd env get-values' (F2)>",
   "workspaceName": "ws-pms-pilot",
   "workspaceId": "",
   "mirroring": {
     "displayName": "mdb_pms_sql",
-    "connectionId": "<Fabric-Connection-ID der Azure-SQL-Verbindung (Workspace Identity oder SPN)>",
+    "connectionId": "<Fabric connection ID of the Azure SQL connection (workspace identity or SPN)>",
     "database": "pmsdb",
     "schema": "pms",
-    "sqlServerPrincipalId": "<AZURE_SQL_SERVER_PRINCIPAL_ID aus 'azd env get-values'>"
+    "sqlServerPrincipalId": "<AZURE_SQL_SERVER_PRINCIPAL_ID from 'azd env get-values'>"
   },
   "sourceTables": [
     "actor",
