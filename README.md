@@ -371,7 +371,7 @@ The map is ordered by phase. Code, deployment files and sample data belong to th
 | All phases | [`docs/decisions/`](docs/decisions/README.md) | Architecture decision records and the [phase register](docs/decisions/phase-register.md) | Varies by phase |
 | All phases | [`docs/`](docs/README.md) | Documentation index, glossary, references, adapting Cohors, the German project description, shared diagrams and screenshots | Varies by phase |
 
-Details: [Documentation](docs/README.md) and [Repository map of the pilot](docs/pilot/architecture/system-overview.md#repository-map).
+Details: [Documentation](docs/README.md) and [Repository map of the pilot](docs/pilot/architecture/system-overview.md#repository-map) and [prototype vs. target architecture](built-vs-designed.md).
 
 ## Citation and licence
 
