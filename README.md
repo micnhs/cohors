@@ -1,3 +1,5 @@
+<p align="center"><img src="frontend/public/brand/cohors-logo-full.png" alt="Cohors" width="220"></p>
+
 # Cohors – AI-assisted post-market surveillance and vigilance for Class III implants
 
 > **Phase:** all · **Status:** varies by phase · **As of:** 2026-11-28
