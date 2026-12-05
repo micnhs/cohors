@@ -75,7 +75,7 @@ What Cohors covers, partly covers or leaves to the QMS: [Scope](docs/pilot/READM
 
 **Scenario (fictional).** A manufacturer of hip implants receives a letter from an orthopaedic surgeon: a ceramic inlay fractured three years after implantation, and the patient had to undergo revision surgery. Two days earlier, a member of the field staff had already noted the same complaint during a phone call. Under MDCG 2023-3 Rev. 2, the reporting period runs from the day on which **the first employee or representative** of the manufacturer becomes aware of the possibly serious incident. So the period is already running before the letter arrives. Further clues may lie in complaints, lot data, the literature, field safety notices from other authorities and older cases.
 
-**The problem.** Signals arrive in fragments and through many channels: hospital letters, emails, PDF uploads, patient messages and phone notes, often vague and incomplete, such as an unfinished phone note or a social-media rumour without any device data. For class III implants the reporting periods are short (2, 10 or 15 days, see [The PMS problem](#the-pms-problem)), traceability through the Unique Device Identifier (UDI) and the lot is decisive, and every decision needs a justification that can be checked later. Manual research across several systems takes up the time that is then missing for the expert assessment.
+**The problem.** Signals arrive in fragments and through many channels: hospital letters, emails, PDF uploads, patient messages and phone notes, often vague and incomplete, such as an unfinished phone note or a social-media rumour without any device data. For class III implants the reporting periods are short (2, 10 or 15 days, see [The PMS problem](#the-problem-many-inputs-few-signals-hard-deadlines)), traceability through the Unique Device Identifier (UDI) and the lot is decisive, and every decision needs a justification that can be checked later. Manual research across several systems takes up the time that is then missing for the expert assessment.
 
 **Use case.** The examples come from a fictional manufacturer of cardiovascular and orthopaedic implants, all class III. The fictional sample signals are in [`samples/`](samples/); three scenarios (death after stent thrombosis, a cluster of early battery depletion, a loosening hip implant) are described in [the use case](docs/case-study/README.md#use-case-a-fictional-implant-manufacturer).
 
@@ -111,8 +111,6 @@ What Cohors covers, partly covers or leaves to the QMS: [Scope](docs/pilot/READM
 | **People** | Medical reviewer, RA reviewer, PRRC, QA | **Yes**, through authenticated approvals with role and justification |
 
 The backend orchestrates the agents one after the other. Agents have no write or approval rights: the backend executes their tool calls (function calling), and their results are validated and stored with an audit record. For each agent run, the backend writes the model, model version, reasoning effort and prompt hash to the audit trail (`AGENT_RUN`).
-
-![Architecture diagram 1](media/image1.png)
 
 ### How the pilot handles the case
 
@@ -371,7 +369,7 @@ The map is ordered by phase. Code, deployment files and sample data belong to th
 | All phases | [`docs/decisions/`](docs/decisions/README.md) | Architecture decision records and the [phase register](docs/decisions/phase-register.md) | Varies by phase |
 | All phases | [`docs/`](docs/README.md) | Documentation index, glossary, references, adapting Cohors, the German project description, shared diagrams and screenshots | Varies by phase |
 
-Details: [Documentation](docs/README.md) and [Repository map of the pilot](docs/pilot/architecture/system-overview.md#repository-map) and [prototype vs. target architecture](built-vs-designed.md).
+Details: [Documentation](docs/README.md) and [Repository map of the pilot](docs/pilot/architecture/system-overview.md#repository-map) and [prototype vs. target architecture](docs/built-vs-designed.md).
 
 ## Citation and licence
 
